@@ -21,6 +21,9 @@ class LocalMediaWorkflowTest {
     private val context get() = instrumentation.targetContext
     private fun source(file: String) = LocalUri("content://com.youplayertube.app.test.fixtures/$file")
 
+    private fun trace(stage: String) {
+        instrumentation.sendStatus(2, android.os.Bundle().apply { putString("stream", "Local workflow checkpoint: $stage\n") })
+    }
     @Test fun realContentMetadataImportRoomReopenAndDuplicate() = runBlocking {
         val name = "local-workflow-test.db"
         context.deleteDatabase(name) // Isolated test database only, never production library.
@@ -29,19 +32,26 @@ class LocalMediaWorkflowTest {
             val android = AndroidDocumentAccess(context)
             // Test provider does not offer persistable SAF grants. Actual picker/grant retention is a device checklist item.
             val access = object : LocalDocumentAccess {
-                override suspend fun inspect(source: LocalUri) = android.inspect(source)
+                override suspend fun inspect(source: LocalUri): LocalDocument {
+                    trace("reading ${source.uri}")
+                    return android.inspect(source).also { trace("metadata read: ${it.kind}") }
+                }
                 override fun retainRead(source: LocalUri) = false
                 override fun releaseRead(source: LocalUri) = error("No grant acquired")
             }
             val repository = RoomLibraryRepository { db }
             val importer = LocalMediaImporter(access,repository)
+            trace("begin audio import")
             val audio = importer.import(source("tone.wav").uri) as ImportResult.Imported
+            trace("audio saved; begin video import")
             val video = importer.import(source("clip.mp4").uri) as ImportResult.Imported
             assertEquals(MediaKind.AUDIO,audio.record.kind); assertEquals(MediaKind.VIDEO,video.record.kind)
             assertTrue(audio.record.durationMs!! > 0); assertTrue(video.record.sizeBytes!! > 0)
+            trace("video saved; reimport")
             importer.import(source("tone.wav").uri)
+            trace("reopen database")
             db.close(); db = Room.databaseBuilder(context,YouPlayerTubeDatabase::class.java,name).build()
-            val data = repository.observe(LibraryQuery()).filterIsInstance<LoadState.Ready<LibraryData>>().first().value
+            val data = withTimeout(15_000) { repository.observe(LibraryQuery()).filterIsInstance<LoadState.Ready<LibraryData>>().first().value }
             assertEquals(2,data.items.size); assertEquals(1,data.summary.music); assertEquals(1,data.summary.videos)
             assertEquals(audio.record.source,repository.find(audio.record.id)!!.source)
         } finally { db.close(); context.deleteDatabase(name) }
@@ -52,7 +62,7 @@ class LocalMediaWorkflowTest {
             val repository = RoomLibraryRepository { db }
             val result = LocalMediaImporter(AndroidDocumentAccess(context),repository).import("content://missing.authority/media/no-file")
             assertTrue(result is ImportResult.Failed)
-            val data = repository.observe(LibraryQuery()).filterIsInstance<LoadState.Ready<LibraryData>>().first().value
+            val data = withTimeout(15_000) { repository.observe(LibraryQuery()).filterIsInstance<LoadState.Ready<LibraryData>>().first().value }
             assertTrue(data.items.isEmpty())
         } finally { db.close() }
     }
