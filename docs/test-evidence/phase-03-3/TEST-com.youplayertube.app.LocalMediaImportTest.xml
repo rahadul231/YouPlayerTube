@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.LocalMediaImportTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-08T17:01:32.768Z" hostname="25d5464a4e8f" time="0.048">
+  <properties/>
+  <testcase name="videoImportPreservesType" classname="com.youplayertube.app.LocalMediaImportTest" time="0.016"/>
+  <testcase name="nativeLocalPlayerCannotAcceptProviderOrRemoteRecords" classname="com.youplayertube.app.LocalMediaImportTest" time="0.002"/>
+  <testcase name="failedReimportKeepsExistingRecordAndGrant" classname="com.youplayertube.app.LocalMediaImportTest" time="0.009"/>
+  <testcase name="webAndYouTubeUrlsCannotBeImported" classname="com.youplayertube.app.LocalMediaImportTest" time="0.001"/>
+  <testcase name="failedWriteReleasesOnlyNewGrant" classname="com.youplayertube.app.LocalMediaImportTest" time="0.001"/>
+  <testcase name="audioImportStoresMetadataOnlyAndDurableAccess" classname="com.youplayertube.app.LocalMediaImportTest" time="0.007"/>
+  <testcase name="inaccessibleFileDoesNotCreateRecord" classname="com.youplayertube.app.LocalMediaImportTest" time="0.001"/>
+  <testcase name="sourceIdentityKeepsOpaqueUrisDistinct" classname="com.youplayertube.app.LocalMediaImportTest" time="0.004"/>
+  <testcase name="nonPersistablePermissionDoesNotCreateRecord" classname="com.youplayertube.app.LocalMediaImportTest" time="0.002"/>
+  <testcase name="cancellationPropagatesAndRollsBackNewGrant" classname="com.youplayertube.app.LocalMediaImportTest" time="0.002"/>
+  <testcase name="sameDocumentReimportUpdatesOneEntryAndPreservesCreation" classname="com.youplayertube.app.LocalMediaImportTest" time="0.002"/>
+  <testcase name="nonMediaIsRejectedBeforeGrantAcquisition" classname="com.youplayertube.app.LocalMediaImportTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
