@@ -15,6 +15,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.test.core.app.ActivityScenario
@@ -51,9 +52,28 @@ class PlayerLayoutTransitionTest {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 compose.onNode(hasText("Library") and hasClickAction()).performClick()
                 compose.waitUntil(15_000) { compose.onAllNodesWithText("Play $title").fetchSemanticsNodes().isNotEmpty() }
-                compose.onNodeWithText("Play $title").performScrollTo().performClick()
-                waitPlayer(scenario) { it.isPlaying && it.videoSize.width > 0 }
-                block(scenario, record)
+                val actualPlayer = player(scenario)
+                val analytics = object : AnalyticsListener {
+                    override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String,
+                        initializedTimestampMs: Long, initializationDurationMs: Long) {
+                        instrumentation.sendStatus(2, android.os.Bundle().apply {
+                            putString("stream", "Video decoder initialized: fixture=$name decoder=$decoderName initializationMs=$initializationDurationMs\n")
+                        })
+                    }
+                    override fun onRenderedFirstFrame(eventTime: AnalyticsListener.EventTime, output: Any, renderTimeMs: Long) {
+                        instrumentation.sendStatus(2, android.os.Bundle().apply {
+                            putString("stream", "First video frame rendered: fixture=$name\n")
+                        })
+                    }
+                }
+                instrumentation.runOnMainSync { actualPlayer.addAnalyticsListener(analytics) }
+                try {
+                    compose.onNodeWithText("Play $title").performScrollTo().performClick()
+                    waitPlayer(scenario) { it.isPlaying && it.videoSize.width > 0 }
+                    block(scenario, record)
+                } finally {
+                    instrumentation.runOnMainSync { actualPlayer.removeAnalyticsListener(analytics) }
+                }
             }
         } finally {
             runBlocking { repository.removeMetadata(record.id) }
