@@ -1,0 +1,50 @@
+{
+  "run_id": 48117846737,
+  "source_commit": "c28a3be3fa2c0ad15f55abdb2c2dd1029aac1f6d",
+  "build_job": 147659999525,
+  "jvm_executed": 45,
+  "runtimes": {
+    "28": {
+      "job_id": 147659998768,
+      "suite_passed": 15,
+      "baseline_upgrade_prepare_verify": [
+        1,
+        1
+      ],
+      "package_replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true
+    },
+    "36": {
+      "job_id": 147659999372,
+      "suite_passed": 15,
+      "baseline_upgrade_prepare_verify": [
+        1,
+        1
+      ],
+      "package_replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true
+    },
+    "37": {
+      "job_id": 147659999134,
+      "suite_passed": 15,
+      "baseline_upgrade_prepare_verify": [
+        1,
+        1
+      ],
+      "package_replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true
+    }
+  }
+}
