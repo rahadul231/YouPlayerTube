@@ -1,5 +1,7 @@
 package com.youplayertube.app.ui
 
+import android.os.Handler
+import android.os.Looper
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -21,7 +23,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.youplayertube.app.domain.*
-import kotlinx.coroutines.delay
 
 /** Foreground-only local playback. No remote/provider references or service in this milestone. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -49,16 +50,19 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     var failure by remember(record.id) { mutableStateOf<String?>(null) }
     var duration by remember(record.id) { mutableLongStateOf(0) }
     var position by remember(record.id) { mutableLongStateOf(initialPosition) }
-    LaunchedEffect(player) {
-        onStarted()
-        while (true) {
-            position = player.currentPosition.coerceAtLeast(0)
-            duration = player.duration.takeIf { it > 0 } ?: 0
-            positionCallback(position)
-            delay(500)
-        }
-    }
+    LaunchedEffect(player) { onStarted() }
     DisposableEffect(player, lifecycle) {
+        // Media time is external wall-clock state, not a Compose test-clock animation.
+        val handler = Handler(Looper.getMainLooper())
+        val progress = object : Runnable {
+            override fun run() {
+                position = player.currentPosition.coerceAtLeast(0)
+                duration = player.duration.takeIf { it > 0 } ?: 0
+                positionCallback(position)
+                handler.postDelayed(this, 500)
+            }
+        }
+        handler.post(progress)
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
             override fun onPlaybackStateChanged(state: Int) { buffering = state == Player.STATE_BUFFERING }
@@ -74,6 +78,7 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
         player.addListener(listener)
         lifecycle.addObserver(observer)
         onDispose {
+            handler.removeCallbacks(progress)
             positionCallback(player.currentPosition)
             lifecycle.removeObserver(observer)
             player.removeListener(listener)

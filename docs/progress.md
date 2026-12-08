@@ -42,7 +42,7 @@ IMPLEMENTED / ready for review in [PR #3](https://github.com/rahadul231/YouPlaye
 
 TESTED: [Actions #22](https://github.com/rahadul231/YouPlayerTube/actions/runs/43320059842) passed all four jobs for source commit `48383842c9d701ce89371af10c99409636ac7a60`. 30 JVM tests passed; 11 Android Room/UI tests plus 2 separately sequenced upgrade tests passed on EACH of API 28, 36 and 37.0. Actual process termination/task restoration and force-stop/fresh Home checks passed on all three. Same-key rebuilt Phase 03.1 -> 03.2 install retained data without uninstall. Real Room corruption/incompatible-schema tests preserve stored data; history/metadata deletion tests preserve media bytes. Lint: 0 errors / 6 warnings; app and test APKs generated. [Complete report and raw evidence](test-evidence/phase-03-2/report.md).
 
-TESTED scope is automated Cloud/emulator verification. Samsung SM-J415F checks for this APK are NOT performed and are BLOCKED by signing continuity. Overall owner acceptance/sign-off remains pending; do not call the physical upgrade compatible. [Device checklist](phase-03-2-device-checklist.md) starts with this signing gate. API 37 foundation tests pass, but targetSdk 37 remains provisional for later platform/media-service features.
+At the 2026-11-13 review, TESTED scope was automated Cloud/emulator verification and Samsung checks were blocked by the original build #9 signing mismatch. On 2026-12-08 the owner reported a fresh Cloud Phase 03.2 installation and four-tab checks; see current milestone for the new signing target. Full persistence/device acceptance remains unverified. Overall owner acceptance/sign-off remains pending; do not call the physical upgrade compatible. [Device checklist](phase-03-2-device-checklist.md) starts with this signing gate. API 37 foundation tests pass, but targetSdk 37 remains provisional for later platform/media-service features.
 
 Signing clarification received from owner during implementation: no known reusable signing key. [Signing evidence, secure configuration proposal and safe migration options](signing.md) documented before resuming further storage work. Existing signing and allowBackup=false policy remain unchanged. BLOCKED: guaranteed in-place upgrade of the owner's build #9 APK until signing identity/key continuity is established. No uninstall, package change or signing-key replacement is authorized/performed. Development/emulator tests continue independently; the proposed new reusable key setup needs owner approval.
 
@@ -66,7 +66,7 @@ No YouTube extraction/downloads, ad interference, forced background play or DRM 
 
 ## BLOCKED / pending evidence
 - Original visual PDF, logo masters and playbook are absent from repository. Obtain originals before pixel/branding acceptance; written visual decisions remain baseline.
-- Phase 03.1 manual Samsung navigation/scroll/rotation acceptance is complete. Additional restoration, accessibility and modern-device checks remain PLANNED; automated device execution remains BLOCKED until a Cloud/Actions emulator or test device is available.
+- Phase 03.1 manual Samsung navigation/scroll/rotation acceptance is complete. Additional physical-device restoration/accessibility checks remain PLANNED. Automated API 28/36/37.0 execution is available in Actions; named results above distinguish it from phone acceptance.
 - YouTube credentials, identity/Media Integrity and quota checks await the approved online spike.
 - targetSdk 37 is provisional; platform behaviour review is still required.
 

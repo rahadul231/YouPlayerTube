@@ -21,7 +21,7 @@ def clickable(root, text):
 def wait_selected(label):
     for _ in range(10):
         try:
-            marker = {'Home': 'Your media, in one place', 'Library': 'Default library sort'}[label]
+            marker = {'Home': 'Your media, in one place', 'Library': 'Import audio or video'}[label]
             if any(marker in node.attrib.get('text', '') or marker in node.attrib.get('content-desc', '') for node in tree().iter()):
                 return
         except (AssertionError, subprocess.CalledProcessError, ET.ParseError):

@@ -70,12 +70,6 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                             }
                             Text("Choose a file you own or have permission to play. Only a reference is stored; moving or deleting the original can make it unavailable.", style = MaterialTheme.typography.bodySmall)
                             state.importMessage?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-                            Text("Default library sort", style = MaterialTheme.typography.titleMedium)
-                            LibrarySort.entries.forEach { sort ->
-                                FilterChip(selected = state.sort == sort, onClick = { model.setSort(sort) },
-                                    label = { Text("Sort by ${sort.name.lowercase()}") })
-                            }
-                            state.preferenceWriteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                             when (val library = state.library) {
                                 LoadState.Loading -> Text("Loading library…")
                                 is LoadState.Failed -> {
@@ -85,10 +79,7 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                                 is LoadState.Ready -> {
                                     val counts = library.value.summary
                                     if (library.value.items.isEmpty()) InfoCard("Your library is empty", "Tap Import audio or video to choose a file. Your sort preference is saved on this device.")
-                                    listOf("Videos" to counts.videos, "Music" to counts.music, "Playlists" to counts.playlists,
-                                        "Favorites" to counts.favorites, "Watch Later" to counts.watchLater, "History" to counts.history).forEach { (name, count) ->
-                                        Text("$name · $count", style = MaterialTheme.typography.titleMedium)
-                                    }
+                                    Text("Videos · ${counts.videos}    Music · ${counts.music}", style = MaterialTheme.typography.titleMedium)
                                     library.value.items.forEach { item ->
                                         Surface(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
                                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -100,8 +91,15 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                                         }
                                     }
                                     if (library.value.items.isNotEmpty()) Text("Showing up to 100 metadata entries. Remote and YouTube links are not offline media.")
+                                    Text("Playlists · ${counts.playlists}   Favorites · ${counts.favorites}   Watch Later · ${counts.watchLater}   History · ${counts.history}", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
+                            Text("Default library sort", style = MaterialTheme.typography.titleMedium)
+                            LibrarySort.entries.forEach { sort ->
+                                FilterChip(selected = state.sort == sort, onClick = { model.setSort(sort) },
+                                    label = { Text("Sort by ${sort.name.lowercase()}") })
+                            }
+                            state.preferenceWriteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                         }
                         MainTab.SETTINGS -> {
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
