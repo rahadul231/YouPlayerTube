@@ -27,3 +27,7 @@ See [progress](docs/progress.md), [architecture](docs/architecture.md), [all 58 
 ## Phase 03.3 owner update
 
 Package unchanged; versionCode 4 upgrades Phase 03.2 code 3. Owner confirmed installing the Cloud Phase 03.2 APK on Samsung Android 9 on 2026-12-08, after independently uninstalling the older build. The signing target is now that Cloud certificate, not historical Actions #9. Build with the existing Cloud key, then run `python scripts/verify-owner-apk.py app/build/outputs/apk/debug/app-debug.apk`. Never regenerate a missing key or deliver a random CI-signed artifact as an owner update. No signing secrets/private keys are committed. [Workflow, tests and Samsung checklist](docs/phase-03-3-local-workflow.md).
+
+## Phase 03.4 fullscreen review
+
+Foreground local player now has Enter/Exit fullscreen, a non-scrolling landscape layout and retained playback through rotation. Backgrounding still pauses. Version code 5 updates code 4 with the existing Cloud signing identity; CI keys may differ. [Scope, state rules and Samsung checks](docs/phase-03-4-fullscreen.md). Actual results: [test report](docs/test-evidence/phase-03-4/report.md). No PR is automatically merged.

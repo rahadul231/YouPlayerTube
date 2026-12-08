@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-12-08 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-09 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -59,6 +59,16 @@ User-reported physical evidence, 2026-12-08: Phase 03.2 Cloud APK freshly instal
 Owner upgrade target: existing Cloud certificate `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`; versionCode 4 (previous installed 3). Existing key reused, no generation/rotation. `scripts/verify-owner-apk.py` verifies the public APK signature, package and increasing code. Actions ephemeral debug keys remain test-only and may differ. Durable private-key backup/secure CI key provisioning remain PLANNED, never silently substituted.
 
 PLANNED next: library queue and playback history/resume, then approved PiP/background/audio service milestones with platform review. Authorized remote providers, YouTube search/embed, downloads, collections and full Settings remain PLANNED. No additional milestone is claimed complete.
+
+## Phase 03.4 — fullscreen and small-landscape player (current)
+
+APPROVED 2026-12-09: fix the real scrolling-player defect, add fullscreen enter/exit, preserve playback position and playing/paused state through rotation and fullscreen transitions, and give fullscreen Back precedence. Branch `codex/player-fullscreen` builds on PR #4 head `03d088b`; existing implementation PRs are not merged.
+
+User-reported Samsung evidence for Phase 03.3 (not automated tests): sound, pause/resume, seeking, ±10 seconds, reopening imports and intended pause on leaving the app work. Landscape screenshots show video/controls clipped below the scrolling tab content. These confirm the local workflow but do not establish new fullscreen acceptance.
+
+IMPLEMENTED: dedicated non-scrolling bounded player; actual FIT/letterboxed video; fullscreen/system-bar controls; retained foreground LocalPlaybackViewModel decoder, position and intent across configuration changes; actual background ON_STOP still pauses; Back exits fullscreen before player/tab navigation. Same Room v1, package, import grants, preferences, backup policy, provider boundaries and key. Code 5 > installed 4; name 0.0.6-phase03.4. No service/PiP/background milestone added.
+
+TESTED/PLANNED outcomes and limitations are recorded in [Phase 03.4 test report](test-evidence/phase-03-4/report.md) as execution finishes. [Architecture and Samsung acceptance checklist](phase-03-4-fullscreen.md). New physical-device fullscreen/rotation/layout acceptance remains PLANNED. All 58 requirements and original ten-screen decisions are preserved.
 
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.

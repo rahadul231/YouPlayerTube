@@ -19,7 +19,7 @@ public final class MediaFixtureProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
     private File file(Uri uri) throws FileNotFoundException {
         String name = uri.getLastPathSegment();
-        if (!"tone.wav".equals(name) && !"clip.mp4".equals(name)) throw new FileNotFoundException("Unknown fixture");
+        if (!"tone.wav".equals(name) && !"tone-long.wav".equals(name) && !"clip.mp4".equals(name) && !"clip-portrait.mp4".equals(name) && !"clip-wide.mp4".equals(name)) throw new FileNotFoundException("Unknown fixture");
         File file = new File(getContext().getCacheDir(), name);
         if (!file.exists()) {
             try (InputStream input = getContext().getAssets().open(name); OutputStream output = new FileOutputStream(file)) {
@@ -30,7 +30,7 @@ public final class MediaFixtureProvider extends ContentProvider {
         }
         return file;
     }
-    @Override public String getType(Uri uri) { return "clip.mp4".equals(uri.getLastPathSegment()) ? "video/mp4" : "audio/wav"; }
+    @Override public String getType(Uri uri) { String name = uri.getLastPathSegment(); return name != null && name.endsWith(".mp4") ? "video/mp4" : "audio/wav"; }
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String order) {
         final File file;
         try { file = file(uri); } catch (FileNotFoundException cause) { throw new IllegalArgumentException(cause); }

@@ -1,131 +1,110 @@
 package com.youplayertube.app.ui
 
-import android.os.Handler
-import android.os.Looper
 import android.view.ViewGroup
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.media3.common.AudioAttributes
-import androidx.media3.common.C
-import androidx.media3.common.MediaItem
-import androidx.media3.common.PlaybackException
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.youplayertube.app.domain.*
 
-/** Foreground-only local playback. No remote/provider references or service in this milestone. */
+/** Bounded player layout. Video is FIT/letterboxed, never forced into a 16:9 crop. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
+    session: LocalPlaybackViewModel, fullscreen: Boolean, onFullscreen: () -> Unit,
     onStarted: () -> Unit, onPosition: (Long) -> Unit, onClose: () -> Unit) {
-    val source = localPlaybackSource(record) ?: return
-    val context = LocalContext.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val positionCallback by rememberUpdatedState(onPosition)
-    val player = remember(record.id) {
-        ExoPlayer.Builder(context.applicationContext).setSeekBackIncrementMs(10_000)
-            .setSeekForwardIncrementMs(10_000).build().apply {
-                setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
-                    .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
-                setHandleAudioBecomingNoisy(true)
-                setMediaItem(MediaItem.fromUri(source.uri))
-                seekTo(initialPosition.coerceAtLeast(0))
-                prepare()
-                playWhenReady = autoplay
-            }
+    val state by session.state.collectAsStateWithLifecycle()
+    LaunchedEffect(record.id) { session.open(record, initialPosition, autoplay); onStarted() }
+    LaunchedEffect(record.id, state.position) {
+        if (session.currentId == record.id) onPosition(session.player.currentPosition.coerceAtLeast(0))
     }
-    var playing by remember(record.id) { mutableStateOf(false) }
-    var buffering by remember(record.id) { mutableStateOf(true) }
-    var failure by remember(record.id) { mutableStateOf<String?>(null) }
-    var duration by remember(record.id) { mutableLongStateOf(0) }
-    var position by remember(record.id) { mutableLongStateOf(initialPosition) }
-    LaunchedEffect(player) { onStarted() }
-    DisposableEffect(player, lifecycle) {
-        // Media time is external wall-clock state, not a Compose test-clock animation.
-        val handler = Handler(Looper.getMainLooper())
-        val progress = object : Runnable {
-            override fun run() {
-                position = player.currentPosition.coerceAtLeast(0)
-                duration = player.duration.takeIf { it > 0 } ?: 0
-                positionCallback(position)
-                handler.postDelayed(this, 500)
+    Column(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
+        Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(record.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("player-title"))
+            TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Close player", maxLines = 1, style = MaterialTheme.typography.labelSmall) }
+            IconButton(onClick = onFullscreen, modifier = Modifier.size(48.dp)) {
+                Icon(fullscreenIcon(fullscreen), contentDescription = if (fullscreen) "Exit fullscreen" else "Enter fullscreen")
             }
         }
-        handler.post(progress)
-        val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
-            override fun onPlaybackStateChanged(state: Int) { buffering = state == Player.STATE_BUFFERING }
-            override fun onPlayerError(error: PlaybackException) {
-                failure = "Cannot play this file. It may have moved, lost access, or use an unsupported format. Your library entry and file have been kept."
+        Box(Modifier.fillMaxWidth().weight(1f).testTag("video-surface"), contentAlignment = Alignment.Center) {
+            if (record.kind == MediaKind.VIDEO) AndroidView(
+                factory = { ctx -> PlayerView(ctx).apply {
+                    useController = false
+                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                    setShutterBackgroundColor(android.graphics.Color.BLACK)
+                    player = session.player
+                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                } }, update = { it.player = session.player },
+                onRelease = { it.player = null }, modifier = Modifier.fillMaxSize())
+            else Text("Audio", style = MaterialTheme.typography.titleMedium)
+            if (state.buffering && state.error == null) Text("Loading media…", modifier = Modifier.background(Color.Black))
+            state.error?.let { message ->
+                Text(message, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.background(Color.Black).padding(horizontal = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) {
-                player.pause(); positionCallback(player.currentPosition)
+        Column(Modifier.fillMaxWidth().testTag("player-controls")) {
+            Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
+                    style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = 140.dp))
+                Slider(value = state.position.coerceIn(0, state.duration.coerceAtLeast(1)).toFloat(),
+                    onValueChange = { session.seekTo(it.toLong()) }, valueRange = 0f..state.duration.coerceAtLeast(1).toFloat(),
+                    enabled = state.duration > 0 && state.seekable && state.error == null,
+                    modifier = Modifier.weight(1f).height(48.dp).semantics { contentDescription = "Playback position" })
             }
-        }
-        player.addListener(listener)
-        lifecycle.addObserver(observer)
-        onDispose {
-            handler.removeCallbacks(progress)
-            positionCallback(player.currentPosition)
-            lifecycle.removeObserver(observer)
-            player.removeListener(listener)
-            player.release()
-        }
-    }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(record.title, style = MaterialTheme.typography.titleLarge)
-        if (record.kind == MediaKind.VIDEO) AndroidView(
-            factory = { ctx -> PlayerView(ctx).apply {
-                useController = false
-                this.player = player
-                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            } },
-            update = { it.player = player },
-            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-        else Text("Audio", style = MaterialTheme.typography.titleMedium)
-        failure?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (buffering && failure == null) Text("Loading media…")
-        Text("${mediaTime(position)} / ${mediaTime(duration)}")
-        Slider(value = position.coerceIn(0, duration.coerceAtLeast(1)).toFloat(),
-            onValueChange = { player.seekTo(it.toLong()); position = it.toLong(); positionCallback(position) },
-            valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
-            enabled = duration > 0 && player.isCurrentMediaItemSeekable && failure == null,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .then(Modifier.semantics { contentDescription = "Playback position" }))
-        // Mandatory order; no invented queue: previous/next are disabled until a queue exists.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(2.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Previous") }
-            TextButton(onClick = { player.seekBack() }, enabled = duration > 0 && player.isCurrentMediaItemSeekable && failure == null,
-                contentPadding = PaddingValues(2.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("−10 s") }
-            Button(onClick = {
-                if (player.isPlaying) player.pause() else {
-                    if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
-                    player.play()
+            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
+                    Text("Previous", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-            }, enabled = failure == null, contentPadding = PaddingValues(2.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(if (playing) "Pause" else "Play") }
-            TextButton(onClick = { player.seekForward() }, enabled = duration > 0 && player.isCurrentMediaItemSeekable && failure == null,
-                contentPadding = PaddingValues(2.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("+10 s") }
-            TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(2.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Next") }
+                TextButton(onClick = session::seekBack, enabled = state.seekable && state.error == null,
+                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
+                    Text("−10 s", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                }
+                Button(onClick = { if (state.error != null) session.retry() else session.togglePlay() },
+                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
+                    Text(if (state.error != null) "Retry playback" else if (state.playWhenReady) "Pause" else "Play",
+                        style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                TextButton(onClick = session::seekForward, enabled = state.seekable && state.error == null,
+                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
+                    Text("+10 s", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                }
+                TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
+                    Text("Next", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
         }
-        if (failure != null) Button(onClick = { failure = null; buffering = true; player.prepare(); player.play() }) { Text("Retry playback") }
-        Text("Playback pauses when you leave the app. Previous/next need a queue, planned for a later milestone.", style = MaterialTheme.typography.bodySmall)
-        OutlinedButton(onClick = onClose) { Text("Close player") }
     }
 }
 private fun mediaTime(ms: Long): String {
     val seconds = ms.coerceAtLeast(0) / 1000
     return "%d:%02d".format(seconds / 60, seconds % 60)
 }
+private fun fullscreenIcon(exit: Boolean) = ImageVector.Builder("Fullscreen",24.dp,24.dp,24f,24f).apply {
+    path(stroke=SolidColor(Color.White),strokeLineWidth=2f,fill=null) {
+        if (exit) {
+            moveTo(3f,8f);lineTo(8f,8f);lineTo(8f,3f);moveTo(16f,3f);lineTo(16f,8f);lineTo(21f,8f)
+            moveTo(3f,16f);lineTo(8f,16f);lineTo(8f,21f);moveTo(16f,21f);lineTo(16f,16f);lineTo(21f,16f)
+        } else {
+            moveTo(8f,3f);lineTo(3f,3f);lineTo(3f,8f);moveTo(16f,3f);lineTo(21f,3f);lineTo(21f,8f)
+            moveTo(3f,16f);lineTo(3f,21f);lineTo(8f,21f);moveTo(16f,21f);lineTo(21f,21f);lineTo(21f,16f)
+        }
+    }
+}.build()

@@ -1,3 +1,7 @@
+## Phase 03.4 — 2026-12-09
+
+No new dependency/toolchain pin. Existing Media3 1.8.0, Compose, Room/KSP/DataStore and Gradle/AGP/Kotlin/JDK/SDK configuration preserved. Version code 5/name 0.0.6-phase03.4 updates code 4. Same signing identity, Room schema and backup policy. Runtime results recorded in test-evidence/phase-03-4/report.md.
+
 ## Phase 03.3 — 2026-12-08
 
 Media3 exoplayer/ui 1.8.0 pinned together (stable non-preview artifact verified in Google Maven). Selected a conservative stable release for foreground local playback; not a claim that it is the newest release. Added only needed player modules. Existing Room/KSP/DataStore, Gradle/AGP/Kotlin/JDK/SDK pins unchanged. APK version 0.0.5-phase03.3, code 4; package/minSdk/backup policy unchanged. Build and actual test outcomes are recorded in test-evidence/phase-03-3/report.md.

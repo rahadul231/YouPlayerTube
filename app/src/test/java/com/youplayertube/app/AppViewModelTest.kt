@@ -86,4 +86,32 @@ class AppViewModelTest {
         val model = AppViewModel(SavedStateHandle(),TestLibrary(),TestPreferences())
         val before = model.state.value; model.importDocument(null); assertEquals(before,model.state.value)
     }
+    @Test fun fullscreenBackExitsBeforeClosingAndTabNavigationReturnsAfterward() {
+        val item = MediaRecord("local",LocalUri("content://documents/video/1"),"Video",MediaKind.VIDEO,0)
+        val model = AppViewModel(SavedStateHandle(mapOf("selectedTab" to "LIBRARY")),TestLibrary(),TestPreferences())
+        model.play(item); model.rememberPosition(item.id, 3210); model.toggleFullscreen()
+        assertTrue(model.state.value.fullscreen)
+        model.back(); assertFalse(model.state.value.fullscreen)
+        assertEquals(item,model.state.value.playing); assertEquals(3210L,model.state.value.playbackPosition)
+        model.back(); assertNull(model.state.value.playing); assertEquals(MainTab.LIBRARY,model.state.value.navigation.selected)
+        model.back(); assertEquals(MainTab.HOME,model.state.value.navigation.selected)
+    }
+    @Test fun fullscreenTaskRestoresPausedAndClosingOrNewSelectionClearsIt() {
+        val item = MediaRecord("local",LocalUri("content://documents/video/1"),"Video",MediaKind.VIDEO,0)
+        val library = TestLibrary(); library.data.value = LoadState.Ready(LibraryData(LibrarySnapshot(videos=1),listOf(item)))
+        val saved = SavedStateHandle()
+        val model = AppViewModel(saved,library,TestPreferences()); model.play(item); model.toggleFullscreen()
+        model.rememberPosition(item.id, 4321)
+        val restored = AppViewModel(saved,library,TestPreferences())
+        assertTrue(restored.state.value.fullscreen); assertFalse(restored.state.value.autoplay)
+        assertEquals(4321L,restored.state.value.playbackPosition)
+        restored.closePlayer(); assertFalse(restored.state.value.fullscreen)
+        restored.play(item); assertFalse(restored.state.value.fullscreen)
+        restored.toggleFullscreen(); restored.select(MainTab.SETTINGS)
+        assertFalse(restored.state.value.fullscreen); assertNull(restored.state.value.playing)
+    }
+    @Test fun fullscreenCannotOpenWithoutMedia() {
+        val model = AppViewModel(SavedStateHandle(),TestLibrary(),TestPreferences())
+        model.toggleFullscreen(); assertFalse(model.state.value.fullscreen)
+    }
 }

@@ -14,12 +14,12 @@ import org.junit.Assert.*
 
 class LocalPlaybackUiTest {
     @get:Rule val compose = createEmptyComposeRule()
-    @Test fun realLibraryRowPlaysAndRecreationRestoresPausedThenBackCloses() {
+    @Test fun realLibraryRowPlaysAndRecreationKeepsPlayingOrPausedThenBackCloses() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         // Seed a clearly isolated test fixture; production has no fixture UI or sample insertion.
         val db = YouPlayerTubeDatabase.open(context)
         val repository = RoomLibraryRepository { db }
-        val record = MediaRecord("ui-audio-fixture",LocalUri("content://com.youplayertube.app.test.fixtures/tone.wav"),"UI test tone",MediaKind.AUDIO,1)
+        val record = MediaRecord("ui-audio-fixture",LocalUri("content://com.youplayertube.app.test.fixtures/tone-long.wav"),"UI test tone",MediaKind.AUDIO,1)
         runBlocking { assertEquals(WriteResult.Saved,repository.save(record)) }
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -27,6 +27,9 @@ class LocalPlaybackUiTest {
                 compose.waitUntil(15_000) { compose.onAllNodesWithText("Play UI test tone").fetchSemanticsNodes().isNotEmpty() }
                 compose.onNodeWithText("Play UI test tone").performScrollTo().performClick()
                 compose.waitUntil(15_000) { compose.onAllNodesWithText("Pause").fetchSemanticsNodes().isNotEmpty() }
+                scenario.recreate()
+                compose.waitUntil(15_000) { compose.onAllNodesWithText("Pause",substring=false).fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithText("Pause").performClick()
                 scenario.recreate()
                 compose.waitUntil(15_000) { compose.onAllNodesWithText("Play",substring=false).fetchSemanticsNodes().isNotEmpty() }
                 compose.onNodeWithText("UI test tone").assertExists()

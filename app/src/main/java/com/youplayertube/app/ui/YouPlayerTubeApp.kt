@@ -10,6 +10,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.semantics.*
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import android.app.Activity
+import android.content.ContextWrapper
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -24,26 +32,56 @@ private val colors = darkColorScheme(primary = Color(0xFFEF202B), background = C
     secondaryContainer = Color(0xFF3A151B), onSecondaryContainer = Color(0xFFFF8C98))
 
 @Composable
-fun YouPlayerTubeApp(model: AppViewModel) {
+fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         model.importDocument(uri?.toString())
     }
     val importFile = { picker.launch(arrayOf("audio/*", "video/*")) }
-    BackHandler(enabled = state.playing != null || state.navigation.selected != MainTab.HOME) { model.back() }
+    val view = LocalView.current
+    val fullscreen = state.playing != null && state.fullscreen
+    DisposableEffect(view, fullscreen) {
+        var context = view.context
+        while (context is ContextWrapper && context !is Activity) context = context.baseContext
+        val window = (context as? Activity)?.window
+        val controller = window?.let { WindowCompat.getInsetsController(it,view) }
+        val oldBehavior = controller?.systemBarsBehavior
+        if (fullscreen) {
+            controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller?.hide(WindowInsetsCompat.Type.systemBars())
+        } else controller?.show(WindowInsetsCompat.Type.systemBars())
+        onDispose {
+            if (fullscreen) controller?.show(WindowInsetsCompat.Type.systemBars())
+            if (oldBehavior != null) controller?.systemBarsBehavior = oldBehavior
+        }
+    }
+    LaunchedEffect(state.playing?.id) { if (state.playing == null) session.close() }
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    BackHandler(enabled = state.playing != null || state.navigation.selected != MainTab.HOME) {
+        val close = state.playing != null && !state.fullscreen
+        model.back()
+        if (close) session.close()
+    }
     val tabStates = rememberSaveableStateHolder()
     MaterialTheme(colorScheme = colors) {
-        Scaffold(containerColor = colors.background, bottomBar = {
-            NavigationBar(containerColor = colors.surface) {
+        Scaffold(containerColor = colors.background, contentWindowInsets = WindowInsets.safeDrawing, bottomBar = {
+            if (!fullscreen && !(state.playing != null && landscape)) NavigationBar(containerColor = colors.surface) {
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(selected = state.navigation.selected == tab,
-                        onClick = { model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
+                        onClick = { session.close(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
                         label = { Text(tab.label()) }, colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = colors.primary, selectedTextColor = colors.primary))
                 }
             }
         }) { padding ->
-            tabStates.SaveableStateProvider(state.navigation.selected.name) {
+            val item = state.playing
+            if (item != null) {
+                Box(Modifier.fillMaxSize().padding(if (fullscreen) PaddingValues(0.dp) else padding)
+                    .then(if (fullscreen) Modifier.safeDrawingPadding() else Modifier)) {
+                    LocalPlayer(item, state.playbackPosition, state.autoplay, session, fullscreen, model::toggleFullscreen,
+                        model::consumeAutoplay, { model.rememberPosition(item.id, it) }, { session.close(); model.closePlayer() })
+                }
+            } else tabStates.SaveableStateProvider(state.navigation.selected.name) {
             Box(Modifier.fillMaxSize().padding(padding)) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxSize()
                     .align(androidx.compose.ui.Alignment.TopCenter)
@@ -51,13 +89,7 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                     verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text("YouPlayerTube", style = MaterialTheme.typography.labelLarge, color = colors.primary)
                     Text(state.navigation.selected.label(), style = MaterialTheme.typography.headlineLarge)
-                    if (state.playing != null) {
-                        val item = state.playing!!
-                        key(item.id) {
-                            LocalPlayer(item, state.playbackPosition, state.autoplay,
-                                model::consumeAutoplay, { model.rememberPosition(item.id, it) }, model::closePlayer)
-                        }
-                    } else when (state.navigation.selected) {
+                    when (state.navigation.selected) {
                         MainTab.HOME -> {
                             InfoCard("Your media, in one place", "Import an audio or video file you own or are allowed to play. Open Library to play it. YouTube search and embedded playback are planned.")
                             Button(onClick = { model.select(MainTab.LIBRARY) }) { Text("Open Library") }
@@ -103,7 +135,7 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                         }
                         MainTab.SETTINGS -> {
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.3 local playback preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.4 fullscreen player preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

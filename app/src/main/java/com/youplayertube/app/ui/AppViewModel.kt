@@ -16,6 +16,7 @@ data class AppUiState(
     val importing: Boolean = false,
     val importMessage: String? = null,
     val playing: MediaRecord? = null,
+    val fullscreen: Boolean = false,
     val autoplay: Boolean = false,
     val playbackPosition: Long = 0,
     val preferenceWriteError: String? = null,
@@ -32,7 +33,7 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
             try {
                 repository.find(restoredId)?.takeIf { localPlaybackSource(it) != null }?.let { item ->
                     if (savedState.get<String>("playingId") == restoredId) mutableState.update {
-                        it.copy(playing = item, playbackPosition = savedState.get<Long>("playingPosition") ?: 0)
+                        it.copy(playing = item, playbackPosition = savedState.get<Long>("playingPosition") ?: 0, fullscreen = savedState.get<Boolean>("fullscreen") ?: false)
                     }
                 }
             } catch (cause: Exception) {
@@ -57,9 +58,10 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
     }
     fun play(item: MediaRecord) {
         if (localPlaybackSource(item) == null) return
+        savedState["fullscreen"] = false
         savedState["playingId"] = item.id
         savedState["playingPosition"] = 0L
-        mutableState.update { it.copy(playing = item, playbackPosition = 0, autoplay = true) }
+        mutableState.update { it.copy(playing = item, playbackPosition = 0, autoplay = true, fullscreen = false) }
     }
     fun consumeAutoplay() { mutableState.update { it.copy(autoplay = false) } }
     fun rememberPosition(id: String, position: Long) {
@@ -67,13 +69,20 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         savedState["playingPosition"] = position.coerceAtLeast(0)
         mutableState.update { it.copy(playbackPosition = position.coerceAtLeast(0)) }
     }
+    fun toggleFullscreen() {
+        if (mutableState.value.playing == null) return
+        val enabled = !mutableState.value.fullscreen
+        savedState["fullscreen"] = enabled
+        mutableState.update { it.copy(fullscreen = enabled) }
+    }
     fun closePlayer() {
+        savedState["fullscreen"] = false
         savedState["playingId"] = null
         savedState["playingPosition"] = 0L
-        mutableState.update { it.copy(playing = null, playbackPosition = 0, autoplay = false) }
+        mutableState.update { it.copy(playing = null, playbackPosition = 0, autoplay = false, fullscreen = false) }
     }
     fun select(tab: MainTab) { closePlayer(); updateNavigation(mutableState.value.navigation.select(tab)) }
-    fun back() { if (mutableState.value.playing != null) closePlayer() else mutableState.value.navigation.back()?.let(::updateNavigation) }
+    fun back() { if (mutableState.value.fullscreen) toggleFullscreen() else if (mutableState.value.playing != null) closePlayer() else mutableState.value.navigation.back()?.let(::updateNavigation) }
     private fun updateNavigation(navigation: NavigationState) {
         savedState["selectedTab"] = navigation.save()
         mutableState.update { it.copy(navigation = navigation) }
