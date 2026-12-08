@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val model: AppViewModel = viewModel(factory = viewModelFactory {
-                initializer { AppViewModel(createSavedStateHandle(), container.library, container.preferences) }
+                initializer { AppViewModel(createSavedStateHandle(), container.library, container.preferences, container.importer) }
             })
             YouPlayerTubeApp(model)
         }

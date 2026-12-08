@@ -7,6 +7,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 
 class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository {
+    override suspend fun find(id: String): MediaRecord? = database().library().find(id)?.toDomain()
     override fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>> = flow {
         val dao = database().library()
         emitAll(combine(dao.observeSummary(), dao.observeItems(query.text, query.sort.name, query.limit)) { counts, rows ->

@@ -41,3 +41,9 @@ If needed, agree on and verify an explicit user-authorized export/restore proced
 
 ## Current review boundary
 Persistence development and emulator validation may continue with the unchanged debug configuration after this documentation. The review APK is not claimed installable over build #9 until certificate equality is demonstrated. New reusable signing/migration configuration remains PLANNED pending owner approval and secure key setup. No device uninstall, data extraction or signing change is performed.
+
+## Owner's new installation — 2026-12-08
+
+Owner reports independently uninstalling old build #9, then freshly installing the Cloud Phase 03.2 APK and opening all four tabs on Samsung. Original build #9 continuity is now historical; use the existing Cloud debug identity for this installation's updates. Its public certificate is RSA 2048, SHA256withRSA, expires 2056-11-04; fingerprint in the table above. Phase 03.3 increments code 3 → 4 without changing signing configuration, key or package. `scripts/verify-owner-apk.py` is the delivery gate. Default Actions artifacts may use different keys and must not be installed as compatible updates without equality verification.
+
+The existing development debug key is not recommended as a permanent secure release identity. No owner-held encrypted backup or secure CI secret provisioning is established. Backup requires a private transfer to owner-controlled storage, two independently stored encrypted copies, and credentials/alias plus public fingerprint in a password manager. Never upload the keystore/passwords in Releases, artifacts, issues, chat or Git. Cloud workspace retention is not a backup. No backup/private transfer/key rotation was performed in this milestone. A later permanent-key decision must explain migration/data consequences and obtain approval.

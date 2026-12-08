@@ -1,12 +1,15 @@
 package com.youplayertube.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -23,7 +26,11 @@ private val colors = darkColorScheme(primary = Color(0xFFEF202B), background = C
 @Composable
 fun YouPlayerTubeApp(model: AppViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
-    BackHandler(enabled = state.navigation.selected != MainTab.HOME) { model.back() }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        model.importDocument(uri?.toString())
+    }
+    val importFile = { picker.launch(arrayOf("audio/*", "video/*")) }
+    BackHandler(enabled = state.playing != null || state.navigation.selected != MainTab.HOME) { model.back() }
     val tabStates = rememberSaveableStateHolder()
     MaterialTheme(colorScheme = colors) {
         Scaffold(containerColor = colors.background, bottomBar = {
@@ -44,13 +51,25 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                     verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text("YouPlayerTube", style = MaterialTheme.typography.labelLarge, color = colors.primary)
                     Text(state.navigation.selected.label(), style = MaterialTheme.typography.headlineLarge)
-                    when (state.navigation.selected) {
+                    if (state.playing != null) {
+                        val item = state.playing!!
+                        key(item.id) {
+                            LocalPlayer(item, state.playbackPosition, state.autoplay,
+                                model::consumeAutoplay, { model.rememberPosition(item.id, it) }, model::closePlayer)
+                        }
+                    } else when (state.navigation.selected) {
                         MainTab.HOME -> {
-                            InfoCard("Your media, in one place", "YouTube search and embedded playback are planned. Local and authorized media playback will be added in a later milestone.")
+                            InfoCard("Your media, in one place", "Import an audio or video file you own or are allowed to play. Open Library to play it. YouTube search and embedded playback are planned.")
+                            Button(onClick = { model.select(MainTab.LIBRARY) }) { Text("Open Library") }
                             InfoCard("Provider boundaries", "YouTube downloads and forced background playback are unavailable. YouTube ads and player controls will remain provider-controlled.")
                         }
                         MainTab.DOWNLOADS -> InfoCard("No downloads yet", "Authorized downloads are planned. No download queue or files have been created.")
                         MainTab.LIBRARY -> {
+                            Button(onClick = importFile, enabled = !state.importing && state.library is LoadState.Ready) {
+                                Text(if (state.importing) "Importing…" else "Import audio or video")
+                            }
+                            Text("Choose a file you own or have permission to play. Only a reference is stored; moving or deleting the original can make it unavailable.", style = MaterialTheme.typography.bodySmall)
+                            state.importMessage?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                             Text("Default library sort", style = MaterialTheme.typography.titleMedium)
                             LibrarySort.entries.forEach { sort ->
                                 FilterChip(selected = state.sort == sort, onClick = { model.setSort(sort) },
@@ -65,19 +84,28 @@ fun YouPlayerTubeApp(model: AppViewModel) {
                                 }
                                 is LoadState.Ready -> {
                                     val counts = library.value.summary
-                                    if (library.value.items.isEmpty()) InfoCard("Your library is empty", "Local media import is planned. Your sort preference is saved on this device.")
+                                    if (library.value.items.isEmpty()) InfoCard("Your library is empty", "Tap Import audio or video to choose a file. Your sort preference is saved on this device.")
                                     listOf("Videos" to counts.videos, "Music" to counts.music, "Playlists" to counts.playlists,
                                         "Favorites" to counts.favorites, "Watch Later" to counts.watchLater, "History" to counts.history).forEach { (name, count) ->
                                         Text("$name · $count", style = MaterialTheme.typography.titleMedium)
                                     }
-                                    library.value.items.forEach { item -> Text(item.title, style = MaterialTheme.typography.bodyLarge) }
+                                    library.value.items.forEach { item ->
+                                        Surface(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                Text(item.title, style = MaterialTheme.typography.titleMedium)
+                                                Text(item.kind.name.lowercase().replaceFirstChar { it.uppercase() })
+                                                if (localPlaybackSource(item) != null) Button(onClick = { model.play(item) }) { Text("Play ${item.title}") }
+                                                else Text("Playback for this source is not available in this milestone.")
+                                            }
+                                        }
+                                    }
                                     if (library.value.items.isNotEmpty()) Text("Showing up to 100 metadata entries. Remote and YouTube links are not offline media.")
                                 }
                             }
                         }
                         MainTab.SETTINGS -> {
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.2 preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.3 local playback preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

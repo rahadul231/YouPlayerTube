@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-11-13 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-08 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -46,8 +46,22 @@ TESTED scope is automated Cloud/emulator verification. Samsung SM-J415F checks f
 
 Signing clarification received from owner during implementation: no known reusable signing key. [Signing evidence, secure configuration proposal and safe migration options](signing.md) documented before resuming further storage work. Existing signing and allowBackup=false policy remain unchanged. BLOCKED: guaranteed in-place upgrade of the owner's build #9 APK until signing identity/key continuity is established. No uninstall, package change or signing-key replacement is authorized/performed. Development/emulator tests continue independently; the proposed new reusable key setup needs owner approval.
 
+## Phase 03.3 — local import and foreground playback (current milestone)
+
+APPROVED by user 2026-12-08: continue existing code with a real local audio/video import → Library → play workflow. Branch `codex/phase-03-3-local-playback` is based on PR #3 head `de3e1eed`; PR #3 is not merged or modified by this work. No unrelated placeholder screens added. Full scope, limitations and acceptance checklist: [Phase 03.3 workflow](phase-03-3-local-workflow.md).
+
+IMPLEMENTED: single-document SAF picker with persisted read access; actual track inspection and metadata validation; deterministic local IDs and re-import without duplicate rows; real Library play actions; Media3 local audio/video, play/pause, timeline and ±10-second seeking; focus/headphone handling; foreground lifecycle pause/release; paused saved-task player restoration; Back closes player first. Database v1/schema and backup policy unchanged. No external file deletion/copying, fake records or network playback.
+
+TESTED (initial Cloud run): 45 JVM tests executed, 0 failures/errors/skips; debug app/test APK build and lint completed. Final source/CI results are recorded in the linked test report before delivery. Real SAF UI/grant survival and Samsung codecs remain manual checks. New Android instrumentation covers real content metadata, Room reopen/re-import and Media3 audio/seek plus Library/player UI recreation, but compilation alone is not execution.
+
+User-reported physical evidence, 2026-12-08: Phase 03.2 Cloud APK freshly installed on Samsung; all four tabs open (screenshots supplied). Most features correctly showed planned. User says they independently uninstalled the older installation; stop asking its version. This supersedes the old build #9 phone signing blocker for this new installation; no Codex uninstall or data clear occurred. This is not a Phase 03.2 persistence/codec sign-off.
+
+Owner upgrade target: existing Cloud certificate `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`; versionCode 4 (previous installed 3). Existing key reused, no generation/rotation. `scripts/verify-owner-apk.py` verifies the public APK signature, package and increasing code. Actions ephemeral debug keys remain test-only and may differ. Durable private-key backup/secure CI key provisioning remain PLANNED, never silently substituted.
+
+PLANNED next: library queue and playback history/resume, then approved PiP/background/audio service milestones with platform review. Authorized remote providers, YouTube search/embed, downloads, collections and full Settings remain PLANNED. No additional milestone is claimed complete.
+
 ## Preserved scope
-Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced below.
+Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.
 
 ## BLOCKED / pending evidence

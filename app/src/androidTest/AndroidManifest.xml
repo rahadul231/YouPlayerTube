@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test APK only. Serves synthetic media fixtures to the target app during instrumentation. -->
+        <provider android:name="com.youplayertube.app.MediaFixtureProvider"
+            android:authorities="com.youplayertube.app.test.fixtures" android:exported="true" />
+    </application>
+</manifest>

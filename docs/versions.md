@@ -1,3 +1,7 @@
+## Phase 03.3 — 2026-12-08
+
+Media3 exoplayer/ui 1.8.0 pinned together (stable non-preview artifact verified in Google Maven). Selected a conservative stable release for foreground local playback; not a claim that it is the newest release. Added only needed player modules. Existing Room/KSP/DataStore, Gradle/AGP/Kotlin/JDK/SDK pins unchanged. APK version 0.0.5-phase03.3, code 4; package/minSdk/backup policy unchanged. Build and actual test outcomes are recorded in test-evidence/phase-03-3/report.md.
+
 ## Phase 03.2 verified compatibility gate — 2026-11-13
 
 Selected stable Android-only Room 2.8.5 (androidx.room), KSP 2.3.13, Preferences DataStore 1.3.0, coroutines-test 1.10.2. Existing JDK 17, wrapper 9.6.0, AGP 9.5.0, Kotlin/Compose 2.4.10, lifecycle/Compose pins and SDK values retained. Official Maven metadata and release pages confirmed stable artifacts. Room 3's new namespace/API line would require more structural change; this application needs no KMP module, so the supported 2.8 stable Android line was chosen and integration-tested rather than assuming the new major is necessary.

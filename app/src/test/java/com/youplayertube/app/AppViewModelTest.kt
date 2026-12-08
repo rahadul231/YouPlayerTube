@@ -60,4 +60,30 @@ class AppViewModelTest {
         val model = AppViewModel(SavedStateHandle(), TestLibrary(), prefs)
         assertTrue(model.state.value.library is LoadState.Failed)
     }
+    @Test fun playerRestoresPositionPausedAndBackClosesBeforeChangingTab() {
+        val item = MediaRecord("local", LocalUri("content://documents/audio/1"), "Song", MediaKind.AUDIO, 0)
+        val library = TestLibrary()
+        library.data.value = LoadState.Ready(LibraryData(LibrarySnapshot(music=1), listOf(item)))
+        val saved = SavedStateHandle(mapOf("selectedTab" to "LIBRARY"))
+        val model = AppViewModel(saved, library, TestPreferences())
+        model.play(item); model.rememberPosition(item.id, 4321)
+        val restored = AppViewModel(saved,library,TestPreferences())
+        assertEquals(item,restored.state.value.playing); assertEquals(4321L,restored.state.value.playbackPosition)
+        assertFalse(restored.state.value.autoplay)
+        restored.back(); assertNull(restored.state.value.playing); assertEquals(MainTab.LIBRARY,restored.state.value.navigation.selected)
+        restored.back(); assertEquals(MainTab.HOME,restored.state.value.navigation.selected)
+    }
+    @Test fun latePositionCallbackCannotCorruptNewPlayerOrReopenClosedPlayer() {
+        val model = AppViewModel(SavedStateHandle(), TestLibrary(), TestPreferences())
+        val one = MediaRecord("one",LocalUri("content://documents/audio/1"),"One",MediaKind.AUDIO,0)
+        val two = one.copy(id="two",source=LocalUri("content://documents/audio/2"))
+        model.play(one); model.play(two); model.rememberPosition(one.id,9000)
+        assertEquals(0L,model.state.value.playbackPosition)
+        model.closePlayer(); model.rememberPosition(two.id,10000)
+        assertNull(model.state.value.playing); assertEquals(0L,model.state.value.playbackPosition)
+    }
+    @Test fun pickerCancellationMakesNoImportOrNavigationChanges() {
+        val model = AppViewModel(SavedStateHandle(),TestLibrary(),TestPreferences())
+        val before = model.state.value; model.importDocument(null); assertEquals(before,model.state.value)
+    }
 }

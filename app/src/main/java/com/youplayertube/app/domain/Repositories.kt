@@ -6,6 +6,7 @@ interface YouTubeGateway { suspend fun search(query: String): List<YouTubeRefere
 interface NativePlayback { fun open(source: NativeSource) }
 interface AuthorizedDownloader { suspend fun enqueue(source: AuthorizedRemote): DownloadEligibility }
 interface LibraryRepository {
+    suspend fun find(id: String): MediaRecord?
     fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>>
     suspend fun save(record: MediaRecord): WriteResult
     suspend fun removeMetadata(id: String): WriteResult

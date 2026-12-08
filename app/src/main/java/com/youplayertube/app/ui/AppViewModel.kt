@@ -13,16 +13,67 @@ data class AppUiState(
     val navigation: NavigationState,
     val library: LoadState<LibraryData> = LoadState.Loading,
     val sort: LibrarySort = LibrarySort.DATE,
+    val importing: Boolean = false,
+    val importMessage: String? = null,
+    val playing: MediaRecord? = null,
+    val autoplay: Boolean = false,
+    val playbackPosition: Long = 0,
     val preferenceWriteError: String? = null,
 )
 class AppViewModel(private val savedState: SavedStateHandle, private val repository: LibraryRepository,
-    private val preferences: PreferencesRepository) : ViewModel() {
+    private val preferences: PreferencesRepository, private val importer: LocalMediaImporter? = null) : ViewModel() {
     private val mutableState = MutableStateFlow(AppUiState(NavigationState.restore(savedState["selectedTab"])))
     val state = mutableState.asStateFlow()
     private var observation: Job? = null
-    init { retry() }
-    fun select(tab: MainTab) = updateNavigation(mutableState.value.navigation.select(tab))
-    fun back() { mutableState.value.navigation.back()?.let(::updateNavigation) }
+    init {
+        retry()
+        val restoredId: String? = savedState["playingId"]
+        if (restoredId != null) viewModelScope.launch {
+            try {
+                repository.find(restoredId)?.takeIf { localPlaybackSource(it) != null }?.let { item ->
+                    if (savedState.get<String>("playingId") == restoredId) mutableState.update {
+                        it.copy(playing = item, playbackPosition = savedState.get<Long>("playingPosition") ?: 0)
+                    }
+                }
+            } catch (cause: Exception) {
+                if (cause is CancellationException) throw cause
+                mutableState.update { it.copy(importMessage = "Player could not be restored. Your files have not been changed.") }
+            }
+        }
+    }
+    fun importDocument(uri: String?) {
+        if (uri == null || mutableState.value.importing) return
+        val service = importer ?: return
+        mutableState.update { it.copy(importing = true, importMessage = null) }
+        viewModelScope.launch {
+            try {
+                val result = service.import(uri)
+                mutableState.update { it.copy(importMessage = when (result) {
+                    is ImportResult.Imported -> "Imported: ${result.record.title}"
+                    is ImportResult.Failed -> result.message
+                }) }
+            } finally { mutableState.update { it.copy(importing = false) } }
+        }
+    }
+    fun play(item: MediaRecord) {
+        if (localPlaybackSource(item) == null) return
+        savedState["playingId"] = item.id
+        savedState["playingPosition"] = 0L
+        mutableState.update { it.copy(playing = item, playbackPosition = 0, autoplay = true) }
+    }
+    fun consumeAutoplay() { mutableState.update { it.copy(autoplay = false) } }
+    fun rememberPosition(id: String, position: Long) {
+        if (mutableState.value.playing?.id != id) return
+        savedState["playingPosition"] = position.coerceAtLeast(0)
+        mutableState.update { it.copy(playbackPosition = position.coerceAtLeast(0)) }
+    }
+    fun closePlayer() {
+        savedState["playingId"] = null
+        savedState["playingPosition"] = 0L
+        mutableState.update { it.copy(playing = null, playbackPosition = 0, autoplay = false) }
+    }
+    fun select(tab: MainTab) { closePlayer(); updateNavigation(mutableState.value.navigation.select(tab)) }
+    fun back() { if (mutableState.value.playing != null) closePlayer() else mutableState.value.navigation.back()?.let(::updateNavigation) }
     private fun updateNavigation(navigation: NavigationState) {
         savedState["selectedTab"] = navigation.save()
         mutableState.update { it.copy(navigation = navigation) }
