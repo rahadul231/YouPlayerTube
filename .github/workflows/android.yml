@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -86,7 +87,7 @@ jobs:
           python - <<'PYTEST'
           import glob, xml.etree.ElementTree as ET
           reports = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml')]
-          count = sum(int(r.attrib['tests']) for r in reports)
+          count = sum(int(r.attrib['tests']) - int(r.attrib.get('skipped', 0)) for r in reports)
           assert count > 0, 'No unit tests executed'
           assert all(int(r.attrib['failures']) == 0 and int(r.attrib['errors']) == 0 for r in reports)
           print(f'Executed {count} unit tests')
@@ -110,6 +111,20 @@ jobs:
             "$AAPT2" dump badging "$APK" | grep -E "^package:|^sdkVersion|^targetSdkVersion|^application-label:" || true
           fi
 
+      - name: Report CI signing separately from owner update signing
+        run: |
+          mkdir -p app/build/reports/signing
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > app/build/reports/signing/review.txt
+          python - <<'PYCERT'
+          from pathlib import Path
+          expected = '1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2'
+          text = Path('app/build/reports/signing/review.txt').read_text()
+          actual = next(line.split(': ',1)[1] for line in text.splitlines() if 'certificate SHA-256 digest:' in line)
+          result = 'MATCH: owner Phase 03.2 signing identity' if actual == expected else 'TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates'
+          print(result)
+          Path('app/build/reports/signing/result.txt').write_text(result + '\n')
+          PYCERT
+
       - name: Upload debug APK (unzipped single file)
         uses: actions/upload-artifact@v7
         with:
@@ -125,4 +140,73 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+          if-no-files-found: warn
+
+  android-device-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36, '37.0']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: wrapper
+      - name: Build app, device tests and Phase 03.2 upgrade baseline
+        run: |
+          git worktree add ../phase032 de3e1eed2b8af4d81b451dd8500808bff3b28ec1
+          (cd ../phase032 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)
+          sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Start Android emulator
+        run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Verify signed upgrade from baseline without uninstall
+        run: |
+          adb install ../phase032/app/build/outputs/apk/debug/app-debug.apk
+          adb install -t ../phase032/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#prepare com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee baseline-prepare.txt
+          grep -q 'OK (1 test)' baseline-prepare.txt
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee baseline-verify.txt
+          grep -q 'OK (1 test)' baseline-verify.txt
+      - name: Run real Android database and UI tests
+        run: bash scripts/run-device-tests.sh
+      - name: Verify database and preferences through package replacement
+        run: |
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#prepare com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee prepare.txt
+          grep -q 'OK (1 test)' prepare.txt
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee verify.txt
+          grep -q 'OK (1 test)' verify.txt
+      - name: Verify actual process-death and fresh-launch navigation
+        run: python scripts/restoration-test.py
+      - name: Collect device evidence
+        if: always()
+        run: |
+          timeout 15 adb logcat -d > logcat.txt || true
+          grep -E 'AndroidRuntime|MediaFixture|TestRunner|MediaMetadataRetriever|FATAL EXCEPTION|Timeout' logcat.txt | tail -100 || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-api-${{ matrix.api }}-reports
+          path: |
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+            emulator.log
+            logcat.txt
+            device-tests.txt
+            baseline-prepare.txt
+            baseline-verify.txt
+            prepare.txt
+            verify.txt
+            restoration-window.xml
           if-no-files-found: warn
