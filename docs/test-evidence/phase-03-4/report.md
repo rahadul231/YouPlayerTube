@@ -13,3 +13,7 @@ Version 0.0.6-phase03.4 / code 5 > owner installed 4. Same package/key; owner AP
 
 ## Remaining checks
 Real Samsung code-5 update/data retention, portrait/wide visual behavior, orientation/fullscreen/system-bar/Back and codec/audio-focus behavior need owner checks in ../../phase-03-4-fullscreen.md. Small-emulator testing is not physical Samsung acceptance. Process restore remains paused and is distinct from configuration rotation retaining state. Background service, PiP and queue remain later work.
+
+First Actions run 48133418511 (5987da7): build and 48 JVM tests passed. API 36 executed 19 Android tests; 17 passed and the two strict small-landscape tests failed because Material3 Slider's expanded interactive bounds reached x=482dp outside the 480dp player. Rotation, same player/state/position, fullscreen/Back and background pause tests passed in that failed suite, but the suite as a whole is not a pass. Slider now has explicit 16dp horizontal internal padding so its expanded hit area remains within the timeline slot. Test containment assertions remain strict; final-source execution required.
+
+First-run API 28 also executed 19 tests with only the same two slider bounds failures; API 37 executed 19 with four video-test setup timeouts (waiting for real isPlaying and video size). No skipped runtime or passing overall matrix is claimed. Added explicit actual playback/error/suppression diagnostics and expanded decoder/audio-focus log collection; no playback assertions are relaxed.

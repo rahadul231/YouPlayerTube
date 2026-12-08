@@ -197,7 +197,7 @@ jobs:
           for name in portrait-enter portrait-exit wide-enter wide-exit; do
             adb exec-out run-as com.youplayertube.app cat "files/layout-$name.png" > "player-screenshots/$name.png" || true
           done
-          grep -E 'AndroidRuntime|MediaFixture|TestRunner|MediaMetadataRetriever|FATAL EXCEPTION|Timeout' logcat.txt | tail -100 || true
+          grep -E 'AndroidRuntime|MediaFixture|TestRunner|MediaMetadataRetriever|FATAL EXCEPTION|Timeout|ExoPlayer|MediaCodec|AudioFocus|AudioTrack' logcat.txt | tail -100 || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -67,7 +67,8 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 Slider(value = state.position.coerceIn(0, state.duration.coerceAtLeast(1)).toFloat(),
                     onValueChange = { session.seekTo(it.toLong()) }, valueRange = 0f..state.duration.coerceAtLeast(1).toFloat(),
                     enabled = state.duration > 0 && state.seekable && state.error == null,
-                    modifier = Modifier.weight(1f).height(48.dp).semantics { contentDescription = "Playback position" })
+                    modifier = Modifier.weight(1f).height(48.dp).padding(horizontal = 16.dp)
+                        .semantics { contentDescription = "Playback position" })
             }
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {

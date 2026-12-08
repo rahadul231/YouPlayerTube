@@ -72,11 +72,41 @@ class PlayerLayoutTransitionTest {
         return result.get()
     }
     private fun waitPlayer(scenario: ActivityScenario<MainActivity>, condition: (ExoPlayer) -> Boolean) {
-        compose.waitUntil(15_000) {
-            var ready = false
-            scenario.onActivity { ready = condition(ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player) }
-            ready
+        var diagnostics = "Player state not yet observed"
+        try {
+            compose.waitUntil(15_000) {
+                var ready = false
+                var playerFailure: Throwable? = null
+                scenario.onActivity { activity ->
+                    val player = ViewModelProvider(activity)[LocalPlaybackViewModel::class.java].player
+                    diagnostics = playerDiagnostics(activity, player)
+                    playerFailure = player.playerError
+                    ready = condition(player)
+                }
+                // Fail on the instrumentation thread, not Android's main thread.
+                playerFailure?.let { throw AssertionError("Player reported a real playback error:\n$diagnostics", it) }
+                ready
+            }
+        } catch (failure: Throwable) {
+            // Include one final sample without allowing diagnostics to replace the original failure.
+            runCatching {
+                scenario.onActivity { activity ->
+                    diagnostics = playerDiagnostics(activity, ViewModelProvider(activity)[LocalPlaybackViewModel::class.java].player)
+                }
+            }
+            throw AssertionError("Player did not satisfy the required transition condition:\n$diagnostics", failure)
         }
+    }
+    private fun playerDiagnostics(activity: MainActivity, player: ExoPlayer): String = buildString {
+        append("playbackState=${player.playbackState}, playWhenReady=${player.playWhenReady}, isPlaying=${player.isPlaying}, ")
+        append("playbackSuppressionReason=${player.playbackSuppressionReason}, position=${player.currentPosition}, duration=${player.duration}\n")
+        append("videoSize=${player.videoSize.width}x${player.videoSize.height}, pixelRatio=${player.videoSize.pixelWidthHeightRatio}, ")
+        append("videoFormat=${player.videoFormat}, audioFormat=${player.audioFormat}\n")
+        append("activityLifecycle=${activity.lifecycle.currentState}, windowFocus=${activity.hasWindowFocus()}, ")
+        append("windowAttached=${activity.window.decorView.isAttachedToWindow}, changingConfiguration=${activity.isChangingConfigurations}\n")
+        append("configuration=${activity.resources.configuration.screenWidthDp}x${activity.resources.configuration.screenHeightDp}dp, ")
+        append("orientation=${activity.resources.configuration.orientation}\n")
+        append("playerErrorCode=${player.playerError?.errorCodeName}, playerError=\n${player.playerError?.stackTraceToString() ?: "none"}")
     }
     private fun orient(scenario: ActivityScenario<MainActivity>, orientation: Int, expected: Int) {
         scenario.onActivity { it.requestedOrientation = orientation }
