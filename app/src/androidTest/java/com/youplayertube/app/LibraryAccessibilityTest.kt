@@ -95,15 +95,25 @@ class LibraryAccessibilityTest {
             }
             // Exercise the added edge hit strip and the actual adjustable accessibility action.
             compose.onNodeWithContentDescription("Playback position").performTouchInput { click(Offset(center.x,1f)) }
+            compose.waitUntil(10_000) {
+                var sought=false
+                scenario.onActivity { val p=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player;sought=p.currentPosition>=p.duration*0.4 && p.currentPosition<=p.duration*0.65 }
+                sought
+            }
             compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
             compose.onNodeWithContentDescription("Playback position").performTouchInput {
                 swipe(Offset(width*0.25f,center.y),Offset(width*0.75f,center.y),durationMillis=300)
+            }
+            compose.waitUntil(10_000) {
+                var sought=false
+                scenario.onActivity { val p=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player;sought=p.currentPosition>=p.duration*0.65 }
+                sought
             }
             compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
             compose.onNodeWithContentDescription("Playback position").performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(5_000f)) }
             compose.waitUntil(10_000) {
                 var sought=false
-                scenario.onActivity { sought=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.currentPosition>=4_900 }
+                scenario.onActivity { sought=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.currentPosition in 4_900..6_500 }
                 sought
             }
             compose.onNodeWithContentDescription("Playback position").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
@@ -117,8 +127,12 @@ class LibraryAccessibilityTest {
             val full=compose.onNodeWithContentDescription("Exit fullscreen").getUnclippedBoundsInRoot()
             val seek=compose.onNodeWithContentDescription("Playback position").getUnclippedBoundsInRoot()
             assertTrue(close.left<full.left);assertTrue(close.top<seek.top)
-            // Actual keyboard focus traversal; spoken TalkBack order remains a physical check.
-            compose.onNodeWithContentDescription("Close player").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            // Enter Android keyboard mode using a real platform event, not a semantics-only
+            // focus request while the framework is still in touchscreen mode.
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_TAB)
+            compose.waitForIdle()
+            compose.onNodeWithContentDescription("Close player").performSemanticsAction(SemanticsActions.RequestFocus) { assertTrue("Close must accept keyboard focus",it()) }
+            compose.onNodeWithContentDescription("Close player").assertIsFocused()
             compose.onNodeWithContentDescription("Close player").performKeyInput { pressKey(Key.Tab) }
             compose.onNodeWithContentDescription("Enter Picture-in-Picture").assertIsFocused()
             compose.onNodeWithContentDescription("Enter Picture-in-Picture").performKeyInput { pressKey(Key.Tab) }

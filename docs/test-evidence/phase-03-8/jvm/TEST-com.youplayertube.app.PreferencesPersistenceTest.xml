@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.youplayertube.app.PreferencesPersistenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T22:46:15.596Z" hostname="08fa1b61bc30" time="0.389">
+<testsuite name="com.youplayertube.app.PreferencesPersistenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:05:35.884Z" hostname="08fa1b61bc30" time="0.205">
   <properties/>
-  <testcase name="durableUpdateReopensAndUnknownEnumUsesDefault" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.381"/>
-  <testcase name="corruptPreferencesArePreservedAndReported" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.007"/>
+  <testcase name="durableUpdateReopensAndUnknownEnumUsesDefault" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.192"/>
+  <testcase name="corruptPreferencesArePreservedAndReported" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.012"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
