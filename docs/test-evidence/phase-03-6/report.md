@@ -26,3 +26,7 @@ Phase 03.5 Actions48267643964 decoded these representative fixtures on API28/36/
 `YouPlayerTube-0.0.8-phase03.6-v7-0c402f84.apk`; versionCode7/name0.0.8-phase03.6; packagecom.youplayertube.app. SHA256 `0c402f843e172c9e0d5a110cdc5f6025a741cb0e3924b1961b4f16908e17046c`. Public certificate SHA256 `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2` verified directly against delivered Phase03.5 code6 APK. Built in Cloud from the tested source commit above using the existing key. Same package/signer and code7>6 permit an in-place update; phone data retention must still be checked on Samsung. No application source changed in the final evidence/documentation commit.
 
 Use the verified Cloud APK, not the differently signed ephemeral Actions app-debug.apk. Private key/passwords are not part of this report, repository or delivery archive. APK signature verification reads only public certificate metadata. Samsung code7 acceptance remains PLANNED; see ../../phase-03-6-background.md for phone steps.
+
+## Samsung owner confirmation — 2026-12-09
+
+Owner confirms background playback now works and the media notification appears on Samsung Galaxy J4+ SM-J415F, Android9. User-reported physical evidence, separate from emulator/automated results; no independent APK hash or device logs supplied. This resolves the earlier reported failure for these observations, without establishing its cause. Incoming calls, headphone disconnection and other unreported physical checks remain UNVERIFIED. PiP is not included in this confirmation.
