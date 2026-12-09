@@ -11,6 +11,9 @@ abstract class LibraryDao {
     @Query("SELECT * FROM media_items WHERE sourceKey = :key") abstract suspend fun findBySource(key: String): MediaEntity?
     @Query("SELECT * FROM media_items") abstract suspend fun all(): List<MediaEntity>
     @Upsert abstract suspend fun save(entity: MediaEntity)
+    @Query("UPDATE media_items SET sourceKey=:key, localUri=:uri, title=:title, kind=:kind, updatedAt=:updatedAt, mime=:mime, durationMs=:duration, sizeBytes=:size WHERE id=:id AND sourceType='LOCAL' AND sourceKey=:expected")
+    abstract suspend fun relink(id: String, expected: String, key: String, uri: String, title: String,
+        kind: String, updatedAt: Long, mime: String?, duration: Long?, size: Long?): Int
     @Query("DELETE FROM media_items WHERE id = :id") abstract suspend fun remove(id: String)
     @Query("SELECT (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='VIDEO') AS videos, (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='AUDIO') AS music, (SELECT count(*) FROM playlists) AS playlists, (SELECT count(*) FROM favorites) AS favorites, (SELECT count(*) FROM watch_later) AS watchLater, (SELECT count(*) FROM history_entries) AS history")
     abstract fun observeSummary(): Flow<SummaryRow>

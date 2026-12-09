@@ -51,7 +51,7 @@ class PlayerLayoutTransitionTest {
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 compose.onNode(hasText("Library") and hasClickAction()).performClick()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("Play $title").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithTag("library-list").performScrollToNode(hasText("Play $title"))
                 val actualPlayer = player(scenario)
                 val analytics = object : AnalyticsListener {
                     override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String,
@@ -68,7 +68,7 @@ class PlayerLayoutTransitionTest {
                 }
                 instrumentation.runOnMainSync { actualPlayer.addAnalyticsListener(analytics) }
                 try {
-                    compose.onNodeWithText("Play $title").performScrollTo().performClick()
+                    compose.onNodeWithText("Play $title").performClick()
                     waitPlayer(scenario) { it.isPlaying && it.videoSize.width > 0 }
                     block(scenario, record)
                 } finally {
@@ -167,7 +167,7 @@ class PlayerLayoutTransitionTest {
             compose.onNodeWithContentDescription("Enter fullscreen").assertIsDisplayed()
             assertPlayerState(scenario, original, true, record.id)
 
-            compose.onNodeWithText("Pause", substring = false).performClick()
+            compose.onNodeWithContentDescription("Pause").performClick()
             waitPlayer(scenario) { !it.playWhenReady && !it.isPlaying }
             scenario.onActivity { original.seekTo(8_000) }
             waitPlayer(scenario) { abs(it.currentPosition - 8_000) < 250 }
@@ -198,7 +198,7 @@ class PlayerLayoutTransitionTest {
         smallLandscape("clip-wide.mp4", "Wide fixture", 256f / 144f)
 
     private fun smallLandscape(name: String, title: String, expectedRatio: Float) {
-        // Natural portrait 240x480 dp -> forced landscape 480x240 dp, with 130% text.
+        // Natural portrait 240x480 dp -> forced landscape 480x240 dp, with 200% text.
         // Preserve previous overrides: this suite must not change other tests' global display setup.
         val oldSize = Regex("""Override size: (\d+x\d+)""").find(shell("wm size"))?.groupValues?.get(1)
         val oldDensity = Regex("""Override density: (\d+)""").find(shell("wm density"))?.groupValues?.get(1)
@@ -206,7 +206,7 @@ class PlayerLayoutTransitionTest {
         try {
             shell("wm size 480x960")
             shell("wm density 320")
-            shell("settings put system font_scale 1.3")
+            shell("settings put system font_scale 2.0")
             withMedia(name, title) { scenario, record ->
                 val original = player(scenario)
                 orient(scenario, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
@@ -251,13 +251,13 @@ class PlayerLayoutTransitionTest {
             compose.onNodeWithTag("video-surface", useUnmergedTree = true),
             compose.onNodeWithTag("player-controls", useUnmergedTree = true),
             compose.onNodeWithContentDescription("Playback position"),
-            compose.onNodeWithText("Play", substring = false),
-            compose.onNodeWithText("−10 s", substring = false),
-            compose.onNodeWithText("+10 s", substring = false),
+            compose.onNodeWithContentDescription("Play"),
+            compose.onNodeWithContentDescription("Seek back 10 seconds"),
+            compose.onNodeWithContentDescription("Seek forward 10 seconds"),
             compose.onNodeWithContentDescription(fullscreenDescription),
-            compose.onNodeWithText("Close player", substring = false),
-            compose.onNodeWithText("Previous", substring = false),
-            compose.onNodeWithText("Next", substring = false),
+            compose.onNodeWithContentDescription("Close player"),
+            compose.onNodeWithContentDescription("Previous, queue unavailable"),
+            compose.onNodeWithContentDescription("Next, queue unavailable"),
         )
         essentials.forEach { node ->
             node.assertIsDisplayed()

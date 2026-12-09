@@ -24,6 +24,13 @@ class LocalMediaImportTest {
     private class Store : LibraryRepository {
         val items = linkedMapOf<String, MediaRecord>(); var fail = false; var cancel = false
         override suspend fun find(id: String) = items[id]
+        override suspend fun findLocal(source: LocalUri) = items.values.find { it.source == source }
+        override suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord): RelinkResult {
+            if (items.values.any { it.source == replacement.source && it.id != replacement.id }) return RelinkResult.Conflict
+            if (items[replacement.id]?.source != expected) return RelinkResult.Failed
+            items[replacement.id] = replacement
+            return RelinkResult.Saved
+        }
         override fun observe(query: LibraryQuery) = flowOf<LoadState<LibraryData>>(LoadState.Ready(LibraryData(LibrarySnapshot(), items.values.toList())))
         override suspend fun save(record: MediaRecord): WriteResult {
             if (cancel) throw CancellationException("cancelled")

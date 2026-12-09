@@ -3,6 +3,8 @@ import com.youplayertube.app.domain.*
 import kotlinx.coroutines.flow.*
 class TestLibrary : LibraryRepository {
     override suspend fun find(id: String): MediaRecord? = (data.value as? LoadState.Ready)?.value?.items?.find { it.id == id }
+    override suspend fun findLocal(source: LocalUri) = (data.value as? LoadState.Ready)?.value?.items?.find { it.source == source }
+    override suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord) = RelinkResult.Failed
     val data = MutableStateFlow<LoadState<LibraryData>>(LoadState.Ready(LibraryData(LibrarySnapshot(), emptyList())))
     var lastQuery: LibraryQuery? = null
     override fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>> { lastQuery = query; return data }

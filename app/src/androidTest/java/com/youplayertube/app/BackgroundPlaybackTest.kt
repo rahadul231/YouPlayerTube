@@ -129,4 +129,26 @@ class BackgroundPlaybackTest {
    }
   } finally { instrument.runOnMainSync { container.playback.close() };runBlocking { container.preferences.setBackgroundPlayback(false) } }
  }
+ @Test fun removingActiveLibraryEntryEndsBackgroundPlaybackAndNotificationWithoutDeletingFile() {
+  val item=MediaRecord("remove-background",LocalUri("content://com.youplayertube.app.test.fixtures/tone-long.wav"),"Remove playing test",MediaKind.AUDIO,1)
+  runBlocking { container.library.save(item);container.preferences.setBackgroundPlayback(true) }
+  try {
+   ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+    waitFor("setting") { onMain { container.playback.backgroundEnabled } }
+    scenario.onActivity { ViewModelProvider(it)[AppViewModel::class.java].play(item) }
+    waitFor("playback") { onMain { container.playback.player.isPlaying } }
+    waitFor("notification") { notification()!=null }
+    scenario.moveToState(Lifecycle.State.CREATED)
+    assertTrue(runBlocking { container.libraryManager.remove(item.id).changed })
+    waitFor("removal left notification") { notification()==null }
+    assertTrue(onMain { container.playback.currentId==null && !container.playback.player.playWhenReady })
+    assertNull(runBlocking { container.library.find(item.id) })
+    context.contentResolver.openInputStream(android.net.Uri.parse((item.source as LocalUri).uri))!!.use { assertTrue(it.read()>=0) }
+   }
+  } finally {
+   instrument.runOnMainSync { container.playback.close() }
+   runBlocking { container.library.removeMetadata(item.id);container.preferences.setBackgroundPlayback(false) }
+  }
+ }
+
 }

@@ -154,7 +154,7 @@ class LocalVideoPipTest {
         var before=0L; instrument.runOnMainSync { original.seekTo(5_000); before=original.currentPosition }
         enter(activity)
         assertTrue(onMain { original===engine.player && original.isPlaying && original.currentPosition>=before && engine.record?.id==item.id })
-        compose.onAllNodesWithText("Close player").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("Close player").assertCountEquals(0)
         compose.onAllNodesWithText("Home").assertCountEquals(0)
         assertFittedVideo(activity,256f/144)
         screenshot("playing")

@@ -3,7 +3,8 @@ package com.youplayertube.app.ui
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -30,7 +31,7 @@ import com.youplayertube.app.domain.*
 fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     session: LocalPlaybackViewModel, fullscreen: Boolean, onFullscreen: () -> Unit,
     onStarted: () -> Unit, onPosition: (Long) -> Unit, onClose: () -> Unit,
-    pictureInPicture: Boolean = false, pipMessage: String? = null, onPip: () -> Unit = {}) {
+    pictureInPicture: Boolean = false, pipMessage: String? = null, onPip: () -> Unit = {}, onLocate: () -> Unit = {}) {
     val state by session.state.collectAsStateWithLifecycle()
     LaunchedEffect(record.id) { session.open(record, initialPosition, autoplay); onStarted() }
     LaunchedEffect(record.id, state.position) {
@@ -38,12 +39,17 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     }
     var controlsVisible by rememberSaveable(record.id, fullscreen) { mutableStateOf(!fullscreen) }
     val header: @Composable () -> Unit = {
-        Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp).semantics { isTraversalGroup = true }, verticalAlignment = Alignment.CenterVertically) {
             Text(record.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("player-title"))
-            TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Close player", maxLines = 1, style = MaterialTheme.typography.labelSmall) }
-            TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Stop", style = MaterialTheme.typography.labelSmall) }
+            IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
+                Icon(controlIcon("close"), contentDescription = "Close player")
+            }
+            if (state.error != null) IconButton(onClick = onLocate, modifier = Modifier.size(48.dp)) {
+                Icon(controlIcon("locate"), contentDescription = "Locate file")
+            }
             if (supportsLocalVideoPip(record)) TextButton(onClick = onPip, contentPadding = PaddingValues(0.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = AccessiblePalette.actionText),
                 modifier = Modifier.size(48.dp).semantics { contentDescription = "Enter Picture-in-Picture" }) { Text("PiP") }
             IconButton(onClick = onFullscreen, modifier = Modifier.size(48.dp)) {
                 Icon(fullscreenIcon(fullscreen), contentDescription = if (fullscreen) "Exit fullscreen" else "Enter fullscreen")
@@ -51,10 +57,11 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
         }
     }
     val footer: @Composable () -> Unit = {
-        Column(Modifier.fillMaxWidth().testTag("player-controls")) {
+        Column(Modifier.fillMaxWidth().testTag("player-controls").semantics { isTraversalGroup = true }) {
             Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
-                    style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = 140.dp))
+                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = 160.dp)
+                        .semantics { contentDescription = "${mediaTime(state.position)} of ${mediaTime(state.duration)}" })
                 Slider(value = state.position.coerceIn(0, state.duration.coerceAtLeast(1)).toFloat(),
                     onValueChange = { session.seekTo(it.toLong()) }, valueRange = 0f..state.duration.coerceAtLeast(1).toFloat(),
                     enabled = state.duration > 0 && state.seekable && state.error == null,
@@ -62,24 +69,28 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                         .semantics { contentDescription = "Playback position" })
             }
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
-                    Text("Previous", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                IconButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f).height(48.dp)) {
+                    Icon(controlIcon("previous"), contentDescription = "Previous, queue unavailable")
                 }
                 TextButton(onClick = session::seekBack, enabled = state.seekable && state.error == null,
-                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
-                    Text("−10 s", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    colors = ButtonDefaults.textButtonColors(contentColor = AccessiblePalette.actionText),
+                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)
+                        .semantics { contentDescription = "Seek back 10 seconds" }) {
+                    Text("−10", style = MaterialTheme.typography.labelSmall, maxLines = 1)
                 }
-                Button(onClick = { if (state.error != null) session.retry() else session.togglePlay() },
-                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
-                    Text(if (state.error != null) "Retry playback" else if (state.playWhenReady) "Pause" else "Play",
-                        style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                FilledIconButton(onClick = { if (state.error != null) session.retry() else session.togglePlay() },
+                    modifier = Modifier.weight(1f).height(48.dp)) {
+                    Icon(controlIcon(if (state.error != null) "retry" else if (state.playWhenReady) "pause" else "play"),
+                        contentDescription = if (state.error != null) "Retry playback" else if (state.playWhenReady) "Pause" else "Play")
                 }
                 TextButton(onClick = session::seekForward, enabled = state.seekable && state.error == null,
-                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
-                    Text("+10 s", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    colors = ButtonDefaults.textButtonColors(contentColor = AccessiblePalette.actionText),
+                    contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)
+                        .semantics { contentDescription = "Seek forward 10 seconds" }) {
+                    Text("+10", style = MaterialTheme.typography.labelSmall, maxLines = 1)
                 }
-                TextButton(onClick = {}, enabled = false, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).height(48.dp)) {
-                    Text("Next", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                IconButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f).height(48.dp)) {
+                    Icon(controlIcon("next"), contentDescription = "Next, queue unavailable")
                 }
             }
         }    }
@@ -111,13 +122,14 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
         Box(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
             video(Modifier.fillMaxSize())
             if (!pictureInPicture) Box(Modifier.fillMaxSize().testTag("video-toggle")
+                .semantics { contentDescription = if (controlsVisible) "Hide playback controls" else "Show playback controls" }
                 .clickable(role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = if (controlsVisible) "Hide playback controls" else "Show playback controls") { controlsVisible = !controlsVisible })
             if (controlsVisible && !pictureInPicture) {
                 Box(Modifier.align(Alignment.TopCenter).background(Color.Black.copy(alpha = 0.72f))
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) { header() }
+                    .pointerInput(Unit) { detectTapGestures { } }) { header() }
                 Box(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = 0.72f))
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) { footer() }
+                    .pointerInput(Unit) { detectTapGestures { } }) { footer() }
             }
         }
     } else {
@@ -141,6 +153,20 @@ private fun fullscreenIcon(exit: Boolean) = ImageVector.Builder("Fullscreen",24.
         } else {
             moveTo(8f,3f);lineTo(3f,3f);lineTo(3f,8f);moveTo(16f,3f);lineTo(21f,3f);lineTo(21f,8f)
             moveTo(3f,16f);lineTo(3f,21f);lineTo(8f,21f);moveTo(16f,21f);lineTo(21f,21f);lineTo(21f,16f)
+        }
+    }
+}.build()
+
+private fun controlIcon(type: String) = ImageVector.Builder(type,24.dp,24.dp,24f,24f).apply {
+    path(stroke = SolidColor(Color.White), strokeLineWidth = 2f, fill = null) {
+        when (type) {
+            "close" -> { moveTo(6f,6f);lineTo(18f,18f);moveTo(18f,6f);lineTo(6f,18f) }
+            "play" -> { moveTo(8f,4f);lineTo(20f,12f);lineTo(8f,20f);close() }
+            "pause" -> { moveTo(8f,4f);lineTo(8f,20f);moveTo(16f,4f);lineTo(16f,20f) }
+            "previous" -> { moveTo(6f,4f);lineTo(6f,20f);moveTo(19f,4f);lineTo(9f,12f);lineTo(19f,20f);close() }
+            "next" -> { moveTo(18f,4f);lineTo(18f,20f);moveTo(5f,4f);lineTo(15f,12f);lineTo(5f,20f);close() }
+            "locate" -> { moveTo(3f,5f);lineTo(10f,5f);lineTo(12f,8f);lineTo(21f,8f);lineTo(21f,20f);lineTo(3f,20f);close();moveTo(12f,10f);lineTo(12f,18f);moveTo(8f,14f);lineTo(16f,14f) }
+            else -> { moveTo(19f,7f);lineTo(19f,3f);moveTo(19f,7f);lineTo(15f,7f);moveTo(19f,7f);lineTo(12f,4f);lineTo(5f,8f);lineTo(5f,17f);lineTo(12f,21f);lineTo(19f,17f) }
         }
     }
 }.build()

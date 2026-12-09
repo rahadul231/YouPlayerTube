@@ -48,6 +48,17 @@ class AndroidDocumentAccess(context: Context) : LocalDocumentAccess {
             resolver.getType(uri)?.takeIf { it.startsWith("audio/") || it.startsWith("video/") }, duration, size)
     }
 
+    override suspend fun availability(source: LocalUri): FileAvailability = withContext(Dispatchers.IO) {
+        try {
+            resolver.openAssetFileDescriptor(Uri.parse(source.uri), "r")?.use { } ?: return@withContext FileAvailability.UNAVAILABLE
+            FileAvailability.AVAILABLE
+        } catch (_: SecurityException) { FileAvailability.ACCESS_LOST }
+        catch (_: java.io.FileNotFoundException) { FileAvailability.MISSING }
+        catch (cause: Exception) {
+            if (cause is kotlinx.coroutines.CancellationException) throw cause
+            FileAvailability.UNAVAILABLE
+        }
+    }
     override fun retainRead(source: LocalUri): Boolean {
         val uri = Uri.parse(source.uri)
         if (resolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission }) return false

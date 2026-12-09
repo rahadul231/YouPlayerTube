@@ -15,6 +15,9 @@ data class AppUiState(
     val sort: LibrarySort = LibrarySort.DATE,
     val backgroundPlayback: Boolean = false,
     val importing: Boolean = false,
+    val availability: Map<String, Pair<MediaSource, FileAvailability>> = emptyMap(),
+    val checkingEpoch: Int = 0,
+    val pendingRelinkId: String? = null,
     val importMessage: String? = null,
     val playing: MediaRecord? = null,
     val fullscreen: Boolean = false,
@@ -23,11 +26,12 @@ data class AppUiState(
     val preferenceWriteError: String? = null,
 )
 class AppViewModel(private val savedState: SavedStateHandle, private val repository: LibraryRepository,
-    private val preferences: PreferencesRepository, private val importer: LocalMediaImporter? = null) : ViewModel() {
+    private val preferences: PreferencesRepository, private val importer: LocalMediaImporter? = null, private val manager: LocalLibraryManager? = null) : ViewModel() {
     private val mutableState = MutableStateFlow(AppUiState(NavigationState.restore(savedState["selectedTab"])))
     val state = mutableState.asStateFlow()
     private var observation: Job? = null
     init {
+        mutableState.update { it.copy(pendingRelinkId = savedState["pendingRelinkId"]) }
         retry()
         val restoredId: String? = savedState["playingId"]
         if (restoredId != null) viewModelScope.launch {
@@ -51,13 +55,64 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
             try {
                 val result = service.import(uri)
                 mutableState.update { it.copy(importMessage = when (result) {
-                    is ImportResult.Imported -> "Imported: ${result.record.title}"
+                    is ImportResult.Imported -> if (result.alreadyInLibrary) "Already in Library: ${result.record.title}. Metadata refreshed." else "Imported: ${result.record.title}"
                     is ImportResult.Failed -> result.message
                 }) }
             } finally { mutableState.update { it.copy(importing = false) } }
         }
     }
+    fun beginRelink(item: MediaRecord) {
+        if (mutableState.value.importing) return
+        savedState["pendingRelinkId"] = item.id
+        mutableState.update { it.copy(pendingRelinkId = item.id) }
+    }
+    fun selectedDocument(uri: String?) {
+        val id = mutableState.value.pendingRelinkId
+        savedState["pendingRelinkId"] = null
+        mutableState.update { it.copy(pendingRelinkId = null) }
+        if (id == null) importDocument(uri)
+        else if (uri != null) change(id) { requireNotNull(manager).relink(id, uri) }
+    }
+    fun remove(item: MediaRecord) { change(item.id) { requireNotNull(manager).remove(item.id) } }
+    private fun change(id: String, action: suspend () -> LibraryChange) {
+        if (mutableState.value.importing || manager == null) return
+        mutableState.update { it.copy(importing = true, importMessage = null) }
+        viewModelScope.launch {
+            try {
+                val result = action()
+                if (result.changed && mutableState.value.playing?.id == id) closePlayer()
+                mutableState.update { it.copy(importMessage = result.message,
+                    availability = it.availability - id, checkingEpoch = it.checkingEpoch + 1) }
+            } finally { mutableState.update { it.copy(importing = false) } }
+        }
+    }
+    fun refreshAccess() { mutableState.update { it.copy(checkingEpoch = it.checkingEpoch + 1, availability = emptyMap()) } }
+    fun checkAccess(item: MediaRecord) {
+        val service = manager ?: return
+        val epoch = mutableState.value.checkingEpoch
+        viewModelScope.launch {
+            val result = service.availability(item)
+            val current = runCatching { repository.find(item.id) }.getOrNull()
+            if (current?.source == item.source && mutableState.value.checkingEpoch == epoch) mutableState.update {
+                it.copy(availability = it.availability + (item.id to (item.source to result)))
+            }
+        }
+    }
     fun play(item: MediaRecord) {
+        if (manager == null) { openPlayer(item); return }
+        viewModelScope.launch {
+            val current = try { repository.find(item.id) ?: item } catch (cause: Exception) {
+                if (cause is CancellationException) throw cause
+                mutableState.update { it.copy(importMessage = "Library could not be read. Your files are unchanged. Retry.") }
+                return@launch
+            }
+            val access = manager.availability(current)
+            mutableState.update { it.copy(availability = it.availability + (current.id to (current.source to access))) }
+            if (access == FileAvailability.AVAILABLE) openPlayer(current)
+            else mutableState.update { it.copy(importMessage = access.message) }
+        }
+    }
+    private fun openPlayer(item: MediaRecord) {
         if (localPlaybackSource(item) == null) return
         savedState["fullscreen"] = false
         savedState["playingId"] = item.id

@@ -8,6 +8,27 @@ import kotlinx.coroutines.flow.*
 
 class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository {
     override suspend fun find(id: String): MediaRecord? = database().library().find(id)?.toDomain()
+    override suspend fun findLocal(source: LocalUri): MediaRecord? = database().library().findBySource("LOCAL:${source.uri}")?.toDomain()
+    override suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord): RelinkResult = try {
+        val db = database()
+        db.withTransaction {
+            val old = requireNotNull(db.library().find(replacement.id)).toDomain()
+            require(old.source == expected && old.createdAt == replacement.createdAt)
+            val source = replacement.source as? LocalUri ?: error("Only local recovery is allowed")
+            require(old.kind == MediaKind.UNKNOWN || old.kind == replacement.kind)
+            val owner = db.library().findBySource("LOCAL:${source.uri}")
+            if (owner != null && owner.id != replacement.id) RelinkResult.Conflict
+            else {
+                val e = replacement.toEntity()
+                check(db.library().relink(e.id, "LOCAL:${expected.uri}", e.sourceKey, source.uri,
+                    e.title, e.kind, e.updatedAt, e.mime, e.durationMs, e.sizeBytes) == 1)
+                RelinkResult.Saved
+            }
+        }
+    } catch (cause: Exception) {
+        if (cause is CancellationException) throw cause
+        RelinkResult.Failed
+    }
     override fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>> = flow {
         val dao = database().library()
         emitAll(combine(dao.observeSummary(), dao.observeItems(query.text, query.sort.name, query.limit)) { counts, rows ->

@@ -23,8 +23,8 @@ class FullscreenOverlayTest {
    compose.onNodeWithTag("video-toggle").performClick()
    compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
    assertEquals(before,compose.onNodeWithTag("video-surface").getUnclippedBoundsInRoot())
-   compose.onNodeWithText("Pause",substring=false).performClick()
-   compose.onNodeWithText("Play",substring=false).assertIsDisplayed()
+   compose.onNodeWithContentDescription("Pause").performClick()
+   compose.onNodeWithContentDescription("Play").assertIsDisplayed()
    compose.onNodeWithContentDescription("Playback position").performTouchInput { click(center) }
    compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
    compose.onNodeWithTag("video-toggle").performClick()

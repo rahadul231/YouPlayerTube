@@ -7,6 +7,9 @@ interface NativePlayback { fun open(source: NativeSource) }
 interface AuthorizedDownloader { suspend fun enqueue(source: AuthorizedRemote): DownloadEligibility }
 interface LibraryRepository {
     suspend fun find(id: String): MediaRecord?
+    suspend fun findLocal(source: LocalUri): MediaRecord?
+    /** Explicit recovery only; ordinary saves cannot reclassify a source. */
+    suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord): RelinkResult
     fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>>
     suspend fun save(record: MediaRecord): WriteResult
     suspend fun removeMetadata(id: String): WriteResult

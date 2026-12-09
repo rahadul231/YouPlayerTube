@@ -24,14 +24,14 @@ class LocalPlaybackUiTest {
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 compose.onNode(hasText("Library") and hasClickAction()).performClick()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("Play UI test tone").fetchSemanticsNodes().isNotEmpty() }
-                compose.onNodeWithText("Play UI test tone").performScrollTo().performClick()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("Pause").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithTag("library-list").performScrollToNode(hasText("Play UI test tone"))
+                compose.onNodeWithText("Play UI test tone").performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty() }
                 scenario.recreate()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("Pause",substring=false).fetchSemanticsNodes().isNotEmpty() }
-                compose.onNodeWithText("Pause").performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithContentDescription("Pause").performClick()
                 scenario.recreate()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("Play",substring=false).fetchSemanticsNodes().isNotEmpty() }
+                compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Play").fetchSemanticsNodes().isNotEmpty() }
                 compose.onNodeWithText("UI test tone").assertExists()
                 scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
                 compose.onNodeWithText("Play UI test tone").assertExists()

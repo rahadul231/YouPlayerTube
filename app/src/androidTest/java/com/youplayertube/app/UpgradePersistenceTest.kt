@@ -17,12 +17,20 @@ class UpgradePersistenceTest {
         java.io.File(context.filesDir,"upgrade-marker").writeText("retained")
         val db=YouPlayerTubeDatabase.open(context)
         try { db.library().save(MediaRecord("upgrade-fixture",LocalUri("content://media/video/upgrade"),"Upgrade fixture",MediaKind.VIDEO,1).toEntity()) } finally { db.close() }
-        preferences { it.setLibrarySort(LibrarySort.NAME) }
+        val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
+        val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
+        context.contentResolver.call(control,"create","upgrade.wav",null)
+        context.contentResolver.call(control,"grant","upgrade.wav",null)
+        context.contentResolver.takePersistableUriPermission(uri,android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        preferences { it.setLibrarySort(LibrarySort.NAME);it.setBackgroundPlayback(true) }
     }
     @Test fun verify() = runBlocking {
         val db=YouPlayerTubeDatabase.open(context)
         try { assertEquals("Upgrade fixture",db.library().find("upgrade-fixture")!!.title) } finally { db.close() }
-        preferences { assertEquals(LibrarySort.NAME,it.preferences.first().librarySort) }
+        preferences { val prefs=it.preferences.first();assertEquals(LibrarySort.NAME,prefs.librarySort);assertTrue(prefs.backgroundPlayback) }
+        val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
+        assertTrue(context.contentResolver.persistedUriPermissions.any{it.uri==uri&&it.isReadPermission})
+        context.contentResolver.openInputStream(uri)!!.use{assertTrue(it.read()>=0)}
         assertEquals("retained",java.io.File(context.filesDir,"upgrade-marker").readText().trim())
     }
     private suspend fun preferences(block: suspend (DataStorePreferencesRepository)->Unit) {

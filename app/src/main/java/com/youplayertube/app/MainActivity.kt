@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         session=ViewModelProvider(this,viewModelFactory { initializer { LocalPlaybackViewModel(applicationContext) } })[LocalPlaybackViewModel::class.java]
         model=ViewModelProvider(this,viewModelFactory { initializer {
-            AppViewModel(createSavedStateHandle(),container.library,container.preferences,container.importer)
+            AppViewModel(createSavedStateHandle(),container.library,container.preferences,container.importer,container.libraryManager)
         } })[AppViewModel::class.java]
         pip = LocalVideoPipController(this,container.playback)
         restoreActive()

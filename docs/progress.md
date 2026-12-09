@@ -204,3 +204,7 @@ Nothing.
 
 ## Next milestone
 Phase 02 milestone 2c: first Actions run result (green or first error), then APK download, install and launch on the J4+. Prompt 03 is NOT started. Secrets/credentials shared? NO
+
+## Phase 03.8 — Library recovery and accessibility (2026-12-10)
+
+IMPLEMENTED, verification in progress: metadata-only confirmed removal, file-access detection/retry, explicit transactional SAF relink, duplicate-source reconciliation and accessible player/Library controls. See [milestone](phase-03-8-library-recovery.md). Room v1, existing data/preferences, provider boundaries and owner test signing policy preserved; version code 9. TESTED evidence will be recorded from actual Cloud/Actions execution before delivery. Samsung testing of this milestone remains UNVERIFIED; prior owner reports are kept separate. Official-policy access remains BLOCKED; no Play/signing/purchase/merge action taken. Remaining release scope is PLANNED in the release-readiness plan/matrix.

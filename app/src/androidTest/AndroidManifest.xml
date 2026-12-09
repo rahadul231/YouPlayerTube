@@ -3,5 +3,9 @@
         <!-- Test APK only. Serves synthetic media fixtures to the target app during instrumentation. -->
         <provider android:name="com.youplayertube.app.MediaFixtureProvider"
             android:authorities="com.youplayertube.app.test.fixtures" android:exported="true" />
+        <provider android:name="com.youplayertube.app.RecoveryDocumentProvider"
+            android:authorities="com.youplayertube.app.test.recovery" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name="com.youplayertube.app.RecoveryControlProvider"
+            android:authorities="com.youplayertube.app.test.recovery.control" android:exported="true" />
     </application>
 </manifest>
