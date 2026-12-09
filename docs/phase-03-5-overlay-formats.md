@@ -12,14 +12,14 @@ No new dependency is added. Current Media3 MP4/Matroska/WebM extractors plus And
 
 | Container | Video codec | Audio codec | Status |
 |---|---|---|---|
-| MP4 | H.264 Constrained Baseline | AAC-LC | Runtime verification pending |
-| MKV | H.264 Constrained Baseline | AAC-LC | Runtime verification pending |
-| WebM | VP9 | Opus | Runtime verification pending |
-| MP3 | — | MPEG Layer III | Runtime verification pending |
-| M4A/MP4 | — | AAC-LC | Runtime verification pending |
-| WAV | — | PCM signed16 LE | Runtime verification pending |
-| Ogg | — | Vorbis | Runtime verification pending |
-| FLAC | — | FLAC | Runtime verification pending |
+| MP4 | H.264 High | AAC-LC | Verified on API28/36/37 emulators |
+| MKV | H.264 High | AAC-LC | Verified on API28/36/37 emulators |
+| WebM | VP9 | Opus | Verified on API28/36/37 emulators |
+| MP3 | — | MPEG Layer III | Verified on API28/36/37 emulators |
+| M4A/MP4 | — | AAC-LC | Verified on API28/36/37 emulators |
+| WAV | — | PCM signed16 LE | Verified on API28/36/37 emulators |
+| Ogg | — | Vorbis | Verified on API28/36/37 emulators |
+| FLAC | — | FLAC | Verified on API28/36/37 emulators |
 | ASF/WMV | WMV2 | WMA2 | Existing Media3 extractors do not provide ASF; rejection tested, no support claim |
 | Damaged .mp4 | No valid tracks | — | Rejection tested |
 
