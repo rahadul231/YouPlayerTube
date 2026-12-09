@@ -74,6 +74,10 @@ TESTED: [Actions run 48138366009](https://github.com/rahadul231/YouPlayerTube/ac
 
 APPROVED 2026-12-09. Branch codex/overlay-media-formats builds on Phase03.4 without merging prior PRs. IMPLEMENTED fullscreen hidden-by-default tap overlay with stable full-size video, broadened document picker and actual Media3 extractor validation. Version code6/name0.0.7-phase03.5, unchanged package/key/Room schema/preferences/backup policy. No substantial decoder dependency added. WMV/ASF requires a separate extractor/codec proposal. TESTED: Actions48267643964 source658c659 passed48 JVM tests and23 Android tests on EACH of API28/36/37, plus upgrade/replacement and process-restoration checks. All eight specified container/codec combinations decoded on all three emulators; ASF/WMV and damaged payload rejected and error retains Room entry. Samsung code6 acceptance remains PLANNED; see [scope and Samsung steps](phase-03-5-overlay-formats.md) and [actual report](test-evidence/phase-03-5/report.md). User's new screenshots show the existing code5 controls consuming video area; they are not code6 acceptance. Existing 58 requirements/provider boundaries remain.
 
+## Samsung overlay confirmation — user-reported 2026-12-09
+
+Owner confirms Phase03.5 fullscreen controls can be hidden and shown. This is physical Samsung evidence for that interaction only; it does not turn emulator format results into physical-device codec verification. Phase03.5 code/evidence remain saved/pushed in PR#6, unmerged.
+
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.

@@ -26,3 +26,6 @@ Each combination appears as VERIFIED FORMAT in the actual runtime logs after rea
 0.0.7-phase03.5/code6 > installed5. Owner Cloud APK SHA256 e7ffa23e29348d5e82e7dfc6605abcf4e2dd75b64ee91079994b619675e4d5e3; same public signer as prior owner APK. Package com.youplayertube.app and Roomv1/URI grant/preferences/allowBackup=false remain unchanged. No destructive resets or key generation/rotation/upload. Use this owner APK rather than arbitrarily signed CI artifacts.
 
 Samsung code6 overlay/format/update acceptance is NOT performed. The supplied code5 images are visual input only, not instructions or code6 acceptance. Prior user-reported Samsung sound/pause/seek/reopen/background pause remains separate manual evidence. Follow ../../phase-03-5-overlay-formats.md for phone steps, including existing imports/sort retention, both orientations/playing+paused transitions, controls/drag seeking not toggling overlay, and supported/unsupported file handling. Background playback remains separate.
+
+## Subsequent Samsung confirmation
+Owner confirms fullscreen controls hide/show on Samsung (2026-12-09). This manual result is separate from automated format coverage; other code6 phone format/interaction checks remain unverified.
