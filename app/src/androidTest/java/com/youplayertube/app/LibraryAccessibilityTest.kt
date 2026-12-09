@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.unit.dp
@@ -86,6 +87,31 @@ class LibraryAccessibilityTest {
                 val minimum=with(compose.density) { 48.dp.toPx() }
                 assertTrue("$label touch width: $bounds",bounds.width+0.5f>=minimum)
                 assertTrue("$label touch height: $bounds",bounds.height+0.5f>=minimum)
+            }
+            compose.waitUntil(15_000) {
+                var ready=false
+                scenario.onActivity { ready=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.isCurrentMediaItemSeekable }
+                ready
+            }
+            // Exercise the added edge hit strip and the actual adjustable accessibility action.
+            compose.onNodeWithContentDescription("Playback position").performTouchInput { click(Offset(center.x,1f)) }
+            compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Playback position").performTouchInput {
+                swipe(Offset(width*0.25f,center.y),Offset(width*0.75f,center.y),durationMillis=300)
+            }
+            compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Playback position").performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(5_000f)) }
+            compose.waitUntil(10_000) {
+                var sought=false
+                scenario.onActivity { sought=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.currentPosition>=4_900 }
+                sought
+            }
+            compose.onNodeWithContentDescription("Playback position").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            compose.onNodeWithContentDescription("Playback position").performKeyInput { pressKey(Key.DirectionLeft) }
+            compose.waitUntil(10_000) {
+                var sought=false
+                scenario.onActivity { sought=ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.currentPosition<1_000 }
+                sought
             }
             val close=compose.onNodeWithContentDescription("Close player").getUnclippedBoundsInRoot()
             val full=compose.onNodeWithContentDescription("Exit fullscreen").getUnclippedBoundsInRoot()

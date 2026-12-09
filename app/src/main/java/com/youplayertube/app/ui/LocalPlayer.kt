@@ -1,9 +1,12 @@
 package com.youplayertube.app.ui
 
 import android.view.ViewGroup
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
@@ -62,11 +65,49 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 Text("${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
                     overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = 160.dp)
                         .semantics { contentDescription = "${mediaTime(state.position)} of ${mediaTime(state.duration)}" })
-                Slider(value = state.position.coerceIn(0, state.duration.coerceAtLeast(1)).toFloat(),
-                    onValueChange = { session.seekTo(it.toLong()) }, valueRange = 0f..state.duration.coerceAtLeast(1).toFloat(),
-                    enabled = state.duration > 0 && state.seekable && state.error == null,
-                    modifier = Modifier.weight(1f).height(48.dp).padding(horizontal = 8.dp)
-                        .semantics { contentDescription = "Playback position" })
+                val seekEnabled = state.duration > 0 && state.seekable && state.error == null
+                val maximum = state.duration.coerceAtLeast(1).toFloat()
+                val position = state.position.coerceIn(0, state.duration.coerceAtLeast(1)).toFloat()
+                // Material's painted slider is 44dp. Own a real 48dp adjustable/hit surface,
+                // including the edge strips, without intercepting its child drag gestures.
+                Box(Modifier.weight(1f).height(48.dp).padding(horizontal = 8.dp)
+                    .onKeyEvent { event ->
+                        if (seekEnabled && event.type == KeyEventType.KeyDown) when (event.key) {
+                            Key.DirectionLeft -> { session.seekBack(); true }
+                            Key.DirectionRight -> { session.seekForward(); true }
+                            else -> false
+                        } else false
+                    }.focusable(enabled = seekEnabled)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = "Playback position"
+                        stateDescription = "${mediaTime(state.position)} of ${mediaTime(state.duration)}"
+                        progressBarRangeInfo = ProgressBarRangeInfo(position, 0f..maximum)
+                        if (!seekEnabled) disabled()
+                        setProgress { target ->
+                            if (seekEnabled) session.seekTo(target.coerceIn(0f,maximum).toLong())
+                            seekEnabled
+                        }
+                    }.pointerInput(seekEnabled, state.duration) {
+                        val edge = 2.dp.toPx()
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            // Leave the child's entire painted region, including drags, alone.
+                            if (seekEnabled && !down.isConsumed &&
+                                (down.position.y < edge || down.position.y > size.height - edge)) {
+                                down.consume()
+                                val up = waitForUpOrCancellation()
+                                if (up != null && size.width > 0) {
+                                    up.consume()
+                                    session.seekTo((up.position.x / size.width * state.duration)
+                                        .toLong().coerceIn(0,state.duration))
+                                }
+                            }
+                        }
+                    }) {
+                    Slider(value = position, onValueChange = { session.seekTo(it.toLong()) },
+                        valueRange = 0f..maximum, enabled = seekEnabled,
+                        modifier = Modifier.fillMaxSize().focusProperties { canFocus = false }.clearAndSetSemantics { })
+                }
             }
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f).height(48.dp)) {
