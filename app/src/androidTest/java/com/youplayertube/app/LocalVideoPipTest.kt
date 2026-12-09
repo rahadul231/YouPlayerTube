@@ -108,14 +108,23 @@ class LocalVideoPipTest {
             return null
         }
         try {
-            if (expandButton()==null) {
-                val window=automation.windows.firstOrNull { it.root?.packageName?.toString()==context.packageName }
-                assertNotNull("PiP application window was not accessible",window)
-                val rect=Rect(); window!!.getBoundsInScreen(rect)
-                assertFalse("PiP window has empty bounds",rect.isEmpty)
-                shell("input tap ${rect.centerX()} ${rect.centerY()}")
+            var lastTap=0L
+            waitFor("system PiP expand control unavailable") {
+                if (expandButton()!=null) true
+                else {
+                    val now=android.os.SystemClock.elapsedRealtime()
+                    // PiP bounds can still animate after mode entry, especially portrait video.
+                    // Re-read current window bounds and retry opening the menu, never launch a task.
+                    if (now-lastTap>1_500) {
+                        automation.windows.firstOrNull { it.root?.packageName?.toString()==context.packageName }?.let { window ->
+                            val rect=Rect();window.getBoundsInScreen(rect)
+                            if (!rect.isEmpty) shell("input tap ${rect.centerX()} ${rect.centerY()}")
+                        }
+                        lastTap=now
+                    }
+                    false
+                }
             }
-            waitFor("system PiP expand control unavailable") { expandButton()!=null }
             assertTrue("system expand click rejected",expandButton()!!.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             waitFor("system expand did not return the original Activity") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() } }
             instrument.runOnMainSync {
