@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-11-13 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-09 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -33,17 +33,62 @@ User sign-off received 2026-11-13: updated APK installed and tested successfully
 These are manual device checks by the user, not Codex-run instrumentation. The message supplies no APK hash or device logs; artifact identity is not independently linked by checksum.
 Real process-death restoration, force-stop persistence, TalkBack/font-scale/performance and modern-device behaviour were not included in this confirmation and remain unverified. Phase 03.1 is complete without expanding the sign-off to those checks.
 
-## Phase 03.2 — PLANNED / approval pending
-[Detailed development plan](phase-03-2-plan.md): persistent preferences, Room foundation, typed library models/repository contracts and restoration tests. Documentation only; no Phase 03.2 application code, dependency or workflow changes have begun. Implementation requires user approval.
-Use separate development branches and review PRs. No future PR may be merged without user approval. Codex Cloud and GitHub Actions remain the build/test hosts; no local Windows build is required.
+## Phase 03.2 — APPROVED / IN PROGRESS
+Implementation approved 2026-11-13; PR #2 planning documentation is merged at `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`. Branch: codex/phase-03-2-persistence. No implementation PR merge is authorized.
+
+TESTED compatibility gate before schema expansion: Room 2.8.5, KSP 2.3.13, DataStore 1.3.0, existing Kotlin 2.4.10/AGP 9.5.0/Gradle wrapper 9.6.0/JDK 17. KSP-generated probe database, debug APK and existing 17 JVM tests succeeded (2m 10s). Probe removed before full schema work. [Gate log](test-evidence/phase-03-2/compatibility-gate.txt).
+
+IMPLEMENTED / ready for review in [PR #3](https://github.com/rahadul231/YouPlayerTube/pull/3): Room database v1 (exported six-table schema), validated media/collection models and repository contracts, application-scoped injection, real reactive Library summaries/metadata, persistent default sort, and explicit loading/error/retry states. Full media import/playback/downloads and collection editor screens remain PLANNED. All 58 requirement definitions and original ten-screen/provider documents remain unchanged.
+
+TESTED: [Actions #22](https://github.com/rahadul231/YouPlayerTube/actions/runs/43320059842) passed all four jobs for source commit `48383842c9d701ce89371af10c99409636ac7a60`. 30 JVM tests passed; 11 Android Room/UI tests plus 2 separately sequenced upgrade tests passed on EACH of API 28, 36 and 37.0. Actual process termination/task restoration and force-stop/fresh Home checks passed on all three. Same-key rebuilt Phase 03.1 -> 03.2 install retained data without uninstall. Real Room corruption/incompatible-schema tests preserve stored data; history/metadata deletion tests preserve media bytes. Lint: 0 errors / 6 warnings; app and test APKs generated. [Complete report and raw evidence](test-evidence/phase-03-2/report.md).
+
+At the 2026-11-13 review, TESTED scope was automated Cloud/emulator verification and Samsung checks were blocked by the original build #9 signing mismatch. On 2026-12-08 the owner reported a fresh Cloud Phase 03.2 installation and four-tab checks; see current milestone for the new signing target. Full persistence/device acceptance remains unverified. Overall owner acceptance/sign-off remains pending; do not call the physical upgrade compatible. [Device checklist](phase-03-2-device-checklist.md) starts with this signing gate. API 37 foundation tests pass, but targetSdk 37 remains provisional for later platform/media-service features.
+
+Signing clarification received from owner during implementation: no known reusable signing key. [Signing evidence, secure configuration proposal and safe migration options](signing.md) documented before resuming further storage work. Existing signing and allowBackup=false policy remain unchanged. BLOCKED: guaranteed in-place upgrade of the owner's build #9 APK until signing identity/key continuity is established. No uninstall, package change or signing-key replacement is authorized/performed. Development/emulator tests continue independently; the proposed new reusable key setup needs owner approval.
+
+## Phase 03.3 — local import and foreground playback (current milestone)
+
+APPROVED by user 2026-12-08: continue existing code with a real local audio/video import → Library → play workflow. [Review PR #4](https://github.com/rahadul231/YouPlayerTube/pull/4), branch `codex/phase-03-3-local-playback`, is based on PR #3 head `de3e1eed`; PR #3 is not merged or modified by this work. No unrelated placeholder screens added. Full scope, limitations and acceptance checklist: [Phase 03.3 workflow](phase-03-3-local-workflow.md).
+
+IMPLEMENTED: single-document SAF picker with persisted read access; actual track inspection and metadata validation; deterministic local IDs and re-import without duplicate rows; real Library play actions; Media3 local audio/video, play/pause, timeline and ±10-second seeking; focus/headphone handling; foreground lifecycle pause/release; paused saved-task player restoration; Back closes player first. Database v1/schema and backup policy unchanged. No external file deletion/copying, fake records or network playback.
+
+TESTED (initial Cloud run): 45 JVM tests executed, 0 failures/errors/skips; debug app/test APK build and lint completed. Final source `c28a3be` passed all four jobs in [Actions run 48117846737](https://github.com/rahadul231/YouPlayerTube/actions/runs/48117846737): 45 JVM tests and 15 Android tests on EACH of API 28/36/37.0, plus four sequenced upgrade/replacement tests and real process/force-stop restoration per API. New content/import, actual Media3 audio/seek and Library/player recreation tests executed successfully. Earlier canceled/failed attempts are retained in the report; they are not passing evidence. Real SAF UI/grant survival and Samsung codecs remain manual checks. New Android instrumentation covers real content metadata, Room reopen/re-import and Media3 audio/seek plus Library/player UI recreation, and final execution evidence is now linked above; compilation alone was not treated as a pass.
+
+User-reported physical evidence, 2026-12-08: Phase 03.2 Cloud APK freshly installed on Samsung; all four tabs open (screenshots supplied). Most features correctly showed planned. User says they independently uninstalled the older installation; stop asking its version. This supersedes the old build #9 phone signing blocker for this new installation; no Codex uninstall or data clear occurred. This is not a Phase 03.2 persistence/codec sign-off.
+
+Owner upgrade target: existing Cloud certificate `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`; versionCode 4 (previous installed 3). Existing key reused, no generation/rotation. `scripts/verify-owner-apk.py` verifies the public APK signature, package and increasing code. Actions ephemeral debug keys remain test-only and may differ. Durable private-key backup/secure CI key provisioning remain PLANNED, never silently substituted.
+
+PLANNED next: library queue and playback history/resume, then approved PiP/background/audio service milestones with platform review. Authorized remote providers, YouTube search/embed, downloads, collections and full Settings remain PLANNED. No additional milestone is claimed complete.
+
+## Phase 03.4 — fullscreen and small-landscape player (current)
+
+APPROVED 2026-12-09: fix the real scrolling-player defect, add fullscreen enter/exit, preserve playback position and playing/paused state through rotation and fullscreen transitions, and give fullscreen Back precedence. Branch `codex/player-fullscreen` builds on PR #4 head `03d088b`; existing implementation PRs are not merged.
+
+User-reported Samsung evidence for Phase 03.3 (not automated tests): sound, pause/resume, seeking, ±10 seconds, reopening imports and intended pause on leaving the app work. Landscape screenshots show video/controls clipped below the scrolling tab content. These confirm the local workflow but do not establish new fullscreen acceptance.
+
+IMPLEMENTED: dedicated non-scrolling bounded player; actual FIT/letterboxed video; fullscreen/system-bar controls; retained foreground LocalPlaybackViewModel decoder, position and intent across configuration changes; actual background ON_STOP still pauses; Back exits fullscreen before player/tab navigation. Same Room v1, package, import grants, preferences, backup policy, provider boundaries and key. Code 5 > installed 4; name 0.0.6-phase03.4. No service/PiP/background milestone added.
+
+TESTED: [Actions run 48138366009](https://github.com/rahadul231/YouPlayerTube/actions/runs/48138366009), source 502a799, passed all four jobs: 48 JVM tests and 19 Android tests on EACH of API 28/36/37.0, plus four sequenced upgrade/replacement tests and real process/force-stop restoration per API. Strict 480x240dp / 130% font portrait/wide FIT and full unclipped control containment, same-player position/playing/paused rotation/fullscreen/Back and actual background pause passed. API37 uses its actual AOSP software AVC decoder after a documented goldfish host-decoder failure; no production codec change or skipped video test. Earlier slider bounds failures and codec failures remain in the [complete report](test-evidence/phase-03-4/report.md). Owner APK code 5 SHA256 92bbe5a1… passes same-signature/package/version gates. [Architecture and Samsung acceptance checklist](phase-03-4-fullscreen.md). New physical-device fullscreen/rotation/layout acceptance remains PLANNED. All 58 requirements and original ten-screen decisions are preserved.
+
+## Phase 03.5 — overlay and media containers
+
+APPROVED 2026-12-09. Branch codex/overlay-media-formats builds on Phase03.4 without merging prior PRs. IMPLEMENTED fullscreen hidden-by-default tap overlay with stable full-size video, broadened document picker and actual Media3 extractor validation. Version code6/name0.0.7-phase03.5, unchanged package/key/Room schema/preferences/backup policy. No substantial decoder dependency added. WMV/ASF requires a separate extractor/codec proposal. TESTED: Actions48267643964 source658c659 passed48 JVM tests and23 Android tests on EACH of API28/36/37, plus upgrade/replacement and process-restoration checks. All eight specified container/codec combinations decoded on all three emulators; ASF/WMV and damaged payload rejected and error retains Room entry. Samsung fullscreen hide/show is confirmed below; remaining physical-device acceptance remains PLANNED; see [scope and Samsung steps](phase-03-5-overlay-formats.md) and [actual report](test-evidence/phase-03-5/report.md). User's new screenshots show the existing code5 controls consuming video area; they are not code6 acceptance. Existing 58 requirements/provider boundaries remain.
+
+## Samsung overlay confirmation — user-reported 2026-12-09
+
+Owner confirms Phase03.5 fullscreen controls can be hidden and shown. This is physical Samsung evidence for that interaction only; it does not turn emulator format results into physical-device codec verification. Phase03.5 code/evidence remain saved/pushed in PR#6, unmerged.
+
+## Phase03.6 — local background playback
+
+APPROVED 2026-12-09. IMPLEMENTED on codex/local-background-playback, building on unmerged PR#6. Default-off persistent setting, application-scoped shared engine, Android media-session foreground service, notification/lock-screen controls and explicit Stop. No queues/PiP/YouTube background work. Room/import grants/sort/backup policy/key/package preserved, code7 > code6. TESTED: Actions48302184164 sourceeccb119 passed all jobs after retrying one dependency-resolution failure:48 JVM tests;28 Android tests on EACH of API28/36/37, plus four separately sequenced upgrade/replacement tests and actual process-restoration checks per API. Existing format/overlay/layout/rotation/database tests passed. Same-key code7 Cloud APK and checksum verified; see [actual report](test-evidence/phase-03-6/report.md). [Architecture and Samsung checklist](phase-03-6-background.md). Physical Samsung confirmation received 2026-12-09: owner reports background playback now works and media notification appears. This supersedes the earlier failure report for those two observations only. Incoming calls, headphone disconnection, other interruption scenarios and unreported checks remain UNVERIFIED; no additional phone checks inferred.
 
 ## Preserved scope
-Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced below.
+Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.
 
 ## BLOCKED / pending evidence
 - Original visual PDF, logo masters and playbook are absent from repository. Obtain originals before pixel/branding acceptance; written visual decisions remain baseline.
-- Phase 03.1 manual Samsung navigation/scroll/rotation acceptance is complete. Additional restoration, accessibility and modern-device checks remain PLANNED; automated device execution remains BLOCKED until a Cloud/Actions emulator or test device is available.
+- Phase 03.1 manual Samsung navigation/scroll/rotation acceptance is complete. Additional physical-device restoration/accessibility checks remain PLANNED. Automated API 28/36/37.0 execution is available in Actions; named results above distinguish it from phone acceptance.
 - YouTube credentials, identity/Media Integrity and quota checks await the approved online spike.
 - targetSdk 37 is provisional; platform behaviour review is still required.
 
