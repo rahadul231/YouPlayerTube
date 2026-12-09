@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.youplayertube.app.NavigationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T12:24:23.447Z" hostname="08fa1b61bc30" time="0.001">
+<testsuite name="com.youplayertube.app.NavigationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T12:27:43.027Z" hostname="08fa1b61bc30" time="0.001">
   <properties/>
   <testcase name="backFromEveryOtherRootReturnsHome" classname="com.youplayertube.app.NavigationTest" time="0.0"/>
   <testcase name="reselectDoesNotAddHistory" classname="com.youplayertube.app.NavigationTest" time="0.0"/>

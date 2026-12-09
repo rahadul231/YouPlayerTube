@@ -1,3 +1,7 @@
+## Phase 03.6 — 2026-12-09
+
+No dependency or toolchain pin changes. Existing Media3 1.8.0 supplies the single player; Android framework MediaSession/MediaStyle supplies system transport controls. Version code 7/name 0.0.8-phase03.6 updates owner code 6 with the same verified certificate. New foreground media-playback/wake-lock permissions support opt-in local playback only. Room v1, backup policy, package and minSdk 26 remain. Actual executed results and limitations: [Phase 03.6 report](test-evidence/phase-03-6/report.md).
+
 ## Phase 03.4 — 2026-12-09
 
 No new dependency/toolchain pin. Existing Media3 1.8.0, Compose, Room/KSP/DataStore and Gradle/AGP/Kotlin/JDK/SDK configuration preserved. Version code 5/name 0.0.6-phase03.4 updates code 4. Same signing identity, Room schema and backup policy. Runtime results recorded in test-evidence/phase-03-4/report.md.
