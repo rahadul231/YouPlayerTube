@@ -95,7 +95,7 @@ class LocalVideoPipTest {
         val automation=instrument.uiAutomation
         val info=automation.serviceInfo
         val previousFlags=info.flags
-        info.flags=info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+        info.flags=info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
         automation.serviceInfo=info
         fun expandButton(): AccessibilityNodeInfo? {
             for (window in automation.windows) {
