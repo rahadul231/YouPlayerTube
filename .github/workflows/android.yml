@@ -197,9 +197,13 @@ jobs:
         if: always()
         run: |
           timeout 15 adb logcat -d > logcat.txt || true
+          adb shell pm list packages com.google.android.marvin.talkback > talkback-availability.txt || true
           mkdir -p player-screenshots
           for name in portrait-enter portrait-exit wide-enter wide-exit; do
             adb exec-out run-as com.youplayertube.app cat "files/layout-$name.png" > "player-screenshots/$name.png" || true
+          done
+          for orientation in 1 0; do
+            adb exec-out run-as com.youplayertube.app cat "files/library-a11y-$orientation.png" > "player-screenshots/library-a11y-$orientation.png" || true
           done
           for name in playing portrait-paused; do
             adb exec-out run-as com.youplayertube.app cat "files/pip-$name.png" > "player-screenshots/pip-$name.png" || true
@@ -217,6 +221,7 @@ jobs:
             logcat.txt
             player-screenshots/
             device-tests.txt
+            talkback-availability.txt
             baseline-prepare.txt
             baseline-verify.txt
             prepare.txt

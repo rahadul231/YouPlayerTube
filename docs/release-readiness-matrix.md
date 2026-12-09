@@ -22,7 +22,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-016 | PLANNED | No server-supported download pause/resume |
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
 | YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
-| YPT-019 | PARTIAL | Persistent sort works; repository query exists, UI search/pagination absent |
+| YPT-019 | PARTIAL | Persistent sort and virtualized first100 list; search/pagination UI remains planned |
 | YPT-020 | TESTED | Real SAF import/track inspection/reference persistence; Samsung reopening confirmed |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
 | YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
@@ -37,14 +37,14 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
 | YPT-032 | FOUNDATIONS | Room playlist schema/reorder contracts; no editor/queue UI |
 | YPT-033 | FOUNDATIONS | History schema/clear repository tested; playback does not record history and no clear UI |
-| YPT-034 | PARTIAL | PiP/import/media errors honest; queue-disabled actions need explanations |
+| YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; queue controls labeled unavailable |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access, normal media-service/wake-lock/network-state permissions; no broad storage/overlay/Internet permission |
 | YPT-037 | BLOCKED PUBLIC BRAND REVIEW | Launcher icon missing, original masters absent, YouTube-like name/logo association risk |
-| YPT-038 | PARTIAL / DEFECT | Dark/red UI works; inherited onPrimary creates insufficient small-text contrast |
+| YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original final artwork/overall release visual QA remain incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
-| YPT-040 | PLANNED | No user storage usage/cache/metadata-removal management UI |
-| YPT-041 | PARTIAL / DEFECT | Labels/48dp controls and 130% landscape tests exist; contrast defect; 200%, TalkBack/switch access not verified |
+| YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
+| YPT-041 | PARTIAL / VERIFICATION IN PROGRESS | Phase03.8 contrast checks pass; labeled 48dp controls, keyboard order and200% layouts added to Android tests. Actual Samsung TalkBack speech/order and switch access remain unverified; see Phase03.8 execution report |
 | YPT-042 | BLOCKED | Delivered APK is debug-signed; unsigned release AAB preflight is not a production signed APK/device acceptance |
 | YPT-043 | PRESERVED PROHIBITION | No YouTube extraction/download/ad removal/forced background/DRM bypass |
 | YPT-044 | DEFERRED | Other platforms/AI/iOS not implemented |

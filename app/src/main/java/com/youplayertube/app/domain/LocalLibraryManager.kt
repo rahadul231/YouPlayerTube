@@ -28,9 +28,12 @@ class LocalLibraryManager(private val access: LocalDocumentAccess, private val l
     suspend fun remove(id: String): LibraryChange = mutation.withLock {
         try {
             val old = library.find(id) ?: return@withLock LibraryChange(false, "This entry is no longer in Library.")
-            when (library.removeMetadata(id)) {
-                is WriteResult.Failed -> LibraryChange(false, "Removal could not be saved. Your entry and original file are kept.")
-                WriteResult.Saved -> finish(old, "Removed from Library. The original file was not deleted.")
+            // Complete commit + playback invalidation together even if the screen is disposed.
+            withContext(NonCancellable) {
+                when (library.removeMetadata(id)) {
+                    is WriteResult.Failed -> LibraryChange(false, "Removal could not be saved. Your entry and original file are kept.")
+                    WriteResult.Saved -> finish(old, "Removed from Library. The original file was not deleted.")
+                }
             }
         } catch (cause: Exception) { failure(cause, "Removal failed. Retry; no original file was deleted.") }
     }
@@ -48,12 +51,14 @@ class LocalLibraryManager(private val access: LocalDocumentAccess, private val l
             val replacement = old.copy(source = source, title = metadata.title, kind = metadata.kind,
                 updatedAt = now().coerceAtLeast(old.updatedAt), mime = metadata.mime,
                 durationMs = metadata.durationMs, sizeBytes = metadata.sizeBytes)
-            when (library.relinkLocal(original, replacement)) {
-                RelinkResult.Conflict -> LibraryChange(false, "That file is already used by another Library entry. Both entries are kept. Choose another file, or remove the unwanted entry.")
-                RelinkResult.Failed -> LibraryChange(false, "Relink could not be saved. The original entry is kept. Retry.")
-                RelinkResult.Saved -> {
-                    acquired = false
-                    finish(old.takeIf { original != source }, "File relinked. Library identity and collections are preserved. Play to reopen it.", id)
+            withContext(NonCancellable) {
+                when (library.relinkLocal(original, replacement)) {
+                    RelinkResult.Conflict -> LibraryChange(false, "That file is already used by another Library entry. Both entries are kept. Choose another file, or remove the unwanted entry.")
+                    RelinkResult.Failed -> LibraryChange(false, "Relink could not be saved. The original entry is kept. Retry.")
+                    RelinkResult.Saved -> {
+                        acquired = false
+                        finish(old.takeIf { original != source }, "File relinked. Library identity and collections are preserved. Play to reopen it.", id)
+                    }
                 }
             }
         } catch (cause: Exception) { failure(cause, "Could not relink. Choose a readable file of the same media type. The original entry is kept.") }

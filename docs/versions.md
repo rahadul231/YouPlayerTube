@@ -64,3 +64,7 @@ Updated: 2026-11-07. Source of truth for pinned values: `gradle/libs.versions.to
 4. `android.useAndroidX` / DSL deprecation errors from AGP 9.5.
 
 Wrapper files (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) are not included yet: they cannot be generated without Gradle. Added after the first successful run.
+
+## Phase 03.8 — 2026-12-10
+
+Version code 9 / name 0.0.10-phase03.8 upgrades owner code 8 with the existing test certificate. No dependency/toolchain, Room schema v1, package, minSdk, targetSdk, backup-policy or signing configuration changes. Explicit theme colors correct inherited button text contrast. Results and remaining physical accessibility checks are recorded in the Phase 03.8 verification report before delivery.

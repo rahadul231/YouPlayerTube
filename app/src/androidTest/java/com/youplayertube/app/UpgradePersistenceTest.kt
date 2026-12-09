@@ -16,7 +16,7 @@ class UpgradePersistenceTest {
     @Test fun prepare() = runBlocking {
         java.io.File(context.filesDir,"upgrade-marker").writeText("retained")
         val db=YouPlayerTubeDatabase.open(context)
-        try { db.library().save(MediaRecord("upgrade-fixture",LocalUri("content://media/video/upgrade"),"Upgrade fixture",MediaKind.VIDEO,1).toEntity()) } finally { db.close() }
+        try { db.library().save(MediaRecord("upgrade-fixture",LocalUri("content://com.youplayertube.app.test.recovery/upgrade.wav"),"Upgrade fixture",MediaKind.AUDIO,1).toEntity()) } finally { db.close() }
         val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
         val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
         context.contentResolver.call(control,"create","upgrade.wav",null)

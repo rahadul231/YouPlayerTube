@@ -2,6 +2,7 @@ package com.youplayertube.app
 
 import android.os.ParcelFileDescriptor
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.input.key.Key
@@ -36,6 +37,12 @@ class LibraryAccessibilityTest {
                 compose.onNode(hasText("Library") and hasClickAction()).performClick()
                 for (orientation in listOf(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)) {
                     scenario.onActivity { it.requestedOrientation=orientation }
+                    compose.waitUntil(10_000) {
+                        var ready=false
+                        scenario.onActivity { ready=it.resources.configuration.orientation == if(orientation==ActivityInfo.SCREEN_ORIENTATION_PORTRAIT) Configuration.ORIENTATION_PORTRAIT else Configuration.ORIENTATION_LANDSCAPE }
+                        ready
+                    }
+                    scenario.onActivity { assertEquals(2.0f,it.resources.configuration.fontScale,0.01f) }
                     compose.waitForIdle()
                     compose.onNodeWithTag("library-list").performScrollToNode(hasContentDescription("Remove Accessible test audio from Library"))
                     val remove=compose.onNodeWithContentDescription("Remove Accessible test audio from Library")
@@ -44,7 +51,13 @@ class LibraryAccessibilityTest {
                     assertTrue((bounds.right-bounds.left)>=48.dp);assertTrue((bounds.bottom-bounds.top)>=48.dp)
                     remove.performClick()
                     compose.onNodeWithText("Remove entry").assertIsDisplayed()
-                    compose.onNodeWithText("Cancel").assertIsDisplayed().performClick()
+                    compose.onNodeWithText("Cancel").assertIsDisplayed()
+                    val screenshot=instrumentation.uiAutomation.takeScreenshot()!!
+                    java.io.File(instrumentation.targetContext.filesDir,"library-a11y-$orientation.png").outputStream().use {
+                        assertTrue(screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
+                    }
+                    screenshot.recycle()
+                    compose.onNodeWithText("Cancel").performClick()
                     compose.onNodeWithContentDescription("Locate file for Accessible test audio").performScrollTo().assertIsDisplayed()
                     compose.onNodeWithContentDescription("Check file access for Accessible test audio").performScrollTo().assertIsDisplayed()
                 }
@@ -67,8 +80,12 @@ class LibraryAccessibilityTest {
             compose.onNodeWithContentDescription("Show playback controls").assertHasClickAction().performClick()
             for(label in listOf("Close player","Exit fullscreen","Enter Picture-in-Picture","Playback position","Seek back 10 seconds","Seek forward 10 seconds")) {
                 val node=compose.onNodeWithContentDescription(label)
-                node.assertIsDisplayed();val bounds=node.getUnclippedBoundsInRoot()
-                assertTrue("$label width",(bounds.right-bounds.left)>=48.dp);assertTrue("$label height",(bounds.bottom-bounds.top)>=48.dp)
+                node.assertIsDisplayed()
+                // Actual hit bounds, not the smaller painted thumb/track bounds.
+                val bounds=node.fetchSemanticsNode().touchBoundsInRoot
+                val minimum=with(compose.density) { 48.dp.toPx() }
+                assertTrue("$label touch width: $bounds",bounds.width+0.5f>=minimum)
+                assertTrue("$label touch height: $bounds",bounds.height+0.5f>=minimum)
             }
             val close=compose.onNodeWithContentDescription("Close player").getUnclippedBoundsInRoot()
             val full=compose.onNodeWithContentDescription("Exit fullscreen").getUnclippedBoundsInRoot()

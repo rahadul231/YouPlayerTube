@@ -1,8 +1,8 @@
 # YouPlayerTube
 
-Existing Android app, package `com.youplayertube.app`. Current operational scope: SAF local audio/video import, Room Library, persistent sort/background setting, real Media3 playback/seek, fitted fullscreen/tap overlay, optional background media controls and native video PiP. YouTube search/embed, authorized downloads, queues/collections and most Settings remain incomplete. No Play release is submitted.
+Existing Android app, package `com.youplayertube.app`. Current operational scope: SAF local audio/video import, Room Library with safe entry removal/file recovery, persistent sort/background setting, real Media3 playback/seek, fitted fullscreen/tap overlay, optional background media controls and native video PiP. YouTube search/embed, authorized downloads, queues/collections and most Settings remain incomplete. No Play release is submitted.
 
-Current owner review build: versionCode8/name0.0.9-phase03.7. Use the verified same-certificate Cloud owner APK and `scripts/verify-owner-apk.py`; arbitrary Actions debug APKs can use different signing keys and are test-only. Do not uninstall or clear data to work around a mismatch.
+Phase03.8 development/review build: versionCode9/name0.0.10-phase03.8 (owner previously installed code8). See [recovery/accessibility milestone](docs/phase-03-8-library-recovery.md) and [execution report](docs/test-evidence/phase-03-8/report.md). Use the verified same-certificate Cloud owner APK and `scripts/verify-owner-apk.py`; arbitrary Actions debug APKs can use different signing keys and are test-only. Do not uninstall or clear data to work around a mismatch.
 
 [Release-readiness audit and plan](docs/release-readiness-plan.md), [all58 requirement status mapping](docs/release-readiness-matrix.md), [authoritative progress](docs/progress.md). The app is not yet production-ready; production signing/migration, branding/privacy and functional/accessibility gates remain. No merge, key change, purchase, Console upload or publication is authorized by these documents.
 
