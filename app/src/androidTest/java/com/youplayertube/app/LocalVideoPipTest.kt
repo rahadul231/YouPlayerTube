@@ -35,9 +35,10 @@ class LocalVideoPipTest {
     private val prefs get() = (context.applicationContext as YouPlayerTubeApplication).container.preferences
     private fun onMain(check: () -> Boolean): Boolean { var result=false; instrument.runOnMainSync { result=check() }; return result }
     private fun waitFor(label: String, check: () -> Boolean) {
-        val deadline=System.currentTimeMillis()+20_000
-        while (System.currentTimeMillis()<deadline) { if(check()) return; Thread.sleep(100) }
-        fail(label)
+        // UI selection/LaunchedEffect and PiP rendering use Compose's managed frame clock.
+        // Advance it while waiting, while ExoPlayer/OS state still comes from real Android.
+        try { compose.waitUntil(20_000,check) }
+        catch (failure: ComposeTimeoutException) { throw AssertionError(label,failure) }
     }
     private fun shell(s: String): String = ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(s)).bufferedReader().use { it.readText().trim() }
     private fun notification() = context.getSystemService(NotificationManager::class.java).activeNotifications.firstOrNull { it.id==LocalMediaService.ID }
@@ -91,6 +92,7 @@ class LocalVideoPipTest {
     @Test fun playingPipNativeActionsAndReturnPreserveOnePlayerAndFullscreen() = launchVideo { scenario,activity,item ->
         val original=engine.player
         scenario.onActivity { it.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE; ViewModelProvider(it)[AppViewModel::class.java].toggleFullscreen() }
+        waitFor("landscape not applied") { onMain { activity.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE } }
         var before=0L; instrument.runOnMainSync { original.seekTo(5_000); before=original.currentPosition }
         enter(activity)
         assertTrue(onMain { original===engine.player && original.isPlaying && original.currentPosition>=before && engine.record?.id==item.id })
