@@ -1,7 +1,10 @@
 package com.youplayertube.app
 
 import android.app.NotificationManager
-import android.content.Intent
+import android.app.ActivityManager
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.graphics.Rect
+import android.view.accessibility.AccessibilityNodeInfo
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.os.ParcelFileDescriptor
@@ -67,7 +70,9 @@ class LocalVideoPipTest {
             waitFor("cleanup setting") { onMain { !engine.backgroundEnabled } }
         }
     }
+    private var enteredTaskId = -1
     private fun enter(activity:MainActivity) {
+        instrument.runOnMainSync { enteredTaskId = activity.taskId }
         instrument.runOnMainSync { assertTrue("PiP entry rejected",activity.enterLocalVideoPip()) }
         waitFor("OS did not enter PiP") { onMain { activity.isInPictureInPictureMode && engine.pictureInPicture } }
         Thread.sleep(800) // Wait for native window animation, not a replacement for the state assertion.
@@ -86,8 +91,45 @@ class LocalVideoPipTest {
         } }
     }
     private fun returnToApp(activity:MainActivity) {
-        context.startActivity(context.packageManager.getLaunchIntentForPackage(context.packageName)!!.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
-        waitFor("PiP did not expand") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() } }
+        // Audit the actual system expand control, without a launcher intent or extra task.
+        val automation=instrument.uiAutomation
+        val info=automation.serviceInfo
+        val previousFlags=info.flags
+        info.flags=info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+        automation.serviceInfo=info
+        fun expandButton(): AccessibilityNodeInfo? {
+            for (window in automation.windows) {
+                val root=window.root ?: continue
+                for (pkg in listOf("com.android.systemui","com.android.wm.shell")) {
+                    root.findAccessibilityNodeInfosByViewId("$pkg:id/expand_button")
+                        .firstOrNull { it.isVisibleToUser && it.isEnabled }?.let { return it }
+                }
+            }
+            return null
+        }
+        try {
+            if (expandButton()==null) {
+                val window=automation.windows.firstOrNull { it.root?.packageName?.toString()==context.packageName }
+                assertNotNull("PiP application window was not accessible",window)
+                val rect=Rect(); window!!.getBoundsInScreen(rect)
+                assertFalse("PiP window has empty bounds",rect.isEmpty)
+                shell("input tap ${rect.centerX()} ${rect.centerY()}")
+            }
+            waitFor("system PiP expand control unavailable") { expandButton()!=null }
+            assertTrue("system expand click rejected",expandButton()!!.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            waitFor("system expand did not return the original Activity") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() } }
+            instrument.runOnMainSync {
+                assertEquals("system expand changed the single-Activity task",enteredTaskId,activity.taskId)
+                val ownTasks=context.getSystemService(ActivityManager::class.java).appTasks.mapNotNull { it.taskInfo }
+                    .filter { it.baseActivity?.packageName==context.packageName }
+                assertEquals("PiP/expand must not create duplicate app tasks",1,ownTasks.size)
+                instrument.sendStatus(2,android.os.Bundle().apply {
+                    putString("stream","SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=$enteredTaskId taskAfter=${activity.taskId} ownTasks=${ownTasks.size} position=${engine.player.currentPosition} playWhenReady=${engine.player.playWhenReady}\n")
+                })
+            }
+        } finally {
+            info.flags=previousFlags;automation.serviceInfo=info
+        }
     }
     @Test fun playingPipNativeActionsAndReturnPreserveOnePlayerAndFullscreen() = launchVideo { scenario,activity,item ->
         val original=engine.player
