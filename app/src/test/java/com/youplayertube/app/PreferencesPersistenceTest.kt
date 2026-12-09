@@ -17,11 +17,14 @@ class PreferencesPersistenceTest {
         var store = PreferenceDataStoreFactory.create(scope=CoroutineScope(Dispatchers.IO+job), produceFile={file})
         var repository = DataStorePreferencesRepository(store)
         assertEquals(LibrarySort.DATE,repository.preferences.first().librarySort)
+        assertFalse(repository.preferences.first().backgroundPlayback)
+        repository.setBackgroundPlayback(true)
         repository.setLibrarySort(LibrarySort.NAME)
         job.cancelAndJoin()
         job=SupervisorJob(); store=PreferenceDataStoreFactory.create(scope=CoroutineScope(Dispatchers.IO+job),produceFile={file})
         repository=DataStorePreferencesRepository(store)
         try {
+            assertTrue(repository.preferences.first().backgroundPlayback)
             assertEquals(LibrarySort.NAME,repository.preferences.first().librarySort)
             store.edit { it[DataStorePreferencesRepository.SORT]="removed" }
             assertEquals(LibrarySort.DATE,repository.preferences.first().librarySort)

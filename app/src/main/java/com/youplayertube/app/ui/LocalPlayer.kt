@@ -41,6 +41,7 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
             Text(record.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("player-title"))
             TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Close player", maxLines = 1, style = MaterialTheme.typography.labelSmall) }
+            TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Stop", style = MaterialTheme.typography.labelSmall) }
             IconButton(onClick = onFullscreen, modifier = Modifier.size(48.dp)) {
                 Icon(fullscreenIcon(fullscreen), contentDescription = if (fullscreen) "Exit fullscreen" else "Enter fullscreen")
             }

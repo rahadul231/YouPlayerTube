@@ -13,5 +13,6 @@ class AppContainer(context: Context) {
     private val database by lazy { YouPlayerTubeDatabase.open(appContext) }
     val library: LibraryRepository = RoomLibraryRepository { database }
     val importer = LocalMediaImporter(com.youplayertube.app.platform.AndroidDocumentAccess(appContext), library)
+    val playback by lazy { com.youplayertube.app.platform.playback.PlaybackEngine(appContext, preferences) }
     val preferences: PreferencesRepository = DataStorePreferencesRepository(appContext.preferences)
 }

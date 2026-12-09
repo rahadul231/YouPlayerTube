@@ -78,6 +78,10 @@ APPROVED 2026-12-09. Branch codex/overlay-media-formats builds on Phase03.4 with
 
 Owner confirms Phase03.5 fullscreen controls can be hidden and shown. This is physical Samsung evidence for that interaction only; it does not turn emulator format results into physical-device codec verification. Phase03.5 code/evidence remain saved/pushed in PR#6, unmerged.
 
+## Phase03.6 — local background playback
+
+APPROVED 2026-12-09. IMPLEMENTED on codex/local-background-playback, building on unmerged PR#6. Default-off persistent setting, application-scoped shared engine, Android media-session foreground service, notification/lock-screen controls and explicit Stop. No queues/PiP/YouTube background work. Room/import grants/sort/backup policy/key/package preserved, code7 > code6. Verification pending; actual executed checks will be recorded in [test report](test-evidence/phase-03-6/report.md). [Architecture and Samsung checklist](phase-03-6-background.md). New physical-device acceptance remains PLANNED.
+
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.

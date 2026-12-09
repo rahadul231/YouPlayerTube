@@ -34,6 +34,8 @@ private val colors = darkColorScheme(primary = Color(0xFFEF202B), background = C
 @Composable
 fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
+    val playbackState by session.state.collectAsStateWithLifecycle()
+    LaunchedEffect(playbackState.stopEpoch) { if (playbackState.stopEpoch > 0 && session.currentId == null) model.closePlayer() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         model.importDocument(uri?.toString())
     }
@@ -55,7 +57,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
             if (oldBehavior != null) controller?.systemBarsBehavior = oldBehavior
         }
     }
-    LaunchedEffect(state.playing?.id) { if (state.playing == null) session.close() }
+    LaunchedEffect(state.playing?.id) { if (state.playing == null && !session.backgroundEnabled) session.close() }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     BackHandler(enabled = state.playing != null || state.navigation.selected != MainTab.HOME) {
         val close = state.playing != null && !state.fullscreen
@@ -68,7 +70,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
             if (!fullscreen && !(state.playing != null && landscape)) NavigationBar(containerColor = colors.surface) {
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(selected = state.navigation.selected == tab,
-                        onClick = { session.close(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
+                        onClick = { if (!session.backgroundEnabled) session.close(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
                         label = { Text(tab.label()) }, colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = colors.primary, selectedTextColor = colors.primary))
                 }
@@ -134,8 +136,19 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
                             state.preferenceWriteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                         }
                         MainTab.SETTINGS -> {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("Background playback", modifier = Modifier.weight(1f))
+                                Switch(checked = state.backgroundPlayback, onCheckedChange = model::setBackgroundPlayback,
+                                    modifier = Modifier.semantics { contentDescription = "Enable background playback" })
+                            }
+                            Text("Imported local media only. When enabled, playback continues with Home/screen lock and Android media controls. Device notification settings may affect visibility.")
+                            state.preferenceWriteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                            Button(onClick = { session.close(); model.closePlayer() }, enabled = session.currentId != null) { Text("Stop playback") }
+                            session.record?.let { item ->
+                                Button(onClick = { model.attachPlayback(item,session.player.currentPosition) }) { Text("Return to player") }
+                            }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.5 overlay and media preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.6 local background playback preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

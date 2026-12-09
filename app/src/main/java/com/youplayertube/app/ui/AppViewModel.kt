@@ -13,6 +13,7 @@ data class AppUiState(
     val navigation: NavigationState,
     val library: LoadState<LibraryData> = LoadState.Loading,
     val sort: LibrarySort = LibrarySort.DATE,
+    val backgroundPlayback: Boolean = false,
     val importing: Boolean = false,
     val importMessage: String? = null,
     val playing: MediaRecord? = null,
@@ -63,6 +64,20 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         savedState["playingPosition"] = 0L
         mutableState.update { it.copy(playing = item, playbackPosition = 0, autoplay = true, fullscreen = false) }
     }
+    fun attachPlayback(item: MediaRecord, position: Long) {
+        savedState["playingId"] = item.id
+        savedState["playingPosition"] = position
+        mutableState.update { it.copy(playing = item, playbackPosition = position, autoplay = false) }
+    }
+    fun setBackgroundPlayback(enabled: Boolean) {
+        viewModelScope.launch {
+            try { preferences.setBackgroundPlayback(enabled); mutableState.update { it.copy(preferenceWriteError = null) } }
+            catch (cause: Exception) {
+                if (cause is CancellationException) throw cause
+                mutableState.update { it.copy(preferenceWriteError = "Background setting could not be saved. Please retry.") }
+            }
+        }
+    }
     fun consumeAutoplay() { mutableState.update { it.copy(autoplay = false) } }
     fun rememberPosition(id: String, position: Long) {
         if (mutableState.value.playing?.id != id) return
@@ -93,7 +108,7 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         observation = viewModelScope.launch {
             try {
                 preferences.preferences.distinctUntilChanged().collectLatest { prefs ->
-                    mutableState.update { it.copy(sort = prefs.librarySort) }
+                    mutableState.update { it.copy(sort = prefs.librarySort, backgroundPlayback = prefs.backgroundPlayback) }
                     repository.observe(LibraryQuery(sort = prefs.librarySort)).collect { library ->
                         mutableState.update { it.copy(library = library) }
                     }

@@ -54,6 +54,7 @@ class AppViewModelTest {
     }
     @Test fun preferenceReadFailureDoesNotBecomeDefaults() {
         val prefs = object: PreferencesRepository {
+            override suspend fun setBackgroundPlayback(enabled: Boolean) {}
             override val preferences = flow<AppPreferences> { throw java.io.IOException("read failure") }
             override suspend fun setLibrarySort(sort: LibrarySort) { }
         }

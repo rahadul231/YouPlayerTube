@@ -13,8 +13,9 @@ class TestPreferences : PreferencesRepository {
     val state = MutableStateFlow(AppPreferences())
     var failWrite = false
     override val preferences: Flow<AppPreferences> get() = state
+    override suspend fun setBackgroundPlayback(enabled: Boolean) { if (failWrite) throw java.io.IOException("disk full"); state.value = state.value.copy(backgroundPlayback = enabled) }
     override suspend fun setLibrarySort(sort: LibrarySort) {
         if (failWrite) throw java.io.IOException("disk full")
-        state.value = AppPreferences(sort)
+        state.value = state.value.copy(librarySort = sort)
     }
 }

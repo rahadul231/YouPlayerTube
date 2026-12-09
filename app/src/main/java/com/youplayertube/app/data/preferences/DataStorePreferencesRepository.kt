@@ -8,8 +8,9 @@ import kotlinx.coroutines.flow.map
 /** No corruption reset handler: failures are surfaced, never silently overwritten. */
 class DataStorePreferencesRepository(private val store: DataStore<Preferences>) : PreferencesRepository {
     override val preferences = store.data.map { values ->
-        AppPreferences(LibrarySort.entries.firstOrNull { it.name == values[SORT] } ?: LibrarySort.DATE)
+        AppPreferences(LibrarySort.entries.firstOrNull { it.name == values[SORT] } ?: LibrarySort.DATE, values[BACKGROUND] ?: false)
     }
+    override suspend fun setBackgroundPlayback(enabled: Boolean) { store.edit { it[BACKGROUND] = enabled } }
     override suspend fun setLibrarySort(sort: LibrarySort) { store.edit { it[SORT] = sort.name } }
-    companion object { val SORT = stringPreferencesKey("library_sort") }
+    companion object { val BACKGROUND = booleanPreferencesKey("background_playback"); val SORT = stringPreferencesKey("library_sort") }
 }
