@@ -125,11 +125,14 @@ class LocalVideoPipTest {
                     false
                 }
             }
-            // Android9's expand icon is an ImageView whose parent handles touch;
-            // ACTION_CLICK on the icon is rejected even though a real tap expands it.
-            val expandBounds=Rect();expandButton()!!.getBoundsInScreen(expandBounds)
-            assertFalse("system expand bounds empty",expandBounds.isEmpty)
-            shell("input tap ${expandBounds.centerX()} ${expandBounds.centerY()}")
+            val expand=expandButton()!!
+            // Modern SystemUI exposes a click action, robust to menu surface transforms.
+            // Android9 uses an ImageView with parent touch handling instead.
+            if (!expand.isClickable || !expand.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                val expandBounds=Rect();expand.getBoundsInScreen(expandBounds)
+                assertFalse("system expand bounds empty",expandBounds.isEmpty)
+                shell("input tap ${expandBounds.centerX()} ${expandBounds.centerY()}")
+            }
             waitFor("system expand did not return the original Activity") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() } }
             instrument.runOnMainSync {
                 assertEquals("system expand changed the single-Activity task",enteredTaskId,activity.taskId)
