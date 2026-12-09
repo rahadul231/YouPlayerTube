@@ -32,7 +32,8 @@ private val colors = darkColorScheme(primary = Color(0xFFEF202B), background = C
     secondaryContainer = Color(0xFF3A151B), onSecondaryContainer = Color(0xFFFF8C98))
 
 @Composable
-fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
+fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictureInPicture: Boolean = false,
+    pipMessage: String? = null, onPip: () -> Unit = {}) {
     val state by model.state.collectAsStateWithLifecycle()
     val playbackState by session.state.collectAsStateWithLifecycle()
     LaunchedEffect(playbackState.stopEpoch) { if (playbackState.stopEpoch > 0 && session.currentId == null) model.closePlayer() }
@@ -41,7 +42,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
     }
     val importFile = { picker.launch(arrayOf("*/*")) }
     val view = LocalView.current
-    val fullscreen = state.playing != null && state.fullscreen
+    val fullscreen = !pictureInPicture && state.playing != null && state.fullscreen
     DisposableEffect(view, fullscreen) {
         var context = view.context
         while (context is ContextWrapper && context !is Activity) context = context.baseContext
@@ -59,15 +60,15 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
     }
     LaunchedEffect(state.playing?.id) { if (state.playing == null && !session.backgroundEnabled) session.close() }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    BackHandler(enabled = state.playing != null || state.navigation.selected != MainTab.HOME) {
+    BackHandler(enabled = !pictureInPicture && (state.playing != null || state.navigation.selected != MainTab.HOME)) {
         val close = state.playing != null && !state.fullscreen
         model.back()
         if (close) session.close()
     }
     val tabStates = rememberSaveableStateHolder()
     MaterialTheme(colorScheme = colors) {
-        Scaffold(containerColor = colors.background, contentWindowInsets = WindowInsets.safeDrawing, bottomBar = {
-            if (!fullscreen && !(state.playing != null && landscape)) NavigationBar(containerColor = colors.surface) {
+        Scaffold(containerColor = colors.background, contentWindowInsets = if (pictureInPicture) WindowInsets(0,0,0,0) else WindowInsets.safeDrawing, bottomBar = {
+            if (!pictureInPicture && !fullscreen && !(state.playing != null && landscape)) NavigationBar(containerColor = colors.surface) {
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(selected = state.navigation.selected == tab,
                         onClick = { if (!session.backgroundEnabled) session.close(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
@@ -78,10 +79,10 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
         }) { padding ->
             val item = state.playing
             if (item != null) {
-                Box(Modifier.fillMaxSize().padding(if (fullscreen) PaddingValues(0.dp) else padding)
+                Box(Modifier.fillMaxSize().padding(if (fullscreen || pictureInPicture) PaddingValues(0.dp) else padding)
                     .then(if (fullscreen) Modifier.safeDrawingPadding() else Modifier)) {
                     LocalPlayer(item, state.playbackPosition, state.autoplay, session, fullscreen, model::toggleFullscreen,
-                        model::consumeAutoplay, { model.rememberPosition(item.id, it) }, { session.close(); model.closePlayer() })
+                        model::consumeAutoplay, { model.rememberPosition(item.id, it) }, { session.close(); model.closePlayer() }, pictureInPicture, pipMessage, onPip)
                 }
             } else tabStates.SaveableStateProvider(state.navigation.selected.name) {
             Box(Modifier.fillMaxSize().padding(padding)) {
@@ -148,7 +149,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
                                 Button(onClick = { model.attachPlayback(item,session.player.currentPosition) }) { Text("Return to player") }
                             }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.6 local background playback preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.7 local video PiP preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

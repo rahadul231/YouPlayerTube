@@ -12,10 +12,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.YouPlayerTube">
 
+        <receiver android:name=".platform.playback.PipTransportReceiver" android:exported="false" />
         <service android:name=".platform.playback.LocalMediaService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -29,7 +29,8 @@ import com.youplayertube.app.domain.*
 @Composable
 fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     session: LocalPlaybackViewModel, fullscreen: Boolean, onFullscreen: () -> Unit,
-    onStarted: () -> Unit, onPosition: (Long) -> Unit, onClose: () -> Unit) {
+    onStarted: () -> Unit, onPosition: (Long) -> Unit, onClose: () -> Unit,
+    pictureInPicture: Boolean = false, pipMessage: String? = null, onPip: () -> Unit = {}) {
     val state by session.state.collectAsStateWithLifecycle()
     LaunchedEffect(record.id) { session.open(record, initialPosition, autoplay); onStarted() }
     LaunchedEffect(record.id, state.position) {
@@ -42,6 +43,8 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("player-title"))
             TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Close player", maxLines = 1, style = MaterialTheme.typography.labelSmall) }
             TextButton(onClick = onClose, modifier = Modifier.height(48.dp)) { Text("Stop", style = MaterialTheme.typography.labelSmall) }
+            if (supportsLocalVideoPip(record)) TextButton(onClick = onPip, contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.size(48.dp).semantics { contentDescription = "Enter Picture-in-Picture" }) { Text("PiP") }
             IconButton(onClick = onFullscreen, modifier = Modifier.size(48.dp)) {
                 Icon(fullscreenIcon(fullscreen), contentDescription = if (fullscreen) "Exit fullscreen" else "Enter fullscreen")
             }
@@ -92,6 +95,9 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 } }, update = { it.player = session.player },
                 onRelease = { it.player = null }, modifier = Modifier.fillMaxSize())
             else Text("Audio", style = MaterialTheme.typography.titleMedium)
+            if (pipMessage != null && !pictureInPicture) Text(pipMessage, maxLines = 3,
+                modifier = Modifier.align(Alignment.BottomCenter).background(Color.Black).padding(8.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite })
             if (state.buffering && state.error == null) Text("Loading media…", modifier = Modifier.background(Color.Black))
             state.error?.let { message ->
                 Text(message, maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -101,13 +107,13 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
             }
         }
     }
-    if (fullscreen) {
+    if (fullscreen || pictureInPicture) {
         Box(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
             video(Modifier.fillMaxSize())
-            Box(Modifier.fillMaxSize().testTag("video-toggle")
+            if (!pictureInPicture) Box(Modifier.fillMaxSize().testTag("video-toggle")
                 .clickable(role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = if (controlsVisible) "Hide playback controls" else "Show playback controls") { controlsVisible = !controlsVisible })
-            if (controlsVisible) {
+            if (controlsVisible && !pictureInPicture) {
                 Box(Modifier.align(Alignment.TopCenter).background(Color.Black.copy(alpha = 0.72f))
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) { header() }
                 Box(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = 0.72f))

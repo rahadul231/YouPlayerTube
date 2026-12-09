@@ -1,3 +1,7 @@
+## Phase 03.7 — 2026-12-09
+
+No dependency/toolchain pin changes. Native Android PictureInPictureParams/RemoteAction use the existing shared Media3 1.8.0 player. Version code8/name0.0.9-phase03.7 updates owner code7; same public signing certificate, Roomv1, package/minSdk26 and backup policy. [Actual execution and owner APK evidence](test-evidence/phase-03-7/report.md).
+
 ## Phase 03.6 — 2026-12-09
 
 No dependency or toolchain pin changes. Existing Media3 1.8.0 supplies the single player; Android framework MediaSession/MediaStyle supplies system transport controls. Version code 7/name 0.0.8-phase03.6 updates owner code 6 with the same verified certificate. New foreground media-playback/wake-lock permissions support opt-in local playback only. Room v1, backup policy, package and minSdk 26 remain. Actual executed results and limitations: [Phase 03.6 report](test-evidence/phase-03-6/report.md).

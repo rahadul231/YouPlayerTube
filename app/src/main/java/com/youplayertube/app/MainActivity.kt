@@ -1,6 +1,8 @@
 package com.youplayertube.app
 
 import android.os.Bundle
+import android.content.res.Configuration
+import com.youplayertube.app.platform.playback.LocalVideoPipController
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +15,8 @@ import com.youplayertube.app.ui.*
 
 class MainActivity : ComponentActivity() {
     private val container get() = (application as YouPlayerTubeApplication).container
+    private lateinit var pip: LocalVideoPipController
+    private var wasInPip = false
     private lateinit var model: AppViewModel
     private lateinit var session: LocalPlaybackViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,14 +26,31 @@ class MainActivity : ComponentActivity() {
         model=ViewModelProvider(this,viewModelFactory { initializer {
             AppViewModel(createSavedStateHandle(),container.library,container.preferences,container.importer)
         } })[AppViewModel::class.java]
+        pip = LocalVideoPipController(this,container.playback)
         restoreActive()
-        setContent { YouPlayerTubeApp(model,session) }
+        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip) }
     }
     private fun restoreActive() { container.playback.record?.let { model.attachPlayback(it,container.playback.player.currentPosition) } }
     override fun onStart() { super.onStart(); container.playback.markForeground(true); if (::model.isInitialized) restoreActive() }
-    override fun onStop() { if (!isChangingConfigurations) container.playback.markForeground(false); super.onStop() }
+    internal val pictureInPictureActions get() = pip.actions
+    internal val pictureInPictureAspectRatio get() = pip.windowAspectRatio
+    fun enterLocalVideoPip(): Boolean = pip.enter()
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode,newConfig)
+        if (isInPictureInPictureMode) wasInPip = true
+        pip.onModeChanged(isInPictureInPictureMode)
+    }
+    override fun onStop() {
+        // A visible PiP Activity is STARTED/paused. STOP means PiP is hidden/dismissed.
+        if (!isChangingConfigurations) {
+            container.playback.markPictureInPicture(false)
+            container.playback.markForeground(false)
+        }
+        super.onStop()
+    }
     override fun onDestroy() {
-        if (isFinishing && !container.playback.backgroundEnabled) container.playback.close()
+        if (::pip.isInitialized) pip.release()
+        if (isFinishing && !wasInPip && !container.playback.backgroundEnabled) container.playback.close()
         super.onDestroy()
     }
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); restoreActive() }

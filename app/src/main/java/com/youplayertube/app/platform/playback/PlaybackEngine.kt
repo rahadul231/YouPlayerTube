@@ -21,6 +21,9 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     var backgroundEnabled = false
         private set
+    var pictureInPicture = false
+        private set
+    fun markPictureInPicture(visible: Boolean) { pictureInPicture = visible }
     var foreground = false
         private set
     var record: MediaRecord? = null
@@ -99,8 +102,9 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository) {
     fun seekBack() { player.seekBack(); publish() }
     fun seekForward() { player.seekForward(); publish() }
     fun retry() { player.prepare(); player.play(); ensureService(); publish() }
-    fun pauseForBackground() { if (!backgroundEnabled) { player.pause(); publish() } }
+    fun pauseForBackground() { if (!backgroundEnabled && !pictureInPicture) { player.pause(); publish() } }
     fun close() {
+        pictureInPicture = false
         if (record != null || currentId != null) stopEpoch++
         record = null
         currentId = null; handler.removeCallbacks(progress)
