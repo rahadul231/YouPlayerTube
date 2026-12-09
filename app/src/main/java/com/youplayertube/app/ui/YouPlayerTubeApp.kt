@@ -37,7 +37,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         model.importDocument(uri?.toString())
     }
-    val importFile = { picker.launch(arrayOf("audio/*", "video/*")) }
+    val importFile = { picker.launch(arrayOf("*/*")) }
     val view = LocalView.current
     val fullscreen = state.playing != null && state.fullscreen
     DisposableEffect(view, fullscreen) {
@@ -135,7 +135,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel) {
                         }
                         MainTab.SETTINGS -> {
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.4 fullscreen player preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.5 overlay and media preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

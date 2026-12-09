@@ -23,6 +23,7 @@ class LocalPlaybackViewModel(context: Context) : ViewModel() {
         }
     var currentId: String? = null
         private set
+    private var expectedVideo = false
     private val mutableState = MutableStateFlow(PlaybackUiState())
     val state = mutableState.asStateFlow()
     private val handler = Handler(Looper.getMainLooper())
@@ -34,14 +35,16 @@ class LocalPlaybackViewModel(context: Context) : ViewModel() {
     }
     init { player.addListener(listener) }
     private fun publish() {
+        if (player.playbackState == Player.STATE_READY && expectedVideo && !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO) && player.playWhenReady) player.pause()
         mutableState.value = PlaybackUiState(player.currentPosition.coerceAtLeast(0),
             player.duration.takeIf { it > 0 } ?: 0, player.playWhenReady && player.playbackState != Player.STATE_ENDED,
             player.playbackState == Player.STATE_BUFFERING, player.isCurrentMediaItemSeekable,
-            if (player.playerError == null) null else "Cannot play this file. It may have moved, lost access, or use an unsupported format. Your library entry and file have been kept.")
+            if (player.playbackState == Player.STATE_READY && expectedVideo && !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)) "This video codec is not supported on this device. Your library entry has been kept." else if (player.playerError == null) null else "Cannot play this file. It may have moved, lost access, or use an unsupported format. Your library entry and file have been kept.")
     }
     fun open(record: MediaRecord, position: Long, autoplay: Boolean) {
         val source = localPlaybackSource(record) ?: return
         if (currentId == record.id) return // Rotation/fullscreen reuse this exact session.
+        expectedVideo = record.kind == MediaKind.VIDEO
         currentId = record.id
         player.setMediaItem(MediaItem.fromUri(source.uri), position.coerceAtLeast(0))
         player.prepare(); player.playWhenReady = autoplay

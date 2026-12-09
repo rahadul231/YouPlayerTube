@@ -2,6 +2,9 @@ package com.youplayertube.app.ui
 
 import android.view.ViewGroup
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -32,7 +35,8 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     LaunchedEffect(record.id, state.position) {
         if (session.currentId == record.id) onPosition(session.player.currentPosition.coerceAtLeast(0))
     }
-    Column(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
+    var controlsVisible by rememberSaveable(record.id, fullscreen) { mutableStateOf(!fullscreen) }
+    val header: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(record.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("player-title"))
@@ -41,25 +45,8 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 Icon(fullscreenIcon(fullscreen), contentDescription = if (fullscreen) "Exit fullscreen" else "Enter fullscreen")
             }
         }
-        Box(Modifier.fillMaxWidth().weight(1f).testTag("video-surface"), contentAlignment = Alignment.Center) {
-            if (record.kind == MediaKind.VIDEO) AndroidView(
-                factory = { ctx -> PlayerView(ctx).apply {
-                    useController = false
-                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
-                    setShutterBackgroundColor(android.graphics.Color.BLACK)
-                    player = session.player
-                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-                } }, update = { it.player = session.player },
-                onRelease = { it.player = null }, modifier = Modifier.fillMaxSize())
-            else Text("Audio", style = MaterialTheme.typography.titleMedium)
-            if (state.buffering && state.error == null) Text("Loading media…", modifier = Modifier.background(Color.Black))
-            state.error?.let { message ->
-                Text(message, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.background(Color.Black).padding(horizontal = 8.dp)
-                        .semantics { liveRegion = LiveRegionMode.Polite })
-            }
-        }
+    }
+    val footer: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().testTag("player-controls")) {
             Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
@@ -91,9 +78,50 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                     Text("Next", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+        }    }
+    val video: @Composable (Modifier) -> Unit = { videoModifier ->
+        Box(videoModifier.testTag("video-surface"), contentAlignment = Alignment.Center) {
+            if (record.kind == MediaKind.VIDEO) AndroidView(
+                factory = { ctx -> PlayerView(ctx).apply {
+                    useController = false
+                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                    setShutterBackgroundColor(android.graphics.Color.BLACK)
+                    player = session.player
+                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                } }, update = { it.player = session.player },
+                onRelease = { it.player = null }, modifier = Modifier.fillMaxSize())
+            else Text("Audio", style = MaterialTheme.typography.titleMedium)
+            if (state.buffering && state.error == null) Text("Loading media…", modifier = Modifier.background(Color.Black))
+            state.error?.let { message ->
+                Text(message, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.background(Color.Black).padding(horizontal = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite })
+            }
+        }
+    }
+    if (fullscreen) {
+        Box(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
+            video(Modifier.fillMaxSize())
+            Box(Modifier.fillMaxSize().testTag("video-toggle")
+                .clickable(role = androidx.compose.ui.semantics.Role.Button,
+                    onClickLabel = if (controlsVisible) "Hide playback controls" else "Show playback controls") { controlsVisible = !controlsVisible })
+            if (controlsVisible) {
+                Box(Modifier.align(Alignment.TopCenter).background(Color.Black.copy(alpha = 0.72f))
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) { header() }
+                Box(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = 0.72f))
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) { footer() }
+            }
+        }
+    } else {
+        Column(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
+            header()
+            video(Modifier.fillMaxWidth().weight(1f))
+            footer()
         }
     }
 }
+
 private fun mediaTime(ms: Long): String {
     val seconds = ms.coerceAtLeast(0) / 1000
     return "%d:%02d".format(seconds / 60, seconds % 60)

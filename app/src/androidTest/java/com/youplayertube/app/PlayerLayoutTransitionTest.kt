@@ -160,6 +160,7 @@ class PlayerLayoutTransitionTest {
             assertTrue("Rotation jumped far forward", readPosition(original) <= beforeRotation + 10_000)
 
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.onNodeWithTag("video-toggle").performClick()
             compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
             assertPlayerState(scenario, original, true, record.id)
             compose.onNodeWithContentDescription("Exit fullscreen").performClick()
@@ -175,6 +176,7 @@ class PlayerLayoutTransitionTest {
             assertPlayerState(scenario, original, false, record.id)
             assertTrue("Paused position changed on rotation", abs(readPosition(original) - pausedPosition) < 300)
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.onNodeWithTag("video-toggle").performClick()
             assertPlayerState(scenario, original, false, record.id)
             assertTrue("Fullscreen reset paused position", abs(readPosition(original) - pausedPosition) < 300)
 
@@ -216,6 +218,7 @@ class PlayerLayoutTransitionTest {
                 waitPlayer(scenario) { !it.playWhenReady && it.playbackState == Player.STATE_READY }
                 checkLayoutAndAspect(scenario, expectedRatio, "Enter fullscreen")
                 compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.onNodeWithTag("video-toggle").performClick()
                 assertPlayerState(scenario, original, false, record.id)
                 checkLayoutAndAspect(scenario, expectedRatio, "Exit fullscreen")
                 compose.onNodeWithContentDescription("Exit fullscreen").performClick()
@@ -292,6 +295,7 @@ class PlayerLayoutTransitionTest {
         withMedia("clip-wide.mp4", "Background pause fixture") { scenario, record ->
             val original = player(scenario)
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.onNodeWithTag("video-toggle").performClick()
             assertPlayerState(scenario, original, true, record.id)
             scenario.moveToState(Lifecycle.State.CREATED)
             instrumentation.runOnMainSync { assertFalse("Backgrounding must pause", original.playWhenReady) }

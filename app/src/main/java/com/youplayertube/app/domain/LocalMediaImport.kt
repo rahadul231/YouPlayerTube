@@ -42,7 +42,7 @@ class LocalMediaImporter(private val access: LocalDocumentAccess, private val li
             }
         } catch (cause: Exception) {
             if (cause is CancellationException) throw cause
-            return ImportResult.Failed("Could not import this file. Choose a readable audio or video file from device storage with lasting access.")
+            return ImportResult.Failed("Could not import this file. It may be damaged, use an unsupported container, or lack lasting read access. Choose another readable audio/video file; existing entries are kept.")
         } finally {
             // Roll back only a newly acquired grant, never an existing library item's grant.
             if (acquired && source != null) runCatching { access.releaseRead(source) }
