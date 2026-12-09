@@ -26,7 +26,7 @@ class LocalMediaService : Service() {
             setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS or MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS)
             setSessionActivity(openApp())
             setCallback(object : MediaSession.Callback() {
-                override fun onPlay() { if (engine.backgroundEnabled && engine.record != null) { engine.player.play(); update() } }
+                override fun onPlay() { if (engine.backgroundEnabled && engine.record != null) { engine.playFromControl(); update() } }
                 override fun onPause() { engine.player.pause(); update() }
                 override fun onSeekTo(pos: Long) { if (engine.record != null) engine.seekTo(pos) }
                 override fun onStop() { stopPlayback() }
@@ -39,7 +39,7 @@ class LocalMediaService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == STOP) { stopPlayback(); return START_NOT_STICKY }
         if (!engine.backgroundEnabled || engine.record == null) { stopSelf(); return START_NOT_STICKY }
-        if (intent?.action == PLAY) engine.player.play()
+        if (intent?.action == PLAY) engine.playFromControl()
         if (intent?.action == PAUSE) engine.player.pause()
         val notification = notification()
         if (Build.VERSION.SDK_INT >= 29) startForeground(ID,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
@@ -68,7 +68,7 @@ class LocalMediaService : Service() {
         getSystemService(NotificationManager::class.java).notify(ID,notification())
     }
     private fun notification(): Notification {
-        val playing = engine.player.playWhenReady
+        val playing = engine.player.playWhenReady && engine.player.playbackState != Player.STATE_ENDED
         return Notification.Builder(this,CHANNEL)
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentTitle(engine.record?.title ?: "Local media")

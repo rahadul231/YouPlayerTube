@@ -86,12 +86,14 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository) {
         ensureService()
         handler.removeCallbacks(progress); handler.post(progress); publish()
     }
+    fun playFromControl() {
+        if (record == null) return
+        if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+        player.play(); ensureService(); publish()
+    }
     fun togglePlay() {
-        if (player.playWhenReady) player.pause() else {
-            if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
-            player.play()
-        }
-        ensureService(); publish()
+        if (player.playWhenReady && player.playbackState != Player.STATE_ENDED) { player.pause(); publish() }
+        else playFromControl()
     }
     fun seekTo(position: Long) { player.seekTo(position.coerceAtLeast(0)); publish() }
     fun seekBack() { player.seekBack(); publish() }

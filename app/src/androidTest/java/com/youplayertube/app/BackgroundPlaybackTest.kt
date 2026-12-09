@@ -114,4 +114,19 @@ class BackgroundPlaybackTest {
    runBlocking { container.preferences.setBackgroundPlayback(false) }
   }
  }
+ @Test fun notificationPlayRestartsAnEndedFileAndStopRemovesSession() {
+  runBlocking { container.preferences.setBackgroundPlayback(true) }
+  try {
+   ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+    waitFor("setting") { onMain { container.playback.backgroundEnabled } }
+    scenario.onActivity { ViewModelProvider(it)[AppViewModel::class.java].play(MediaRecord("ended-bg",LocalUri("content://com.youplayertube.app.test.fixtures/tone.wav"),"End restart",MediaKind.AUDIO,1)) }
+    waitFor("file did not end") { onMain { container.playback.player.playbackState==androidx.media3.common.Player.STATE_ENDED } }
+    waitFor("Play action missing") { notification()?.notification?.actions?.any { it.title.toString()=="Play" }==true }
+    notification()!!.notification.actions.first { it.title.toString()=="Play" }.actionIntent.send()
+    waitFor("ended item did not restart") { onMain { container.playback.player.isPlaying && container.playback.player.currentPosition<1900 } }
+    notification()!!.notification.actions.first { it.title.toString()=="Stop" }.actionIntent.send()
+    waitFor("Stop") { notification()==null }
+   }
+  } finally { instrument.runOnMainSync { container.playback.close() };runBlocking { container.preferences.setBackgroundPlayback(false) } }
+ }
 }
