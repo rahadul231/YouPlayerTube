@@ -227,7 +227,7 @@ class LocalVideoPipTest {
                     original===engine.player && engine.record?.id==item.id && original.playWhenReady==background && (!background || original.isPlaying)
                 }
             }
-        } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic",cause) }
+        } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic\n${original.playerError?.stackTraceToString()}",cause) }
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->

@@ -21,6 +21,26 @@ class LocalMediaService : Service() {
     private val scope = CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     private val queueIds = linkedMapOf<String,Long>()
     private var nextQueueId = 1L
+    private val notificationHandler = Handler(Looper.getMainLooper())
+    private var foregroundStarted = false
+    private var notificationPending = false
+    private var lastNotificationAt = 0L
+    // Native playlist changes can emit several events within one frame. Android
+    // rate-limits notification writes; coalesce them so the final title/actions win.
+    @android.annotation.SuppressLint("NotificationPermission") // Active MediaStyle session exemption.
+    private val postNotification = Runnable {
+        notificationPending = false
+        if (foregroundStarted && engine.backgroundEnabled && engine.record != null) {
+            getSystemService(NotificationManager::class.java).notify(ID,notification())
+            lastNotificationAt = SystemClock.elapsedRealtime()
+        }
+    }
+    private fun scheduleNotification() {
+        if (!foregroundStarted || notificationPending) return
+        notificationPending = true
+        val delay = (400L - (SystemClock.elapsedRealtime()-lastNotificationAt)).coerceAtLeast(0)
+        notificationHandler.postDelayed(postNotification,delay)
+    }
     private val listener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) { update() }
     }
@@ -56,9 +76,13 @@ class LocalMediaService : Service() {
         if (intent?.action == PAUSE) engine.pause()
         if (intent?.action == NEXT) engine.next()
         if (intent?.action == PREVIOUS) engine.previous()
-        val notification = notification()
-        if (Build.VERSION.SDK_INT >= 29) startForeground(ID,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
-        else startForeground(ID,notification)
+        if (!foregroundStarted) {
+            val notification = notification()
+            if (Build.VERSION.SDK_INT >= 29) startForeground(ID,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            else startForeground(ID,notification)
+            foregroundStarted = true
+            lastNotificationAt = SystemClock.elapsedRealtime()
+        }
         update()
         return START_NOT_STICKY // Never resume after force-stop/process loss without user action.
     }
@@ -91,7 +115,7 @@ class LocalMediaService : Service() {
             .setActiveQueueItemId(queueIds[engine.currentId] ?: -1L)
             .addCustomAction(STOP,"Stop",android.R.drawable.ic_menu_close_clear_cancel)
             .setState(state,p.currentPosition.coerceAtLeast(0),if(p.isPlaying) 1f else 0f).build())
-        getSystemService(NotificationManager::class.java).notify(ID,notification())
+        scheduleNotification()
     }
     private fun notification(): Notification {
         val playing = engine.player.playWhenReady && engine.player.playbackState != Player.STATE_ENDED
@@ -121,6 +145,8 @@ class LocalMediaService : Service() {
     private fun stopPlayback() { engine.close(); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }
     override fun onDestroy() {
         scope.cancel()
+        foregroundStarted = false
+        notificationHandler.removeCallbacksAndMessages(null)
         engine.player.removeListener(listener)
         mediaSession.isActive=false; mediaSession.release()
         stopForeground(STOP_FOREGROUND_REMOVE)

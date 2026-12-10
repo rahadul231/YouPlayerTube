@@ -55,7 +55,7 @@ object QueueNativePipTools {
                 assertFalse("system expand bounds empty",expandBounds.isEmpty)
                 shell("input tap ${expandBounds.centerX()} ${expandBounds.centerY()}")
             }
-            waitFor("system expand did not return the original Activity") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() } }
+            waitFor("system expand did not return the original Activity") { onMain { !activity.isInPictureInPictureMode && activity.hasWindowFocus() && activity.lifecycle.currentState==androidx.lifecycle.Lifecycle.State.RESUMED } }
             instrument.runOnMainSync {
                 assertEquals("system expand changed the single-Activity task",enteredTaskId,activity.taskId)
                 val ownTasks=context.getSystemService(ActivityManager::class.java).appTasks.mapNotNull { it.taskInfo }

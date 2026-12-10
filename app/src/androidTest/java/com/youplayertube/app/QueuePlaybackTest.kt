@@ -145,12 +145,18 @@ class QueuePlaybackTest {
             waitFor("session queue metadata"){controller.queue?.map{it.description.mediaId}==listOf(a.id,b.id,c.id)}
             assertFalse(controller.playbackState!!.actions and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L)
             notification()!!.notification.actions.first{it.title.toString()=="Next"}.actionIntent.send();ready(b.id)
-            waitFor("notification current title"){notification()?.notification?.extras?.getString(Notification.EXTRA_TITLE)==b.title}
+            try {
+                waitFor("notification current title"){notification()?.notification?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()==b.title}
+            } catch(cause:Throwable) { throw AssertionError("title=${notification()?.notification?.extras?.getCharSequence(Notification.EXTRA_TITLE)}, session=${controller.metadata?.description?.title}, current=${main{engine.currentId}}, error=${main{engine.player.playerError}}",cause) }
             waitFor("native skip capabilities"){controller.playbackState!!.actions and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L}
             controller.transportControls.pause();ready(b.id,false)
             controller.transportControls.skipToNext();ready(c.id,false)
             val selected=controller.queue!!.first{it.description.mediaId==b.id}.queueId
             controller.transportControls.skipToQueueItem(selected);ready(b.id,false)
+            waitFor("final notification title after rapid paused queue changes") {
+                notification()?.notification?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()==b.title &&
+                    controller.metadata?.description?.title?.toString()==b.title
+            }
             scenario.moveToState(Lifecycle.State.CREATED)
             shell("input keyevent 223")
             controller.transportControls.play();ready(b.id)
@@ -191,7 +197,8 @@ class QueuePlaybackTest {
             assertSame(player,main{engine.player});assertEquals(listOf(a.id,b.id,c.id),nativeOrder())
             assertTrue(main{abs(player.currentPosition-7000)<300&&!player.playWhenReady})
             scenario.onActivity{assertTrue(ViewModelProvider(it)[AppViewModel::class.java].state.value.fullscreen)}
-            scenario.onActivity{it.onBackPressedDispatcher.onBackPressed()}
+            compose.waitForIdle()
+            scenario.onActivity{assertEquals(Lifecycle.State.RESUMED,it.lifecycle.currentState);it.onBackPressedDispatcher.onBackPressed()}
             compose.onNodeWithContentDescription("Enter fullscreen").assertIsDisplayed()
             assertEquals(3,main{player.mediaItemCount})
         }
