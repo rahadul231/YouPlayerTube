@@ -1,0 +1,24 @@
+{
+  "auditDate": "2026-12-10 Asia/Dhaka",
+  "sourceCommit": "38154c1f3301da772b298cf6f97c78a285da7ef6",
+  "ciRun": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48393564894",
+  "ciResult": "success",
+  "debugJvmTests": 53,
+  "androidTestsPerApi": 34,
+  "apis": [
+    28,
+    36,
+    37
+  ],
+  "additionalUpgradeTestsPerApi": 4,
+  "releaseUnitTestsExecuted": 0,
+  "releaseAab": "unsigned preflight only; not uploaded",
+  "applicationChanged": false,
+  "signingChanged": false,
+  "dataClearedOrAppUninstalled": false,
+  "submittedOrPublishedToPlay": false,
+  "officialPlayPolicyLiveVerified": false,
+  "policyBlocker": "Cloud proxy blocks official documentation hosts; two confirmations did not complete; no settings changed",
+  "playConsoleAccountState": "Owner has not checked/configured; exact requirements unverified",
+  "pr": "https://github.com/rahadul231/YouPlayerTube/pull/9"
+}

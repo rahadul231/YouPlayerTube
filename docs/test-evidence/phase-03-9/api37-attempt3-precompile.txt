@@ -1,0 +1,5 @@
+Run48498603463 source246406d994ca0e19e934dc3b2125fd9d660e1bfc job148987000204.
+Zero Android tests executed: baseline build failed resolving the existing Compose plugin before compilation.
+FAILURE: Build failed with an exception.
+Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false] was not found in any of the following sources:
+BUILD FAILED in 25s
