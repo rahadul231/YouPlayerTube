@@ -104,6 +104,14 @@ Owner update: `YouPlayerTube-0.0.10-phase03.8-v9-da5ebba8.apk`, application sour
 
 UNVERIFIED: new Samsung03.8 update/retention, TalkBack/Voice Assistant speech/order, largest font/display zoom and provider-specific behavior. Prior Samsung confirmations remain prior-milestone evidence. Incoming calls/headphone/Bluetooth disconnection and unreported checks remain unverified. See [short Samsung checklist](phase-03-8-library-recovery.md). PLANNED: remaining approved release features, search/pagination, collections/history/export UI. BLOCKED/unknown: official-policy access, original artwork and Play Console gates from the saved release plan; these did not block independent implementation. No next milestone begun and no merge authorized.
 
+## Samsung duplicate-import confirmation — 2026-12-10
+
+Owner reports importing the same file displays Already in Library and retains one entry. This is user-reported Samsung evidence, separate from automated tests. Removal, relinking, TalkBack, calls and headphone-disconnection checks remain UNVERIFIED; no broader Phase03.8 sign-off is inferred.
+
+## Phase 03.9 — playback queues — APPROVED / implementation in progress
+
+Owner approved the R2 queue workflow: ordered selection from Library, Previous/Next, end-of-item advance, view/reorder/remove queue-only entries, shared engine through fullscreen/rotation/background/PiP, graceful unavailable-file handling and consistent notification controls. Version10/name0.0.11-phase03.9 planned with the existing owner test signer. Session queues are application-scoped; saved playlists and process-termination queue persistence remain PLANNED. No application ID/schema/backup-policy or production-signing changes, no merge or Play submission.
+
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.

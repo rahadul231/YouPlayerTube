@@ -1,3 +1,7 @@
+## Phase03.9 — 2026-12-10
+
+Version10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Actual results: [queue milestone](phase-03-9-playback-queue.md).
+
 ## Phase 03.7 — 2026-12-09
 
 No dependency/toolchain pin changes. Native Android PictureInPictureParams/RemoteAction use the existing shared Media3 1.8.0 player. Version code8/name0.0.9-phase03.7 updates owner code7; same public signing certificate, Roomv1, package/minSdk26 and backup policy. [Actual execution and owner APK evidence](test-evidence/phase-03-7/report.md).

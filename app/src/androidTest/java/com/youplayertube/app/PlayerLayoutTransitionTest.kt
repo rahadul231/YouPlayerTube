@@ -256,8 +256,8 @@ class PlayerLayoutTransitionTest {
             compose.onNodeWithContentDescription("Seek forward 10 seconds"),
             compose.onNodeWithContentDescription(fullscreenDescription),
             compose.onNodeWithContentDescription("Close player"),
-            compose.onNodeWithContentDescription("Previous, queue unavailable"),
-            compose.onNodeWithContentDescription("Next, queue unavailable"),
+            compose.onNodeWithContentDescription("Previous"),
+            compose.onNodeWithContentDescription("Next"),
         )
         essentials.forEach { node ->
             node.assertIsDisplayed()

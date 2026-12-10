@@ -4,13 +4,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.youplayertube.app.YouPlayerTubeApplication
-import com.youplayertube.app.domain.supportsLocalVideoPip
+import com.youplayertube.app.domain.LocalUri
 
-/** Explicit immutable PiP actions control only the already-active local video. */
+/** Explicit immutable PiP actions control only the already-active local queue (including an audio successor). */
 class PipTransportReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val engine = (context.applicationContext as YouPlayerTubeApplication).container.playback
-        if (!engine.pictureInPicture || !supportsLocalVideoPip(engine.record)) return
+        if (!engine.pictureInPicture || engine.record?.source !is LocalUri) return
         when (intent.action) {
             PLAY -> engine.playFromControl()
             PAUSE -> engine.player.pause()

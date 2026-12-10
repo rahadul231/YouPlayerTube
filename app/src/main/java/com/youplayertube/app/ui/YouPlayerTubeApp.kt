@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.semantics.*
 import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
@@ -34,6 +35,17 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     pipMessage: String? = null, onPip: () -> Unit = {}) {
     val state by model.state.collectAsStateWithLifecycle()
     val playbackState by session.state.collectAsStateWithLifecycle()
+    val queue by session.queue.collectAsStateWithLifecycle()
+    var queueVisible by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(queue.launchToken) {
+        val token = queue.launchToken
+        val current = session.record
+        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) queueVisible = false
+    }
+    LaunchedEffect(playbackState.currentRecord?.id, state.autoplay) {
+        // A queued transition updates metadata/saved task state, never opens another player.
+        if (state.playing != null && !state.autoplay) session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
+    }
     LaunchedEffect(playbackState.stopEpoch) { if (playbackState.stopEpoch > 0 && session.currentId == null) model.closePlayer() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         model.selectedDocument(uri?.toString())
@@ -57,7 +69,6 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             if (oldBehavior != null) controller?.systemBarsBehavior = oldBehavior
         }
     }
-    LaunchedEffect(state.playing?.id) { if (state.playing == null && !session.backgroundEnabled) session.close() }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     BackHandler(enabled = !pictureInPicture && (state.playing != null || state.navigation.selected != MainTab.HOME)) {
         val close = state.playing != null && !state.fullscreen
@@ -70,22 +81,25 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             if (!pictureInPicture && !fullscreen && !(state.playing != null && landscape)) NavigationBar(containerColor = colors.surface) {
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(selected = state.navigation.selected == tab,
-                        onClick = { if (!session.backgroundEnabled) session.close(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
+                        onClick = { if (!session.backgroundEnabled) session.pause(); model.select(tab) }, icon = { Icon(tabIcon(tab), contentDescription = null) },
                         label = { Text(tab.label()) }, colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = colors.primary, selectedTextColor = AccessiblePalette.actionText))
                 }
             }
         }) { padding ->
-            val item = state.playing
+            val stopped = playbackState.stopEpoch > 0 && playbackState.currentRecord == null && !state.autoplay
+            val item = if (stopped) null else if (state.playing != null && !state.autoplay) playbackState.currentRecord ?: state.playing else state.playing
             if (item != null) {
                 Box(Modifier.fillMaxSize().padding(if (fullscreen || pictureInPicture) PaddingValues(0.dp) else padding)
                     .then(if (fullscreen) Modifier.safeDrawingPadding() else Modifier)) {
                     LocalPlayer(item, state.playbackPosition, state.autoplay, session, fullscreen, model::toggleFullscreen,
-                        model::consumeAutoplay, { model.rememberPosition(item.id, it) }, { session.close(); model.closePlayer() }, pictureInPicture, pipMessage, onPip, { locate(item) })
+                        model::consumeAutoplay, { model.rememberPosition(item.id, it) }, { session.close(); model.closePlayer() }, pictureInPicture, pipMessage, onPip, { locate(item) }, { queueVisible = true })
                 }
             } else tabStates.SaveableStateProvider(state.navigation.selected.name) {
             Box(Modifier.fillMaxSize().padding(padding)) {
-                if (state.navigation.selected == MainTab.LIBRARY) LibraryScreen(state, model, importFile, locate)
+                if (state.navigation.selected == MainTab.LIBRARY) LibraryScreen(state, model, importFile, locate, queue, { session.startQueue(state.queueSelection) }, { queueVisible = true }, {
+                    session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
+                })
                 else Column(Modifier.widthIn(max = 720.dp).fillMaxSize()
                     .align(androidx.compose.ui.Alignment.TopCenter)
                     .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -113,7 +127,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                                 Button(onClick = { model.attachPlayback(item,session.player.currentPosition) }) { Text("Return to player") }
                             }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.8 library recovery preview. Independent app; not affiliated with YouTube or Google."
+                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.9 playback queue preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }
@@ -122,6 +136,12 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             }
             }
         }
+        if (queueVisible && !pictureInPicture) QueueDialog(queue, session, onClose = { queueVisible = false }, onPlay = { id ->
+            if (session.playQueueItem(id)) {
+                session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
+                queueVisible = false
+            }
+        })
     }
 }
 

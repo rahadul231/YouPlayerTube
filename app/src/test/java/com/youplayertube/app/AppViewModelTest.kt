@@ -115,4 +115,25 @@ class AppViewModelTest {
         val model = AppViewModel(SavedStateHandle(),TestLibrary(),TestPreferences())
         model.toggleFullscreen(); assertFalse(model.state.value.fullscreen)
     }
+    @Test fun queueSelectionRetainsTapOrderAcrossRecreationAndCanBeCleared() {
+        val handle=SavedStateHandle();val model=AppViewModel(handle,TestLibrary(),TestPreferences())
+        fun item(id:String)=MediaRecord(id,LocalUri("content://files/$id"),id,MediaKind.AUDIO,1)
+        model.toggleQueueSelection(item("b"));model.toggleQueueSelection(item("a"))
+        val restored=AppViewModel(handle,TestLibrary(),TestPreferences())
+        assertEquals(listOf("b","a"),restored.state.value.queueSelection)
+        restored.toggleQueueSelection(item("b"));restored.toggleQueueSelection(item("b"))
+        assertEquals(listOf("a","b"),restored.state.value.queueSelection)
+        restored.clearQueueSelection();assertTrue(restored.state.value.queueSelection.isEmpty())
+    }
+    @Test fun queueLaunchAcknowledgementDoesNotRepeatOrResetFullscreen() {
+        val model=AppViewModel(SavedStateHandle(),TestLibrary(),TestPreferences())
+        val a=MediaRecord("a",LocalUri("content://files/a"),"a",MediaKind.AUDIO,1)
+        val b=a.copy(id="b",source=LocalUri("content://files/b"))
+        model.play(a);model.toggleFullscreen();model.toggleQueueSelection(a)
+        assertTrue(model.acceptQueueLaunch("token",b,8000))
+        assertEquals(b,model.state.value.playing);assertTrue(model.state.value.fullscreen)
+        assertEquals(8000L,model.state.value.playbackPosition);assertTrue(model.state.value.queueSelection.isEmpty())
+        assertFalse(model.acceptQueueLaunch("token",a,0));assertEquals(b,model.state.value.playing)
+    }
+
 }

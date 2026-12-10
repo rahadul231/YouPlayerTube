@@ -18,6 +18,7 @@ data class AppUiState(
     val availability: Map<String, Pair<MediaSource, FileAvailability>> = emptyMap(),
     val checkingEpoch: Int = 0,
     val pendingRelinkId: String? = null,
+    val queueSelection: List<String> = emptyList(),
     val importMessage: String? = null,
     val playing: MediaRecord? = null,
     val fullscreen: Boolean = false,
@@ -31,7 +32,7 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
     val state = mutableState.asStateFlow()
     private var observation: Job? = null
     init {
-        mutableState.update { it.copy(pendingRelinkId = savedState["pendingRelinkId"]) }
+        mutableState.update { it.copy(pendingRelinkId = savedState["pendingRelinkId"], queueSelection = savedState.get<ArrayList<String>>("queueSelection")?.toList() ?: emptyList()) }
         retry()
         val restoredId: String? = savedState["playingId"]
         if (restoredId != null) viewModelScope.launch {
@@ -46,6 +47,28 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
                 mutableState.update { it.copy(importMessage = "Player could not be restored. Your files have not been changed.") }
             }
         }
+    }
+    fun toggleQueueSelection(item: MediaRecord) {
+        if (localPlaybackSource(item) == null || item.kind == MediaKind.UNKNOWN) return
+        val selected = mutableState.value.queueSelection
+        val changed = if (item.id in selected) selected - item.id else {
+            if (selected.size >= LocalPlaybackQueue.MAX_ITEMS) {
+                mutableState.update { it.copy(importMessage = "Select at most ${LocalPlaybackQueue.MAX_ITEMS} items.") }; return
+            }
+            selected + item.id
+        }
+        savedState["queueSelection"] = ArrayList(changed)
+        mutableState.update { it.copy(queueSelection = changed) }
+    }
+    fun clearQueueSelection() {
+        savedState["queueSelection"] = arrayListOf<String>()
+        mutableState.update { it.copy(queueSelection = emptyList()) }
+    }
+    fun acceptQueueLaunch(token: String, item: MediaRecord, position: Long): Boolean {
+        if (savedState.get<String>("handledQueueLaunch") == token) return false
+        savedState["handledQueueLaunch"] = token
+        clearQueueSelection(); attachPlayback(item,position)
+        return true
     }
     fun importDocument(uri: String?) {
         if (uri == null || mutableState.value.importing) return

@@ -16,7 +16,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 
 @Composable
-fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit) {
+fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
+    queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit) {
     var removing by remember { mutableStateOf<MediaRecord?>(null) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refreshAccess() }
     LazyColumn(Modifier.fillMaxSize().widthIn(max = 720.dp).testTag("library-list"), contentPadding = PaddingValues(24.dp),
@@ -30,6 +31,15 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                 }
                 Text("Only a file reference is stored. Removing an entry never deletes its original file. Locate file restores access after moving a file or losing permission.", style = MaterialTheme.typography.bodySmall)
                 state.importMessage?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                Button(onClick = onPlaySelection, enabled = state.queueSelection.isNotEmpty() && !state.importing && !queue.loading) {
+                    Text(if (queue.loading) "Loading queue…" else "Play selected queue (${state.queueSelection.size})")
+                }
+                Text("Select files in the order you want to play them. Queue order is separate from Library sorting. Queues last for this app session.", style = MaterialTheme.typography.bodySmall)
+                if (state.queueSelection.isNotEmpty()) OutlinedButton(onClick = model::clearQueueSelection,
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Clear selection") }
+                OutlinedButton(onClick = onViewQueue, colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("View queue (${queue.items.size})") }
+                if (queue.currentId != null) Button(onClick = onReturnPlayer) { Text("Return to player") }
+                queue.message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                 Text("Default library sort", style = MaterialTheme.typography.titleMedium)
                 LibrarySort.entries.forEach { sort ->
                     FilterChip(selected = state.sort == sort, onClick = { model.setSort(sort) }, label = { Text("Sort by ${sort.name.lowercase()}") })
@@ -52,6 +62,12 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                             Text(item.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                             Text(item.kind.name.lowercase().replaceFirstChar { it.uppercase() })
                             if (localPlaybackSource(item) != null) {
+                                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                    Checkbox(checked = item.id in state.queueSelection, onCheckedChange = { model.toggleQueueSelection(item) },
+                                        enabled = !state.importing && !queue.loading && item.kind != MediaKind.UNKNOWN,
+                                        modifier = Modifier.sizeIn(minWidth = 48.dp,minHeight = 48.dp).semantics { contentDescription = "Select ${item.title} for queue" })
+                                    Text(state.queueSelection.indexOf(item.id).takeIf { it >= 0 }?.let { "Selected · ${it+1}" } ?: "Select for queue")
+                                }
                                 Text(access.message, style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                                 Button(onClick = { model.play(item) }, enabled = !state.importing && access != FileAvailability.ACCESS_LOST && access != FileAvailability.MISSING) {

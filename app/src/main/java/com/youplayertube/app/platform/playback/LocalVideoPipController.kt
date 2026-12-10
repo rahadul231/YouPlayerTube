@@ -50,7 +50,7 @@ class LocalVideoPipController(private val activity: Activity, private val engine
     private fun unavailable(text: String): Boolean { message = text; return false }
     private fun parameters(): PictureInPictureParams {
         val video = engine.player.videoSize
-        val ratio = pipAspectRatio(video.width, video.height, video.pixelWidthHeightRatio)
+        val ratio = if (engine.record?.kind == MediaKind.VIDEO) pipAspectRatio(video.width, video.height, video.pixelWidthHeightRatio) else windowAspectRatio
         val playing = engine.player.playWhenReady && engine.player.playbackState != Player.STATE_ENDED
         val action = if (playing) PipTransportReceiver.PAUSE else PipTransportReceiver.PLAY
         val control = remoteAction(action, if (playing) "Pause" else "Play",
@@ -71,7 +71,7 @@ class LocalVideoPipController(private val activity: Activity, private val engine
         return RemoteAction(Icon.createWithResource(activity,icon),label,label,intent)
     }
     private fun updateParameters() {
-        if (!supportsLocalVideoPip(engine.record) || !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return
+        if ((!active && !supportsLocalVideoPip(engine.record)) || !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return
         try { activity.setPictureInPictureParams(parameters()) }
         catch (_: IllegalStateException) { /* Window is leaving; keep the playback session. */ }
         catch (_: IllegalArgumentException) { /* Device rejected window parameters; explicit entry reports failure. */ }

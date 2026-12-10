@@ -17,9 +17,9 @@ class AppContainer(context: Context) {
     val importer = LocalMediaImporter(documentAccess, library, libraryMutation)
     val libraryManager = LocalLibraryManager(documentAccess, library, libraryMutation, invalidatePlayback = { id ->
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
-            if (playback.currentId == id) playback.close()
+            playback.invalidateLibraryItem(id)
         }
     })
-    val playback by lazy { com.youplayertube.app.platform.playback.PlaybackEngine(appContext, preferences) }
+    val playback by lazy { com.youplayertube.app.platform.playback.PlaybackEngine(appContext, preferences, library) }
     val preferences: PreferencesRepository = DataStorePreferencesRepository(appContext.preferences)
 }

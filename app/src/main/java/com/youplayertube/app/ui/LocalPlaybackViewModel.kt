@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Activity facade; application engine and media service share one local player. */
 data class PlaybackUiState(val position: Long = 0, val duration: Long = 0,
     val playWhenReady: Boolean = false, val buffering: Boolean = false,
-    val seekable: Boolean = false, val error: String? = null, val stopEpoch: Int = 0)
+    val seekable: Boolean = false, val error: String? = null, val stopEpoch: Int = 0, val currentRecord: MediaRecord? = null)
 class LocalPlaybackViewModel(context: Context) : ViewModel() {
     private val engine = (context.applicationContext as com.youplayertube.app.YouPlayerTubeApplication).container.playback
     val player get() = engine.player
@@ -21,6 +21,14 @@ class LocalPlaybackViewModel(context: Context) : ViewModel() {
     val record get() = engine.record
     val backgroundEnabled get() = engine.backgroundEnabled
     val state get() = engine.state
+    val queue get() = engine.queue
+    fun startQueue(ids: List<String>) = engine.startLibraryQueue(ids)
+    fun next() = engine.next()
+    fun previous() = engine.previous()
+    fun moveQueueItem(id: String, to: Int) = engine.moveQueueItem(id,to)
+    fun removeQueueItem(id: String) = engine.removeQueueItem(id)
+    fun playQueueItem(id: String) = engine.jumpTo(id)
+    fun pause() = engine.pause()
     fun open(record: MediaRecord, position: Long, autoplay: Boolean) = engine.open(record,position,autoplay)
     fun togglePlay() = engine.togglePlay()
     fun seekTo(position: Long) = engine.seekTo(position)

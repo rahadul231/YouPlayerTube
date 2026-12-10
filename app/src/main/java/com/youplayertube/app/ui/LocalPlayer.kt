@@ -34,9 +34,15 @@ import com.youplayertube.app.domain.*
 fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     session: LocalPlaybackViewModel, fullscreen: Boolean, onFullscreen: () -> Unit,
     onStarted: () -> Unit, onPosition: (Long) -> Unit, onClose: () -> Unit,
-    pictureInPicture: Boolean = false, pipMessage: String? = null, onPip: () -> Unit = {}, onLocate: () -> Unit = {}) {
+    pictureInPicture: Boolean = false, pipMessage: String? = null, onPip: () -> Unit = {}, onLocate: () -> Unit = {}, onQueue: () -> Unit = {}) {
     val state by session.state.collectAsStateWithLifecycle()
-    LaunchedEffect(record.id) { session.open(record, initialPosition, autoplay); onStarted() }
+    val queue by session.queue.collectAsStateWithLifecycle()
+    LaunchedEffect(record.id) {
+        // An engine-driven queue transition can reach the UI before its saved metadata.
+        // Binding that frame must never replace the canonical native playlist.
+        if (autoplay || session.currentId == null) session.open(record,initialPosition,autoplay)
+        onStarted()
+    }
     LaunchedEffect(record.id, state.position) {
         if (session.currentId == record.id) onPosition(session.player.currentPosition.coerceAtLeast(0))
     }
@@ -61,9 +67,11 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
     }
     val footer: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().testTag("player-controls").semantics { isTraversalGroup = true }) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val compactTime = maxWidth < 320.dp
             Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
-                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = 160.dp)
+                Text(if (compactTime) mediaTime(state.position) else "${mediaTime(state.position)} / ${mediaTime(state.duration)}", maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(max = if (compactTime) 64.dp else 160.dp)
                         .semantics { contentDescription = "${mediaTime(state.position)} of ${mediaTime(state.duration)}" })
                 val seekEnabled = state.duration > 0 && state.seekable && state.error == null
                 val maximum = state.duration.coerceAtLeast(1).toFloat()
@@ -108,10 +116,14 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                         valueRange = 0f..maximum, enabled = seekEnabled,
                         modifier = Modifier.fillMaxSize().focusProperties { canFocus = false }.clearAndSetSemantics { })
                 }
+                IconButton(onClick = onQueue, modifier = Modifier.size(48.dp)) {
+                    Icon(controlIcon("queue"), contentDescription = "View playback queue")
+                }
+            }
             }
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f).height(48.dp)) {
-                    Icon(controlIcon("previous"), contentDescription = "Previous, queue unavailable")
+                IconButton(onClick = session::previous, enabled = queue.hasPrevious, modifier = Modifier.weight(1f).height(48.dp)) {
+                    Icon(controlIcon("previous"), contentDescription = "Previous")
                 }
                 TextButton(onClick = session::seekBack, enabled = state.seekable && state.error == null,
                     colors = ButtonDefaults.textButtonColors(contentColor = AccessiblePalette.actionText),
@@ -130,8 +142,8 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                         .semantics { contentDescription = "Seek forward 10 seconds" }) {
                     Text("+10", style = MaterialTheme.typography.labelSmall, maxLines = 1)
                 }
-                IconButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f).height(48.dp)) {
-                    Icon(controlIcon("next"), contentDescription = "Next, queue unavailable")
+                IconButton(onClick = session::next, enabled = queue.hasNext, modifier = Modifier.weight(1f).height(48.dp)) {
+                    Icon(controlIcon("next"), contentDescription = "Next")
                 }
             }
         }    }
@@ -206,6 +218,7 @@ private fun controlIcon(type: String) = ImageVector.Builder(type,24.dp,24.dp,24f
             "pause" -> { moveTo(8f,4f);lineTo(8f,20f);moveTo(16f,4f);lineTo(16f,20f) }
             "previous" -> { moveTo(6f,4f);lineTo(6f,20f);moveTo(19f,4f);lineTo(9f,12f);lineTo(19f,20f);close() }
             "next" -> { moveTo(18f,4f);lineTo(18f,20f);moveTo(5f,4f);lineTo(15f,12f);lineTo(5f,20f);close() }
+            "queue" -> { moveTo(3f,5f);lineTo(16f,5f);moveTo(3f,11f);lineTo(16f,11f);moveTo(3f,17f);lineTo(11f,17f);moveTo(17f,15f);lineTo(22f,19f);lineTo(17f,23f);close() }
             "locate" -> { moveTo(3f,5f);lineTo(10f,5f);lineTo(12f,8f);lineTo(21f,8f);lineTo(21f,20f);lineTo(3f,20f);close();moveTo(12f,10f);lineTo(12f,18f);moveTo(8f,14f);lineTo(16f,14f) }
             else -> { moveTo(19f,7f);lineTo(19f,3f);moveTo(19f,7f);lineTo(15f,7f);moveTo(19f,7f);lineTo(12f,4f);lineTo(5f,8f);lineTo(5f,17f);lineTo(12f,21f);lineTo(19f,17f) }
         }
