@@ -31,3 +31,7 @@ Upgrade verification uses actual version 10 production source `823851b`. Only te
 5. Pause an existing queue, import another batch and return; check order/item/position. Recheck fullscreen, rotation, PiP close/expand/reopen and background/notification controls with one audio stream. Largest-font landscape results must scroll and close normally.
 
 Earlier Samsung duplicate-import confirmation remains separate prior-milestone evidence. New batch/update acceptance, removal/relinking, TalkBack spoken order, calls and headphone disconnection remain UNVERIFIED until the owner reports them. No PR merge, key change, branding change or Play submission.
+
+## PR12 verified follow-up
+
+Owner confirms Samsung multiple-file selection/import works on delivered version11, separately from automated results. Version12 fixes the application window/decoder lifecycle: all required CI69 current gates pass(81 JVM,56 Android/API28/36/37 plus upgrade/restart checks). A separate results-test scroll/synchronization issue is corrected with stronger visible/target assertions and no import UI change. Earlier failed/unrun status above is historical; [final report](test-evidence/phase-03-10-pip-verification/report.md) is current. New version12 Samsung regression/TalkBack/calls/headphones/removal/relink remain unverified. No merge or branding implementation.

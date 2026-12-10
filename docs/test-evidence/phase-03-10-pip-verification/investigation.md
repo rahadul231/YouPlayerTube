@@ -1,3 +1,5 @@
+> Final verification is complete in [report.md](report.md). These chronological notes retain the hypotheses and pending/failed statuses as recorded during investigation.
+
 # PR12 PiP close/reopen investigation — execution pending
 
 Baseline: delivered owner version11, application17671e/report head18d9229. Samsung multiple import confirmation is in samsung-confirmation.md, separately from test evidence. Earlier failed/unrun reports and rejected adapter trials are retained unchanged in ../phase-03-10/.
