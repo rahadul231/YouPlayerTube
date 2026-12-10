@@ -16,7 +16,7 @@ public class RecoveryControlProvider extends ContentProvider {
             File file=new File(getContext().getFilesDir(),"recovery-"+arg);
             Bundle result=new Bundle();
             if ("create".equals(method)) {
-                try(InputStream input=getContext().getAssets().open("tone-long.wav");OutputStream out=new FileOutputStream(file)) {
+                try(InputStream input=getContext().getAssets().open(extras != null ? extras.getString("asset","tone-long.wav") : "tone-long.wav");OutputStream out=new FileOutputStream(file)) {
                     byte[] bytes=new byte[8192];int n;while((n=input.read(bytes))!=-1) out.write(bytes,0,n);
                 }
             } else if ("grant".equals(method)) {

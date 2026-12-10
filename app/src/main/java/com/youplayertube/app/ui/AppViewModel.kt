@@ -15,6 +15,8 @@ data class AppUiState(
     val sort: LibrarySort = LibrarySort.DATE,
     val backgroundPlayback: Boolean = false,
     val importing: Boolean = false,
+    val importProgress: ImportProgress? = null,
+    val importResults: List<DocumentImportOutcome> = emptyList(),
     val availability: Map<String, Pair<MediaSource, FileAvailability>> = emptyMap(),
     val checkingEpoch: Int = 0,
     val pendingRelinkId: String? = null,
@@ -71,17 +73,24 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         return true
     }
     fun importDocument(uri: String?) {
-        if (uri == null || mutableState.value.importing) return
+        if (uri != null) importDocuments(listOf(uri))
+    }
+    fun importDocuments(uris: List<String>) {
+        if (uris.isEmpty() || mutableState.value.importing) return
         val service = importer ?: return
-        mutableState.update { it.copy(importing = true, importMessage = null) }
+        mutableState.update { it.copy(importing = true, importMessage = null, importResults = emptyList(),
+            importProgress = ImportProgress(0,uris.distinct().size)) }
         viewModelScope.launch {
             try {
-                val result = service.import(uri)
-                mutableState.update { it.copy(importMessage = when (result) {
-                    is ImportResult.Imported -> if (result.alreadyInLibrary) "Already in Library: ${result.record.title}. Metadata refreshed." else "Imported: ${result.record.title}"
-                    is ImportResult.Failed -> result.message
-                }) }
-            } finally { mutableState.update { it.copy(importing = false) } }
+                val batch = service.importMany(uris) { progress -> mutableState.update { it.copy(importProgress = progress) } }
+                val single = batch.outcomes.singleOrNull()?.result
+                val message = if (single != null) when (single) {
+                    is ImportResult.Imported -> if (single.alreadyInLibrary) "Already in Library: ${single.record.title}. Metadata refreshed." else "Imported: ${single.record.title}"
+                    is ImportResult.Failed -> single.message
+                } else "${batch.imported} imported · ${batch.existing} already in Library · ${batch.failed} failed"
+                mutableState.update { it.copy(importResults = batch.outcomes, importMessage = message +
+                    if (batch.repeatedSelections > 0) " · ${batch.repeatedSelections} repeated selections skipped" else "") }
+            } finally { mutableState.update { it.copy(importing = false, importProgress = null) } }
         }
     }
     fun beginRelink(item: MediaRecord) {

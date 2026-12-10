@@ -50,8 +50,11 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         model.selectedDocument(uri?.toString())
     }
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        model.importDocuments(uris.map { it.toString() })
+    }
     val locate: (MediaRecord) -> Unit = { item -> model.beginRelink(item); picker.launch(arrayOf("*/*")) }
-    val importFile = { picker.launch(arrayOf("*/*")) }
+    val importFile = { importPicker.launch(arrayOf("*/*")) }
     val view = LocalView.current
     val fullscreen = !pictureInPicture && state.playing != null && state.fullscreen
     DisposableEffect(view, fullscreen) {
@@ -127,7 +130,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                                 Button(onClick = { model.attachPlayback(item,session.player.currentPosition) }) { Text("Return to player") }
                             }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.9 playback queue preview. Independent app; not affiliated with YouTube or Google."
+                                    InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.10 multiple-file import preview. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }

@@ -12,6 +12,7 @@ data class LocalDocument(val title: String, val kind: MediaKind, val mime: Strin
     val durationMs: Long?, val sizeBytes: Long?)
 interface LocalDocumentAccess {
     suspend fun inspect(source: LocalUri): LocalDocument
+    suspend fun displayName(source: LocalUri): String? = null
     suspend fun availability(source: LocalUri): FileAvailability = FileAvailability.UNCHECKED
     /** Returns true only when a new durable grant was acquired. */
     fun retainRead(source: LocalUri): Boolean
@@ -21,6 +22,13 @@ sealed interface ImportResult {
     data class Imported(val record: MediaRecord, val alreadyInLibrary: Boolean = false) : ImportResult
     data class Failed(val message: String) : ImportResult
 }
+data class DocumentImportOutcome(val displayName: String, val result: ImportResult)
+data class ImportProgress(val completed: Int, val total: Int)
+data class ImportBatch(val outcomes: List<DocumentImportOutcome>, val repeatedSelections: Int = 0) {
+    val imported get() = outcomes.count { it.result is ImportResult.Imported && !it.result.alreadyInLibrary }
+    val existing get() = outcomes.count { it.result is ImportResult.Imported && it.result.alreadyInLibrary }
+    val failed get() = outcomes.count { it.result is ImportResult.Failed }
+}
 fun localMediaId(source: LocalUri): String = "local-" + MessageDigest.getInstance("SHA-256")
     .digest(source.uri.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 fun localPlaybackSource(record: MediaRecord): LocalUri? = record.source as? LocalUri
@@ -29,6 +37,24 @@ class LocalMediaImporter(private val access: LocalDocumentAccess, private val li
     private val mutation: Mutex = Mutex(),
     private val now: () -> Long = System::currentTimeMillis) {
     suspend fun import(uri: String): ImportResult = mutation.withLock { importLocked(uri) }
+    /** Each document commits independently. Cancellation never rolls back earlier successes. */
+    suspend fun importMany(uris: List<String>, onProgress: (ImportProgress) -> Unit = {}): ImportBatch {
+        val unique = uris.distinct()
+        val outcomes = mutableListOf<DocumentImportOutcome>()
+        onProgress(ImportProgress(0,unique.size))
+        for ((index,uri) in unique.withIndex()) {
+            val result = import(uri)
+            val label = if (result is ImportResult.Imported) result.record.title else try {
+                access.displayName(LocalUri(uri))
+            } catch (cause: Exception) {
+                if (cause is CancellationException) throw cause
+                null
+            }
+            outcomes += DocumentImportOutcome(label ?: "Selected file ${index+1}",result)
+            onProgress(ImportProgress(index+1,unique.size))
+        }
+        return ImportBatch(outcomes.toList(),uris.size-unique.size)
+    }
     private suspend fun importLocked(uri: String): ImportResult {
         var acquired = false
         var source: LocalUri? = null

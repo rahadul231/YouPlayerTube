@@ -122,6 +122,12 @@ All58 requirement definitions, original ten-screen intent, four tabs, package, R
 
 PLANNED: saved playlists/process-death queue reconstruction, repeat/shuffle, timer/history and remaining approved release scope. Stop/process loss/update can clear this session queue; Library/grants/preferences remain separately persistent. [Behavior and Samsung checklist](phase-03-9-playback-queue.md). No next milestone begun.
 
+## Phase 03.10 — multiple-file import — IMPLEMENTED / verification in progress
+
+APPROVED2026-12-10: select several local audio/video documents in one picker confirmation. Branch codex/multiple-file-import builds on unmerged PR11. IMPLEMENTED OpenMultipleDocuments import, separate single-document relink, sequential independent commits/grants, duplicate handling, progress/summary and named per-file results. Successful imports survive individual failures. Queue/player/Library/preferences/package/Roomv1/backup/key/provider boundaries and all58 definitions remain; code11 > delivered10. No branding/next milestone or merge.
+
+TESTED Cloud:81 JVM tests with0 failures/errors/skips; app/test APK build and lint complete. Four new Android tests compile but execution is pending; compilation is not passing device evidence. CI covers54 cases/API plus v10→v11 upgrade/replacement and restoration. [Milestone/limitations/phone checklist](phase-03-10-multiple-import.md). Samsung batch/update checks are UNVERIFIED. Final source/run/hash/results will be recorded after execution.
+
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.

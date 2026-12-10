@@ -13,6 +13,12 @@ import kotlinx.coroutines.withContext
 class AndroidDocumentAccess(context: Context) : LocalDocumentAccess {
     private val context = context.applicationContext
     private val resolver = this.context.contentResolver
+    override suspend fun displayName(source: LocalUri): String? = withContext(Dispatchers.IO) {
+        resolver.query(Uri.parse(source.uri), arrayOf(OpenableColumns.DISPLAY_NAME),null,null,null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(cursor.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME))
+                ?.trim()?.take(500)?.takeIf { it.isNotBlank() } else null
+        }
+    }
     override suspend fun inspect(source: LocalUri): LocalDocument = withContext(Dispatchers.IO) {
         val uri = Uri.parse(source.uri)
         var title: String? = null

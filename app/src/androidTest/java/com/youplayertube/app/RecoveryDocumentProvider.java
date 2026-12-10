@@ -14,7 +14,7 @@ public class RecoveryDocumentProvider extends ContentProvider {
     static final String AUTHORITY="com.youplayertube.app.test.recovery";
     File file(Uri uri) { return new File(getContext().getFilesDir(),"recovery-"+uri.getLastPathSegment()); }
     public boolean onCreate() { return true; }
-    public String getType(Uri uri) { return "audio/wav"; }
+    public String getType(Uri uri) { String name=uri.getLastPathSegment(); return name.endsWith(".mp4") ? "video/mp4" : name.endsWith(".flac") ? "audio/flac" : "audio/wav"; }
     public Cursor query(Uri uri,String[] projection,String selection,String[] args,String sort) {
         MatrixCursor cursor=new MatrixCursor(new String[]{OpenableColumns.DISPLAY_NAME,OpenableColumns.SIZE});
         File f=file(uri);cursor.addRow(new Object[]{uri.getLastPathSegment(),f.length()});return cursor;

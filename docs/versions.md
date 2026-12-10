@@ -1,3 +1,7 @@
+## Phase03.10 —2026-12-10
+
+Code11/name0.0.12-phase03.10, same existing owner test signer/package/min26/compile37/target37 provisional. OpenMultipleDocuments is supplied by the existing AndroidX Activity dependency; no dependency/toolchain/schema/permission/signing configuration change. [Batch import milestone](phase-03-10-multiple-import.md).
+
 ## Phase03.9 — 2026-12-10
 
 Version10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Media3 remains1.8.0; a guarded API37 renderer adapter uses its existing placeholder-surface API. Final source7492f2d passes73 JVM/build/lint checks; device results reuse unchanged API28/36 and focus API37 as documented. Actual results: [queue verification report](test-evidence/phase-03-9/report.md).

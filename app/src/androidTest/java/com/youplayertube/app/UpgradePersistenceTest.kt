@@ -16,7 +16,17 @@ class UpgradePersistenceTest {
     @Test fun prepare() = runBlocking {
         java.io.File(context.filesDir,"upgrade-marker").writeText("retained")
         val db=YouPlayerTubeDatabase.open(context)
-        try { db.library().save(MediaRecord("upgrade-fixture",LocalUri("content://com.youplayertube.app.test.recovery/upgrade.wav"),"Upgrade fixture",MediaKind.AUDIO,1).toEntity()) } finally { db.close() }
+        try {
+            db.library().save(MediaRecord("upgrade-fixture",LocalUri("content://com.youplayertube.app.test.recovery/upgrade.wav"),"Upgrade fixture",MediaKind.AUDIO,1).toEntity())
+            val access=com.youplayertube.app.platform.AndroidDocumentAccess(context)
+            val importer=LocalMediaImporter(access,com.youplayertube.app.data.RoomLibraryRepository { db })
+            for ((name,asset) in listOf("upgrade-a.wav" to "tone-long.wav","upgrade-b.mp4" to "clip-wide.mp4","upgrade-c.flac" to "formats/sample.flac")) {
+                val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
+                context.contentResolver.call(control,"create",name,android.os.Bundle().apply { putString("asset",asset) })
+                context.contentResolver.call(control,"grant",name,null)
+                assertTrue(importer.import("content://com.youplayertube.app.test.recovery/$name") is ImportResult.Imported)
+            }
+        } finally { db.close() }
         val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
         val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
         context.contentResolver.call(control,"create","upgrade.wav",null)
@@ -26,7 +36,15 @@ class UpgradePersistenceTest {
     }
     @Test fun verify() = runBlocking {
         val db=YouPlayerTubeDatabase.open(context)
-        try { assertEquals("Upgrade fixture",db.library().find("upgrade-fixture")!!.title) } finally { db.close() }
+        try {
+            assertEquals("Upgrade fixture",db.library().find("upgrade-fixture")!!.title)
+            for (name in listOf("upgrade-a.wav","upgrade-b.mp4","upgrade-c.flac")) {
+                val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/$name")
+                assertEquals(name,db.library().find(localMediaId(LocalUri(uri.toString())))!!.title)
+                assertTrue(context.contentResolver.persistedUriPermissions.any{it.uri==uri&&it.isReadPermission})
+                context.contentResolver.openInputStream(uri)!!.use{assertTrue(it.read()>=0)}
+            }
+        } finally { db.close() }
         preferences { val prefs=it.preferences.first();assertEquals(LibrarySort.NAME,prefs.librarySort);assertTrue(prefs.backgroundPlayback) }
         val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
         assertTrue(context.contentResolver.persistedUriPermissions.any{it.uri==uri&&it.isReadPermission})

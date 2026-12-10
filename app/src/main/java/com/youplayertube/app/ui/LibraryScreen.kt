@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
@@ -19,6 +20,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
     queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit) {
     var removing by remember { mutableStateOf<MediaRecord?>(null) }
+    var showImportResults by rememberSaveable { mutableStateOf(false) }
+    if (showImportResults && state.importResults.isNotEmpty()) ImportResultsDialog(state.importResults) { showImportResults = false }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refreshAccess() }
     LazyColumn(Modifier.fillMaxSize().widthIn(max = 720.dp).testTag("library-list"), contentPadding = PaddingValues(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -27,10 +30,16 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                 Text("YouPlayerTube", color = AccessiblePalette.actionText, style = MaterialTheme.typography.labelLarge)
                 Text("Library", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
                 Button(onClick = importFile, enabled = !state.importing && state.library is LoadState.Ready) {
-                    Text(if (state.importing) "Working…" else "Import audio or video")
+                    Text(state.importProgress?.let { "Importing ${it.completed} of ${it.total}…" }
+                        ?: if (state.importing) "Working…" else "Import audio or video")
                 }
+                Text("Select one or more audio/video files, then confirm once.", style = MaterialTheme.typography.bodySmall)
                 Text("Only a file reference is stored. Removing an entry never deletes its original file. Locate file restores access after moving a file or losing permission.", style = MaterialTheme.typography.bodySmall)
                 state.importMessage?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                if (state.importResults.isNotEmpty()) OutlinedButton(onClick = { showImportResults = true },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) {
+                    Text("View import results (${state.importResults.size})")
+                }
                 Button(onClick = onPlaySelection, enabled = state.queueSelection.isNotEmpty() && !state.importing && !queue.loading) {
                     Text(if (queue.loading) "Loading queue…" else "Play selected queue (${state.queueSelection.size})")
                 }
