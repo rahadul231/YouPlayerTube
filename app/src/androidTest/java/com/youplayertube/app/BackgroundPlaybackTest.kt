@@ -101,10 +101,21 @@ class BackgroundPlaybackTest {
     waitFor("setting") { onMain { container.playback.backgroundEnabled } }
     scenario.onActivity { ViewModelProvider(it)[AppViewModel::class.java].play(MediaRecord("bg-video",LocalUri("content://com.youplayertube.app.test.fixtures/clip-wide.mp4"),"Background video",MediaKind.VIDEO,1)) }
     waitFor("video not ready") { onMain { container.playback.player.isPlaying && container.playback.player.videoSize.width>0 } }
+    val original=container.playback.player
     scenario.moveToState(Lifecycle.State.CREATED)
-    var pos=0L; instrument.runOnMainSync { pos=container.playback.player.currentPosition }
+    waitFor("offscreen video must be disabled while audio continues") {
+     onMain { original.isPlaying && original.trackSelectionParameters.disabledTrackTypes.contains(androidx.media3.common.C.TRACK_TYPE_VIDEO) }
+    }
+    var pos=0L; instrument.runOnMainSync { pos=original.currentPosition }
     Thread.sleep(500)
-    assertTrue(onMain { container.playback.player.isPlaying && container.playback.player.currentPosition>pos })
+    assertTrue(onMain { original.isPlaying && original.currentPosition>pos })
+    scenario.moveToState(Lifecycle.State.RESUMED)
+    waitFor("return must restore actual video without resetting position or player") {
+     onMain { original===container.playback.player && original.isPlaying && original.videoSize.width>0 &&
+      original.currentTracks.isTypeSelected(androidx.media3.common.C.TRACK_TYPE_VIDEO) &&
+      original.currentPosition>pos && original.playerError==null }
+    }
+    scenario.moveToState(Lifecycle.State.CREATED)
     runBlocking { container.preferences.setBackgroundPlayback(false) }
     waitFor("disabled policy did not pause") { onMain { !container.playback.backgroundEnabled && !container.playback.player.playWhenReady } }
     waitFor("disable left notification") { notification()==null }

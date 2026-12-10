@@ -67,6 +67,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         override fun onEvents(player: Player, events: Player.Events) { publish() }
     }
     init {
+        updateVideoVisibility()
         player.setWakeMode(C.WAKE_MODE_LOCAL)
         player.addListener(listener)
         scope.launch {
@@ -84,8 +85,21 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
             }
         }
     }
-    fun markPictureInPicture(visible: Boolean) { pictureInPicture = visible }
-    fun markForeground(visible: Boolean) { foreground = visible; if (!visible) pauseForBackground() }
+    // A stopped/finished Activity can lose its Surface before the next decoder frame.
+    // Keep audio/playlist/position in this player, but release offscreen video decoding.
+    // Re-enabling the track when visible preserves the existing playWhenReady intent.
+    private fun updateVideoVisibility() {
+        val disabled = !foreground && !pictureInPicture
+        if (player.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_VIDEO) != disabled)
+            player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO,disabled).build()
+    }
+    fun markPictureInPicture(visible: Boolean) { pictureInPicture = visible; updateVideoVisibility() }
+    fun markForeground(visible: Boolean) {
+        foreground = visible
+        if (!visible) pauseForBackground()
+        updateVideoVisibility()
+    }
     private fun ensureService() {
         if (backgroundEnabled && record != null && foreground && player.playWhenReady)
             runCatching { ContextCompat.startForegroundService(context,Intent(context,LocalMediaService::class.java)) }
@@ -93,8 +107,9 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     }
     private fun publish() {
         val id = currentId
-        val unsupportedVideo = player.playbackState == Player.STATE_READY && record?.kind == MediaKind.VIDEO &&
-            player.currentTracks.containsType(C.TRACK_TYPE_VIDEO) && !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
+        val unsupportedVideo = (foreground || pictureInPicture) &&
+            player.playbackState == Player.STATE_READY && record?.kind == MediaKind.VIDEO &&
+            player.currentTracks.containsType(C.TRACK_TYPE_VIDEO) && !player.currentTracks.isTypeSupported(C.TRACK_TYPE_VIDEO)
         if (unsupportedVideo && id != null && !failures.containsKey(id)) {
             failures[id] = "This video codec is not supported on this device. Library entry is kept."
             message = "Skipped ${record?.title}. Video codec is unsupported on this device."

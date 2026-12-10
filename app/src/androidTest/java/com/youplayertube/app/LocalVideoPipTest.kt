@@ -228,6 +228,7 @@ class LocalVideoPipTest {
                 }
             }
         } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic\n${original.playerError?.stackTraceToString()}",cause) }
+        assertTrue(onMain { original.trackSelectionParameters.disabledTrackTypes.contains(androidx.media3.common.C.TRACK_TYPE_VIDEO) })
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->
