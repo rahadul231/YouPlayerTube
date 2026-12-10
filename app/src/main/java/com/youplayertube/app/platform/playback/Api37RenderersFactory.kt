@@ -2,6 +2,7 @@ package com.youplayertube.app.platform.playback
 
 import android.content.Context
 import android.os.Handler
+import android.os.Build
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -13,8 +14,15 @@ import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 
 @OptIn(UnstableApi::class)
-internal fun api37PlayerBuilder(context: Context): ExoPlayer.Builder =
-    ExoPlayer.Builder(context,Api37RenderersFactory(context))
+internal fun modernPlayerBuilder(context: Context): ExoPlayer.Builder {
+    val factory = if (Build.VERSION.SDK_INT >= 37) Api37RenderersFactory(context)
+        else DefaultRenderersFactory(context)
+    // API36/37 can release the async codec during PiP window destruction while
+    // queued surface/buffer operations still target it. Use Media3's supported
+    // synchronous adapter on these versions; keep the same player/audio/position.
+    factory.forceDisableMediaCodecAsynchronousQueueing()
+    return ExoPlayer.Builder(context,factory)
+}
 
 /** Media3 1.8/API37: detachOutputSurface can reach an already released codec on PiP close.
  * Use Media3's existing placeholder-surface path, retaining its decoder/security checks.

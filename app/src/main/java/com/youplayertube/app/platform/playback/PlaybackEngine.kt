@@ -35,8 +35,8 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         private set
     var foreground = false
         private set
-    val player: ExoPlayer = (if (Build.VERSION.SDK_INT >= 37)
-        api37PlayerBuilder(this.context)
+    val player: ExoPlayer = (if (Build.VERSION.SDK_INT >= 36)
+        modernPlayerBuilder(this.context)
         else ExoPlayer.Builder(this.context))
         .setSeekBackIncrementMs(10_000).setSeekForwardIncrementMs(10_000).build().apply {
             setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
