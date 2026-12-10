@@ -1,0 +1,23 @@
+Success
+Success
+Time: 1.832
+OK (1 test)
+Success
+Success
+Time: 0.945
+OK (1 test)
+Success
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+Success
+Time: 0.173
+OK (1 test)
+Success
+Time: 0.063
+OK (1 test)
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.youplayertube.app/.MainActivity }
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.youplayertube.app/.MainActivity }
+PASS: saved task restored Library after real background process termination
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.youplayertube.app/.MainActivity }
+PASS: fresh launch after force-stop starts at Home

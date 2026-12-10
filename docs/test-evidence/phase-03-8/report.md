@@ -1,54 +1,75 @@
-# Phase 03.8 — actual verification report
+# Phase 03.8 — verification report
 
-Application source `fd1fffdea217eff29bf1f3ea71040b4b1c3e3ff1`.
+Date: 2026-12-10 (Asia/Dhaka). [PR #10](https://github.com/rahadul231/YouPlayerTube/pull/10) is open and unmerged, stacked on PR #9 and prerequisites #3–8. Application source: `fd1fffdea217eff29bf1f3ea71040b4b1c3e3ff1`. Final tested source: `91a9b1d22c7fd042adcbea73464d5bef6ecd8d2f`; differences after the application commit are tests/evidence only.
 
-Review PR [#10](https://github.com/rahadul231/YouPlayerTube/pull/10), open/unmerged and stacked on PR #9 / prerequisites #3–8. No signing-key, application ID, backup policy, dependency or Room v1 schema change. Version code9/name0.0.10-phase03.8. All58 definitions and original ten-screen design intent preserved.
+## Implemented and preserved
 
-## Executed Cloud checks
+Confirmed Library removal deletes app metadata/collection associations only, never the original document. Read-only access checks distinguish readable, provider-not-found/missing, lost permission and unavailable provider. Locate file inspects actual media tracks and requires lasting SAF access before transactional relink. Relink retains ID, creation time and associations; stale/conflicting sources cannot overwrite another item. Same-URI imports refresh one row; reimport after relink finds the retained ID by source. Different documents sharing a filename remain separate. Failed/canceled changes retain entries and pre-existing access; successful changes stop affected playback before releasing unused grants.
 
-Existing JDK17/Gradle wrapper9.6/Android37 configuration and existing-key guard. Debug app and Android-test APK built; **64 JVM tests, zero failures/errors/skips**. XML/build logs retained here. Lint **0 errors/11 warnings**, primarily existing release/tooling advisories and a new Uri.parse-to-KTX suggestion. Instrumentation compilation is not runtime execution. The Cloud workspace briefly disconnected and recovered with saved work intact.
+Explicit black content on red buttons corrects inherited purple text. Enabled normal-text palette pairs meet the tested 4.5:1 target (black/#EF202B:4.9116:1); meaningful red icons meet3:1. Player/Library labels and48dp hit targets, a48dp adjustable seek surface, real keyboard navigation and200% layouts are covered below. Video aspect, normal/fullscreen playback state, background controls and native PiP are retained.
 
-## Android runtime checks
+All58 original requirement definitions, four tabs and original ten-screen design intent remain. Package `com.youplayertube.app`, minSdk26, compile/target37 provisional, existing toolchain/dependencies, Room schema v1 and backup policy are unchanged. No original-file write/delete API, destructive migration/reset, signing rotation, merge or Play submission was introduced.
 
-Pending final Actions execution; no passing result claimed yet. Private read-only synthetic providers exercise actual platform grants/revocation and moved files. Tests retain original-file SHA256, verify Room associations/reopen and stale/conflicting relink behavior, and exercise actual background-session invalidation on entry removal. UI tests check 48dp labels, keyboard traversal, confirmation cancellation/removal and 200% landscape/player layouts. Upgrade tests install actual v8→v9 without uninstall and verify metadata, preferences and durable URI access; test-only baseline fixtures are refreshed without changing baseline application sources.
+## Executed automated results
 
-## Samsung observations (separate from automation)
+[Actions run48428394341](https://github.com/rahadul231/YouPlayerTube/actions/runs/48428394341), source91a9b1d. Modern jobs passed on attempt1; only the pre-compilation API28 dependency failure was retried.
 
-Prior owner reports: local sound/pause/seeking/reopen, fullscreen controls hide/show, background audio/media notification and native PiP work. These reports remain prior-milestone evidence; no new Samsung result is asserted for Phase03.8. Real incoming calls, unplug/Bluetooth behavior, long battery-restricted playback, actual TalkBack speech/order and 200% Samsung controls remain UNVERIFIED. No emulator semantics assertion is described as TalkBack speech or physical-device testing.
+| Environment | Actually executed | Result |
+|---|---|---|
+| Cloud JVM |64 tests |0 failures/errors/skips |
+| Actions JVM/build |64 tests; app/test APKs and lint |Passed |
+| Android9/API28 |42 tests +4 sequenced upgrade/replacement checkpoints |Passed;0 failures/errors/skips |
+| Android/API36 |42 tests +4 sequenced upgrade/replacement checkpoints |Passed;0 failures/errors/skips |
+| Android/API37.0 |42 tests +4 sequenced upgrade/replacement checkpoints |Passed;0 failures/errors/skips |
 
-## Behavior and limits
+Cloud debug build and instrumentation compilation succeeded with existing-key guard, JDK17 and checked-in Gradle9.6 wrapper. Lint:0 errors/11 warnings (existing release/toolchain advisories and Uri.parse-to-KTX suggestions). Compiling the test APK is not counted as executing Android tests. Raw Cloud build/lint/JVM XML and actual runner transcripts/converted XML are retained alongside this report.
 
-[Architecture/behavior and short Samsung checklist](../../phase-03-8-library-recovery.md). Removal changes metadata/collection references only; relink preserves stable ID, creation date and associations, checks actual media type and lasting access, rejects conflicts and rolls back new unused grants on failure. Same-URI reimport refreshes one row; identical filenames/different URIs stay separate. File-access state is transient and provider-dependent: missing means provider not-found, not proof of physical deletion. The first100 record display cap, search/pagination, collections/history UI and incomplete release scope remain planned.
+Passing modern runtime jobs: API36 `148748090462`, API37 `148748090889`; build `148748090995`. API28 final job: `148946394237` (attempt2).
 
-No owner phone uninstall/data clear or key rotation. Official-policy access remains blocked and no Play readiness/submission claim is made. The public signer comparison is separate from ephemeral CI signing; only the verified owner-signed Cloud APK is an update for the phone.
+Android coverage includes actual URI permission revocation/regrant, moved synthetic files, real Room relink/duplicates/conflict/stale guards and reopening, retained playlist/favorite/watch-later/history associations, unchanged original SHA256 on removal, and removal of a background-playing entry ending its shared session/notification. Preference/metadata/permission retention is checked through `adb install -r` from actual version8 production sources (`6faad65`) to version9, then same-version replacement. Only the baseline's test-only fixture sources/manifest are refreshed; baseline application code is unchanged. CI uses its own isolated per-job signing identity; owner APK signing is independently checked below.
 
-## Initial failed verification (retained, not passing evidence)
+Real background process termination restores Library; force-stop/fresh launch returns Home on all three APIs. These are separate restoration outcomes, not extra unique JUnit cases.
 
-Actions48422929372/source1b57ed8: build job passed; API28 could not resolve the existing Compose plugin before compilation (zero device tests). API36 executed42 tests:41 passed and one accessibility assertion failed measuring the Slider's painted/layout height rather than its touch bounds. Recovery/Room/background-removal and200% player transition tests passed in that run. Corrected the target-size check to inspect actual platform Compose hit bounds, retaining the48dp requirement, with explicit orientation/font assertions and keyboard order still required. Raw failed transcript retained; final rerun results are reported separately.
+Accessibility tests assert48dp hit regions, labels/no blank clickable overlays, actual edge-tap/drag positions, accessible SetProgress seeking and keyboard left seeking, accepted starting keyboard focus and Close→PiP→Exit traversal. A native Android Tab event establishes keyboard mode before assertions. Library confirmation/cancel/removal and actual2.0 font-scale portrait/landscape checks execute. Small480×240dp landscape player tests run at200%, assert essential controls fit without scrolling and actual FIT video aspect; normal/fullscreen/rotation tests retain the same player, position and playing/paused state. Existing background/PiP/native-expand/format regressions run again.
 
-The corrected hit-bound check in sourcea674149/Actions48424960443 confirmed the stock slider hit region is actually44dp, not48dp (API28:42 tests/one failure). A real48dp parent hit/adjustable surface now owns edge taps, keyboard left/right and accessibility SetProgress while the child retains native dragging. The target requirement was retained; the final suite exercises an edge tap and real seeking action. This supersedes the initial hypothesis that only measurement was wrong.
+CI synthetic screenshots/full logs remain in Actions artifacts. Screenshot pixels were not independently visually reviewed in Cloud; quantitative bounds/aspect/configuration assertions did execute. TalkBack spoken output/service behavior is not established by semantics or keyboard tests. API37 retains the existing isolated host-decoder workaround with real AOSP software AVC decoding.
 
-## Owner update candidate
+Final run conclusion: **SUCCESS**, including the isolated API28 retry. Full logs/screenshots remain in [Actions](https://github.com/rahadul231/YouPlayerTube/actions/runs/48428394341); report artifact metadata is retained in actions-artifacts.json.
 
-`YouPlayerTube-0.0.10-phase03.8-v9-da5ebba8.apk`, package `com.youplayertube.app`, code9/name0.0.10-phase03.8. SHA256 `da5ebba8f6700386aae6b543c9fe1af08e6901637ebf2e8604033e2855005fb8`. Public signing certificate SHA256 `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`, directly compared with the delivered owner code8 APK. Guarded Cloud build used the existing owner test key. No private key/password is in repository, report archive or APK delivery folder. Earlier undelivered candidate was removed to prevent confusing download links.
+## Owner update APK
 
-Actual owner Samsung code8→9 installation/retention still requires the phone check. Install as an update, keeping app data; do not uninstall or clear data. CI artifacts have disposable runner signatures and are not owner updates.
+`YouPlayerTube-0.0.10-phase03.8-v9-da5ebba8.apk`, code9/name0.0.10-phase03.8, package `com.youplayertube.app`. SHA256 `da5ebba8f6700386aae6b543c9fe1af08e6901637ebf2e8604033e2855005fb8`. Public signer SHA256 `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`, directly compared with delivered owner version8 APK. Guarded Cloud build used the existing owner TEST key; this is not production signing. No private key/password is in repository or report/delivery archive. An earlier undelivered candidate was removed to prevent confusing links.
+
+Install as an update, keeping the existing app/data. Do not uninstall or clear storage. Disposable Actions APKs may have a different signer and are not owner updates. Actual Samsung code8→9 installation/retention remains a phone check.
+
+## Samsung evidence and remaining limits
+
+Prior owner reports: sound/pause/seeking/reopen, fullscreen controls hide/show, background audio/media notification and native PiP work. These are prior-milestone user observations, not new Phase03.8 automated/device evidence. No new Samsung result is asserted here. Actual TalkBack/Voice Assistant speech/order, largest Samsung font/display zoom, provider-specific behavior, incoming calls, real headphone/Bluetooth disconnection and prolonged battery-restricted playback remain UNVERIFIED.
+
+[Behavior/architecture and Samsung checklist](../../phase-03-8-library-recovery.md). Provider-not-found is not proof of physical deletion; some providers keep a stable URI after moving a file. Availability is transient. First100 metadata display cap, search/pagination, complete collections/history UI, export and unfinished release scope remain PLANNED. Original artwork masters remain missing. Official-policy access/Play Console remain BLOCKED/unknown; no production readiness claim is made.
 
 ## Exact representative format coverage
 
-The existing format loop asserts parsed track types and the actual playing decoder output MIME types; it does not prove every codec/profile in a container. Final Actions results above determine completed execution for this source.
+The format loop checks parsed track types and actual playing decoder MIME types; this is not universal support for every codec/profile in a container. The following fixtures passed on all three APIs in the final suite.
 
 | Container | Video codec | Audio codec |
 |---|---|---|
-| MP4 | H.264/AVC | AAC |
-| MKV | H.264/AVC | AAC |
-| WebM | VP9 | Opus |
-| MP3 | none | MPEG audio |
-| M4A | none | AAC |
-| WAV | none | PCM (`audio/raw`) |
-| Ogg | none | Vorbis |
-| FLAC | none | FLAC |
+| MP4 |H.264/AVC |AAC |
+| MKV |H.264/AVC |AAC |
+| WebM |VP9 |Opus |
+| MP3 |none |MPEG audio |
+| M4A |none |AAC |
+| WAV |none |PCM (`audio/raw`) |
+| Ogg |none |Vorbis |
+| FLAC |none |FLAC |
 
-WMV/ASF fixture and damaged MP4 are expected extractor rejections; unsupported playback keeps its stored entry and reports an error. No extractor/decoder dependency added. Real Samsung codec combinations beyond the owner's reported files remain unverified.
+WMV/ASF fixture and damaged MP4 were expected extractor rejections; unsupported playback retained its stored entry and reported an error. No extractor/decoder dependency added. Samsung codec combinations beyond reported files remain unverified.
 
-Actions48426721261/sourcefd1fffd: API28 executed42 tests with one header focus-order assertion failure. Target size, edge/drag event handling, accessibility SetProgress and keyboard seeking reached/passed before that assertion. The test had requested Material-button focus without asserting acceptance while Android could still be in touchscreen mode. Final verification enters native keyboard mode with a platform Tab event and asserts that Close actually accepts focus before testing Close→PiP→Exit. It also explicitly verifies pointer edge-tap/drag positions, separately from accessibility seeking. No production focus behavior is changed merely to satisfy a test.
+## Failed attempts retained separately
+
+- Run48422929372/source1b57ed8: API28 plugin resolution failed before compilation (zero Android tests). API36 and37 each executed42 tests with one slider size assertion failure; the other41 passed. Initial layout-only measurement was followed by checking actual hit bounds.
+- Run48424960443/sourcea674149: all three APIs executed42 tests with one failure, confirming the actual stock slider hit height was44dp. Fixed the application with a real48dp parent hit/adjustable surface while retaining native child dragging; the requirement was not weakened.
+- Run48426721261/sourcefd1fffd: all three APIs executed42 tests with one header focus assertion failure. Target size, edge/drag handling, accessibility SetProgress and keyboard seeking passed first. The test had ignored acceptance of a focus request while potentially in touchscreen mode. Final test setup enters native keyboard mode and asserts starting focus before traversal; no production focus workaround was added solely for tests.
+- Final run48428394341/source91a9b1d: first API28 attempt failed resolving the existing Compose plugin before compilation (zero Android tests); the isolated retry passed42 tests,4 upgrade/replacement checkpoints and both restoration outcomes. No dependency pins changed and successful modern jobs were not restarted.
+
+Failed raw transcripts/XML remain clearly named attempt1/2/3 and are not counted as passing final results. The prior Cloud transport interruption recovered with saved files intact. The final reports commit changes documentation/evidence only; application/test/workflow sources remain those verified above.

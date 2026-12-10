@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-12-09 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-10 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -33,7 +33,7 @@ User sign-off received 2026-11-13: updated APK installed and tested successfully
 These are manual device checks by the user, not Codex-run instrumentation. The message supplies no APK hash or device logs; artifact identity is not independently linked by checksum.
 Real process-death restoration, force-stop persistence, TalkBack/font-scale/performance and modern-device behaviour were not included in this confirmation and remain unverified. Phase 03.1 is complete without expanding the sign-off to those checks.
 
-## Phase 03.2 — APPROVED / IN PROGRESS
+## Phase 03.2 — IMPLEMENTED / review PR open
 Implementation approved 2026-11-13; PR #2 planning documentation is merged at `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`. Branch: codex/phase-03-2-persistence. No implementation PR merge is authorized.
 
 TESTED compatibility gate before schema expansion: Room 2.8.5, KSP 2.3.13, DataStore 1.3.0, existing Kotlin 2.4.10/AGP 9.5.0/Gradle wrapper 9.6.0/JDK 17. KSP-generated probe database, debug APK and existing 17 JVM tests succeeded (2m 10s). Probe removed before full schema work. [Gate log](test-evidence/phase-03-2/compatibility-gate.txt).
@@ -46,7 +46,7 @@ At the 2026-11-13 review, TESTED scope was automated Cloud/emulator verification
 
 Signing clarification received from owner during implementation: no known reusable signing key. [Signing evidence, secure configuration proposal and safe migration options](signing.md) documented before resuming further storage work. Existing signing and allowBackup=false policy remain unchanged. BLOCKED: guaranteed in-place upgrade of the owner's build #9 APK until signing identity/key continuity is established. No uninstall, package change or signing-key replacement is authorized/performed. Development/emulator tests continue independently; the proposed new reusable key setup needs owner approval.
 
-## Phase 03.3 — local import and foreground playback (current milestone)
+## Phase 03.3 — local import and foreground playback (delivered milestone)
 
 APPROVED by user 2026-12-08: continue existing code with a real local audio/video import → Library → play workflow. [Review PR #4](https://github.com/rahadul231/YouPlayerTube/pull/4), branch `codex/phase-03-3-local-playback`, is based on PR #3 head `de3e1eed`; PR #3 is not merged or modified by this work. No unrelated placeholder screens added. Full scope, limitations and acceptance checklist: [Phase 03.3 workflow](phase-03-3-local-workflow.md).
 
@@ -60,7 +60,7 @@ Owner upgrade target: existing Cloud certificate `1d752f8188831d8c46717f6ea0af00
 
 PLANNED next: library queue and playback history/resume, then approved PiP/background/audio service milestones with platform review. Authorized remote providers, YouTube search/embed, downloads, collections and full Settings remain PLANNED. No additional milestone is claimed complete.
 
-## Phase 03.4 — fullscreen and small-landscape player (current)
+## Phase 03.4 — fullscreen and small-landscape player (delivered milestone)
 
 APPROVED 2026-12-09: fix the real scrolling-player defect, add fullscreen enter/exit, preserve playback position and playing/paused state through rotation and fullscreen transitions, and give fullscreen Back precedence. Branch `codex/player-fullscreen` builds on PR #4 head `03d088b`; existing implementation PRs are not merged.
 
@@ -93,6 +93,16 @@ REQUESTED by owner; technical audit/plan prepared in [PR#9](https://github.com/r
 TESTED: Actions48393564894 source38154c1 passed53 debug JVM tests,34 Android tests on EACH API28/36/37 plus sequenced upgrades/process restoration. Native SystemUI expand returns same Activity/task/player, one app task, paused8000ms or continuing playback. Cloud unsigned release AAB/lint preflight passed;8 native binaries have16KB-aligned LOAD segments;90 runtime artifacts/license metadata inventoried. Release-unit task unavailable:0 release-unit tests executed. Theme filled-button contrast3.08:1 is a verified accessibility defect;200%/TalkBack and physical calls/headphones remain UNVERIFIED.
 
 BLOCKED public production: incomplete approved workflows/placeholder UI, production signing/data-export migration/backup setup, privacy/branding/license notice gates, provisional target37/current Play policy verification and exact Console requirements. Official documentation-host confirmations did not complete; no network settings changed, no current deadline/tester quota invented. Owner has not configured/checked Console; this does not block account-independent app work. No purchase/key generation/rotation/merge/Play upload/publication. [Detailed plan](release-readiness-plan.md), [all58 requirement status matrix](release-readiness-matrix.md), [evidence](test-evidence/release-readiness/report.md). Next proposed local-library/recovery/accessibility milestone is PLANNED, not implemented by this audit.
+
+## Phase 03.8 — IMPLEMENTED / TESTED automation; Samsung review pending (2026-12-10)
+
+[PR #10](https://github.com/rahadul231/YouPlayerTube/pull/10), open/unmerged and stacked on PRs#3–9. IMPLEMENTED: confirmed metadata-only removal, access detection/retry, transactional SAF relink retaining identity/associations, duplicate-source reconciliation, explicit AA palette and labeled48dp player/Library controls. Original media is never deleted; database failures never recreate/reset data. Roomv1, preferences, provider boundaries, all58 definitions, original ten-screen intent and owner test signing setup preserved. Version9/name0.0.10-phase03.8.
+
+TESTED: [Actions48428394341](https://github.com/rahadul231/YouPlayerTube/actions/runs/48428394341), source91a9b1d, all four jobs successful after retrying only API28's pre-compilation dependency failure.64 JVM tests;42 real Android tests plus4 sequenced v8→v9/replacement checkpoints on EACH of API28,36,37.0. Actual process-death/task and force-stop/fresh-launch checks passed on each. Cloud APK/test-APK build and lint0 errors/11 warnings. Actual grant revocation/relink, original bytes, Room associations/reopen, preferences/URI grants through update, background-session removal,48dp targets, real seek/focus actions and200% portrait/landscape/player checks executed. [Complete results/raw evidence](test-evidence/phase-03-8/report.md). Compilation alone is not counted as tests. Earlier failed attempts remain labeled separately.
+
+Owner update: `YouPlayerTube-0.0.10-phase03.8-v9-da5ebba8.apk`, application sourcefd1fffd (unchanged through final tested91a9b1d), SHA256 `da5ebba8f6700386aae6b543c9fe1af08e6901637ebf2e8604033e2855005fb8`; same public certificate as owner code8 independently verified. No key rotation, original-file deletion, owner uninstall/data clear, production signing, purchase, merge or Play submission.
+
+UNVERIFIED: new Samsung03.8 update/retention, TalkBack/Voice Assistant speech/order, largest font/display zoom and provider-specific behavior. Prior Samsung confirmations remain prior-milestone evidence. Incoming calls/headphone/Bluetooth disconnection and unreported checks remain unverified. See [short Samsung checklist](phase-03-8-library-recovery.md). PLANNED: remaining approved release features, search/pagination, collections/history/export UI. BLOCKED/unknown: official-policy access, original artwork and Play Console gates from the saved release plan; these did not block independent implementation. No next milestone begun and no merge authorized.
 
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
@@ -204,7 +214,3 @@ Nothing.
 
 ## Next milestone
 Phase 02 milestone 2c: first Actions run result (green or first error), then APK download, install and launch on the J4+. Prompt 03 is NOT started. Secrets/credentials shared? NO
-
-## Phase 03.8 — Library recovery and accessibility (2026-12-10)
-
-IMPLEMENTED, verification in progress: metadata-only confirmed removal, file-access detection/retry, explicit transactional SAF relink, duplicate-source reconciliation and accessible player/Library controls. See [milestone](phase-03-8-library-recovery.md). Room v1, existing data/preferences, provider boundaries and owner test signing policy preserved; version code 9. TESTED evidence will be recorded from actual Cloud/Actions execution before delivery. Samsung testing of this milestone remains UNVERIFIED; prior owner reports are kept separate. Official-policy access remains BLOCKED; no Play/signing/purchase/merge action taken. Remaining release scope is PLANNED in the release-readiness plan/matrix.

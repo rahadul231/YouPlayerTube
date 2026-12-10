@@ -44,7 +44,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original final artwork/overall release visual QA remain incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
 | YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
-| YPT-041 | PARTIAL / VERIFICATION IN PROGRESS | Phase03.8 contrast checks pass; labeled 48dp controls, keyboard order and200% layouts added to Android tests. Actual Samsung TalkBack speech/order and switch access remain unverified; see Phase03.8 execution report |
+| YPT-041 | TESTED AUTOMATED SCOPE / PARTIAL | Phase03.8 contrast,48dp targets/labels, native-keyboard order/seek and200% portrait/landscape tests pass on API28/36/37. Actual Samsung TalkBack speech/order and switch access remain unverified; see Phase03.8 report |
 | YPT-042 | BLOCKED | Delivered APK is debug-signed; unsigned release AAB preflight is not a production signed APK/device acceptance |
 | YPT-043 | PRESERVED PROHIBITION | No YouTube extraction/download/ad removal/forced background/DRM bypass |
 | YPT-044 | DEFERRED | Other platforms/AI/iOS not implemented |

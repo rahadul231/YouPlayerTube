@@ -12,7 +12,9 @@ Scope approved 2026-12-10 (Asia/Dhaka). Builds on the unmerged release-readiness
 - Filled red buttons use explicit black content (AA normal-text contrast); action text uses light red on dark surfaces. Player Close and Play/Pause/Retry use labeled icons, with 48 dp controls, full filename semantics, grouped traversal, an accessible overlay toggle and no blank clickable overlay containers. Video bounds remain independent of controls. Recovery remains available after playback errors. Queue buttons remain disabled and are labeled unavailable.
 - Version code 9 / name 0.0.10-phase03.8. Same owner test signer required by delivery verifier. No new permissions or dependencies, no schema migration, no backup-policy or signing change.
 
-## TESTING (results pending final report)
+## TESTED — automated scope
+
+Actual results:64 JVM tests and42 Android tests plus4 separately sequenced upgrade/replacement checkpoints on EACH of API28,36,37.0; all passed. Real process-death/fresh-launch outcomes passed on each. [Complete report and failed attempts](test-evidence/phase-03-8/report.md). Lint0 errors/11 warnings.
 
 JVM cases cover relink identity/creation, duplicate conflict, cancellation/new-grant rollback, type mismatch/damaged files, successful/failed removal, reimport after relink, equal names and transient access states, plus actual theme contrast pairs. Android cases use private synthetic read-only providers with real platform URI grants/revocation and actual moved files, real Room transactions/reopen/collections, original byte hashes, Library confirmation and accessibility semantics. Existing real video tests now exercise 200% small landscape layouts, normal/fullscreen transitions, playback controls and aspect ratio. Actual keyboard focus order is checked separately from TalkBack speech.
 
@@ -27,6 +29,6 @@ Samsung checks for this milestone, actual TalkBack spoken output/order, maximum 
 1. Install the verified v9 APK as an update. Confirm existing imports, sort and background setting remain.
 2. Import one audio/video twice: one entry, Already in Library. Two different files sharing a name may remain distinct.
 3. Remove a test entry, first Cancel then confirm. Verify its original file still opens in Samsung My Files; other entries remain.
-4. Move a test file with My Files. Return to Library, Check file access, then Locate file. Select its new location; play it and restart the app. Canceling Locate leaves the entry unchanged. Selecting a file already used by another entry must show a conflict, retaining both.
+4. Move a test file with My Files. If its provider no longer resolves the old reference, use Check file access, then Locate file. Some providers keep a stable URI after a move and it remains readable normally. Select its new location if needed; play it and restart the app. Canceling Locate leaves the entry unchanged. Selecting a file already used by another entry must show a conflict, retaining both.
 5. Enable TalkBack and large (200% where available) font. Check labels/order, Library action reachability, confirmation actions, portrait/landscape playback, fullscreen show/hide, seeking and Back. Check readable button text. Report any clipped/spoken/untouchable controls.
 6. Recheck background notification/Stop and PiP. No claims about Samsung incoming calls or headphone disconnection are added without your confirmation.
