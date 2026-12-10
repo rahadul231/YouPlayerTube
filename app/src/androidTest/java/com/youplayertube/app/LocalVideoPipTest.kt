@@ -227,7 +227,7 @@ class LocalVideoPipTest {
                     original===engine.player && engine.record?.id==item.id && original.playWhenReady==background && (!background || original.isPlaying)
                 }
             }
-        } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic\n${original.playerError?.stackTraceToString()}",cause) }
+        } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic",cause) }
         assertTrue(onMain { original.trackSelectionParameters.disabledTrackTypes.contains(androidx.media3.common.C.TRACK_TYPE_VIDEO) })
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
@@ -242,7 +242,7 @@ class LocalVideoPipTest {
                             original.playWhenReady==background && (!background || original.isPlaying)
                     }
                 }
-            } catch(cause:Throwable) { throw AssertionError("PiP reopen: $reopenedDiagnostic\n${original.playerError?.stackTraceToString()}",cause) }
+            } catch(cause:Throwable) { throw AssertionError("PiP reopen: $reopenedDiagnostic",cause) }
             reopened.onActivity {
                 assertSame(original,engine.player)
                 assertEquals(item.id,ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id)
