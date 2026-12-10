@@ -1,26 +1,57 @@
 package com.youplayertube.app
 
 import android.os.Bundle
+import android.content.res.Configuration
+import com.youplayertube.app.platform.playback.LocalVideoPipController
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.youplayertube.app.ui.AppViewModel
-import com.youplayertube.app.ui.YouPlayerTubeApp
+import com.youplayertube.app.ui.*
 
 class MainActivity : ComponentActivity() {
-    private val container = AppContainer()
+    private val container get() = (application as YouPlayerTubeApplication).container
+    private lateinit var pip: LocalVideoPipController
+    private var wasInPip = false
+    private lateinit var model: AppViewModel
+    private lateinit var session: LocalPlaybackViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            val model: AppViewModel = viewModel(factory = viewModelFactory {
-                initializer { AppViewModel(createSavedStateHandle(), container.library) }
-            })
-            YouPlayerTubeApp(model)
-        }
+        session=ViewModelProvider(this,viewModelFactory { initializer { LocalPlaybackViewModel(applicationContext) } })[LocalPlaybackViewModel::class.java]
+        model=ViewModelProvider(this,viewModelFactory { initializer {
+            AppViewModel(createSavedStateHandle(),container.library,container.preferences,container.importer,container.libraryManager)
+        } })[AppViewModel::class.java]
+        pip = LocalVideoPipController(this,container.playback)
+        restoreActive()
+        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip) }
     }
+    private fun restoreActive() { container.playback.record?.let { model.attachPlayback(it,container.playback.player.currentPosition) } }
+    override fun onStart() { super.onStart(); container.playback.markForeground(true); if (::model.isInitialized) restoreActive() }
+    internal val pictureInPictureActions get() = pip.actions
+    internal val pictureInPictureAspectRatio get() = pip.windowAspectRatio
+    fun enterLocalVideoPip(): Boolean = pip.enter()
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode,newConfig)
+        if (isInPictureInPictureMode) wasInPip = true
+        pip.onModeChanged(isInPictureInPictureMode)
+    }
+    override fun onStop() {
+        // A visible PiP Activity is STARTED/paused. STOP means PiP is hidden/dismissed.
+        if (!isChangingConfigurations) {
+            container.playback.markPictureInPicture(false)
+            container.playback.markForeground(false)
+        }
+        super.onStop()
+    }
+    override fun onDestroy() {
+        if (::pip.isInitialized) pip.release()
+        if (isFinishing && !wasInPip && !container.playback.backgroundEnabled) container.playback.close()
+        super.onDestroy()
+    }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); restoreActive() }
 }
