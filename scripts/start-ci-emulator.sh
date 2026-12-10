@@ -19,12 +19,13 @@ echo no | avdmanager create avd -n ypt-test -k "$image" -p "$ANDROID_AVD_HOME/yp
 printf 'avd.ini.encoding=UTF-8\npath=%s\n' "$ANDROID_AVD_HOME/ypt-test.avd" > "$ANDROID_AVD_HOME/ypt-test.ini"
 if [ ! -e /dev/kvm ]; then echo 'KVM is unavailable' >&2; exit 1; fi
 sudo chmod 666 /dev/kvm
-# API 37 host goldfish H.264 decoding can fail despite format_supported=YES.
+# API36/37 host goldfish H.264 decoding can fail despite format_supported=YES.
+# API36 also failed releaseOutputBuffer on PiP surface closure; causal logs retained.
 # Use Android's actual software codec in this isolated emulator, not a test/app playback substitute.
 codec_options=()
-if [ "$api" = "37.0" ] || [ "$api" = "37" ]; then
+if [ "$api" = "36" ] || [ "$api" = "37.0" ] || [ "$api" = "37" ]; then
   codec_options=(-feature -HardwareDecoder)
-  echo 'API 37 emulator: host HardwareDecoder disabled; AOSP software media decoding remains enabled'
+  echo 'API36/37 emulator: host HardwareDecoder disabled; AOSP software media decoding remains enabled'
 fi
 "$ANDROID_HOME/emulator/emulator" "${codec_options[@]}" -avd ypt-test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -cores 2 -memory 2048 > emulator.log 2>&1 &
 emulator_pid=$!
@@ -43,6 +44,6 @@ adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
 adb shell getprop ro.boot.qemu.hwcodec.avcdec > codec-hardware-property.txt
-if [ "$api" = "37.0" ] || [ "$api" = "37" ]; then
+if [ "$api" = "36" ] || [ "$api" = "37.0" ] || [ "$api" = "37" ]; then
   [ "$(tr -d '\r\n' < codec-hardware-property.txt)" != "2" ] || { echo 'Host AVC decoder still enabled unexpectedly' >&2; exit 1; }
 fi

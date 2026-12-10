@@ -231,6 +231,11 @@ class LocalVideoPipTest {
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->
+            waitFor("reopened PiP item must still be readable without a decoder error") {
+                onMain { original.playbackState==Player.STATE_READY && original.playerError==null &&
+                    engine.state.value.error==null && original.videoSize.width>0 &&
+                    original.playWhenReady==background && (!background || original.isPlaying) }
+            }
             reopened.onActivity {
                 assertSame(original,engine.player)
                 assertEquals(item.id,ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id)
