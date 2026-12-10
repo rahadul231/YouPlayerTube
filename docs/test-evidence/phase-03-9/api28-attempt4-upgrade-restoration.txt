@@ -1,0 +1,31 @@
+Run48500259210/source5789922/API28 job148992537674.
+Four sequenced checkpoints: v9 baseline prepare; v10 upgrade verify; v10 prepare; v10 replacement verify.
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.325
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.163
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.154
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.064
+
+OK (1 test)
+
+
+
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home

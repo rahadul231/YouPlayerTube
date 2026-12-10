@@ -1,0 +1,59 @@
+Run48657669444/sourcec0def2f job149549780991
+Upgrade checkpoint count=4; order:baseline prepare,upgrade verify,replacement prepare,replacement verify (later steps unrun if only2)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 1.365
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.557
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.321
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.068
+
+OK (1 test)
+
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home
+
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=50191 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=53390 event=before-finish foreground=true pip=true state=3 position=2089 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=54025 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=2464 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=54031 event=error:ExoPlaybackException:MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES | MediaCodecVideoDecoderException:Decoder failed: c2.goldfish.h264.decoder | CodecException:android.media.MediaCodec.error_14:code=14:recoverable=false:transient=false foreground=false pip=false state=1 position=2464 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=54033 event=after-destroy foreground=false pip=false state=1 position=2464 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=54037 event=before-reopen foreground=false pip=false state=1 position=2464 intent=false
+BASELINE DIAGNOSTIC ONLY: executed1, failures=1; failed tests remain failed, not counted in current-version passes
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=252058 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=253405 event=before-finish foreground=true pip=true state=3 position=919 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=253427 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=929 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=253502 event=after-destroy foreground=false pip=false state=1 position=930 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=253504 event=before-reopen foreground=false pip=false state=1 position=930 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=253935 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=930 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=254062 event=reopened-ready foreground=true pip=false state=3 position=930 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=254185 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=930 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=254614 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=257488 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=8000 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=257837 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259254 event=before-finish foreground=true pip=true state=3 position=964 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259282 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=964 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259350 event=after-destroy foreground=false pip=false state=3 position=1055 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259352 event=before-reopen foreground=false pip=false state=3 position=1055 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259786 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=3 position=1076 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259994 event=reopened-ready foreground=true pip=false state=3 position=1352 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=260200 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=1503 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=261033 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265223 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=5722 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=267128 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=267717 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=217 intent=false

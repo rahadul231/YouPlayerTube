@@ -1,3 +1,39 @@
+## Phase 03.10.1 — PR12 lifecycle verification
+
+Version code12/name `0.0.13-phase03.10.1` upgrades delivered owner code11 with the same existing test certificate. No toolchain/dependency, Roomv1/schema, preference-key, permission, backup policy, package or signing configuration changes. Existing Media3 stop/prepare and surface-detach APIs coordinate the finishing/invisible window while retaining the application player/queue/position; background audio remains service-owned. Retired window callbacks cannot reconfigure PiP. No new codec selection/factory override. CI69 passes81 JVM/build/lint and56 Android cases+upgrade/restart checks per API28/36/37. App sourcec0def2f; test-only synchronization revision30f4b9c leaves that app unchanged. [Verification and limitations](test-evidence/phase-03-10-pip-verification/report.md). Production signing/Play readiness remain separate.
+
+## Phase 03.10 — approved 2026-12-10
+
+Version code 11/name `0.0.12-phase03.10`, same existing owner test signer/package/minSdk26/compileSdk37/targetSdk37 provisional. OpenMultipleDocuments comes from the existing AndroidX Activity dependency; no dependency/toolchain/schema/permission/backup/signing configuration changes. Player/Media3 behavior is unchanged; two ineffective modern-decoder trials were excluded. The existing modern PiP close/reopen check remains a documented blocker. Exact tested sources and final results: [batch import report](test-evidence/phase-03-10/report.md).
+
+## Phase 03.9 — 2026-12-10
+
+Version 10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Media3 remains1.8.0; a guarded API 37 renderer adapter uses its existing placeholder-surface API. Final source7492f2d passes73 JVM/build/lint checks; device results reuse unchanged API 28/36 and focus API 37 as documented. Actual results: [queue verification report](test-evidence/phase-03-9/report.md).
+
+## Phase 03.7 — 2026-12-09
+
+No dependency/toolchain pin changes. Native Android PictureInPictureParams/RemoteAction use the existing shared Media3 1.8.0 player. Version code8/name0.0.9-phase03.7 updates owner code7; same public signing certificate, Room v1, package/minSdk26 and backup policy. [Actual execution and owner APK evidence](test-evidence/phase-03-7/report.md).
+
+## Phase 03.6 — 2026-12-09
+
+No dependency or toolchain pin changes. Existing Media3 1.8.0 supplies the single player; Android framework MediaSession/MediaStyle supplies system transport controls. Version code 7/name 0.0.8-phase03.6 updates owner code 6 with the same verified certificate. New foreground media-playback/wake-lock permissions support opt-in local playback only. Room v1, backup policy, package and minSdk 26 remain. Actual executed results and limitations: [Phase 03.6 report](test-evidence/phase-03-6/report.md).
+
+## Phase 03.4 — 2026-12-09
+
+No new dependency/toolchain pin. Existing Media3 1.8.0, Compose, Room/KSP/DataStore and Gradle/AGP/Kotlin/JDK/SDK configuration preserved. Version code 5/name 0.0.6-phase03.4 updates code 4. Same signing identity, Room schema and backup policy. Runtime results recorded in test-evidence/phase-03-4/report.md.
+
+## Phase 03.3 — 2026-12-08
+
+Media3 exoplayer/ui 1.8.0 pinned together (stable non-preview artifact verified in Google Maven). Selected a conservative stable release for foreground local playback; not a claim that it is the newest release. Added only needed player modules. Existing Room/KSP/DataStore, Gradle/AGP/Kotlin/JDK/SDK pins unchanged. APK version 0.0.5-phase03.3, code 4; package/minSdk/backup policy unchanged. Build and actual test outcomes are recorded in test-evidence/phase-03-3/report.md.
+
+## Phase 03.2 verified compatibility gate — 2026-11-13
+
+Selected stable Android-only Room 2.8.5 (androidx.room), KSP 2.3.13, Preferences DataStore 1.3.0, coroutines-test 1.10.2. Existing JDK 17, wrapper 9.6.0, AGP 9.5.0, Kotlin/Compose 2.4.10, lifecycle/Compose pins and SDK values retained. Official Maven metadata and release pages confirmed stable artifacts. Room 3's new namespace/API line would require more structural change; this application needs no KMP module, so the supported 2.8 stable Android line was chosen and integration-tested rather than assuming the new major is necessary.
+
+Gate used a minimal Room entity/DAO/database with KSP generation and :app:assembleDebug/:app:testDebugUnitTest. BUILD SUCCESSFUL in 2m 10s, 17 original JVM tests executed. Full schema was implemented only after that result. Final run #22 passed 30 JVM tests and real Android database/UI/upgrade/restoration checks on API 28, 36 and 37.0. Probe removed. See test-evidence/phase-03-2/compatibility-gate.txt and final report for later results. Android-only test runner 1.7.0 and Espresso 3.7.0 were subsequently selected from stable official Maven metadata after API 37 exposed an old Espresso InputManager.getInstance failure. App/runtime toolchain pins are unchanged. No signing/backup policy or minSdk change.
+
+Sources: https://developer.android.com/jetpack/androidx/releases/room ; https://github.com/google/ksp/releases ; https://developer.android.com/jetpack/androidx/releases/datastore ; official Maven version metadata. All dependency additions compile with the existing toolchain; device behaviour is a separate test scope.
+
 ## Phase 03.1 integration verification
 Cloud wrapper build on 2026-11-12 succeeded using JDK 17.0.12. Added lifecycle-viewmodel-compose/runtime-compose 2.11.0, JUnit 4.13.2, Compose UI test artifacts aligned to existing BOM, Android test runner 1.6.2. App and instrumentation APKs compile; 17 JVM tests pass. Device execution remains unverified. Existing toolchain pins retained. See test-evidence/phase-03-1/README.md for scope and warnings.
 
@@ -40,3 +76,7 @@ Updated: 2026-11-07. Source of truth for pinned values: `gradle/libs.versions.to
 4. `android.useAndroidX` / DSL deprecation errors from AGP 9.5.
 
 Wrapper files (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) are not included yet: they cannot be generated without Gradle. Added after the first successful run.
+
+## Phase 03.8 — 2026-12-10
+
+Version code 9 / name 0.0.10-phase03.8 upgrades owner code 8 with the existing test certificate. No dependency/toolchain, Room schema v1, package, minSdk, targetSdk, backup-policy or signing configuration changes. Explicit theme colors correct inherited button text contrast. Results and remaining physical accessibility checks are recorded in the Phase 03.8 verification report before delivery.

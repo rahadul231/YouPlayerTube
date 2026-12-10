@@ -1,0 +1,56 @@
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal: Playback error
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Unexpected runtime error
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:911)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:   Caused by: java.lang.IllegalStateException: setSurface() is valid only at Executing states; currently at Released state
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:   
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.native_setSurface(Native Method)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.setOutputSurface(MediaCodec.java:2647)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter.setOutputSurface(AsynchronousMediaCodecAdapter.java:323)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutputSurfaceV23(MediaCodecVideoRenderer.java:2327)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutputSurface(MediaCodecVideoRenderer.java:2317)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutput(MediaCodecVideoRenderer.java:1204)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.handleMessage(MediaCodecVideoRenderer.java:1112)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.setVideoOutput(RendererHolder.java:802)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.setVideoOutputInternal(ExoPlayerImplInternal.java:1835)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:729)
+12-10 17:45:06.720  4053  4277 E ExoPlayerImplInternal:       ... 5 more
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal: Disable failed.
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:   java.lang.IllegalStateException: flush() is valid only at Executing states; currently at Released state
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:   
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.native_flush(Native Method)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.flush(MediaCodec.java:2834)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter.flush(AsynchronousMediaCodecAdapter.java:272)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushCodec(MediaCodecRenderer.java:1033)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushOrReleaseCodec(MediaCodecRenderer.java:964)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onDisabled(MediaCodecRenderer.java:797)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.onDisabled(MediaCodecVideoRenderer.java:1081)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.BaseRenderer.disable(BaseRenderer.java:247)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disableRenderer(RendererHolder.java:673)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disable(RendererHolder.java:567)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderer(ExoPlayerImplInternal.java:2164)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderers(ExoPlayerImplInternal.java:2157)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(ExoPlayerImplInternal.java:1890)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.stopInternal(ExoPlayerImplInternal.java:1847)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:913)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 17:45:06.721  4053  4277 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal: Playback error
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Unexpected runtime error
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:911)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:   Caused by: java.lang.IllegalStateException: setSurface() is valid only at Executing states; currently at Released state
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:   
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.native_setSurface(Native Method)
+12-10 17:45:31.897  4053  4277 E ExoPlayerImplInternal:       at android.media.MediaCodec.setOutputSurface(MediaCodec.java:2647)

@@ -1,0 +1,29 @@
+Run48654143851/sourceb768eaa job149537237501
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=55895 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=60624 event=before-finish foreground=true pip=true state=3 position=3828 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=61825 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=4278 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=61829 event=error:ExoPlaybackException:MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES | MediaCodecVideoDecoderException:Decoder failed: c2.goldfish.h264.decoder | CodecException:android.media.MediaCodec.error_neg_19:code=-19:recoverable=false:transient=false foreground=false pip=false state=1 position=4278 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=61868 event=after-destroy foreground=false pip=false state=1 position=4278 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=61914 event=before-reopen foreground=false pip=false state=1 position=4278 intent=false
+BASELINE DIAGNOSTIC ONLY: executed1, failures=1; failed tests remain failed, not counted in current-version passes
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=263570 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265060 event=before-finish foreground=true pip=true state=3 position=986 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265377 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=1195 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265379 event=after-destroy foreground=false pip=false state=1 position=1200 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265381 event=before-reopen foreground=false pip=false state=1 position=1200 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265730 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=1200 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265916 event=reopened-ready foreground=true pip=false state=3 position=1200 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=266247 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=0 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=266574 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=269587 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=8000 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=269992 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=271482 event=before-finish foreground=true pip=true state=3 position=868 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=271704 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=1014 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=271707 event=after-destroy foreground=false pip=false state=3 position=1091 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=271709 event=before-reopen foreground=false pip=false state=3 position=1091 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=272112 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=3 position=1122 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=272492 event=reopened-ready foreground=true pip=false state=3 position=1559 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=272763 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=3 position=1813 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=273604 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=279981 event=decoder-initialized:c2.goldfish.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=280892 event=decoder-released:c2.goldfish.h264.decoder foreground=false pip=false state=1 position=0 intent=false
