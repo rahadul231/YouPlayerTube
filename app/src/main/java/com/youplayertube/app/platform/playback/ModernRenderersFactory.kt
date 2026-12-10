@@ -2,7 +2,6 @@ package com.youplayertube.app.platform.playback
 
 import android.content.Context
 import android.os.Handler
-import android.os.Build
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -15,21 +14,16 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
 
 @OptIn(UnstableApi::class)
 internal fun modernPlayerBuilder(context: Context): ExoPlayer.Builder {
-    val factory = if (Build.VERSION.SDK_INT >= 37) Api37RenderersFactory(context)
-        else DefaultRenderersFactory(context)
-    // API36/37 can release the async codec during PiP window destruction while
-    // queued surface/buffer operations still target it. Use Media3's supported
-    // synchronous adapter on these versions; keep the same player/audio/position.
-    factory.forceDisableMediaCodecAsynchronousQueueing()
-    return ExoPlayer.Builder(context,factory)
+    return ExoPlayer.Builder(context,ModernRenderersFactory(context))
 }
 
-/** Media3 1.8/API37: detachOutputSurface can reach an already released codec on PiP close.
- * Use Media3's existing placeholder-surface path, retaining its decoder/security checks.
- * This factory is selected only on API37+; older Android uses the unmodified factory.
+/** Media3 1.8/API36+: surface changes can target an already released codec on PiP close.
+ * Use Media3's codec-recreation fallback, rather than set/detachOutputSurface.
+ * It retains the same player, audio, position and normal decoder/security checks.
+ * Android26–35 keeps the unmodified factory; review this adapter on Media3 upgrades.
  */
 @OptIn(UnstableApi::class)
-internal class Api37RenderersFactory(context: Context) : DefaultRenderersFactory(context) {
+internal class ModernRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
     override fun buildVideoRenderers(context: Context, extensionRendererMode: Int,
         mediaCodecSelector: MediaCodecSelector, enableDecoderFallback: Boolean,
         eventHandler: Handler, eventListener: VideoRendererEventListener,
@@ -45,6 +39,7 @@ internal class Api37RenderersFactory(context: Context) : DefaultRenderersFactory
             .setMaxDroppedFramesToNotify(50)
         out.add(object : MediaCodecVideoRenderer(builder) {
             override fun shouldUseDetachedSurface(codecInfo: MediaCodecInfo): Boolean = false
+            override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean = true
         })
     }
 }
