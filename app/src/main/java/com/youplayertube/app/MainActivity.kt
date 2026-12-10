@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         // A visible PiP Activity is STARTED/paused. STOP means PiP is hidden/dismissed.
         if (!isChangingConfigurations) {
+            if (isFinishing && ::pip.isInitialized) pip.beginWindowClose()
             container.playback.markPictureInPicture(false)
             container.playback.markForeground(false)
             // Release the finishing window's surface before Android destroys it.
@@ -50,6 +51,16 @@ class MainActivity : ComponentActivity() {
             if (isFinishing) container.playback.detachFinishingWindow()
         }
         super.onStop()
+    }
+    override fun finish() {
+        if (::pip.isInitialized) {
+            // App/notification-driven closure can happen during the PiP entry animation.
+            // Retire this window before requesting its destruction, not after callbacks race it.
+            pip.beginWindowClose()
+            container.playback.markForeground(false)
+            container.playback.detachFinishingWindow()
+        }
+        super.finish()
     }
     override fun onDestroy() {
         if (::pip.isInitialized) pip.release()

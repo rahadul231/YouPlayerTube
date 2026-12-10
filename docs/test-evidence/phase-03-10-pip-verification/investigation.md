@@ -17,3 +17,11 @@ CI installs the actual delivered version11 production source18d9229 on each isol
 The PiP test retains all original READY/error-free/video-size/playing-intent/item/player assertions. It additionally checks close/reopen position and logs elapsed lifecycle/decoder/error facts, including native codec error/recoverability. New real Android cases exercise two Home/return cycles with a paused7000ms three-item queue and a finishing PiP window with continuing background audio/queue/notification, actual video return and explicit Stop. Existing delayed-lookup assertions additionally require no prepared hidden decoder.
 
 No assertion was disabled or relaxed. Baseline failures, candidate failures, passed gates and unrun checks must be reported separately. Root-cause classification and PR readiness remain PENDING until execution.
+
+## First candidate b768eaa — actual results, retained
+
+Run48654143851: baseline v11 focused PiP case passed on API28 and failed on API36 with native CodecException ENODEV(-19) after window destruction. On the same API36 emulator, v12 passed the original paused and playing PiP close/reopen checks: paused position1200ms retained, playing position1091ms advanced to1559ms, READY with no player/UI error. API28 passed56/56, four upgrade/replacement checkpoints and both restart checks.
+
+API36 still failed1/56: the new stress case immediately finishes a background queue's PiP window while entry is animating. A native queueInputBuffer-on-Released-codec error prevented continuing audio. This is a real failed assertion, not counted as a pass. Later replacement/restart checks were unrun for that failed job. API37 failed existing Compose-plugin resolution before compilation;0 Android tests executed. All failed/unrun records are preserved.
+
+The follow-up candidate retires the old PiP controller and synchronizes video detachment before an app-requested finish begins window destruction, and ignores late callbacks/parameter writes from released/finishing windows. The original callback owner is not allowed to re-enable video after closure. The rapid-close test is unchanged; no animation delay or relaxed assertion was added. Exact source and all-platform acceptance remain pending the next full run.

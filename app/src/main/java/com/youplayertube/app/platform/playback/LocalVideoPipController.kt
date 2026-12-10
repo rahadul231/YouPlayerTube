@@ -13,6 +13,7 @@ import com.youplayertube.app.domain.*
 
 /** Activity/window adapter only. Owns no decoder, media item or playback position. */
 class LocalVideoPipController(private val activity: Activity, private val engine: PlaybackEngine) {
+    private var released = false
     var active by mutableStateOf(false)
         private set
     var message by mutableStateOf<String?>(null)
@@ -23,12 +24,14 @@ class LocalVideoPipController(private val activity: Activity, private val engine
         private set
     private val listener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
+            if (released || activity.isDestroyed) return
             if (active && engine.record == null) activity.finish()
             else updateParameters()
         }
     }
     init { engine.player.addListener(listener) }
     fun enter(): Boolean {
+        if (released || activity.isFinishing || activity.isDestroyed) return false
         message = null
         if (!supportsLocalVideoPip(engine.record)) return unavailable("Picture-in-Picture is available for imported local videos only.")
         if (!activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE))
@@ -46,7 +49,11 @@ class LocalVideoPipController(private val activity: Activity, private val engine
           catch (_: IllegalArgumentException) { unavailable("Picture-in-Picture is unavailable for this video window.") }
           catch (_: SecurityException) { unavailable("Picture-in-Picture is disabled in Android settings.") }
     }
-    fun onModeChanged(value: Boolean) { active = value; engine.markPictureInPicture(value); if (value) message = null }
+    fun onModeChanged(value: Boolean) {
+        if (released) return // A late callback from a closing window cannot re-enable its video.
+        if (activity.isFinishing || activity.isDestroyed) { beginWindowClose(); return }
+        active = value; engine.markPictureInPicture(value); if (value) message = null
+    }
     private fun unavailable(text: String): Boolean { message = text; return false }
     private fun parameters(): PictureInPictureParams {
         val video = engine.player.videoSize
@@ -71,11 +78,17 @@ class LocalVideoPipController(private val activity: Activity, private val engine
         return RemoteAction(Icon.createWithResource(activity,icon),label,label,intent)
     }
     private fun updateParameters() {
+        if (released || activity.isFinishing || activity.isDestroyed) return
         if ((!active && !supportsLocalVideoPip(engine.record)) || !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return
         try { activity.setPictureInPictureParams(parameters()) }
         catch (_: IllegalStateException) { /* Window is leaving; keep the playback session. */ }
         catch (_: IllegalArgumentException) { /* Device rejected window parameters; explicit entry reports failure. */ }
         catch (_: SecurityException) { /* Permission changed; explicit entry reports disabled PiP. */ }
     }
-    fun release() { engine.player.removeListener(listener) }
+    fun beginWindowClose() { release(); engine.markPictureInPicture(false) }
+    fun release() {
+        if (released) return
+        released = true
+        engine.player.removeListener(listener)
+    }
 }
