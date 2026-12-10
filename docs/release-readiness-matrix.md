@@ -23,7 +23,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
 | YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
 | YPT-019 | PARTIAL | Persistent sort and virtualized first100 list; search/pagination UI remains planned |
-| YPT-020 | TESTED | Real SAF import/track inspection/reference persistence; Samsung reopening confirmed |
+| YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung earlier reopening/duplicate confirmed, new batch picker workflow unverified. Phase03.10 report records separate modern PiP failure |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
 | YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
 | YPT-023 | PLANNED | Repeat not exposed |

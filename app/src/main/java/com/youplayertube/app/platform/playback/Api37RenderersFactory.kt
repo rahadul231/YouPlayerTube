@@ -13,17 +13,15 @@ import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 
 @OptIn(UnstableApi::class)
-internal fun modernPlayerBuilder(context: Context): ExoPlayer.Builder {
-    return ExoPlayer.Builder(context,ModernRenderersFactory(context))
-}
+internal fun api37PlayerBuilder(context: Context): ExoPlayer.Builder =
+    ExoPlayer.Builder(context,Api37RenderersFactory(context))
 
-/** Media3 1.8/API36+: surface changes can target an already released codec on PiP close.
- * Use Media3's codec-recreation fallback, rather than set/detachOutputSurface.
- * It retains the same player, audio, position and normal decoder/security checks.
- * Android26–35 keeps the unmodified factory; review this adapter on Media3 upgrades.
+/** Media3 1.8/API37: detachOutputSurface can reach an already released codec on PiP close.
+ * Use Media3's existing placeholder-surface path, retaining its decoder/security checks.
+ * This factory is selected only on API37+; older Android uses the unmodified factory.
  */
 @OptIn(UnstableApi::class)
-internal class ModernRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
+internal class Api37RenderersFactory(context: Context) : DefaultRenderersFactory(context) {
     override fun buildVideoRenderers(context: Context, extensionRendererMode: Int,
         mediaCodecSelector: MediaCodecSelector, enableDecoderFallback: Boolean,
         eventHandler: Handler, eventListener: VideoRendererEventListener,
@@ -39,7 +37,6 @@ internal class ModernRenderersFactory(context: Context) : DefaultRenderersFactor
             .setMaxDroppedFramesToNotify(50)
         out.add(object : MediaCodecVideoRenderer(builder) {
             override fun shouldUseDetachedSurface(codecInfo: MediaCodecInfo): Boolean = false
-            override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean = true
         })
     }
 }

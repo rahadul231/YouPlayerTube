@@ -1,14 +1,14 @@
-## Phase03.10 —2026-12-10
+## Phase 03.10 — approved 2026-12-10
 
-Code11/name0.0.12-phase03.10, same existing owner test signer/package/min26/compile37/target37 provisional. OpenMultipleDocuments is supplied by the existing AndroidX Activity dependency; no dependency/toolchain/schema/permission/signing configuration change. [Batch import milestone](phase-03-10-multiple-import.md).
+Version code 11/name `0.0.12-phase03.10`, same existing owner test signer/package/minSdk26/compileSdk37/targetSdk37 provisional. OpenMultipleDocuments comes from the existing AndroidX Activity dependency; no dependency/toolchain/schema/permission/backup/signing configuration changes. Player/Media3 behavior is unchanged; two ineffective modern-decoder trials were excluded. The existing modern PiP close/reopen check remains a documented blocker. Exact tested sources and final results: [batch import report](test-evidence/phase-03-10/report.md).
 
-## Phase03.9 — 2026-12-10
+## Phase 03.9 — 2026-12-10
 
-Version10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Media3 remains1.8.0; a guarded API37 renderer adapter uses its existing placeholder-surface API. Final source7492f2d passes73 JVM/build/lint checks; device results reuse unchanged API28/36 and focus API37 as documented. Actual results: [queue verification report](test-evidence/phase-03-9/report.md).
+Version 10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Media3 remains1.8.0; a guarded API 37 renderer adapter uses its existing placeholder-surface API. Final source7492f2d passes73 JVM/build/lint checks; device results reuse unchanged API 28/36 and focus API 37 as documented. Actual results: [queue verification report](test-evidence/phase-03-9/report.md).
 
 ## Phase 03.7 — 2026-12-09
 
-No dependency/toolchain pin changes. Native Android PictureInPictureParams/RemoteAction use the existing shared Media3 1.8.0 player. Version code8/name0.0.9-phase03.7 updates owner code7; same public signing certificate, Roomv1, package/minSdk26 and backup policy. [Actual execution and owner APK evidence](test-evidence/phase-03-7/report.md).
+No dependency/toolchain pin changes. Native Android PictureInPictureParams/RemoteAction use the existing shared Media3 1.8.0 player. Version code8/name0.0.9-phase03.7 updates owner code7; same public signing certificate, Room v1, package/minSdk26 and backup policy. [Actual execution and owner APK evidence](test-evidence/phase-03-7/report.md).
 
 ## Phase 03.6 — 2026-12-09
 
