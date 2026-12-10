@@ -94,7 +94,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     private fun publish() {
         val id = currentId
         val unsupportedVideo = player.playbackState == Player.STATE_READY && record?.kind == MediaKind.VIDEO &&
-            !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
+            player.currentTracks.containsType(C.TRACK_TYPE_VIDEO) && !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
         if (unsupportedVideo && id != null && !failures.containsKey(id)) {
             failures[id] = "This video codec is not supported on this device. Library entry is kept."
             message = "Skipped ${record?.title}. Video codec is unsupported on this device."

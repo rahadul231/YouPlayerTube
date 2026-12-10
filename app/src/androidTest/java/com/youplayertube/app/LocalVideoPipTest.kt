@@ -188,8 +188,14 @@ class LocalVideoPipTest {
         assertTrue(onMain { !engine.player.playWhenReady && abs(engine.player.currentPosition-8_000)<300 })
     }
     @Test fun androidDisabledPipReportsReasonAndKeepsVideo() = launchVideo { _,activity,item ->
-        val old=shell("appops get ${context.packageName} PICTURE_IN_PICTURE")
-        val mode=Regex("PICTURE_IN_PICTURE: (\\w+)").find(old)?.groupValues?.get(1) ?: "default"
+        val op=context.getSystemService(android.app.AppOpsManager::class.java)
+            .checkOpNoThrow(android.app.AppOpsManager.OPSTR_PICTURE_IN_PICTURE,android.os.Process.myUid(),context.packageName)
+        val mode=when(op) {
+            android.app.AppOpsManager.MODE_ALLOWED -> "allow"
+            android.app.AppOpsManager.MODE_IGNORED -> "ignore"
+            android.app.AppOpsManager.MODE_ERRORED -> "deny"
+            else -> "default"
+        }
         try {
             shell("appops set ${context.packageName} PICTURE_IN_PICTURE deny")
             instrument.runOnMainSync { assertFalse(activity.enterLocalVideoPip()) }
@@ -213,7 +219,15 @@ class LocalVideoPipTest {
         enter(activity)
         instrument.runOnMainSync { activity.finish() }
         waitFor("PiP Activity not destroyed") { onMain { activity.isDestroyed } }
-        assertTrue(onMain { original===engine.player && engine.record?.id==item.id && original.playWhenReady==background })
+        var diagnostic=""
+        try {
+            waitFor("PiP close did not retain player/item/background intent: background=$background") {
+                onMain {
+                    diagnostic="id=${engine.currentId}, record=${engine.record?.id}, pwr=${original.playWhenReady}, playing=${original.isPlaying}, bg=${engine.backgroundEnabled}, foreground=${engine.foreground}, pip=${engine.pictureInPicture}, state=${original.playbackState}, tracks=${original.currentTracks}, error=${original.playerError}, failures=${engine.queue.value.failures}"
+                    original===engine.player && engine.record?.id==item.id && original.playWhenReady==background && (!background || original.isPlaying)
+                }
+            }
+        } catch(cause:Throwable) { throw AssertionError("PiP close: $diagnostic",cause) }
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->

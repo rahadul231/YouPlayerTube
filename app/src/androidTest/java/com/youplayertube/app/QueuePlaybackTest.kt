@@ -174,7 +174,10 @@ class QueuePlaybackTest {
             lateinit var activity:MainActivity;scenario.onActivity{activity=it}
             assertSame(player,main{engine.player});assertEquals(listOf(a.id,b.id,c.id),nativeOrder())
             assertTrue(main{abs(player.currentPosition-6000)<300})
-            main{assertTrue(activity.enterLocalVideoPip())}
+            waitFor("recreated paused video window is not ready for PiP") {
+                main{player.videoSize.width>0&&activity.hasWindowFocus()&&activity.lifecycle.currentState==Lifecycle.State.RESUMED}
+            }
+            main{assertTrue("PiP entry rejected: size=${player.videoSize}, error=${player.playerError}, focus=${activity.hasWindowFocus()}, AppOps="+activity.getSystemService(android.app.AppOpsManager::class.java).checkOpNoThrow(android.app.AppOpsManager.OPSTR_PICTURE_IN_PICTURE,android.os.Process.myUid(),activity.packageName),activity.enterLocalVideoPip())}
             waitFor("PiP"){main{activity.isInPictureInPictureMode&&engine.pictureInPicture}}
             Thread.sleep(600)
             main{engine.next()};ready(b.id,false)
@@ -193,8 +196,8 @@ class QueuePlaybackTest {
         }
     }
     @Test fun twoHundredPercentSmallLandscapeQueueControlsRemainReachable() {
-        val oldSize=Regex("Override size: (\\d+x\\d+)").find(shell("wm size"))?.groupValues?.get(1)
-        val oldDensity=Regex("Override density: (\\d+)").find(shell("wm density"))?.groupValues?.get(1)
+        val oldSize=Regex("""Override size: (\d+x\d+)""").find(shell("wm size"))?.groupValues?.get(1)
+        val oldDensity=Regex("""Override density: (\d+)""").find(shell("wm density"))?.groupValues?.get(1)
         val oldFont=shell("settings get system font_scale")
         try {
             shell("wm size 480x960");shell("wm density 320");shell("settings put system font_scale 2.0")
