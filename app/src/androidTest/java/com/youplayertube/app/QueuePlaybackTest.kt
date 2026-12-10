@@ -244,7 +244,7 @@ class QueuePlaybackTest {
             gate.complete(Unit)
             waitFor("pending queue did not finish"){main{!isolated.queue.value.loading&&isolated.player.mediaItemCount==2}}
             Thread.sleep(500)
-            assertTrue(main{!isolated.player.playWhenReady&&isolated.queue.value.message!=null})
+            assertTrue(main{!isolated.player.playWhenReady&&isolated.queue.value.message!=null&&isolated.player.playbackState==Player.STATE_IDLE})
         } finally {main{isolated.release()}}
     }
 

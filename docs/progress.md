@@ -130,6 +130,14 @@ TESTED: Cloud/Actions build and81 JVM tests(0 failures/errors/skips), lint0error
 
 BLOCKED: complete modern-player regression acceptance/merge readiness pending PiP close/reopen diagnosis. New Samsung batch/update checks, removal/relink, spoken TalkBack, calls and headphones remain UNVERIFIED; earlier Samsung duplicate-import confirmation stays separate. PLANNED: original release backlog and pending-batch resume/saved playlists as previously scoped. [Milestone/limits/phone checklist](phase-03-10-multiple-import.md). No merge, branding/key change, next feature or Play submission.
 
+## PR12 follow-up — Samsung confirmation / PiP investigation IN PROGRESS
+
+PHYSICAL DEVICE: owner confirms multiple-file selection and import work correctly on Samsung SM-J415F / Android9 using the delivered code11 update. This supersedes the earlier batch-selection UNVERIFIED note only for the reported workflow; it is separate from automated results. [Exact observation](test-evidence/phase-03-10-pip-verification/samsung-confirmation.md). Removal/relinking, spoken TalkBack, calls and headphone disconnection remain unverified.
+
+IMPLEMENTED CANDIDATE: retain one player/native queue/position while releasing paused decoder preparation when the app is invisible with background disabled; prepare the same player on return. Detach a finishing window's video surface before destruction. A delayed queue load must not prepare invisible decoders when background is disabled. Code12/name0.0.13-phase03.10.1, same existing signer/package/data/schema/preferences/backup policy/toolchain/dependencies. Original PiP error-free/READY/item/player/intent assertions remain and position checks are stronger. Two real-Android window/queue lifecycle regressions are added. Compilation/execution status is recorded in the follow-up report; CI and root-cause classification are PENDING, not yet a verified fix. PR12 remains draft/unmerged.
+
+NEXT AFTER VERIFICATION: locate the original project PDF and propose launcher artwork for owner approval before implementing it. No PDF was found in this checkout/workspace or the bounded available project search. Reference location requested; branding is not implemented or assumed.
+
 ## Preserved scope
 Home, Downloads, Library, Settings; authorized YouTube search/embed/fallback; native local/authorized playback, PiP/background audio, authorized downloads/real qualities, library, playlists, favorites, history, timer and settings remain PLANNED unless explicitly evidenced in the current milestone above.
 No YouTube extraction/downloads, ad interference, forced background play or DRM bypass. Account features, MP3 conversion and other platforms remain deferred.

@@ -16,6 +16,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.Player
+import androidx.media3.common.PlaybackException
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import com.youplayertube.app.domain.*
@@ -51,7 +53,20 @@ class LocalVideoPipTest {
         finally { image.recycle() }
     }
     private fun launchVideo(background:Boolean=false, portrait:Boolean=false, block:(ActivityScenario<MainActivity>,MainActivity,MediaRecord)->Unit) {
+        val analytics = object : AnalyticsListener {
+            override fun onVideoDecoderInitialized(time: AnalyticsListener.EventTime, name:String, stamp:Long, duration:Long) = trace("decoder-initialized:$name")
+            override fun onVideoDecoderReleased(time: AnalyticsListener.EventTime, name:String) = trace("decoder-released:$name")
+            override fun onPlayerError(time: AnalyticsListener.EventTime, error:PlaybackException) {
+                val causes=generateSequence<Throwable>(error){it.cause}.take(8).joinToString(" | ") { cause ->
+                    if(cause is android.media.MediaCodec.CodecException)
+                        "${cause.javaClass.simpleName}:${cause.diagnosticInfo}:code=${cause.errorCode}:recoverable=${cause.isRecoverable}:transient=${cause.isTransient}"
+                    else "${cause.javaClass.simpleName}:${cause.message}"
+                }
+                trace("error:$causes")
+            }
+        }
         shell("input keyevent 224");shell("wm dismiss-keyguard")
+        instrument.runOnMainSync { engine.player.addAnalyticsListener(analytics) }
         runBlocking { prefs.setBackgroundPlayback(background) }
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -65,10 +80,16 @@ class LocalVideoPipTest {
                 block(scenario,activity,item)
             }
         } finally {
+            instrument.runOnMainSync { engine.player.removeAnalyticsListener(analytics) }
             instrument.runOnMainSync { engine.close() }
             runBlocking { prefs.setBackgroundPlayback(false) }
             waitFor("cleanup setting") { onMain { !engine.backgroundEnabled } }
         }
+    }
+    private fun trace(event:String) {
+        instrument.sendStatus(2,android.os.Bundle().apply {
+            putString("stream","PIP_LIFECYCLE elapsed=${android.os.SystemClock.elapsedRealtime()} event=$event foreground=${engine.foreground} pip=${engine.pictureInPicture} state=${engine.player.playbackState} position=${engine.player.currentPosition} intent=${engine.player.playWhenReady}\n")
+        })
     }
     private var enteredTaskId = -1
     private fun enter(activity:MainActivity) {
@@ -217,8 +238,9 @@ class LocalVideoPipTest {
     private fun closePolicy(background:Boolean) = launchVideo(background) { _,activity,item ->
         val original=engine.player
         enter(activity)
-        instrument.runOnMainSync { activity.finish() }
+        instrument.runOnMainSync { trace("before-finish");activity.finish() }
         waitFor("PiP Activity not destroyed") { onMain { activity.isDestroyed } }
+        instrument.runOnMainSync { trace("after-destroy") }
         var diagnostic=""
         try {
             waitFor("PiP close did not retain player/item/background intent: background=$background") {
@@ -231,6 +253,8 @@ class LocalVideoPipTest {
         assertTrue(onMain { original.trackSelectionParameters.disabledTrackTypes.contains(androidx.media3.common.C.TRACK_TYPE_VIDEO) })
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
+        var closedPosition=0L
+        instrument.runOnMainSync { closedPosition=original.currentPosition;trace("before-reopen") }
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->
             var reopenedDiagnostic=""
             try {
@@ -247,6 +271,9 @@ class LocalVideoPipTest {
                 assertSame(original,engine.player)
                 assertEquals(item.id,ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id)
                 assertEquals(background,original.playWhenReady)
+                if (!background) assertTrue("paused position changed after PiP close/reopen",abs(closedPosition-original.currentPosition)<=300)
+                else assertTrue("playing position rewound after PiP close/reopen",original.currentPosition>=closedPosition-300)
+                trace("reopened-ready")
             }
         }
     }

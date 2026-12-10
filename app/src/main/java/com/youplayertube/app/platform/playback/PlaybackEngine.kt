@@ -29,6 +29,8 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     private var pendingFailure: Pair<String,Long>? = null
     private var direction = 1
     private var stopEpoch = 0
+    // Retain the native playlist/position, not paused codecs in an invisible task.
+    private var preparationSuspended = false
     var backgroundEnabled = false
         private set
     var pictureInPicture = false
@@ -77,7 +79,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
             try { preferences.preferences.collectLatest { prefs ->
                 backgroundEnabled = prefs.backgroundPlayback
                 if (backgroundEnabled) ensureService() else {
-                    if (!foreground && !pictureInPicture) player.pause()
+                    if (!foreground && !pictureInPicture) suspendPreparation()
                     context.stopService(Intent(this@PlaybackEngine.context,LocalMediaService::class.java))
                 }
                 publish()
@@ -102,7 +104,21 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         foreground = visible
         if (!visible) pauseForBackground()
         updateVideoVisibility()
+        if (visible && preparationSuspended) {
+            preparationSuspended = false
+            player.prepare() // stop() retained the playlist/index/position and paused intent.
+        } else if (!visible && !pictureInPicture && !backgroundEnabled) suspendPreparation()
     }
+    private fun suspendPreparation() {
+        player.pause()
+        if (currentId != null && player.playerError == null &&
+            player.playbackState != Player.STATE_IDLE && player.playbackState != Player.STATE_ENDED) {
+            preparationSuspended = true
+            player.stop() // Release decoder resources without clearing items or seeking.
+        }
+    }
+    /** A finishing window will never reuse its PlayerView. Drain its surface detach now. */
+    fun detachFinishingWindow() { player.clearVideoSurface() }
     private fun ensureService() {
         if (backgroundEnabled && record != null && foreground && player.playWhenReady)
             runCatching { ContextCompat.startForegroundService(context,Intent(context,LocalMediaService::class.java)) }
@@ -173,13 +189,15 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         }
     }
     private fun replace(changed: LocalPlaybackQueue, position: Long, autoplay: Boolean) {
+        preparationSuspended = false
         generation++; direction = 1; pendingFailure = null
         plan = changed; failures.clear(); message = null
         player.setMediaItems(changed.items.map { item ->
             MediaItem.Builder().setMediaId(item.id).setUri((item.source as LocalUri).uri)
                 .setMediaMetadata(MediaMetadata.Builder().setTitle(item.title).build()).build()
         },0,position.coerceAtLeast(0))
-        player.prepare()
+        preparationSuspended = !foreground && !pictureInPicture && !backgroundEnabled
+        if (!preparationSuspended) player.prepare()
         // A delayed Library read may finish after Home/lock. Starting a new decoder
         // then must not bypass pause-on-leave or start a new background service illegally.
         player.playWhenReady = autoplay && (foreground || pictureInPicture)
@@ -255,6 +273,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     }
     fun pauseForBackground() { if (!backgroundEnabled && !pictureInPicture) pause() }
     fun close() {
+        preparationSuspended = false
         cancelLoad(); generation++; pendingFailure = null
         pictureInPicture = false
         if (record != null || currentId != null) stopEpoch++

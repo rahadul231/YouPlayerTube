@@ -45,6 +45,9 @@ class MainActivity : ComponentActivity() {
         if (!isChangingConfigurations) {
             container.playback.markPictureInPicture(false)
             container.playback.markForeground(false)
+            // Release the finishing window's surface before Android destroys it.
+            // The application player/queue and any background audio remain owned by the engine.
+            if (isFinishing) container.playback.detachFinishingWindow()
         }
         super.onStop()
     }
