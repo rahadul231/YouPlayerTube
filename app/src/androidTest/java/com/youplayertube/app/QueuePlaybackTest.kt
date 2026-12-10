@@ -166,6 +166,7 @@ class QueuePlaybackTest {
     @Test fun fullscreenRotationRecreationAndMixedMediaPipKeepSameQueueAndPlayer() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             start(listOf(a.id,b.id,c.id));val player=main{engine.player}
+            waitFor("initial video frame not ready before pause/recreation") {main{player.videoSize.width>0}}
             main{engine.pause();engine.seekTo(6000)};ready(a.id,false)
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
             scenario.onActivity{it.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
