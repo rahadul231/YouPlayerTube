@@ -35,9 +35,8 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         private set
     var foreground = false
         private set
-    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     val player: ExoPlayer = (if (Build.VERSION.SDK_INT >= 37)
-        ExoPlayer.Builder(this.context,Api37RenderersFactory(this.context))
+        api37PlayerBuilder(this.context)
         else ExoPlayer.Builder(this.context))
         .setSeekBackIncrementMs(10_000).setSeekForwardIncrementMs(10_000).build().apply {
             setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)

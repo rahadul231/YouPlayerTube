@@ -10,7 +10,7 @@ on:
         description: 'Emulator target (use one API for an affected-platform verification)'
         type: choice
         default: all
-        options: [all, '28', '36', '37.0']
+        options: [all, '28', '36', '37.0', build-only]
 
 permissions:
   contents: read
@@ -149,6 +149,7 @@ jobs:
           if-no-files-found: warn
 
   android-device-tests:
+    if: github.event_name != 'workflow_dispatch' || inputs.api != 'build-only'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:

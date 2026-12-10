@@ -5,11 +5,16 @@ import android.os.Handler
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
+
+@OptIn(UnstableApi::class)
+internal fun api37PlayerBuilder(context: Context): ExoPlayer.Builder =
+    ExoPlayer.Builder(context,Api37RenderersFactory(context))
 
 /** Media3 1.8/API37: detachOutputSurface can reach an already released codec on PiP close.
  * Use Media3's existing placeholder-surface path, retaining its decoder/security checks.
