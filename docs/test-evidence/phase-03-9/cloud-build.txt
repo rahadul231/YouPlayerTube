@@ -65,7 +65,10 @@ Daemon will be stopped at the end of the build
 > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
 > Task :app:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
 > Task :app:kspDebugKotlin
+
 > Task :app:compileDebugKotlin
+w: file:///workspace/work/phase032-review/app/src/main/java/com/youplayertube/app/ui/YouPlayerTubeApp.kt:69:48 Unnecessary safe call on a non-null receiver of type 'WindowInsetsControllerCompat'.
+
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:compressDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugJavaResource UP-TO-DATE
@@ -75,35 +78,46 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeProjectDexDebug
 > Task :app:generateDebugLintReportModel
 > Task :app:kspDebugUnitTestKotlin
-> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:compressDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:extractDebugUnitTestJavaRes UP-TO-DATE
 
 > Task :app:testDebugUnitTest
 Picked up JAVA_TOOL_OPTIONS:  -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
 
-> Task :app:generateDebugAndroidTestLintModel
-> Task :app:generateDebugUnitTestLintModel
 > Task :app:kspDebugAndroidTestKotlin
-> Task :app:compileDebugAndroidTestKotlin UP-TO-DATE
+
+> Task :app:compileDebugAndroidTestKotlin
+w: file:///workspace/work/phase032-review/app/src/androidTest/java/com/youplayertube/app/LocalVideoPipTest.kt:34:29 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///workspace/work/phase032-review/app/src/androidTest/java/com/youplayertube/app/QueuePlaybackTest.kt:31:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///workspace/work/phase032-review/app/src/androidTest/java/com/youplayertube/app/QueuePlaybackTest.kt:143:60 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+
 > Task :app:compileDebugAndroidTestJavaWithJavac UP-TO-DATE
 > Task :app:compressDebugAndroidTestJavaRes UP-TO-DATE
 > Task :app:mergeDebugAndroidTestJavaResource UP-TO-DATE
-> Task :app:dexBuilderDebugAndroidTest UP-TO-DATE
-> Task :app:mergeProjectDexDebugAndroidTest UP-TO-DATE
-> Task :app:packageDebugAndroidTest UP-TO-DATE
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
 > Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleDebugAndroidTest UP-TO-DATE
+> Task :app:assembleDebugAndroidTest
 > Task :app:lintAnalyzeDebug
 > Task :app:lintAnalyzeDebugAndroidTest
 > Task :app:lintAnalyzeDebugUnitTest
-> Task :app:lintReportDebug UP-TO-DATE
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///workspace/work/phase032-review/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///workspace/work/phase032-review/app/build/reports/lint-results-debug.sarif
+
 > Task :app:lintDebug
 
-BUILD SUCCESSFUL in 1m 41s
-86 actionable tasks: 17 executed, 69 up-to-date
+[Incubating] Problems report is available at: file:///workspace/work/phase032-review/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 52s
+86 actionable tasks: 23 executed, 63 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

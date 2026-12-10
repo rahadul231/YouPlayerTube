@@ -1,6 +1,6 @@
 ## Phase03.9 — 2026-12-10
 
-Version10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Actual results: [queue milestone](phase-03-9-playback-queue.md).
+Version10/name0.0.11-phase03.9 upgrades owner version9 with the same test certificate. Existing Media3 native playlist APIs provide the application-scoped queue; Android MediaSession/MediaStyle supplies matching transport/queue metadata. No dependency, toolchain, permission, schema, backup-policy or signing-configuration change. Queue persistence/saved playlists remain separate from this session workflow. Media3 remains1.8.0; a guarded API37 renderer adapter uses its existing placeholder-surface API. Final source7492f2d passes73 JVM/build/lint checks; device results reuse unchanged API28/36 and focus API37 as documented. Actual results: [queue verification report](test-evidence/phase-03-9/report.md).
 
 ## Phase 03.7 — 2026-12-09
 

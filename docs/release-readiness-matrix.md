@@ -13,7 +13,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-007 | TESTED | Four tabs, saved selection/recreation/process tests |
 | YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; future subroutes need tests |
 | YPT-009 | PARTIAL | Real local player; authorized remote/details workflow incomplete |
-| YPT-010 | PARTIAL | Required order exists; Previous/Next disabled because no queue |
+| YPT-010 | PARTIAL | Ordered local queue implements Previous/Next and native completion; broader remote/details scope remains incomplete |
 | YPT-011 | IMPLEMENTED / PARTIAL EVIDENCE | Real ±10-second Media3 actions tested; full cumulative/clamp unit acceptance needs explicit evidence |
 | YPT-012 | DEFERRED | Optional double-tap seeking not implemented |
 | YPT-013 | FOUNDATIONS | Download eligibility unit-tested; no working download UI/provider |
@@ -27,17 +27,17 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
 | YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
 | YPT-023 | PLANNED | Repeat not exposed |
-| YPT-024 | PLANNED | Shuffle/queue not exposed |
+| YPT-024 | PLANNED | Shuffle remains unimplemented; ordered session queues do not establish shuffle support |
 | YPT-025 | PLANNED | No service-owned sleep timer |
 | YPT-026 | FOUNDATIONS | Playlist/watch-later writes, no complete editor workflow |
 | YPT-027 | PLANNED | No in-app compact/miniplayer; PiP is distinct |
 | YPT-028 | TESTED LOCAL SCOPE | Native PiP implemented, emulator checks and generic Samsung confirmation; task/expand audit adds exact checks |
 | YPT-029 | TESTED LOCAL SCOPE / ARCHITECTURE DIFFERENCE | Background local audio works; actual implementation uses framework Service+MediaSession, not Media3 MediaSessionService; document/review this distinction |
-| YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title; artwork and real Previous/Next absent; OEM appearance varies |
+| YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
-| YPT-032 | FOUNDATIONS | Room playlist schema/reorder contracts; no editor/queue UI |
+| YPT-032 | FOUNDATIONS | Room playlist schema/reorder contracts and session queue editor; saved playlist workflow/process-death queue persistence remain planned |
 | YPT-033 | FOUNDATIONS | History schema/clear repository tested; playback does not record history and no clear UI |
-| YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; queue controls labeled unavailable |
+| YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access, normal media-service/wake-lock/network-state permissions; no broad storage/overlay/Internet permission |
 | YPT-037 | BLOCKED PUBLIC BRAND REVIEW | Launcher icon missing, original masters absent, YouTube-like name/logo association risk |
