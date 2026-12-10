@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.media3.common.*
 import androidx.media3.exoplayer.ExoPlayer
@@ -34,7 +35,10 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         private set
     var foreground = false
         private set
-    val player: ExoPlayer = ExoPlayer.Builder(this.context)
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    val player: ExoPlayer = (if (Build.VERSION.SDK_INT >= 37)
+        ExoPlayer.Builder(this.context,Api37RenderersFactory(this.context))
+        else ExoPlayer.Builder(this.context))
         .setSeekBackIncrementMs(10_000).setSeekForwardIncrementMs(10_000).build().apply {
             setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),true)

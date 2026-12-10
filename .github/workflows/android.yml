@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      api:
+        description: 'Emulator target (use one API for an affected-platform verification)'
+        type: choice
+        default: all
+        options: [all, '28', '36', '37.0']
 
 permissions:
   contents: read
@@ -148,7 +154,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [28, 36, '37.0']
+        api: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.api != '' && inputs.api != 'all' && format('["{0}"]', inputs.api) || '[28,36,"37.0"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
