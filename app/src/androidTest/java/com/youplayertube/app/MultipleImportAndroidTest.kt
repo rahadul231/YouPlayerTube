@@ -94,9 +94,17 @@ class MultipleImportAndroidTest {
             assertEquals("multi-broken.mp4",vm.state.value.importResults[1].displayName)
             compose.onNodeWithText("View import results (3)").performScrollTo().performClick()
             shell("settings put system font_scale 2.0");scenario.onActivity{it.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
-            waitFor("font scale"){context.resources.configuration.fontScale==2f}
-            compose.onNodeWithTag("import-results").performScrollToNode(hasText("2. multi-broken.mp4"));compose.onNodeWithText("2. multi-broken.mp4").assertIsDisplayed()
-            compose.onNodeWithTag("import-results").performScrollToNode(hasText("3. multi-good.mp4"));compose.onNodeWithText("3. multi-good.mp4").assertIsDisplayed()
+            waitFor("landscape font layout"){context.resources.configuration.fontScale==2f&&context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE&&
+                runCatching{val b=compose.onNodeWithTag("import-results").fetchSemanticsNode().boundsInRoot;b.width>b.height&&b.height>0}.getOrDefault(false)}
+            compose.waitForIdle()
+            for(title in listOf("2. multi-broken.mp4","3. multi-good.mp4")) {
+                // Materialize the lazy item, then bring the actual heading into view.
+                // A long error row is taller than this 200% landscape viewport.
+                compose.onNodeWithTag("import-results").performScrollToNode(hasText(title))
+                compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+                instrument.sendStatus(2,Bundle().apply{putString("stream","IMPORT_RESULTS_LANDSCAPE heading=$title bounds=${compose.onNodeWithText(title).fetchSemanticsNode().boundsInRoot} fontScale=${context.resources.configuration.fontScale}\n")})
+            }
+            compose.onNodeWithContentDescription("Close import results").assertIsDisplayed()
             val bounds=compose.onNodeWithContentDescription("Close import results").fetchSemanticsNode().touchBoundsInRoot
             val minimum=with(compose.density){androidx.compose.ui.unit.Dp(48f).toPx()};assertTrue(bounds.width+.5>=minimum&&bounds.height+.5>=minimum)
         }}finally{shell("settings put system font_scale ${oldFont.toFloatOrNull() ?: 1f}")}
