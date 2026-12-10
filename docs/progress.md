@@ -140,7 +140,7 @@ VERIFIED: [CI69](https://github.com/rahadul231/YouPlayerTube/actions/runs/486608
 
 DIAGNOSIS: app window/decoder-lifecycle integration defect exposed by modern teardown timing, not established emulator-only or a false PiP assertion. Same-emulator delivered-v11 control passesAPI28/failsAPI36/37; all current PiP/window cases pass with unchanged codec selection. Separate import-results failure was test scrolling/synchronization, corrected without production UI changes. Baseline failures and earlier failed/unrun trials remain recorded. [Final report/source/checksum](test-evidence/phase-03-10-pip-verification/report.md).
 
-REVIEW: all required current gates pass; PR12 remains unmerged. Owner review APK uses code12 >11 and the same certificate, preserving Library/grants/preferences. Session queues retain their existing Stop/process/update lifetime. No Play submission or key change.
+REVIEW: all required current gates pass; PR12 was marked READY FOR REVIEW after CI69 and remains unmerged. Owner review APK uses code12 >11 and the same certificate, preserving Library/grants/preferences. Session queues retain their existing Stop/process/update lifetime. No Play submission or key change.
 
 NEXT: launcher branding proposal using the original project PDF, followed by owner approval BEFORE implementation. The named original `YouPlayerTube_Visual_References_for_Claude.pdf` has not been found in accessible repository/workspace/project search. Reference location requested; no artwork invented and no launcher resources changed. Branding awaits that source file.
 

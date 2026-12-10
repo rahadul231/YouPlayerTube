@@ -1,6 +1,6 @@
 # PR12 — PiP lifecycle correction and final verification
 
-**VERIFIED: all required current-version checks pass in CI69. PR12 remains unmerged; ready-for-review transition follows report publication.** Samsung multiple import is physically confirmed separately in [samsung-confirmation.md](samsung-confirmation.md).
+**VERIFIED: all required current-version checks pass in CI69. PR12 is READY FOR REVIEW and remains unmerged; pr-ready.json records the transition after passing checks.** Samsung multiple import is physically confirmed separately in [samsung-confirmation.md](samsung-confirmation.md).
 
 Application source: `c0def2f569d895aa906ea1e38de293e75b56936b`. Final test revision: `30f4b9c42dcb4b2f669584a2594f36028b6f68e2`; production files are byte-identical to c0def2f. Review version code 12/name `0.0.13-phase03.10.1`, package `com.youplayertube.app`, same owner test certificate. [CI69](https://github.com/rahadul231/YouPlayerTube/actions/runs/48660855477).
 
