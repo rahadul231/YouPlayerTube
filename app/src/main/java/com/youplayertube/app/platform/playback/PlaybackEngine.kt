@@ -107,18 +107,20 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     }
     private fun publish() {
         val id = currentId
+        // Track snapshots can briefly describe the disabled video renderer while
+        // a visible Activity is attaching. Capability inference is advisory only;
+        // actual PlayerErrors drive bounded queue failure/skip behavior.
         val unsupportedVideo = (foreground || pictureInPicture) &&
             player.playbackState == Player.STATE_READY && record?.kind == MediaKind.VIDEO &&
-            player.currentTracks.containsType(C.TRACK_TYPE_VIDEO) && !player.currentTracks.isTypeSupported(C.TRACK_TYPE_VIDEO)
-        if (unsupportedVideo && id != null && !failures.containsKey(id)) {
-            failures[id] = "This video codec is not supported on this device. Library entry is kept."
-            message = "Skipped ${record?.title}. Video codec is unsupported on this device."
-            scheduleSkip(id)
-        }
+            !player.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_VIDEO) &&
+            player.currentTracks.containsType(C.TRACK_TYPE_VIDEO) &&
+            !player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO) &&
+            !player.currentTracks.isTypeSupported(C.TRACK_TYPE_VIDEO)
         mutableState.value = PlaybackUiState(player.currentPosition.coerceAtLeast(0),
             player.duration.takeIf { it > 0 } ?: 0, playingIntent,
             player.playbackState == Player.STATE_BUFFERING, player.isCurrentMediaItemSeekable,
-            failures[id]?.takeIf { player.playerError != null || unsupportedVideo },stopEpoch,record)
+            failures[id]?.takeIf { player.playerError != null },stopEpoch,record,
+            if (unsupportedVideo) "Video codec is unavailable on this device. Audio may still play; Library entry is kept." else null)
         mutableQueue.value = PlaybackQueueState(plan.items,id,failures.toMap(),message,loading,launchToken)
     }
     private fun scheduleSkip(id: String) {

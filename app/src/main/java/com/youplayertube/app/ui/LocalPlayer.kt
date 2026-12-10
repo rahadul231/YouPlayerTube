@@ -163,7 +163,7 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
                 modifier = Modifier.align(Alignment.BottomCenter).background(Color.Black).padding(8.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite })
             if (state.buffering && state.error == null) Text("Loading media…", modifier = Modifier.background(Color.Black))
-            state.error?.let { message ->
+            (state.error ?: state.warning)?.let { message ->
                 Text(message, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.background(Color.Black).padding(horizontal = 8.dp)

@@ -232,11 +232,17 @@ class LocalVideoPipTest {
         if(background) waitFor("background notification missing") { notification()!=null }
         else assertNull(notification())
         ActivityScenario.launch(MainActivity::class.java).use { reopened ->
-            waitFor("reopened PiP item must still be readable without a decoder error") {
-                onMain { original.playbackState==Player.STATE_READY && original.playerError==null &&
-                    engine.state.value.error==null && original.videoSize.width>0 &&
-                    original.playWhenReady==background && (!background || original.isPlaying) }
-            }
+            var reopenedDiagnostic=""
+            try {
+                waitFor("reopened PiP item must still be readable without a decoder error") {
+                    onMain {
+                        reopenedDiagnostic="foreground=${engine.foreground}, pip=${engine.pictureInPicture}, id=${engine.currentId}, state=${original.playbackState}, pwr=${original.playWhenReady}, playing=${original.isPlaying}, size=${original.videoSize}, disabled=${original.trackSelectionParameters.disabledTrackTypes}, selected=${original.currentTracks.isTypeSelected(androidx.media3.common.C.TRACK_TYPE_VIDEO)}, supported=${original.currentTracks.isTypeSupported(androidx.media3.common.C.TRACK_TYPE_VIDEO)}, uiError=${engine.state.value.error}, failures=${engine.queue.value.failures}, error=${original.playerError}"
+                        original.playbackState==Player.STATE_READY && original.playerError==null &&
+                            engine.state.value.error==null && original.videoSize.width>0 &&
+                            original.playWhenReady==background && (!background || original.isPlaying)
+                    }
+                }
+            } catch(cause:Throwable) { throw AssertionError("PiP reopen: $reopenedDiagnostic\n${original.playerError?.stackTraceToString()}",cause) }
             reopened.onActivity {
                 assertSame(original,engine.player)
                 assertEquals(item.id,ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id)
