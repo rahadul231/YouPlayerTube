@@ -37,7 +37,7 @@ class FullscreenOrientationTest {
     private val items get()=listOf(wide,portrait,square,rot90,rot270)
     private fun <T> main(block:()->T):T {val out=AtomicReference<T>();instrument.runOnMainSync{out.set(block())};return out.get()}
     private fun shell(command:String)=ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
-    private fun waitFor(label:String,check:()->Boolean) {try{compose.waitUntil(20_000,check)}catch(cause:Throwable){throw AssertionError(label+main{" requested=${activity?.requestedOrientation} configuration=${activity?.resources?.configuration?.orientation} size=${engine.player.videoSize} format=${engine.player.videoFormat} position=${engine.player.currentPosition} error=${engine.player.playerError}"},cause)}}
+    private fun waitFor(label:String,check:()->Boolean) {try{compose.waitUntil(20_000,check)}catch(cause:Throwable){throw AssertionError(label+main{" requested=${activity?.requestedOrientation} configuration=${activity?.resources?.configuration?.orientation} id=${engine.currentId} state=${engine.player.playbackState} pwr=${engine.player.playWhenReady} size=${engine.player.videoSize.width}x${engine.player.videoSize.height} format=${engine.player.videoFormat} position=${engine.player.currentPosition} error=${engine.player.playerError}"},cause)}}
     private var activity:MainActivity?=null
     private fun trace(s:String)=instrument.sendStatus(2,android.os.Bundle().apply{putString("stream","FULLSCREEN_ORIENTATION: $s\n")})
     @Before fun prepare(){main{engine.close()};runBlocking{container.preferences.setBackgroundPlayback(false);items.forEach{assertEquals(WriteResult.Saved,container.library.save(it))}}}
@@ -48,6 +48,7 @@ class FullscreenOrientationTest {
         try {for(auto in listOf(0,1)){
             shell("settings put system accelerometer_rotation $auto");shell("settings put system user_rotation 0")
             assertEquals(auto.toString(),shell("settings get system accelerometer_rotation"))
+            main{engine.close()} // Each setting starts with an independent fixture/player session.
             ActivityScenario.launch(MainActivity::class.java).use{scenario->scenario.onActivity{activity=it};block(scenario,auto)}
             trace("autoRotate=$auto completed; globalAutoStill="+shell("settings get system accelerometer_rotation"))
             assertEquals("App changed global rotation",auto.toString(),shell("settings get system accelerometer_rotation"))
@@ -58,7 +59,7 @@ class FullscreenOrientationTest {
         }
     }
     private fun ready(record:MediaRecord,ratio:Float){waitFor("Displayed dimensions/decoder not ready for ${record.title}"){main{engine.currentId==record.id&&engine.player.playbackState==Player.STATE_READY&&engine.player.videoSize.width>0&&abs(engine.player.videoSize.width*engine.player.videoSize.pixelWidthHeightRatio/engine.player.videoSize.height-ratio)<0.01f&&engine.player.playerError==null}}}
-    private fun open(record:MediaRecord,ratio:Float){main{engine.open(record,6000,false)};ready(record,ratio);waitFor("UI not attached"){main{activity?.let{ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id==record.id}==true}}}
+    private fun open(record:MediaRecord,ratio:Float){main{ViewModelProvider(activity!!)[AppViewModel::class.java].attachPlayback(record,6000);engine.open(record,6000,false)};ready(record,ratio);waitFor("UI not attached"){main{activity?.let{ViewModelProvider(it)[AppViewModel::class.java].state.value.playing?.id==record.id}==true}}}
     private fun axis(expected:Int){waitFor("Wrong physical fullscreen axis"){main{activity?.resources?.configuration?.orientation==expected}};compose.waitForIdle()}
     private fun policy(expected:Int){waitFor("Previous requested-orientation policy not restored"){main{activity?.requestedOrientation==expected}}}
     private fun prior(value:Int,axis:Int){main{activity!!.requestedOrientation=value};axis(axis)}
