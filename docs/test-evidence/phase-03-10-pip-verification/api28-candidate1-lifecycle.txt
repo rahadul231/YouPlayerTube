@@ -1,0 +1,34 @@
+Run48654143851/sourceb768eaa job149537237499
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=71094 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=73544 event=before-finish foreground=true pip=true state=3 position=1898 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74074 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=3 position=2281 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74084 event=after-destroy foreground=false pip=false state=3 position=2281 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74092 event=before-reopen foreground=false pip=false state=3 position=2281 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74583 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=3 position=2281 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74767 event=reopened-ready foreground=true pip=false state=3 position=2281 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=75122 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=0 intent=false
+BASELINE DIAGNOSTIC ONLY: executed1, failures=0; failed tests remain failed, not counted in current-version passes
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=256537 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258285 event=before-finish foreground=true pip=true state=3 position=1485 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258442 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=1566 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258445 event=after-destroy foreground=false pip=false state=1 position=1567 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258527 event=before-reopen foreground=false pip=false state=1 position=1567 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258716 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=1567 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258944 event=reopened-ready foreground=true pip=false state=3 position=1567 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259318 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=0 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259811 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=265909 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=8000 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=266379 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=267852 event=before-finish foreground=true pip=true state=3 position=1251 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268069 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=3 position=1374 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268125 event=after-destroy foreground=false pip=false state=3 position=1523 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268133 event=before-reopen foreground=false pip=false state=3 position=1533 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268337 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=3 position=1567 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268653 event=reopened-ready foreground=true pip=false state=3 position=1730 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=268957 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=3 position=2051 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=270156 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=275945 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=7326 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=276489 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=277060 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=0 intent=false
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home

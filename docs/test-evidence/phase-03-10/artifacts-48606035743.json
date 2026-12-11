@@ -1,0 +1,158 @@
+{
+  "run_id": 48606035743,
+  "role": "shipping-source with passing import/Android9 and failed modern PiP",
+  "artifacts": [
+    {
+      "id": 16436151331,
+      "name": "android-api-28-reports",
+      "size_in_bytes": 752995,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16436151331",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16436151331/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:57:40Z",
+      "expires_at": "2027-03-10T17:48:47Z",
+      "updated_at": "2026-12-10T17:57:40Z",
+      "digest": "sha256:c2e3b11bfd105abea1de9027d9483b83421636d3a7537df073cc27b3fdc1951b",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16435955845,
+      "name": "app-debug.apk",
+      "size_in_bytes": 16340518,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435955845",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435955845/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:52:38Z",
+      "expires_at": "2027-03-10T17:48:47Z",
+      "updated_at": "2026-12-10T17:52:38Z",
+      "digest": "sha256:94cd5edf4d7cebbf6283a1cea9fe6b12fc4545c4c64950d8351d8959c52c9b89",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16435689266,
+      "name": "android-api-36-reports",
+      "size_in_bytes": 2701954,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435689266",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435689266/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:58:30Z",
+      "expires_at": "2027-03-10T17:48:47Z",
+      "updated_at": "2026-12-10T17:58:30Z",
+      "digest": "sha256:c04864af44b2a9352a4b69f812c4ce2a378fc8e2e8b35ddb8e1dd0f6041de5c3",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16435607920,
+      "name": "verification-reports",
+      "size_in_bytes": 74280,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435607920",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435607920/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:52:40Z",
+      "expires_at": "2027-03-10T17:48:47Z",
+      "updated_at": "2026-12-10T17:52:40Z",
+      "digest": "sha256:ce4fe2329ca2ac080038b4c80f7a66a45ca417e5592f3a960fbbc13f76b9b960",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16435355729,
+      "name": "android-api-37.0-reports",
+      "size_in_bytes": 3109697,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435355729",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435355729/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:46:56Z",
+      "expires_at": "2027-03-10T17:35:30Z",
+      "updated_at": "2026-12-10T17:46:56Z",
+      "digest": "sha256:334b8cc7b2a107f19b1fd982261b4abd31e65710c5c574b5c6615ba1f4c3b50b",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16435142446,
+      "name": "android-api-36-reports",
+      "size_in_bytes": 2699692,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435142446",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16435142446/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:47:33Z",
+      "expires_at": "2027-03-10T17:35:30Z",
+      "updated_at": "2026-12-10T17:47:33Z",
+      "digest": "sha256:3baf3f8caf025293a51e1e63d53809e3793cc8f0b8cdbb324e73a458fd36c061",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16434986303,
+      "name": "android-api-37.0-reports",
+      "size_in_bytes": 1608,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16434986303",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16434986303/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:49:29Z",
+      "expires_at": "2027-03-10T17:48:47Z",
+      "updated_at": "2026-12-10T17:49:29Z",
+      "digest": "sha256:f7adfe514ce133d1e4a72257f1c01912f21e27501cb251c5d2955062ca44db51",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    },
+    {
+      "id": 16433984052,
+      "name": "android-api-28-reports",
+      "size_in_bytes": 1608,
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16433984052",
+      "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/16433984052/zip",
+      "expired": false,
+      "created_at": "2026-12-10T17:36:15Z",
+      "expires_at": "2027-03-10T17:35:30Z",
+      "updated_at": "2026-12-10T17:36:15Z",
+      "digest": "sha256:ed9ff167cd82c87bb606cf8819a6aee0c5c755401b1f870d4f6b5decf0458cf4",
+      "workflow_run": {
+        "id": 48606035743,
+        "repository_id": 1449357821,
+        "head_repository_id": 1449357821,
+        "head_branch": "codex/multiple-file-import",
+        "head_sha": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07"
+      }
+    }
+  ]
+}

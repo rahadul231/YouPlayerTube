@@ -1,0 +1,55 @@
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal: Playback error
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.BaseRenderer.createRendererException(BaseRenderer.java:545)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:926)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1314)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.render(RendererHolder.java:391)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1367)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:697)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: c2.android.avc.decoder
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2468)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:920)
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:       ... 9 more
+12-10 18:17:17.531  3925  4162 E ExoPlayerImplInternal:   Caused by: android.media.MediaCodec$CodecException: Error 0x80000000
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal: Disable failed.
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:   java.lang.IllegalStateException: flush() is valid only at Executing states; currently at Released state
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.media.MediaCodec.native_flush(Native Method)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.media.MediaCodec.flush(MediaCodec.java:2834)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter.flush(AsynchronousMediaCodecAdapter.java:272)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushCodec(MediaCodecRenderer.java:1033)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushOrReleaseCodec(MediaCodecRenderer.java:964)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onDisabled(MediaCodecRenderer.java:797)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.onDisabled(MediaCodecVideoRenderer.java:1081)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.BaseRenderer.disable(BaseRenderer.java:247)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disableRenderer(RendererHolder.java:673)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disable(RendererHolder.java:567)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderer(ExoPlayerImplInternal.java:2164)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderers(ExoPlayerImplInternal.java:2157)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(ExoPlayerImplInternal.java:1890)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.stopInternal(ExoPlayerImplInternal.java:1847)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:876)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 18:17:17.533  3925  4162 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal: Playback error
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:927)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:897)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.source.UnrecognizedInputFormatException: None of the available extractors (FlvExtractor, FlacExtractor, WavExtractor, FragmentedMp4Extractor, Mp4Extractor, AmrExtractor, PsExtractor, OggExtractor, TsExtractor, MatroskaExtractor, AdtsExtractor, Ac3Extractor, Ac4Extractor, Mp3Extractor, AviExtractor, JpegExtractor, PngExtractor, WebpExtractor, BmpExtractor, HeifExtractor, AvifExtractor) could read the stream. {contentIsMalformed=false, dataType=1}
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.source.BundledExtractorsAdapter.init(BundledExtractorsAdapter.java:108)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.source.ProgressiveMediaPeriod$ExtractingLoadable.load(ProgressiveMediaPeriod.java:1124)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:453)
+12-10 18:17:51.641  3925  4162 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)

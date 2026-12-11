@@ -1,0 +1,8 @@
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 2.651
+
+OK (1 test)
+
+

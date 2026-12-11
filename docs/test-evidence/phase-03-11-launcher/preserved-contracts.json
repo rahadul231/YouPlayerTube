@@ -1,0 +1,13 @@
+{
+  "baseline": "7d9ea9ea653d5d955a84776a6ec8f396caf9aad1",
+  "unchanged_paths": [
+    "app/src/main/java",
+    "app/src/main/res/values/strings.xml",
+    "app/src/main/res/values/themes.xml",
+    "app/schemas",
+    "gradle/libs.versions.toml",
+    "docs/requirements.md",
+    "docs/provider-boundaries.md"
+  ],
+  "scope": "Production Kotlin/player/storage/preferences/provider/navigation untouched; only new launcher resources and icon manifest/version changes"
+}

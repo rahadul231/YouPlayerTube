@@ -1,0 +1,23 @@
+{
+  "28": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "4",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "36": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "4",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "37.0": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "5",
+    "errors": "0",
+    "skipped": "0"
+  }
+}

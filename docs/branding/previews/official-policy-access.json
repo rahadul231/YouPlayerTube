@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://developers.google.com/youtube/terms/branding-guidelines",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://support.google.com/googleplay/android-developer/answer/9888374?hl=en",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  }
+]

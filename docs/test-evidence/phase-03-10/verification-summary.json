@@ -1,0 +1,43 @@
+{
+  "jvm": {
+    "executed": 81,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android": {
+    "28": {
+      "executed": 54,
+      "passed": 54,
+      "failed": [],
+      "new_import_tests": 4,
+      "new_import_tests_passed": 4,
+      "source": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07",
+      "report": "android-api28-final.xml"
+    },
+    "36": {
+      "executed": 54,
+      "passed": 53,
+      "failed": [
+        "closingPipWithBackgroundOffPausesAndReturnsSameItem"
+      ],
+      "new_import_tests": 4,
+      "new_import_tests_passed": 4,
+      "source": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07",
+      "report": "android-api36-attempt2-failed.xml"
+    },
+    "37": {
+      "executed": 54,
+      "passed": 53,
+      "failed": [
+        "closingPipWithBackgroundOffPausesAndReturnsSameItem"
+      ],
+      "new_import_tests": 4,
+      "new_import_tests_passed": 4,
+      "source": "17671e0f08ec7e0f9a43cf3755e2e398dfa0ca07",
+      "report": "android-api37-attempt1-failed.xml"
+    }
+  },
+  "overall": "Import workflow tests pass; full modern PiP regression gate BLOCKED",
+  "player_changes": "Rejected trials excluded; original Phase03.9 player retained"
+}
