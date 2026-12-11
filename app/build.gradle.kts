@@ -14,8 +14,8 @@ android {
         minSdk = 26
         targetSdk = 37 // provisional; Android 17 behaviour changes not yet reviewed
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 13
-        versionName = "0.0.14-phase03.10.2"
+        versionCode = 14
+        versionName = "0.0.15-phase03.11"
     }
 
     buildTypes {
