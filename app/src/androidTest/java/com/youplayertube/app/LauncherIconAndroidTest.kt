@@ -18,7 +18,8 @@ class LauncherIconAndroidTest {
     private val context get()=instrument.targetContext
     private fun icon():AdaptiveIconDrawable {
         val app=context.packageManager.getApplicationInfo(context.packageName,0)
-        assertEquals("Declared launcher icon missing",R.mipmap.ic_launcher,app.icon)
+        assertTrue("Resolved launcher icon must be declared normal or round: ${context.resources.getResourceName(app.icon)}",
+            app.icon==R.mipmap.ic_launcher || app.icon==R.mipmap.ic_launcher_round)
         val loaded=context.packageManager.getApplicationIcon(app)
         assertTrue("Must resolve adaptive icon on API26+",loaded is AdaptiveIconDrawable)
         return loaded as AdaptiveIconDrawable

@@ -67,7 +67,7 @@ class PlaybackWindowLifecycleTest {
             main{activity.finish()};waitFor("destroy"){main{activity.isDestroyed}}
             waitFor("audio lost on window disposal"){main{original.isPlaying&&original.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_VIDEO)}}
             val position=main{original.currentPosition};Thread.sleep(500)
-            assertTrue(main{original.currentPosition>position&&original.playerError==null&&engine.queue.value.failures.isEmpty()});assertNotNull(notification());assertQueue()
+            assertTrue(main{"Background close state: before=$position after=${original.currentPosition} state=${original.playbackState} pwr=${original.playWhenReady} playing=${original.isPlaying} error=${original.playerError?.stackTraceToString()} failures=${engine.queue.value.failures}"},main{original.currentPosition>position&&original.playerError==null&&engine.queue.value.failures.isEmpty()});assertNotNull(notification());assertQueue()
             ActivityScenario.launch(MainActivity::class.java).use{
                 waitFor("new window did not restore real video"){main{original.isPlaying&&original.videoSize.width>0&&original.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)&&original.playerError==null}}
                 assertTrue(main{original===engine.player&&original.currentPosition>=position&&engine.currentId==items[0].id});assertQueue()

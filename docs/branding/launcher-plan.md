@@ -1,6 +1,6 @@
 # Launcher branding — proposal stage
 
-2026-12-11, Asia/Dhaka. Owner authorized branding work after confirming portrait/landscape fullscreen on Samsung. **No icon design is approved by this authorization.** Owner explicitly requires an icon proposal and approval before implementation. This branch is documentation only, stacked on unmerged PR13; do not merge prior PRs automatically.
+2026-12-11, Asia/Dhaka. Owner authorized branding work after confirming portrait/landscape fullscreen on Samsung. **No icon design is approved by this authorization.** Owner explicitly requires an icon proposal and approval before implementation. Initial work was documentation only; this branch now implements the owner-selected original artwork after the source ZIP arrived, stacked on unmerged PR13. Do not merge prior PRs automatically.
 
 ## Original references now supplied and reviewed
 
@@ -8,7 +8,7 @@ The owner supplied two images in this conversation on2026-12-11: `1793991313987_
 
 The logo symbol is a red rounded rectangle containing a white play triangle, surrounded by a red elliptical orbital swoosh. The wordmark and underline are excluded from the launcher proposal. The first composite is a visual reference only: its YouTube/download/background claims, demo counts, architecture labels and feature checklist do not authorize changed provider boundaries or claims of implemented functionality. All58 requirements and current implementation statuses remain intact.
 
-## Concrete previews — owner approval pending
+## Historical generated previews — superseded by original-source choice
 
 ![Original symbol and distinct alternative under illustrative launcher masks](previews/launcher-options-v1.png)
 
@@ -23,7 +23,7 @@ Visual assessment: A retains the red rounded-rectangle/white-play-triangle combi
 
 Direct retrieval of the official YouTube developer branding guidelines and Google Play policy page was attempted, but the Cloud outbound proxy returned CONNECT403 for both. Exact URLs/results are saved in previews/official-policy-access.json. Current policy text was not successfully fetched or claimed verified. No policy conclusion or publishing guarantee is inferred from this blocked access; the existing release-readiness policy gate remains.
 
-**Approval gate:** ask the owner to approve A or B, or request changes to this concrete preview. Stop before implementation. If approved, produce deterministic production artwork/layers faithful to the selected geometry, validate them under real Android masks and show material deviations for review. Neither the original project's existence nor provision of references approves a launcher proposal automatically.
+**Historical approval gate, now resolved:** owner selected the unchanged original symbol and supplied exact source bytes. B is rejected; generated A is not a production source. Do not ask the same A/B question again. Deterministic crop/sizing and Android packaging are authorized under the prior milestone; material artistic changes are not.
 
 ## Implementation only AFTER visual approval
 
@@ -41,7 +41,7 @@ Direct retrieval of the official YouTube developer branding guidelines and Googl
 - Verify same public signing certificate, higher version code, exact APK filename/source/checksum, unchanged package/manifest permissions/storage policies, and non-destructive upgrade retaining imports, persisted URI grants and preferences. Reuse valid unchanged playback evidence; run affected smoke/regression checks if lifecycle/resources change.
 - Deliver owner-signed update and reports through an unmerged PR. Mark actual unrun/failed checks honestly. A Samsung launcher check must be supplied by the owner: update in place, inspect Home/app drawer at normal icon size, verify label/shape/recognizability and opening the app, Library/preferences plus brief playback/PiP/fullscreen regression. Do not clear launcher/app storage or uninstall to refresh icons; launcher cache delays are reported separately.
 
-## Current status
+## Historical proposal-stage status — superseded by owner decision/source receipt below
 
 TESTED (user report): portrait and landscape fullscreen orientation on Samsung, recorded separately in PR13. IMPLEMENTED: documentation and proposal board only. Reference-review gap is resolved for this proposal by the two supplied images. **BLOCKED on owner icon-preview approval**, not on another reference upload. PLANNED after approval: adaptive/legacy/themed launcher resources, resource/render/build/upgrade verification and a higher-version owner-signed APK. Current app, package, permissions, signing setup, Room data/preferences and playback remain unchanged. No new APK/build is justified at this proposal-only stage; unchanged earlier automated results are not relabeled as launcher tests.
 

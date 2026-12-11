@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-12-11 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-12 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -292,3 +292,9 @@ No application/resource/manifest/version, signing, package, Room/preference, bac
 SOURCE BLOCKER RESOLVED: owner uploaded the original ZIP; one1600×900JPEG verified/preserved with sourceSHA256a03efffb273246aa1a4e02e5f9a989257067e9262a85a79505bfe746a94a8477. Original-symbol decision applies; optionB and generated approximation remain unused. IMPLEMENTED / verification pending: lossless symbol crop without wordmark, uniform Android density sizing, white original backdrop, v26 adaptive/round icons, legacy5density normal/round PNGs, v33 original-derived monochrome representation for optional system tint, manifest resource wiring. Version14/name0.0.15-phase03.11; existing owner signer, package, Room/preferences/backup and playback code unchanged. All58 requirement definitions/provider boundaries remain intact.
 
 PLANNED checks: Cloud wrapper build/88JVM/lint/testAPKcompile, actual Android64cases(61existing+3launcher) perAPI28/36/37, v13→v14/non-destructive replacement and restart checks, native platform mask/actual densityPNG decode/alternate Canvas masks/themed33+ and old-Android fallback. Compilation is not execution. One initial nullable-Drawable test compile failure is retained; corrected before device execution. Samsung launcher recognition and all new icon-specific phone checks remain UNVERIFIED. No merge/key rotation/Play submission. [Source/pipeline/limits](branding/launcher-plan.md).
+
+### Phase03.11 verification checkpoint — CI74
+
+CI74 build passes88JVM and deterministic resource-generation checks. API37 executes64cases(0failures/errors/skips), all new launcher checks,4upgrade/replacement+2restart outcomes; these valid unchanged-application results are retained. API28 executes64with3launcher-test failures because PackageManager legitimately selects roundIcon while the test required the primaryID. Fix the test to accept either declared resource; keep all native drawing/cutout/density/mask assertions. API36 executes64with1existing window-lifecycle failure: c2.goldfish.h264.decoder reportsCodecException0xe and video is skipped; this is not just a500ms position sampling delay. All three native launcher cases pass on36. Later replacement/restart gates on28/36 are UNRUN after suite failure. Failed transcripts/XML and causal logcat are retained.
+
+Test-only correction and additional window diagnostics compile; production application/launcher resource bytes are unchanged. Rerun only affected28/36 platforms, reusing37. Add three diagnosticv13 same-emulator controls and three requiredv14 repetitions of the original unweakened window-lifecycle case on36 to investigate the decoder event. No production workaround or assertion relaxation is inferred. PR14 stays draft until required checks complete; no APK delivery/merge yet.

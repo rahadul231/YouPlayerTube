@@ -1,0 +1,12 @@
+{
+  "application_source_commit": "047e2b90d544b60e359c816e94e8332438f026f0",
+  "package": "com.youplayertube.app",
+  "version_code": 14,
+  "version_name": "0.0.15-phase03.11",
+  "apk_sha256": "b368b4d415a624f599c011bc99a0ffdcae749eab78a0f94a1710d4bef1ce04a9",
+  "public_certificate_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "owner_source_sha256": "a03efffb273246aa1a4e02e5f9a989257067e9262a85a79505bfe746a94a8477",
+  "ci_run": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48848024073",
+  "android_execution": "PENDING;64 expected cases perAPI28/36/37; compilation is not execution",
+  "samsung_launcher": "UNVERIFIED; owner must inspect new icon after in-place update"
+}

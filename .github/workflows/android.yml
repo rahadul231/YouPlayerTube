@@ -10,7 +10,7 @@ on:
         description: 'Emulator target (use one API for an affected-platform verification)'
         type: choice
         default: all
-        options: [all, '28', '36', '37.0', modern, build-only]
+        options: [all, '28', '36', '37.0', modern, '28-and-36', build-only]
 
 permissions:
   contents: read
@@ -162,7 +162,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.api == 'modern' && '[36,"37.0"]' || github.event_name == 'workflow_dispatch' && inputs.api != '' && inputs.api != 'all' && format('["{0}"]', inputs.api) || '[28,36,"37.0"]') }}
+        api: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.api == 'modern' && '[36,"37.0"]' || github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && '[28,36]' || github.event_name == 'workflow_dispatch' && inputs.api != '' && inputs.api != 'all' && format('["{0}"]', inputs.api) || '[28,36,"37.0"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -185,6 +185,25 @@ jobs:
           sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Start Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Record v13 same-emulator lifecycle controls (diagnostic only)
+        if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
+        run: |
+          adb install -r ../phase0311-v13/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../phase0311-v13/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          for attempt in 1 2 3; do
+            adb logcat -c
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "control-v13-$attempt.txt"
+            # Diagnostic baseline failures stay failed and are never current-version passes.
+            python scripts/instrumentation-report.py "control-v13-$attempt.txt" "control-v13-$attempt.xml" || true
+            python - "$attempt" <<'PYCONTROL'
+          import pathlib,sys,xml.etree.ElementTree as E
+          n=sys.argv[1];r=E.parse(f'control-v13-{n}.xml').getroot()
+          assert int(r.get('tests',0))==1 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
+          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path(f'control-v13-{n}.txt').read_text(), 'Control aborted/unrun'
+          print(f'V13 CONTROL ONLY: executed1, failures={r.get("failures")}; not a current-version gate')
+          PYCONTROL
+            adb logcat -d > "control-v13-$attempt-logcat.txt"
+          done
       - name: Verify signed upgrade from baseline without uninstall
         run: |
           adb install -r ../phase0311-v13/app/build/outputs/apk/debug/app-debug.apk
@@ -199,6 +218,15 @@ jobs:
         run: |
           adb logcat -c
           bash scripts/run-device-tests.sh
+      - name: Repeat affected v14 lifecycle case with original assertions
+        if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
+        run: |
+          for attempt in 1 2 3; do
+            adb logcat -c
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "current-v14-$attempt.txt"
+            python scripts/instrumentation-report.py "current-v14-$attempt.txt" "current-v14-$attempt.xml"
+            adb logcat -d > "current-v14-$attempt-logcat.txt"
+          done
       - name: Verify database and preferences through package replacement
         run: |
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
@@ -245,6 +273,8 @@ jobs:
             launcher-renders/
             device-tests.txt
             talkback-availability.txt
+            control-v13-*
+            current-v14-*
             baseline-prepare.txt
             baseline-verify.txt
             prepare.txt

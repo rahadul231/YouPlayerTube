@@ -4,7 +4,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 
 | ID | Current state | Evidence / remaining work |
 |---|---|---|
-| YPT-001 | PLANNED | Custom branded splash/logo absent; only normal system launch/theme |
+| YPT-001 | PLANNED | Custom SplashScreen workflow remains planned; original-source launcher icon added in Phase03.11 does not establish custom splash acceptance |
 | YPT-002 | TESTED | Fresh Home launch; existing process/fresh-launch tests |
 | YPT-003 | PLANNED | No YouTube search/trending/embed; Home says planned |
 | YPT-004 | IMPLEMENTED | No editable URL/address bar in current app |
@@ -40,7 +40,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access, normal media-service/wake-lock/network-state permissions; no broad storage/overlay/Internet permission |
-| YPT-037 | BLOCKED PUBLIC BRAND REVIEW | Launcher icon missing, original masters absent, YouTube-like name/logo association risk |
+| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added in Phase03.11, verification pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
 | YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original final artwork/overall release visual QA remain incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
 | YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
