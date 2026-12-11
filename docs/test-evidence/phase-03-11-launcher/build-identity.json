@@ -7,6 +7,10 @@
   "public_certificate_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
   "owner_source_sha256": "a03efffb273246aa1a4e02e5f9a989257067e9262a85a79505bfe746a94a8477",
   "ci_run": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48848024073",
-  "android_execution": "PENDING;64 expected cases perAPI28/36/37; compilation is not execution",
-  "samsung_launcher": "UNVERIFIED; owner must inspect new icon after in-place update"
+  "android_execution": "COMPLETE: CI75 API28/36 + valid CI74 API37:64cases each, zero failures/errors/skips;4upgrade/replacement+2restart each;3extra current36 lifecycle repeats pass;3separate v13 controls pass",
+  "samsung_launcher": "UNVERIFIED for version14",
+  "verification_source_commit": "9b31488b00020fa77a52c9886bfb58a217de0c08",
+  "ci_current_run": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48851314691",
+  "valid_reuse": "Production APK/resources identical across047e2b9 and9b31488; API37 test conditions passed the stricter primary-ID expectation; only legitimate round-ID allowance and extra failure diagnostics changed.",
+  "apk_filename": "YouPlayerTube-0.0.15-phase03.11-v14-b368b4d4.apk"
 }

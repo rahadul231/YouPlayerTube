@@ -40,7 +40,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access, normal media-service/wake-lock/network-state permissions; no broad storage/overlay/Internet permission |
-| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added in Phase03.11, verification pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
+| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added/tested in Phase03.11 onAPI28/36/37; Samsung icon acceptance pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
 | YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original final artwork/overall release visual QA remain incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
 | YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
