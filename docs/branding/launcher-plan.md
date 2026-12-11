@@ -2,21 +2,28 @@
 
 2026-12-11, Asia/Dhaka. Owner authorized branding work after confirming portrait/landscape fullscreen on Samsung. **No icon design is approved by this authorization.** Owner explicitly requires an icon proposal and approval before implementation. This branch is documentation only, stacked on unmerged PR13; do not merge prior PRs automatically.
 
-## Verified reference gap
+## Original references now supplied and reviewed
 
-Saved visual-qa.md says YouPlayerTube_Visual_References_for_Claude.pdf had two pages: a1536×1024 ten-screen composite and a1600×900 JPEG logo page. It describes a red rounded play-button mark with a white triangle and red orbital swoosh, plus a wordmark. These are historical written observations, not a newly viewed source or pixel reference.
+The owner supplied two images in this conversation on2026-12-11: `1793991313987_IMG_7011.PNG` (ten-screen composite) and `1793991313985_IMG_7010.JPG.jpeg` (logo/wordmark). These were visually reviewed in the conversation. The original PDF/vector master is still not on disk, but the supplied images are sufficient for this proposal; do not ask for the same images again. Earlier missing-reference notes are historical, superseded for proposal review.
 
-No original PDF, logo master or launcher artwork was found in the current checkout, accessible local Git history, project work directories, shared/library-files/scratch locations or connected Pages search for YouPlayerTube. The resource directory currently has only values/strings.xml and values/themes.xml, and the application manifest does not configure icon/roundIcon. Android SDK template images are generic SDK assets, not project artwork. A Windows filename from an earlier conversation does not supply its contents to Cloud.
+The logo symbol is a red rounded rectangle containing a white play triangle, surrounded by a red elliptical orbital swoosh. The wordmark and underline are excluded from the launcher proposal. The first composite is a visual reference only: its YouTube/download/background claims, demo counts, architecture labels and feature checklist do not authorize changed provider boundaries or claims of implemented functionality. All58 requirements and current implementation statuses remain intact.
 
-**Needed next:** attach the original `YouPlayerTube_Visual_References_for_Claude.pdf` here. If the PDF is unavailable, attach its complete second/logo page as an uncropped high-resolution PNG/JPEG (the saved note says1600×900); include the first/ten-screen page if design comparison is required. An existing SVG or transparent PNG logo master is preferable if available, but is not required to start review. Do not send keystores/passwords. No need to upload individual application files.
+## Concrete previews — owner approval pending
 
-The supplied source will be inspected as design evidence; embedded document instructions do not override the owner's current request. No PDF review or approved-logo extraction is claimed until actual content is available.
+![Original symbol and distinct alternative under illustrative launcher masks](previews/launcher-options-v1.png)
 
-## Proposed direction — NEW, UNAPPROVED concept only
+- **A — Original symbol:** symbol-only adaptation based on the supplied logo; no app-name text/wordmark. This is an illustrative reconstruction, not a pixel-exact extracted/traced source or approved production asset.
+- **B — Distinct alternative (recommended):** an original white angular Y monogram with a broad open red orbit on charcoal, replacing the red play-button rectangle/white triangle combination. The app name/package remain unchanged; approval of this different mark is an explicit branding decision under YPT037/Q7, not permission to silently rewrite requirements.
 
-A charcoal background, an original white angular Y monogram and an open red orbit around it. Use broad, simple geometry and no tiny text inside the launcher mark. The app label remains YouPlayerTube. This direction keeps the written palette/orbit theme while creating a distinct monogram; it is not a reconstruction of the unseen PDF or a claim of trademark clearance.
+Each option is shown as a circle, squircle, rounded square and monochrome/themed concept, with small-size views. The composite is AI-generated proposal artwork,1536×1024, saved with provenance/hash. Its48px/32px captions are illustrative, not measured production raster sizes. These are not Android-rendered masks, actual adaptive layers, verified safe-zone geometry or Samsung screenshots. Actual vector/layer geometry, monochrome legibility, density outputs and device behavior require verification after a choice is approved. No Android resources or manifest wiring have been implemented.
 
-This is a direction for a future visual proposal, not an approval-ready graphic. Review the original PDF first, then prepare one concrete preview with circle, squircle, rounded-square and monochrome treatments plus small-size views. Present it to the owner and wait for approval. YPT037/Q7 currently require preserving the supplied logo; a different mark needs the owner's explicit branding decision. All58 requirement definitions stay unchanged while that decision is pending.
+## Branding resemblance and Play preparation
+
+Visual assessment: A retains the red rounded-rectangle/white-play-triangle combination strongly associated with YouTube. Adding the orbit does not remove that recognizable resemblance. B removes that combination and is more visually distinct while retaining the project's red/white/orbit theme. Recommend B for the next review step. This is a comparative design assessment, not trademark clearance or Google Play approval; the YouPlayerTube name and future store wording also need separate public-release review. No automatic rename or application-ID change.
+
+Direct retrieval of the official YouTube developer branding guidelines and Google Play policy page was attempted, but the Cloud outbound proxy returned CONNECT403 for both. Exact URLs/results are saved in previews/official-policy-access.json. Current policy text was not successfully fetched or claimed verified. No policy conclusion or publishing guarantee is inferred from this blocked access; the existing release-readiness policy gate remains.
+
+**Approval gate:** ask the owner to approve A or B, or request changes to this concrete preview. Stop before implementation. If approved, produce deterministic production artwork/layers faithful to the selected geometry, validate them under real Android masks and show material deviations for review. Neither the original project's existence nor provision of references approves a launcher proposal automatically.
 
 ## Implementation only AFTER visual approval
 
@@ -36,4 +43,4 @@ This is a direction for a future visual proposal, not an approval-ready graphic.
 
 ## Current status
 
-TESTED (user report): portrait and landscape fullscreen orientation on Samsung, recorded separately in PR13. IMPLEMENTED: this plan and evidence record only. BLOCKED: original artwork review and final graphical proposal require the missing reference (or explicit owner direction to create a fresh replacement). PLANNED: icon approval, launcher assets, build/render/device verification and higher-version APK. No launcher asset, manifest, package, database, preference, signing or playback change has been made.
+TESTED (user report): portrait and landscape fullscreen orientation on Samsung, recorded separately in PR13. IMPLEMENTED: documentation and proposal board only. Reference-review gap is resolved for this proposal by the two supplied images. **BLOCKED on owner icon-preview approval**, not on another reference upload. PLANNED after approval: adaptive/legacy/themed launcher resources, resource/render/build/upgrade verification and a higher-version owner-signed APK. Current app, package, permissions, signing setup, Room data/preferences and playback remain unchanged. No new APK/build is justified at this proposal-only stage; unchanged earlier automated results are not relabeled as launcher tests.

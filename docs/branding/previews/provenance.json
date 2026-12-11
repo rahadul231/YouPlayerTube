@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "kind": "AI-generated illustrative proposal; not production launcher assets",
+  "file": "launcher-options-v1.png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "92a1443668d22cbf70522f5e50e42481de98f8d100389a0c74f0e6dc6bdccb6d",
+  "reference": "Owner-attached logo image1793991313985_IMG_7010.JPG.jpeg; first composite1793991313987_IMG_7011.PNG viewed as visual reference only",
+  "source_files_available": "Images visible in conversation; original PDF/vector masters not available locally",
+  "original_generated_file": "/workspace/generated_images/exec-be16e401-02c1-499a-89c7-c9323dccc42f.png",
+  "option_A": "Original symbol adapted without wordmark; illustrative reconstruction, not pixel-exact traced source",
+  "option_B": "New unapproved white angular Y / open red orbit on charcoal",
+  "masks": "Illustrative circle, squircle, rounded square, monochrome concept",
+  "status": "UNAPPROVED; no Android resources/manifest/signing/version changed",
+  "limits": "Small-size captions are illustrative, not measured production48px/32px raster outputs; no adaptive safe-zone, device launcher or themed-icon execution asserted"
+}
