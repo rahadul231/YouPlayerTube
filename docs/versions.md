@@ -1,3 +1,7 @@
+## Phase 03.10.2 — explicit fullscreen orientation, 2026-12-11
+
+Version code13/name `0.0.14-phase03.10.2`, higher than delivered12. Existing owner test certificate is required by the Cloud build guard and APK verifier. No toolchain/dependency, package, Roomv1/schema, preference key, backup policy, permission or signing configuration change. Window orientation uses existing platform APIs and Media3 output-size events. Compatibility/test results will be recorded after execution; no device pass is inferred from Android-test APK compilation.
+
 ## Phase 03.10.1 — PR12 lifecycle verification
 
 Version code12/name `0.0.13-phase03.10.1` upgrades delivered owner code11 with the same existing test certificate. No toolchain/dependency, Roomv1/schema, preference-key, permission, backup policy, package or signing configuration changes. Existing Media3 stop/prepare and surface-detach APIs coordinate the finishing/invisible window while retaining the application player/queue/position; background audio remains service-owned. Retired window callbacks cannot reconfigure PiP. No new codec selection/factory override. CI69 passes81 JVM/build/lint and56 Android cases+upgrade/restart checks per API28/36/37. App sourcec0def2f; test-only synchronization revision30f4b9c leaves that app unchanged. [Verification and limitations](test-evidence/phase-03-10-pip-verification/report.md). Production signing/Play readiness remain separate.

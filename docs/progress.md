@@ -1,6 +1,6 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-12-10 (Asia/Dhaka). This file is the authoritative progress record.
+Updated: 2026-12-11 (Asia/Dhaka). This file is the authoritative progress record.
 
 ## Status definitions
 - PLANNED: approved scope without completed code.
@@ -254,3 +254,11 @@ Nothing.
 
 ## Next milestone
 Phase 02 milestone 2c: first Actions run result (green or first error), then APK download, install and launch on the J4+. Prompt 03 is NOT started. Secrets/credentials shared? NO
+
+## Phase 03.10.2 — explicit fullscreen display orientation (verification in progress)
+
+IMPLEMENTED, not yet device-verified: a window-only controller selects SENSOR_LANDSCAPE or SENSOR_PORTRAIT from Media3's rotation-adjusted VideoSize and pixel aspect ratio during explicit fullscreen. Square output locks the current physical orientation; unknown dimensions wait rather than guessing. The exact prior requestedOrientation policy is retained/restored on exit button, Back, player close, PiP entry, hidden/finishing window and saved-state recreation. Queue video-size events re-evaluate the axis. No system auto-rotate write exists in application code; isolated instrumentation changes/restores emulator settings solely for testing. FIT video rendering, overlay state and the application-owned player/service/queue are unchanged.
+
+PLANNED verification: real decoder/UI checks on API28/36/37 with auto-rotate off/on, actual90°/270° MP4 display matrices, landscape/portrait/square queues, position/play intent/player identity, exact exit-policy restoration, native PiP expansion, small200% layouts, v12→v13 non-destructive upgrade and restart persistence. Compilation is not Android execution. Cloud evidence/results will be recorded before delivery. Code13/name0.0.14-phase03.10.2 uses the existing owner test signer; package/schema/preferences/backup/permissions/dependencies remain unchanged. All58 requirements and original written ten-screen/provider decisions are preserved.
+
+PHYSICAL DEVICE (owner screenshots, 2026-12-11): prior build shows portrait fullscreen and landscape video letterboxed in portrait; manually rotated landscape fits the screen. A quick-settings screenshot shows auto-rotate enabled. These observations motivated explicit orientation selection; they do not establish code13 acceptance, metadata coverage, or all exit paths. Prior Samsung multiple-import/background/PiP confirmations stay separate. Calls/headphone disconnection, removal/relink and spoken TalkBack remain UNVERIFIED. Launcher branding stays DEFERRED until this fix is verified; no original-PDF assumptions or branding edits.

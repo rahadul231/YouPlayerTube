@@ -19,7 +19,7 @@ public final class MediaFixtureProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
     private File file(Uri uri) throws FileNotFoundException {
         String name = uri.getLastPathSegment();
-        if (!name.startsWith("sample.") && !"damaged.mp4".equals(name) && !"tone.wav".equals(name) && !"tone-long.wav".equals(name) && !"clip.mp4".equals(name) && !"clip-portrait.mp4".equals(name) && !"clip-wide.mp4".equals(name)) throw new FileNotFoundException("Unknown fixture");
+        if (!name.startsWith("orientation-") && !name.startsWith("sample.") && !"damaged.mp4".equals(name) && !"tone.wav".equals(name) && !"tone-long.wav".equals(name) && !"clip.mp4".equals(name) && !"clip-portrait.mp4".equals(name) && !"clip-wide.mp4".equals(name)) throw new FileNotFoundException("Unknown fixture");
         File file = new File(getContext().getCacheDir(), name);
         if (!file.exists()) {
             try (InputStream input = getContext().getAssets().open((name.startsWith("sample.") || name.equals("damaged.mp4") ? "formats/" : "") + name); OutputStream output = new FileOutputStream(file)) {

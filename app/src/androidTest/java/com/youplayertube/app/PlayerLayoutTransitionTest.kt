@@ -160,6 +160,7 @@ class PlayerLayoutTransitionTest {
             assertTrue("Rotation jumped far forward", readPosition(original) <= beforeRotation + 10_000)
 
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.waitForIdle()
             compose.onNodeWithTag("video-toggle").performClick()
             compose.onNodeWithContentDescription("Exit fullscreen").assertIsDisplayed()
             assertPlayerState(scenario, original, true, record.id)
@@ -176,6 +177,7 @@ class PlayerLayoutTransitionTest {
             assertPlayerState(scenario, original, false, record.id)
             assertTrue("Paused position changed on rotation", abs(readPosition(original) - pausedPosition) < 300)
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.waitForIdle()
             compose.onNodeWithTag("video-toggle").performClick()
             assertPlayerState(scenario, original, false, record.id)
             assertTrue("Fullscreen reset paused position", abs(readPosition(original) - pausedPosition) < 300)
@@ -218,10 +220,13 @@ class PlayerLayoutTransitionTest {
                 waitPlayer(scenario) { !it.playWhenReady && it.playbackState == Player.STATE_READY }
                 checkLayoutAndAspect(scenario, expectedRatio, "Enter fullscreen")
                 compose.onNodeWithContentDescription("Enter fullscreen").performClick()
-            compose.onNodeWithTag("video-toggle").performClick()
+                compose.waitUntil(15_000) { var matches=false; scenario.onActivity { matches=it.resources.configuration.orientation==(if(expectedRatio<1f) Configuration.ORIENTATION_PORTRAIT else Configuration.ORIENTATION_LANDSCAPE) }; matches }
+                compose.waitForIdle()
+                compose.onNodeWithTag("video-toggle").performClick()
                 assertPlayerState(scenario, original, false, record.id)
                 checkLayoutAndAspect(scenario, expectedRatio, "Exit fullscreen")
                 compose.onNodeWithContentDescription("Exit fullscreen").performClick()
+                compose.waitUntil(15_000) { var restored=false; scenario.onActivity { restored=it.requestedOrientation==ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE && it.resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE }; restored }
                 checkLayoutAndAspect(scenario, expectedRatio, "Enter fullscreen")
             }
         } finally {
@@ -295,6 +300,7 @@ class PlayerLayoutTransitionTest {
         withMedia("clip-wide.mp4", "Background pause fixture") { scenario, record ->
             val original = player(scenario)
             compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+            compose.waitForIdle()
             compose.onNodeWithTag("video-toggle").performClick()
             assertPlayerState(scenario, original, true, record.id)
             scenario.moveToState(Lifecycle.State.CREATED)
