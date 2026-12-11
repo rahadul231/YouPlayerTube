@@ -11,6 +11,7 @@
   "option_A": "Original symbol adapted without wordmark; illustrative reconstruction, not pixel-exact traced source",
   "option_B": "New unapproved white angular Y / open red orbit on charcoal",
   "masks": "Illustrative circle, squircle, rounded square, monochrome concept",
-  "status": "UNAPPROVED; no Android resources/manifest/signing/version changed",
-  "limits": "Small-size captions are illustrative, not measured production48px/32px raster outputs; no adaptive safe-zone, device launcher or themed-icon execution asserted"
+  "status": "Original direction approved; generated board remains illustrative only; exact source-file availability blocks implementation",
+  "limits": "Small-size captions are illustrative, not measured production48px/32px raster outputs; no adaptive safe-zone, device launcher or themed-icon execution asserted",
+  "owner_decision_2026_12_12": "Original supplied symbol only, unchanged and without wordmark. B rejected; generated A is not approved as replacement source."
 }

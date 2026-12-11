@@ -44,3 +44,17 @@ Direct retrieval of the official YouTube developer branding guidelines and Googl
 ## Current status
 
 TESTED (user report): portrait and landscape fullscreen orientation on Samsung, recorded separately in PR13. IMPLEMENTED: documentation and proposal board only. Reference-review gap is resolved for this proposal by the two supplied images. **BLOCKED on owner icon-preview approval**, not on another reference upload. PLANNED after approval: adaptive/legacy/themed launcher resources, resource/render/build/upgrade verification and a higher-version owner-signed APK. Current app, package, permissions, signing setup, Room data/preferences and playback remain unchanged. No new APK/build is justified at this proposal-only stage; unchanged earlier automated results are not relabeled as launcher tests.
+
+## Owner decision — 2026-12-12 (Asia/Dhaka)
+
+Owner statement: “No, keep the original without change what i have given. If it is mandatory, then option A.”
+
+Selected direction: the **original supplied symbol**, without the wordmark, preserving its geometry, colours, proportions, white play triangle and orbital swoosh. OptionB is rejected. The generated optionA is only an approximate masked preview and is not approved as a replacement source. Adaptive/legacy asset sizing and launcher masks may present the original symbol with safe padding; they do not authorize drawing a different symbol, changing its palette or baking the generated approximation into the app. The alternative was a design recommendation, not an established mandatory Play requirement. No newly verified policy text establishes a forced redesign; existing public-release review remains separate.
+
+Approval of the original direction is recorded. Do not ask the owner to choose A/B again. Implementation of unchanged original-symbol launcher resources is authorized by the earlier task once exact source artwork is available. A material visual change or a modified standalone monochrome mark still needs review; Android13 themed output must be presented honestly as system-tinted rendering rather than a change to the normal full-colour symbol.
+
+**Technical source-file blocker:** the two original images are visible in conversation, but neither is materialized as an accessible local file and no downloadable uploaded-file identifier is available in this tool context. A scoped filename/image search found only the generated comparison PNG and its saved copy. The download_file tool requires an actual Sediment file ID; filenames and a Windows path cannot be substituted or invented. The image-generation tool can reference the conversation, but cannot establish pixel-exact reproduction. Therefore do not generate another approximation, trace from the contact sheet or silently alter the artwork.
+
+One next step: request a downloadable ZIP containing the original `1793991313985_IMG_7010.JPG.jpeg` (or an existing symbol-only PNG/SVG master). A ZIP preserves the supplied image bytes and avoids another reference-only inline image. Record source digest/provenance when available, then prepare the original-symbol assets and real mask previews without modifying source art. This is a request for accessible source bytes, not another design-approval gate.
+
+Current status: original direction APPROVED; optionB REJECTED; exact source bytes BLOCKED. No app icon/manifest/version/signing/storage/playback changes or APK build have occurred in this documentation-only update. No claim of a new build, tests, Samsung icon acceptance or Google Play approval.
