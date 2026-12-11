@@ -1,0 +1,51 @@
+Official Google Maven sources: androidx.media3:media3-exoplayer:1.8.0
+MediaCodecVideoRenderer.java
+    mediaFormat.containsKey(KEY_CROP_RIGHT)
+              && mediaFormat.containsKey(KEY_CROP_LEFT)
+              && mediaFormat.containsKey(KEY_CROP_BOTTOM)
+              && mediaFormat.containsKey(KEY_CROP_TOP);
+      width =
+          hasCrop
+              ? mediaFormat.getInteger(KEY_CROP_RIGHT) - mediaFormat.getInteger(KEY_CROP_LEFT) + 1
+              : mediaFormat.getInteger(MediaFormat.KEY_WIDTH);
+      height =
+          hasCrop
+              ? mediaFormat.getInteger(KEY_CROP_BOTTOM) - mediaFormat.getInteger(KEY_CROP_TOP) + 1
+              : mediaFormat.getInteger(MediaFormat.KEY_HEIGHT);
+    }
+    pixelWidthHeightRatio = format.pixelWidthHeightRatio;
+    // The decoder applies the rotation when rendering to the surface. For 90 and 270 degree
+    // rotations, we need to flip the width, height and pixel aspect ratio to reflect the rotation
+    // that was applied.
+    if (format.rotationDegrees == 90 || format.rotationDegrees == 270) {
+      int rotatedHeight = width;
+      width = height;
+      height = rotatedHeight;
+      pixelWidthHeightRatio = 1 / pixelWidthHeightRatio;
+    }
+    decodedVideoSize = new VideoSize(width, height, pixelWidthHeightRatio);
+
+    if (videoSink != null && pendingVideoSinkInputStreamChange) {
+      changeVideoSinkInputStream(
+          videoSink,
+          /* inputType= */ VideoSink.INPUT_TYPE_SURFACE,
+          format
+              .buildUpon()
+              .setWidth(width)
+              .setHeight(height)
+              .setPixelWidthHeightRatio(pixelWidthHeightRatio)
+              .build(),
+          nextVideoSinkFirstFrameReleaseInstruction);
+      nextVideoSinkFirstFrameReleaseInstruction =
+          RELEASE_FIRST_FRAME_WHEN_PREVIOUS_STREAM_PROCESSED;
+    } else {
+      videoFrameReleaseControl.setFrameRate(format.frameRate);
+    }
+    pendingVideoSinkInputStreamChange = false;
+  }
+
+  /**
+   * Called when ready to {@linkplain VideoSink#onInputStreamChanged(int, Format, long, int, List)
+   * change} the input stream.
+   *
+   

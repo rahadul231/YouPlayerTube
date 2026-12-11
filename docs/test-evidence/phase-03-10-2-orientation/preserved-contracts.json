@@ -1,0 +1,30 @@
+{
+  "docs/requirements.md": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "f9130193b4b85a8ee7bdcedfc9e39245249e13c0d5aed025e7c96db7a7c986fe"
+  },
+  "docs/provider-boundaries.md": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "9e2134e71be7c2c3fbd001c3c1293323262ce4333044335c941e8ce791541fd8"
+  },
+  "app/src/main/AndroidManifest.xml": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "e853e009618586999208e6fcfdbddef0390308f7d6fae8ab53a6896d747dd7df"
+  },
+  "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "be9c32485ae2f5270a44e2b035c8a9531db515066bfd8eafa52781ea58f544c4"
+  },
+  "app/src/main/java/com/youplayertube/app/platform/playback/PlaybackEngine.kt": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "f25e25003f6d736d9a98e833088d40da580dcd889ea8eeef3382ee1a822df1db"
+  },
+  "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "e441ce01dc78f159780f9a450c4d028baa9852a2be1d76a2fa6bf84ae7db7cee"
+  },
+  "gradle/libs.versions.toml": {
+    "unchanged_from": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "sha256": "c5e50a625ad27efd15e5a4a620db5973adcf21987971a4b24ebae95f71f17779"
+  }
+}

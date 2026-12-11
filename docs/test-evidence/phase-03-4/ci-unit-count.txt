@@ -1,0 +1,8 @@
+BUILD SUCCESSFUL in 3m 7s
+##[group]Run sh ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+[36;1msh ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest[0m
+[36;1mreports = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml')][0m
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 18s
+Executed 48 unit tests
+        <td>:app:testDebugUnitTest</td>

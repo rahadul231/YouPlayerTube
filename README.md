@@ -1,23 +1,15 @@
 # YouPlayerTube
 
-Existing Android app, package `com.youplayertube.app`. Phase 03.1 provides an MVVM foundation and Home, Downloads, Library and Settings navigation. Feature screens are honest empty/planned states; no media playback or downloads are implemented yet.
+Existing Kotlin/Compose Android application, package `com.youplayertube.app`. Operational review scope: local audio/video single and multiple import, Room Library with removal/relinking, saved sorting and background preference, Media3 playback, fullscreen overlays/orientation, background media controls, native video PiP and ordered session queues. Home YouTube integration, Downloads, collections editors and most Settings remain unfinished.
 
-Home is planned to search YouTube and play videos in YouTube's own embedded player. Downloads, native PiP and background play are for owned or authorized native media only. No extraction, ad blocking or DRM bypass. This independent application is not affiliated with YouTube or Google.
+**Start here: [developer handover and build guide](docs/developer-handover.md).** It covers a clone without private keys and links architecture, testing, supported devices/formats, migrations and release/update procedures.
 
-## Cloud development
-Use JDK 17, Android SDK 37/build-tools 36.0.0 and the checked-in Gradle 9.6.0 wrapper. In the configured Codex Cloud environment:
+Current review baseline is versionCode **14**, versionName **0.0.15-phase03.11**. Launcher resources use the owner's supplied original symbol without its wordmark; Samsung launcher acceptance remains unverified. The original PDF is not in Git; the supplied ten-screen image and actual logo artwork are recorded in [visual QA](docs/visual-qa.md) and [launcher provenance](artwork/launcher/source-provenance.json). Earlier milestone reports describe historical versions, not necessarily today's behaviour.
 
-```sh
-source /workspace/setup/android-env.sh
-./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug
-```
+At handover, `main` remains `37999db` (foundation plus planning). Implementation PRs #3–#14 are stacked and unmerged; the current handover branch is `codex/developer-handover`, based on PR #14. Cloning only `main` will not give the current functional app. Review and merge order requires owner approval; do not merge automatically.
 
-No Android Studio or Gradle build is required on the user's 4 GB Windows laptop. GitHub Actions runs the wrapper, assembles the app/test APKs, runs unit tests and lint, rejects zero-test results and retains verification reports. Download `app-debug.apk` from a successful PR Actions run. Debug signing is for review; a stable release signing key remains planned.
+[Requirements](docs/requirements.md) preserve YPT-001–YPT-058 and add eight maintainability/handover requirements, YPT-059–YPT-066. Read [requirement status](docs/release-readiness-matrix.md), [authoritative progress](docs/progress.md), [current architecture](docs/architecture.md) and [release blockers](docs/release-readiness-plan.md). Definitions and planned features are not claims of implementation or passing tests.
 
-Instrumented UI tests require a connected Android device/emulator:
+Use Codex Cloud and GitHub Actions for owner builds; the owner's 4 GB Windows laptop does not need to build. New developers can use a capable machine with the pinned toolchain. Never install an arbitrary Actions APK over the owner's app: CI debug certificates can differ. See [signing](docs/signing.md) and [release/update checks](docs/release-and-update.md). No private key, password, owner data or APK belongs in Git.
 
-```sh
-./gradlew :app:connectedDebugAndroidTest
-```
-
-See [progress](docs/progress.md), [architecture](docs/architecture.md), [all 58 approved requirements](docs/requirements.md), [provider boundaries](docs/provider-boundaries.md), [visual QA](docs/visual-qa.md), and [Samsung test checklist](docs/phase-03-1-device-checklist.md). Original visual PDF/logo assets are missing; no substitute branding has been invented.
+YouTube references remain metadata only; planned YouTube playback uses the authorized embedded player. Native playback/PiP/background audio apply to imported local media today. Authorized remote playback/downloads remain planned workflows. No YouTube extraction, ad bypass or DRM workaround. Independent app; not affiliated with YouTube or Google. Production signing, privacy/store review and Play submission remain blocked or planned; no publication is authorized.

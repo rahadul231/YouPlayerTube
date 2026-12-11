@@ -1,0 +1,17 @@
+{
+  "application_source_commit": "a9da95df54ef7342d6d8977c4ae7eee23e79bcee",
+  "verification_source_commit": "567fcb0e63150667659ce1e65b41b439e5f7c322",
+  "application_unchanged_between_commits": true,
+  "package": "com.youplayertube.app",
+  "version_code": 13,
+  "version_name": "0.0.14-phase03.10.2",
+  "apk_sha256": "e7b24a5b1e8b2807dc5ddaf78cde1c1f2a2ec06c58a52bb0a2d9adb44f100300",
+  "delivered_v12_sha256": "12ac7080660cdcc3924ec766f9be104e9b81168a4235b670858bf69ad2b40983",
+  "public_certificate_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "android_execution": "CI73 SUCCESS: 61 cases per API28/36/37, zero failures/errors/skips; 4 upgrade/replacement and 2 restart outcomes per API",
+  "phone_execution": "UNVERIFIED on Samsung for this v13 update",
+  "ci_build_execution": "CI73 build-debug success: 88 JVM executed, zero failures",
+  "apk_filename": "YouPlayerTube-0.0.14-phase03.10.2-v13-e7b24a5b.apk",
+  "pull_request": "https://github.com/rahadul231/YouPlayerTube/pull/13",
+  "ci_run": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48812628795"
+}

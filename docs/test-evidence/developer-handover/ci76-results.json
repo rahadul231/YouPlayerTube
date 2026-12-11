@@ -1,0 +1,22 @@
+{
+  "run": 48876645552,
+  "number": 76,
+  "source": "696fc4fd3f7f43f7daa55ae18f15c6c691e13cb4",
+  "url": "https://github.com/rahadul231/YouPlayerTube/actions/runs/48876645552",
+  "conclusion": "success",
+  "artifactId": 16569957328,
+  "artifactZipSha256": "b9d7810015c45b0e65ca9adac2777b64a41ee3ab7af6b082aa99aa6e81c4ea02",
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 26
+  },
+  "androidRuntime": "SKIPPED by explicit build-only selection; no new runtime tests",
+  "ciSigner": "DIFFERENT from owner; test artifact only",
+  "debugAndAndroidTestApkCompilation": "PASS",
+  "originalArtworkGeneratorResourceDiff": "PASS"
+}

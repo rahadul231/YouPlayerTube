@@ -1,0 +1,80 @@
+# Approved requirements versus current release scope — updated 2026-12-12
+
+All 58 original requirement IDs/definitions remain in requirements.md unchanged. TESTED below is limited to named existing local-media checks; it does not mean every acceptance detail or Google Play approval. FOUNDATIONS means contracts/storage exist but no complete user workflow. No release-scope reduction is approved by this audit.
+
+| ID | Current state | Evidence / remaining work |
+|---|---|---|
+| YPT-001 | PLANNED | Custom SplashScreen workflow remains planned; original-source launcher icon added in Phase03.11 does not establish custom splash acceptance |
+| YPT-002 | TESTED | Fresh Home launch; existing process/fresh-launch tests |
+| YPT-003 | PLANNED | No YouTube search/trending/embed; Home says planned |
+| YPT-004 | IMPLEMENTED | No editable URL/address bar in current app |
+| YPT-005 | PLANNED | No implemented YouTube external fallback workflow |
+| YPT-006 | PLANNED | No embed/provider error workflow |
+| YPT-007 | TESTED | Four tabs, saved selection/recreation/process tests |
+| YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; Phase03.10.2 adds displayed-axis fullscreen and exact prior orientation-policy restoration on API28/36/37 with auto-rotate off/on (Samsung portrait/landscape owner-confirmed separately); future subroutes need tests |
+| YPT-009 | PARTIAL | Real local player; authorized remote/details workflow incomplete |
+| YPT-010 | PARTIAL | Ordered local queue implements Previous/Next and native completion; broader remote/details scope remains incomplete |
+| YPT-011 | IMPLEMENTED / PARTIAL EVIDENCE | Real ±10-second Media3 actions tested; full cumulative/clamp unit acceptance needs explicit evidence |
+| YPT-012 | DEFERRED | Optional double-tap seeking not implemented |
+| YPT-013 | FOUNDATIONS | Download eligibility unit-tested; no working download UI/provider |
+| YPT-014 | PLANNED | No real format/quality download options |
+| YPT-015 | PLANNED | Downloads is a planned-state card, no queue/progress |
+| YPT-016 | PLANNED | No server-supported download pause/resume |
+| YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
+| YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
+| YPT-019 | PARTIAL | Persistent sort and virtualized first100 list; search/pagination UI remains planned |
+| YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 report records the PiP correction; later exact-build phone regressions remain unverified beyond individually reported checks |
+| YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
+| YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
+| YPT-023 | PLANNED | Repeat not exposed |
+| YPT-024 | PLANNED | Shuffle remains unimplemented; ordered session queues do not establish shuffle support |
+| YPT-025 | PLANNED | No service-owned sleep timer |
+| YPT-026 | FOUNDATIONS | Playlist/watch-later writes, no complete editor workflow |
+| YPT-027 | PLANNED | No in-app compact/miniplayer; PiP is distinct |
+| YPT-028 | TESTED LOCAL SCOPE | Native PiP implemented, emulator checks and generic Samsung confirmation; task/expand audit adds exact checks |
+| YPT-029 | TESTED LOCAL SCOPE / ARCHITECTURE DIFFERENCE | Background local audio works; actual implementation uses framework Service+MediaSession, not Media3 MediaSessionService; document/review this distinction |
+| YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
+| YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
+| YPT-032 | FOUNDATIONS | Room playlist schema/reorder contracts and session queue editor; saved playlist workflow/process-death queue persistence remain planned |
+| YPT-033 | FOUNDATIONS | History schema/clear repository tested; playback does not record history and no clear UI |
+| YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
+| YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
+| YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access and normal media-service/wake-lock permissions; no network-state/broad storage/overlay/Internet permission in current manifest |
+| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added/tested in Phase03.11 onAPI28/36/37; Samsung icon acceptance pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
+| YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original launcher source is now supplied; overall ten-screen release visual QA remains incomplete |
+| YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
+| YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
+| YPT-041 | TESTED AUTOMATED SCOPE / PARTIAL | Phase03.8 contrast,48dp targets/labels, native-keyboard order/seek and200% portrait/landscape tests pass on API28/36/37. Actual Samsung TalkBack speech/order and switch access remain unverified; see Phase03.8 report |
+| YPT-042 | BLOCKED | Delivered APK is debug-signed; unsigned release AAB preflight is not a production signed APK/device acceptance |
+| YPT-043 | PRESERVED PROHIBITION | No YouTube extraction/download/ad removal/forced background/DRM bypass |
+| YPT-044 | DEFERRED | Other platforms/AI/iOS not implemented |
+| YPT-045 | DEFERRED / PROVIDER-RESTRICTED | No fabricated YouTube social actions; no implemented public-share workflow |
+| YPT-046 | PARTIAL | Current copy does not promise YouTube downloads; splash/production branding claims need approval |
+| YPT-047 | TESTED LOCAL SCOPE | Room counts and true empty states; no fabricated media/download records |
+| YPT-048 | PLANNED | Downloads filters/search absent |
+| YPT-049 | PLANNED / SAFE OMISSION | Bell omitted; real Home search absent |
+| YPT-050 | PARTIAL | Seven section headings exist, history clear/privacy controls/links incomplete |
+| YPT-051 | PLANNED | No working native quality setting; no override of YouTube quality |
+| YPT-052 | TESTED CONDITIONAL | Native PiP ±10s/pause actions when OS action capacity permits; no guaranteed OEM layout |
+| YPT-053 | PLANNED | Data API search results not implemented |
+| YPT-054 | PLANNED | Trending shelf not implemented |
+| YPT-055 | PLANNED | No real query/category chips |
+| YPT-056 | PLANNED | No API-key consumption/provider disclosures/settings links; no production certificate restrictions configured |
+| YPT-057 | PLANNED | No IFrame/WebView embed workflow |
+| YPT-058 | DEFERRED | No YouTube sign-in/social operations; future fallback only per approved scope |
+
+
+## Additional maintainability/handover requirements
+
+The original58 rows above retain functional scope. Eight new owner-requested requirements bring the total to66. “Documented” is not a production-release or independent developer sign-off. [Verification](test-evidence/developer-handover/report.md) records actual clone/build checks and limits.
+
+| ID | Current state | Evidence / remaining work |
+|---|---|---|
+| YPT-059 | IMPLEMENTED / DOCUMENTED | Existing package boundaries/manual DI preserved; current ownership documented in architecture.md; future changes must maintain them |
+| YPT-060 | IMPLEMENTED / REVIEWED | Rationale comments added for shared grants, identity transactions, orientation, queue callbacks, preference defaults and API37 workaround; no executable token changes |
+| YPT-061 | IMPLEMENTED / TESTED LIMITED ENVIRONMENT | Handover includes portable setup and unsigned clone-build route; fresh remote clone unsigned release,88JVM and lint verified on provisioned Cloud; Actions76 build-only passed; report preserves raw evidence; clean OS/Windows/independent developer walkthrough unverified |
+| YPT-062 | IMPLEMENTED / DOCUMENTED | Current architecture, state lifetimes, source boundaries, migration/data invariants documented from inspected code |
+| YPT-063 | IMPLEMENTED / DOCUMENTED | Testing/support guide lists commands, runtime-vs-compile distinctions and actual device/container/codec evidence; broader device coverage remains unverified |
+| YPT-064 | IMPLEMENTED PROCEDURE / FUTURE MIGRATION PLANNED | Schema1 and non-destructive protocol documented; no schema change/migration2 implemented or claimed tested |
+| YPT-065 | IMPLEMENTED DOCUMENTATION / BACKUP & PRODUCTION SETUP BLOCKED | Signing/backup/update guides added; existing key untouched; owner-held encrypted backup/restore verification and approved production signing not established |
+| YPT-066 | IMPLEMENTED / ONGOING | README, progress and statuses reconciled; continued accuracy remains a gate for future milestones |

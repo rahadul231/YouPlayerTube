@@ -1,0 +1,150 @@
+[
+  {
+    "file": "sample.flac",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "flac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "flac"
+    }
+  },
+  {
+    "file": "sample.m4a",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "aac",
+        "profile": "LC",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+    }
+  },
+  {
+    "file": "sample.mkv",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "profile": "High",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "profile": "LC",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "matroska,webm"
+    }
+  },
+  {
+    "file": "sample.wav",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "wav"
+    }
+  },
+  {
+    "file": "sample.wmv",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "wmv2",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "wmav2",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "asf"
+    }
+  },
+  {
+    "file": "sample.ogg",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vorbis",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "ogg"
+    }
+  },
+  {
+    "file": "sample.webm",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "profile": "Profile 0",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "opus",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "matroska,webm"
+    }
+  },
+  {
+    "file": "sample.mp3",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "mp3"
+    }
+  },
+  {
+    "file": "sample.mp4",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "profile": "High",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "aac",
+        "profile": "LC",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+    }
+  }
+]

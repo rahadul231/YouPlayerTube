@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.PreferencesPersistenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-11T21:14:10.572Z" hostname="ea779401e28b" time="0.511">
+  <properties/>
+  <testcase name="durableUpdateReopensAndUnknownEnumUsesDefault" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.486"/>
+  <testcase name="corruptPreferencesArePreservedAndReported" classname="com.youplayertube.app.PreferencesPersistenceTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

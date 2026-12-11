@@ -1,0 +1,6 @@
+2026-12-09T20:09:10.1605524Z BUILD SUCCESSFUL in 3m 27s
+2026-12-09T20:09:32.6357066Z BUILD SUCCESSFUL in 22s
+2026-12-09T20:09:33.0320909Z Executed 53 unit tests
+2026-12-09T20:09:33.7351143Z package: name='com.youplayertube.app' versionCode='8' versionName='0.0.9-phase03.7' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+2026-12-09T20:09:33.7398418Z [36;1mresult = 'MATCH: owner Phase 03.2 signing identity' if actual == expected else 'TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates'[0m
+2026-12-09T20:09:34.2082133Z TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates
