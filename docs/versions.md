@@ -1,6 +1,6 @@
 ## Phase 03.10.2 — explicit fullscreen orientation, 2026-12-11
 
-Version code13/name `0.0.14-phase03.10.2`, higher than delivered12. Existing owner test certificate is required by the Cloud build guard and APK verifier. No toolchain/dependency, package, Roomv1/schema, preference key, backup policy, permission or signing configuration change. Window orientation uses existing platform APIs and Media3 output-size events. Compatibility/test results will be recorded after execution; no device pass is inferred from Android-test APK compilation.
+Version code13/name `0.0.14-phase03.10.2`, higher than delivered12. Existing owner test certificate is required by the Cloud build guard and APK verifier. No toolchain/dependency, package, Roomv1/schema, preference key, backup policy, permission or signing configuration change. Window orientation uses existing platform APIs and Media3 output-size events. Verified Cloud assembly/88 JVM/lint0errors12warnings; Actions73 passes88 JVM and61 Android cases plus4upgrade/replacement+2restart outcomes on each API28/36/37. Actual owner v12/v13 certificates match. APK SHA256 e7b24a5b1e8b2807dc5ddaf78cde1c1f2a2ec06c58a52bb0a2d9adb44f100300. Samsung acceptance remains unverified. [Results and retained failures](test-evidence/phase-03-10-2-orientation/report.md).
 
 ## Phase 03.10.1 — PR12 lifecycle verification
 

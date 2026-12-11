@@ -11,7 +11,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-005 | PLANNED | No implemented YouTube external fallback workflow |
 | YPT-006 | PLANNED | No embed/provider error workflow |
 | YPT-007 | TESTED | Four tabs, saved selection/recreation/process tests |
-| YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; future subroutes need tests |
+| YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; Phase03.10.2 adds displayed-axis fullscreen and exact prior orientation-policy restoration on API28/36/37 with auto-rotate off/on (Samsung pending); future subroutes need tests |
 | YPT-009 | PARTIAL | Real local player; authorized remote/details workflow incomplete |
 | YPT-010 | PARTIAL | Ordered local queue implements Previous/Next and native completion; broader remote/details scope remains incomplete |
 | YPT-011 | IMPLEMENTED / PARTIAL EVIDENCE | Real ±10-second Media3 actions tested; full cumulative/clamp unit acceptance needs explicit evidence |
