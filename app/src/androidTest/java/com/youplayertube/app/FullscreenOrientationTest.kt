@@ -98,7 +98,7 @@ class FullscreenOrientationTest {
             open(wide,256f/144);prior(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,Configuration.ORIENTATION_PORTRAIT)
             val player=main{engine.player};val pos=main{player.currentPosition};enter(Configuration.ORIENTATION_LANDSCAPE)
             if(path=="recreate"){scenario.recreate();scenario.onActivity{activity=it};ready(wide,256f/144);axis(Configuration.ORIENTATION_LANDSCAPE);retained(player,pos,false)}
-            when(path){"button","recreate"->exit();"back"->main{activity!!.onBackPressedDispatcher.onBackPressed()};"close"->{show();compose.onNodeWithText("Close player").performClick()}}
+            when(path){"button","recreate"->exit();"back"->main{activity!!.onBackPressedDispatcher.onBackPressed()};"close"->{show();compose.onNodeWithContentDescription("Close player").performClick()}}
             policy(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);axis(Configuration.ORIENTATION_PORTRAIT)
             if(path!="close")retained(player,pos,false)
             trace("auto=$auto exit=$path exactPolicyRestored=true")

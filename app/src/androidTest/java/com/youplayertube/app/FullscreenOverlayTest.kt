@@ -17,6 +17,10 @@ class FullscreenOverlayTest {
    scenario.onActivity { ViewModelProvider(it)[AppViewModel::class.java].play(MediaRecord("overlay",LocalUri("content://com.youplayertube.app.test.fixtures/clip-wide.mp4"),"Overlay fixture",MediaKind.VIDEO,1)) }
    compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Enter fullscreen").fetchSemanticsNodes().isNotEmpty() }
    compose.onNodeWithContentDescription("Enter fullscreen").performClick()
+   // Explicit wide fullscreen now rotates the window. Compare bounds only after
+   // that requested transition completes, not a portrait/landscape intermediate.
+   compose.waitUntil(15_000) { var ready=false;scenario.onActivity { ready=it.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE && ViewModelProvider(it)[LocalPlaybackViewModel::class.java].player.videoSize.width>0 };ready }
+   compose.waitForIdle()
    compose.onNodeWithContentDescription("Exit fullscreen").assertDoesNotExist()
    compose.onNodeWithTag("player-controls").assertDoesNotExist()
    val before=compose.onNodeWithTag("video-surface").getUnclippedBoundsInRoot()
