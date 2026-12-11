@@ -1,4 +1,11 @@
 {
+  "protectedConfigurationAndSchemaUnchanged": [
+    "app/build.gradle.kts",
+    "app/src/main/AndroidManifest.xml",
+    "gradle/libs.versions.toml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "app/schemas/com.youplayertube.app.data.local.YouPlayerTubeDatabase/1.json"
+  ],
   "baseline": "49394119de4a7ad036874b5ed8421d640f9c707f",
   "original58RowsIdentical": true,
   "newRequirements": 8,
@@ -53,6 +60,6 @@
       "tokenSha256": "987d8de90e19c5530d53c05d5ecc208d050ad5f8547a92bf73cb3fe51ac26e2c"
     }
   ],
-  "localLinksChecked": 58,
+  "localLinksChecked": 82,
   "missingLinks": []
 }

@@ -1,7 +1,7 @@
 # YouPlayerTube — Requirements
 
 Original baseline: **APPROVED** by the user on 2026-11-07 (Phase 01 final; YPT-001–YPT-058 definitions/IDs unchanged). These are acceptance requirements, not implementation claims. The S/C/P/D classes describe feasibility/provider scope, not delivery or test status. Current implementation and evidence are in [progress](progress.md) and the [status matrix](release-readiness-matrix.md). On 2026-12-12 the owner requested maintainability and developer handover; YPT-059–YPT-066 below add eight requirements without replacing the original58 or ten-screen design.
-Visual inputs: the 10-screen mockup and orbital-play logo were supplied as `YouPlayerTube_Visual_References_for_Claude.pdf` and inspected; findings and discrepancies are in `visual-qa.md`.
+Historical Phase01 visual input: the ten-screen mockup and orbital-play logo were supplied as `YouPlayerTube_Visual_References_for_Claude.pdf` and inspected then; findings are in `visual-qa.md`. The PDF itself is not in the current checkout. The owner later supplied the images and exact original logo JPEG; source/approval details are in [launcher provenance](../artwork/launcher/source-provenance.json). The first image is a visual reference, not authorization to bypass provider boundaries or claim unfinished features.
 
 ## 1. Source eligibility classes
 

@@ -13,7 +13,7 @@ git status --short --branch
 git rev-parse HEAD
 ```
 
-`main` at inspection is `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`. PRs #3–#14 are cumulative, unmerged implementation history; this branch includes their code and adds documentation/comments. Review [PR #14](https://github.com/rahadul231/YouPlayerTube/pull/14) and the subsequent handover PR before choosing a ref. Do not reset saved work, merge the stack or replace the repository. For a reproducible build record the full checked-out SHA, dirty status and command. Develop each approved change in a separate branch and PR targeting `main`; disclose its dependency on unmerged work.
+`main` at inspection is `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`. PRs #3–#14 are cumulative, unmerged implementation history; this branch includes their code and adds documentation/comments. Review [PR #14](https://github.com/rahadul231/YouPlayerTube/pull/14) and the subsequent handover PR before choosing a ref. Do not reset saved work, merge the stack or replace the repository. After approved integration, update these clone instructions to the integrated ref and its evidence; do not leave a deleted review branch as the handover entry point. For a reproducible build record the full checked-out SHA, dirty status and command. Develop each approved change in a separate branch and PR targeting `main`; disclose its dependency on unmerged work.
 
 ## Prerequisites and pins
 

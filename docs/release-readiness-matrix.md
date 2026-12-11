@@ -23,7 +23,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
 | YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
 | YPT-019 | PARTIAL | Persistent sort and virtualized first100 list; search/pagination UI remains planned |
-| YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 final report resolves the modern PiP gate; new v12 phone regression remains unverified |
+| YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 report records the PiP correction; later exact-build phone regressions remain unverified beyond individually reported checks |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
 | YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
 | YPT-023 | PLANNED | Repeat not exposed |
@@ -39,9 +39,9 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-033 | FOUNDATIONS | History schema/clear repository tested; playback does not record history and no clear UI |
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
-| YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access, normal media-service/wake-lock/network-state permissions; no broad storage/overlay/Internet permission |
+| YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access and normal media-service/wake-lock permissions; no network-state/broad storage/overlay/Internet permission in current manifest |
 | YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added/tested in Phase03.11 onAPI28/36/37; Samsung icon acceptance pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
-| YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original final artwork/overall release visual QA remain incomplete |
+| YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original launcher source is now supplied; overall ten-screen release visual QA remains incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
 | YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |
 | YPT-041 | TESTED AUTOMATED SCOPE / PARTIAL | Phase03.8 contrast,48dp targets/labels, native-keyboard order/seek and200% portrait/landscape tests pass on API28/36/37. Actual Samsung TalkBack speech/order and switch access remain unverified; see Phase03.8 report |
@@ -72,7 +72,7 @@ The original58 rows above retain functional scope. Eight new owner-requested req
 |---|---|---|
 | YPT-059 | IMPLEMENTED / DOCUMENTED | Existing package boundaries/manual DI preserved; current ownership documented in architecture.md; future changes must maintain them |
 | YPT-060 | IMPLEMENTED / REVIEWED | Rationale comments added for shared grants, identity transactions, orientation, queue callbacks, preference defaults and API37 workaround; no executable token changes |
-| YPT-061 | IMPLEMENTED / VERIFICATION PENDING | Handover includes portable setup and unsigned clone-build route; planned provisioned Cloud validation tracked in report; clean OS/Windows/independent developer walkthrough unverified |
+| YPT-061 | IMPLEMENTED / TESTED LIMITED ENVIRONMENT | Handover includes portable setup and unsigned clone-build route; fresh remote clone unsigned release,88JVM and lint verified on provisioned Cloud; Actions76 build-only passed; report preserves raw evidence; clean OS/Windows/independent developer walkthrough unverified |
 | YPT-062 | IMPLEMENTED / DOCUMENTED | Current architecture, state lifetimes, source boundaries, migration/data invariants documented from inspected code |
 | YPT-063 | IMPLEMENTED / DOCUMENTED | Testing/support guide lists commands, runtime-vs-compile distinctions and actual device/container/codec evidence; broader device coverage remains unverified |
 | YPT-064 | IMPLEMENTED PROCEDURE / FUTURE MIGRATION PLANNED | Schema1 and non-destructive protocol documented; no schema change/migration2 implemented or claimed tested |
