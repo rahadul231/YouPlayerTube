@@ -1,6 +1,6 @@
 # Phase 03.10.2 — fullscreen orientation verification
 
-Date: 2026-12-11, Asia/Dhaka. **IMPLEMENTED / AUTOMATED CHECKS PASSED; Samsung acceptance remains UNVERIFIED.** [PR #13](https://github.com/rahadul231/YouPlayerTube/pull/13) is stacked on unmerged PR #12; no merge or branding work is authorized by this report.
+Date: 2026-12-11, Asia/Dhaka. **IMPLEMENTED / AUTOMATED CHECKS PASSED; Samsung confirms portrait/landscape orientation; other phone checks remain UNVERIFIED.** [PR #13](https://github.com/rahadul231/YouPlayerTube/pull/13) is stacked on unmerged PR #12; no merge or branding work is authorized by this report.
 
 Application source: `a9da95df54ef7342d6d8977c4ae7eee23e79bcee`.
 Final test source: `567fcb0e63150667659ce1e65b41b439e5f7c322` (test-only fixes; application sources are identical).
@@ -78,3 +78,7 @@ The actual delivered v12 and v13 APK certificates were compared and match. The A
 Owner screenshots show prior-build portrait fullscreen, landscape letterboxed in portrait, manual landscape fit and auto-rotate ON. They motivated this fix; they do not establish code13 acceptance. Earlier Samsung multiple-import, duplicate-import, transport, background-notification, generic PiP and overlay confirmations remain limited to their reported scope. Calls, real headphone disconnection, removal/relink and spoken TalkBack remain UNVERIFIED.
 
 Limits: x86 emulator results do not replace Samsung/OEM/sensor testing. Some large-screen/multi-window system configurations can override app orientation requests; those are untested here. Branding and the original-PDF icon proposal remain deferred. No merge, signing rotation, purchase or Play submission.
+
+## Subsequent Samsung confirmation — 2026-12-11
+
+The owner now confirms fullscreen orientation works correctly for portrait and landscape videos. [Physical evidence and its limits](samsung-confirmation.md). This supersedes the pending label only for those two reported checks; no additional automated tests ran, and other unreported phone checks remain unverified. The previously delivered verification ZIP is a historical snapshot from before this confirmation. The owner now authorizes branding proposal, still requiring icon approval before implementation.
