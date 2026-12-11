@@ -1,6 +1,6 @@
-# YouPlayerTube — Requirements (Phase 01)
+# YouPlayerTube — Requirements
 
-Status: **APPROVED** by the user on 2026-11-07 (Phase 01 final; 58 requirements YPT-001–YPT-058, IDs unchanged) · Scope: documentation only, no code. Items marked UNVERIFIED/UNTESTED elsewhere remain so: no code, dependency version, API detail or device behaviour has been verified or tested.
+Original baseline: **APPROVED** by the user on 2026-11-07 (Phase 01 final; YPT-001–YPT-058 definitions/IDs unchanged). These are acceptance requirements, not implementation claims. The S/C/P/D classes describe feasibility/provider scope, not delivery or test status. Current implementation and evidence are in [progress](progress.md) and the [status matrix](release-readiness-matrix.md). On 2026-12-12 the owner requested maintainability and developer handover; YPT-059–YPT-066 below add eight requirements without replacing the original58 or ten-screen design.
 Visual inputs: the 10-screen mockup and orbital-play logo were supplied as `YouPlayerTube_Visual_References_for_Claude.pdf` and inspected; findings and discrepancies are in `visual-qa.md`.
 
 ## 1. Source eligibility classes
@@ -110,3 +110,18 @@ Targets are provisional until baseline numbers exist.
 | Player | Consumes `MediaItem` whose `source` is `LocalUri` or `AuthorizedRemote` only |
 | Downloads | `DownloadEligibility` evaluated before the format sheet opens |
 | Library | Room stores metadata and URIs; `YouTubeReference` rows carry no media URI |
+
+## 6. Maintainability and developer handover — owner-requested 2026-12-12
+
+These eight additional non-functional requirements make the total **66**. Original YPT-001–YPT-058 remain intact. Documented procedures are not claims that every supported device, future migration or production release has been verified.
+
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| YPT-059 | Maintain clear architecture boundaries | UI/state, domain/source eligibility, repository/storage and Android platform responsibilities remain separate; document ownership/lifetimes and dependency rationale; do not introduce a framework or rewrite without need |
+| YPT-060 | Explain non-obvious logic | Comments explain safety invariants, concurrency or platform behaviour where necessary, including affected versions and revalidation conditions for workarounds; avoid code narration and remove stale explanations when behaviour changes |
+| YPT-061 | Provide reproducible setup/build handover | A developer can clone the correct source ref, provision the documented pinned JDK/SDK/wrapper, compile without owner credentials and locate outputs; distinguish unsigned compilation, isolated debug builds and owner-compatible updates; record the actually verified environment |
+| YPT-062 | Maintain current architecture/state documentation | Document entry points, injection, single-player ownership, navigation/restoration tiers, source/provider boundaries, data models and error paths, with accurate references to code and historical plans |
+| YPT-063 | Maintain testing and support documentation | Give commands/report locations and test-selection guidance; record executed counts/failures/skips, supported device/container/codec evidence and limitations; distinguish compilation, emulator checks and physical-device observations |
+| YPT-064 | Preserve data through documented migrations | Document current schema/preferences, migration registration and populated-old-schema Android test procedure; future schema changes must preserve identities/relations and test failures safely; never silently reset, delete or destructively recreate failed data |
+| YPT-065 | Document secure signing, backup and updates | Describe owner/CI/production signing boundaries, private encrypted key backups, certificate/version/checksum verification, data-backup limitations and release/rollback procedure; never include private keys/passwords or treat a debug key as production identity |
+| YPT-066 | Keep handover and limitations accurate | Update progress, requirement statuses and relevant guides with each affected milestone; mark PLANNED, IMPLEMENTED, TESTED and BLOCKED truthfully, link source/evidence and preserve unresolved work; another developer can identify what to continue and which approvals remain |

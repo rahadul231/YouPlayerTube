@@ -30,6 +30,9 @@ abstract class LibraryDao {
     @Transaction open suspend fun reorder(id: String, orderedIds: List<String>) {
         require(orderedIds.distinct().size == orderedIds.size)
         require(entries(id).map { it.mediaId }.toSet() == orderedIds.toSet())
+        // Position is unique per playlist: swapping rows in place can collide.
+        // Complete-membership validation plus one transaction prevents lost entries
+        // while rebuilding their positions; rollback restores the original ordering.
         clearEntries(id)
         addEntries(orderedIds.mapIndexed { index, mediaId -> PlaylistEntryEntity(id, mediaId, index) })
     }

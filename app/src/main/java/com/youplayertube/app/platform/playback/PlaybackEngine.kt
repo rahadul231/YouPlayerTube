@@ -148,6 +148,8 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
         pendingFailure = key
         handler.post {
             if (pendingFailure == key) pendingFailure = null
+            // Codec failures are posted asynchronously; an old callback must not
+            // advance a newly loaded queue or a different item selected meanwhile.
             if (generation != key.second || currentId != id) return@post
             val start = plan.items.indexOfFirst { it.id == id }
             var next = start + direction

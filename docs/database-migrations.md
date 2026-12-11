@@ -1,0 +1,39 @@
+# Database, preferences and data-preserving migrations
+
+Current schema is Room **v1**, exported in `app/schemas/com.youplayertube.app.data.local.YouPlayerTubeDatabase/1.json`. Database name is `youplayertube.db`. There is no invented v0 migration and no v2 migration yet. APK versionCode changes are independent of schema versions. [Replacement tests](testing-and-support.md) exercise update retention with schema v1; they do not establish a future schema migration.
+
+## Stored data and invariants
+
+| Table | Purpose / invariants |
+|---|---|
+| `media_items` | Stable primary ID, unique sourceKey, typed exclusive LOCAL/REMOTE/YOUTUBE payload, metadata/timestamps; mapper rejects invalid identity/payload |
+| `playlists` | Playlist identity/name/creation metadata |
+| `playlist_entries` | Composite playlist/media identity and unique position within playlist; FK cascades; reorder requires complete existing membership in a transaction |
+| `favorites`, `watch_later` | Media FK and added timestamp; metadata only |
+| `history_entries` | Event identity/media FK/time/optional position; no native position on YouTube reference |
+
+Native session queues are not playlist tables and are not durable. Collection tables/contracts exist without complete editor screens or automatic history/favorite workflows. Do not advertise those as finished features.
+
+`RoomLibraryRepository.save` checks ID/source ownership in a transaction before Upsert. Relink is an explicit compare-old-source update preserving the ID and creation time. Removing metadata cascades relevant metadata references, never deletes a media document. Local URI permissions and content remain outside the database. Preserve source keys, rights provenance and collection FKs through future changes; do not turn YouTube metadata into stream records.
+
+`PreservingOpenHelperFactory` overrides corruption handling to throw instead of letting framework recovery delete the file, and disables data-loss recovery. There is no destructive fallback. Repository errors surface failed UI states; they must not appear as a successful empty Library. Do not fix corruption, an incompatible schema or a missing migration by deleting files, clear-data, uninstall or downgrade.
+
+Preferences use one application-scoped DataStore: `files/datastore/app_preferences.preferences_pb`. Current keys: `library_sort` (enum name; absent/unknown -> DATE) and `background_playback` (absent -> false). Those are value defaults, not exception recovery. IO/corruption errors propagate; no reset handler overwrites a failed store. Renaming keys/enum values or changing defaults requires a documented compatibility/migration decision and tests.
+
+## Required procedure for the next schema version
+
+1. Preserve the checked-in v1 JSON and a populated v1 fixture covering all source classes and collections. Identify every invariant and required new default/backfill. Do not edit old schemas to hide drift.
+2. Add the new entities/DAO changes and version increment, export the new schema through KSP, and review its JSON diff. Design explicit SQL `Migration(1, 2)` (or justified Room auto-migration with its spec), registering it on the real database builder. No migration is implemented merely by this document.
+3. Use Android Room `MigrationTestHelper` with exported schemas to create/populate the old database, run the registered path and validate the new schema plus actual IDs, source payloads, counts, sort/order, FK relations and rights metadata. Include failure/rollback and corrupt/incompatible-schema preservation cases. Add JVM domain checks where meaningful; JVM mocks do not replace Android SQLite migration execution.
+4. Exercise a signed old-to-new APK replacement on an isolated emulator without uninstall, with actual old data and DataStore preferences/grants. Reopen and restart; verify original media files remain. Same-code install-replacement tests alone do not test SQL migration. Capture executed counts/raw results and source/fixture versions.
+5. Retain supported upgrade paths from shipped schemas; never use destructive downgrade as rollback. Ship a forward fix with a higher APK versionCode when necessary. A missing migration blocks delivery rather than authorizing erasure.
+
+Run the affected Android tests as described in [testing](testing-and-support.md). If infrastructure is unavailable, mark migration execution UNRUN/BLOCKED and withhold a claim of verified migration. Review large-table performance/transactions on representative hardware before shipping a substantial backfill.
+
+## Backup and recovery boundaries
+
+Manifest `allowBackup=false` remains unchanged. There is no built-in app-data export/restore UI. Do not promise Google backup, universal `adb backup` or OEM device-transfer restoration; Android/OEM behaviour needs separate verification. [Signing-key backup](signing.md) protects update identity, not Library contents.
+
+A copied database holds references, not the media bytes or portable SAF grants. Uninstall/reinstall or transfer to another device can lose URI permissions and require explicit relinking even if metadata is restored. Keep user-owned media backed up separately through a method the owner chooses. A missing file should stay visible as unavailable with Locate/relink, not be silently removed.
+
+Any developer extraction of private app data needs explicit owner authorization and private encrypted storage. For an authorized SQLite backup, quiesce all writers and use a consistent snapshot/checkpoint or preserve the database plus WAL/SHM together; copying only a live database can omit committed data. Test restoration on a disposable copy with compatible schema and assess grants separately. Never put real Library databases, filenames, URIs or media into public issues, Git, CI artifacts or chat. No export, reset, migration or backup-policy change is performed by this handover.

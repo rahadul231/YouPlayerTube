@@ -1,37 +1,15 @@
 # YouPlayerTube
 
-Existing Android app, package `com.youplayertube.app`. Current operational scope: SAF single/multiple local audio/video import, Room Library with safe entry removal/file recovery, persistent sort/background setting, real Media3 playback/seek, fitted fullscreen/tap overlay, optional background media controls, native video PiP and ordered local-media session queues. YouTube search/embed, authorized downloads, saved playlists/collections and most Settings remain incomplete. No Play release is submitted.
+Existing Kotlin/Compose Android application, package `com.youplayertube.app`. Operational review scope: local audio/video single and multiple import, Room Library with removal/relinking, saved sorting and background preference, Media3 playback, fullscreen overlays/orientation, background media controls, native video PiP and ordered session queues. Home YouTube integration, Downloads, collections editors and most Settings remain unfinished.
 
-Phase03.10.1 review update: versionCode12/name0.0.13-phase03.10.1 (previous owner code11). Samsung multiple selection/import is owner-confirmed on version11. The [PiP lifecycle correction and final verification](docs/test-evidence/phase-03-10-pip-verification/report.md) passes all current required checks; earlier failed/unrun reports remain historical evidence. Same-key Cloud owner APK preserves package/Library/preferences; install as update, do not uninstall/clear storage. Arbitrary Actions APKs can use another signer and are not owner updates. PR12 remains unmerged. See [multiple import](docs/phase-03-10-multiple-import.md), [queues](docs/phase-03-9-playback-queue.md) and [recovery/accessibility](docs/phase-03-8-library-recovery.md).
+**Start here: [developer handover and build guide](docs/developer-handover.md).** It covers a clone without private keys and links architecture, testing, supported devices/formats, migrations and release/update procedures.
 
-[Release-readiness audit and plan](docs/release-readiness-plan.md), [all58 requirement status mapping](docs/release-readiness-matrix.md), [authoritative progress](docs/progress.md). The app is not yet production-ready; production signing/migration, branding/privacy and functional/accessibility gates remain. No merge, key change, purchase, Console upload or publication is authorized by these documents.
+Current review baseline is versionCode **14**, versionName **0.0.15-phase03.11**. Launcher resources use the owner's supplied original symbol without its wordmark; Samsung launcher acceptance remains unverified. The original PDF is not in Git; the supplied ten-screen image and actual logo artwork are recorded in [visual QA](docs/visual-qa.md) and [launcher provenance](artwork/launcher/source-provenance.json). Earlier milestone reports describe historical versions, not necessarily today's behaviour.
 
-Home is planned to search YouTube and play videos in YouTube's own embedded player. Downloads, native PiP and background play are for owned or authorized native media only. No extraction, ad blocking or DRM bypass. This independent application is not affiliated with YouTube or Google.
+At handover, `main` remains `37999db` (foundation plus planning). Implementation PRs #3–#14 are stacked and unmerged; the current handover branch is `codex/developer-handover`, based on PR #14. Cloning only `main` will not give the current functional app. Review and merge order requires owner approval; do not merge automatically.
 
-## Cloud development
-Use JDK 17, Android SDK 37/build-tools 36.0.0 and the checked-in Gradle 9.6.0 wrapper. In the configured Codex Cloud environment:
+[Requirements](docs/requirements.md) preserve YPT-001–YPT-058 and add eight maintainability/handover requirements, YPT-059–YPT-066. Read [requirement status](docs/release-readiness-matrix.md), [authoritative progress](docs/progress.md), [current architecture](docs/architecture.md) and [release blockers](docs/release-readiness-plan.md). Definitions and planned features are not claims of implementation or passing tests.
 
-```sh
-source /workspace/setup/android-env.sh
-./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug
-```
+Use Codex Cloud and GitHub Actions for owner builds; the owner's 4 GB Windows laptop does not need to build. New developers can use a capable machine with the pinned toolchain. Never install an arbitrary Actions APK over the owner's app: CI debug certificates can differ. See [signing](docs/signing.md) and [release/update checks](docs/release-and-update.md). No private key, password, owner data or APK belongs in Git.
 
-Read [signing and upgrade safety](docs/signing.md) before installing: default debug signing does not guarantee compatibility with previously installed Actions APKs. No uninstall or key change is authorized.
-
-No Android Studio or Gradle build is required on the user's 4 GB Windows laptop. GitHub Actions runs wrapper builds/unit tests/lint and API 28/36/37.0 emulator database/UI/upgrade/restoration jobs, rejects zero-executed-test results and retains reports. Check each job result; compilation is not test execution. Actions APK artifacts are isolated test builds and must not be assumed compatible with the owner installation. Debug signing is for review only; production App Signing/upload-key setup remains planned.
-
-Instrumented tests below are for isolated test emulators with the matching app APK already installed. Do not run fixture/upgrade scripts against the owner's phone:
-
-```sh
-bash scripts/run-device-tests.sh
-```
-
-See [progress](docs/progress.md), [architecture](docs/architecture.md), [all 58 approved requirements](docs/requirements.md), [provider boundaries](docs/provider-boundaries.md), [visual QA](docs/visual-qa.md), and [Phase 03.2 Samsung test checklist](docs/phase-03-2-device-checklist.md). Original visual PDF/logo assets are missing; no substitute branding has been invented.
-
-## Historical Phase 03.3 owner update
-
-Package unchanged; versionCode 4 upgrades Phase 03.2 code 3. Owner confirmed installing the Cloud Phase 03.2 APK on Samsung Android 9 on 2026-12-08, after independently uninstalling the older build. The signing target is now that Cloud certificate, not historical Actions #9. Build with the existing Cloud key, then run `python scripts/verify-owner-apk.py app/build/outputs/apk/debug/app-debug.apk`. Never regenerate a missing key or deliver a random CI-signed artifact as an owner update. No signing secrets/private keys are committed. [Workflow, tests and Samsung checklist](docs/phase-03-3-local-workflow.md).
-
-## Historical Phase 03.4 fullscreen review
-
-Foreground local player now has Enter/Exit fullscreen, a non-scrolling landscape layout and retained playback through rotation. Backgrounding still pauses. Version code 5 updates code 4 with the existing Cloud signing identity; CI keys may differ. [Scope, state rules and Samsung checks](docs/phase-03-4-fullscreen.md). Actual results: [test report](docs/test-evidence/phase-03-4/report.md). No PR is automatically merged.
+YouTube references remain metadata only; planned YouTube playback uses the authorized embedded player. Native playback/PiP/background audio apply to imported local media today. Authorized remote playback/downloads remain planned workflows. No YouTube extraction, ad bypass or DRM workaround. Independent app; not affiliated with YouTube or Google. Production signing, privacy/store review and Play submission remain blocked or planned; no publication is authorized.

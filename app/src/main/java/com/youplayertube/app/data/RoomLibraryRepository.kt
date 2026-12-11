@@ -13,6 +13,8 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         val db = database()
         db.withTransaction {
             val old = requireNotNull(db.library().find(replacement.id)).toDomain()
+            // A picker can outlive another mutation; reject a stale recovery result
+            // instead of overwriting the newer source or its stable collection identity.
             require(old.source == expected && old.createdAt == replacement.createdAt)
             val source = replacement.source as? LocalUri ?: error("Only local recovery is allowed")
             require(old.kind == MediaKind.UNKNOWN || old.kind == replacement.kind)
@@ -45,6 +47,8 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         val db = database()
         db.withTransaction {
             val entity = record.toEntity()
+            // Upsert alone cannot enforce immutable source ownership across two IDs.
+            // Read/check/write stay in one transaction so concurrent saves cannot steal it.
             val existing = db.library().find(record.id)
             require(existing == null || existing.sourceKey == entity.sourceKey) { "A source identity cannot be reclassified" }
             val sourceOwner = db.library().findBySource(entity.sourceKey)

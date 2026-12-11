@@ -1,4 +1,4 @@
-# Approved requirements versus current release scope — 2026-12-10
+# Approved requirements versus current release scope — updated 2026-12-12
 
 All 58 original requirement IDs/definitions remain in requirements.md unchanged. TESTED below is limited to named existing local-media checks; it does not mean every acceptance detail or Google Play approval. FOUNDATIONS means contracts/storage exist but no complete user workflow. No release-scope reduction is approved by this audit.
 
@@ -11,7 +11,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-005 | PLANNED | No implemented YouTube external fallback workflow |
 | YPT-006 | PLANNED | No embed/provider error workflow |
 | YPT-007 | TESTED | Four tabs, saved selection/recreation/process tests |
-| YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; Phase03.10.2 adds displayed-axis fullscreen and exact prior orientation-policy restoration on API28/36/37 with auto-rotate off/on (Samsung pending); future subroutes need tests |
+| YPT-008 | TESTED CURRENT ROUTES | Tab/player/fullscreen Back covered; Phase03.10.2 adds displayed-axis fullscreen and exact prior orientation-policy restoration on API28/36/37 with auto-rotate off/on (Samsung portrait/landscape owner-confirmed separately); future subroutes need tests |
 | YPT-009 | PARTIAL | Real local player; authorized remote/details workflow incomplete |
 | YPT-010 | PARTIAL | Ordered local queue implements Previous/Next and native completion; broader remote/details scope remains incomplete |
 | YPT-011 | IMPLEMENTED / PARTIAL EVIDENCE | Real ±10-second Media3 actions tested; full cumulative/clamp unit acceptance needs explicit evidence |
@@ -62,3 +62,19 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-056 | PLANNED | No API-key consumption/provider disclosures/settings links; no production certificate restrictions configured |
 | YPT-057 | PLANNED | No IFrame/WebView embed workflow |
 | YPT-058 | DEFERRED | No YouTube sign-in/social operations; future fallback only per approved scope |
+
+
+## Additional maintainability/handover requirements
+
+The original58 rows above retain functional scope. Eight new owner-requested requirements bring the total to66. “Documented” is not a production-release or independent developer sign-off. [Verification](test-evidence/developer-handover/report.md) records actual clone/build checks and limits.
+
+| ID | Current state | Evidence / remaining work |
+|---|---|---|
+| YPT-059 | IMPLEMENTED / DOCUMENTED | Existing package boundaries/manual DI preserved; current ownership documented in architecture.md; future changes must maintain them |
+| YPT-060 | IMPLEMENTED / REVIEWED | Rationale comments added for shared grants, identity transactions, orientation, queue callbacks, preference defaults and API37 workaround; no executable token changes |
+| YPT-061 | IMPLEMENTED / VERIFICATION PENDING | Handover includes portable setup and unsigned clone-build route; planned provisioned Cloud validation tracked in report; clean OS/Windows/independent developer walkthrough unverified |
+| YPT-062 | IMPLEMENTED / DOCUMENTED | Current architecture, state lifetimes, source boundaries, migration/data invariants documented from inspected code |
+| YPT-063 | IMPLEMENTED / DOCUMENTED | Testing/support guide lists commands, runtime-vs-compile distinctions and actual device/container/codec evidence; broader device coverage remains unverified |
+| YPT-064 | IMPLEMENTED PROCEDURE / FUTURE MIGRATION PLANNED | Schema1 and non-destructive protocol documented; no schema change/migration2 implemented or claimed tested |
+| YPT-065 | IMPLEMENTED DOCUMENTATION / BACKUP & PRODUCTION SETUP BLOCKED | Signing/backup/update guides added; existing key untouched; owner-held encrypted backup/restore verification and approved production signing not established |
+| YPT-066 | IMPLEMENTED / ONGOING | README, progress and statuses reconciled; continued accuracy remains a gate for future milestones |

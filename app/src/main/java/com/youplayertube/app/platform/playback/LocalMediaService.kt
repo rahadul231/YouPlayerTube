@@ -19,6 +19,8 @@ class LocalMediaService : Service() {
     private val engine get() = (application as YouPlayerTubeApplication).container.playback
     private lateinit var mediaSession: MediaSession
     private val scope = CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
+    // System callbacks can arrive after a reorder/removal. Stable monotonic IDs
+    // prevent an old queue selection from targeting the item now at that index.
     private val queueIds = linkedMapOf<String,Long>()
     private var nextQueueId = 1L
     private val notificationHandler = Handler(Looper.getMainLooper())

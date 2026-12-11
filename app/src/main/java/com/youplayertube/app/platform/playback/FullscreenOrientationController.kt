@@ -42,11 +42,15 @@ class FullscreenOrientationController(
             restore()
             return
         }
+        // Capture once: queue geometry events must not save our own override as
+        // the policy to restore when leaving fullscreen or entering PiP.
         if (previous == null) previous = activity.requestedOrientation
         if (engine.record?.kind != MediaKind.VIDEO) return
         // Media3 VideoSize is already rotation-adjusted on our minSdk26+ decoder path.
         // Format.rotationDegrees is encoded metadata; applying it here again is wrong.
         val size = engine.player.videoSize
+        // SENSOR axis requests honour explicit fullscreen even with auto-rotate off;
+        // USER axis requests would defer to that lock. No global setting is changed.
         when (displayedVideoShape(size.width, size.height, size.pixelWidthHeightRatio)) {
             DisplayedVideoShape.LANDSCAPE -> request(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
             DisplayedVideoShape.PORTRAIT -> request(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT)

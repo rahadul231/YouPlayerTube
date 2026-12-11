@@ -1,4 +1,36 @@
-# Signing and safe upgrade decision — Phase 03.2
+# Signing, secure backups and update identity
+
+## Current procedure — 2026-12-12
+
+The owner independently started a fresh Cloud-signed installation on 2026-12-08. Its current update identity is the existing Cloud **test/debug** certificate, not Actions build#9. Package remains `com.youplayertube.app`; latest delivered code14. Public SHA-256 certificate digest:
+
+`1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`
+
+A public certificate fingerprint is safe to compare; it is not a password, private key or APK-file checksum. Current Gradle files do not configure reusable CI secrets/release signing. The workflow uses default CI debug signing; its APK may not update the owner installation. Use [release/update gates](release-and-update.md) for every delivery. A new developer can follow the [unsigned clone build](developer-handover.md) without any owner credential. Never let a missing owner key be silently regenerated or change the verifier fingerprint to accept a different key.
+
+### Secure backup runbook (owner-controlled; not executed here)
+
+1. Verify the existing key is available in its trusted private signing environment; do not print, attach or commit its contents/passwords. Retain its alias, public certificate fingerprint and recovery instructions. An APK only contains the public certificate and cannot recover a lost private key.
+2. Arrange an explicitly authorized private transfer to owner-controlled secure storage. Keep **two independent encrypted backups**, for example an encrypted offline drive and a separately controlled encrypted backup service. Keep recovery credentials in a password manager with a recovery plan, separate from the backups. A Cloud workspace, a single disk or base64 encoding is not a secure backup. Do not put the key/passwords in chat, GitHub Releases/artifacts, issues or the public repository.
+3. Test restoration in an isolated private environment: decrypt privately, inspect only the public certificate/alias, match the known fingerprint and verify signing capability on a disposable test artifact without exposing key material. Do not install a differently signed artifact on the owner phone. Record backup locations/status and restore date privately, never secret values in public docs.
+4. Restrict access and retain encrypted backup copies across Cloud replacement. If the key is unavailable, stop owner-update delivery and investigate authorized backups. Do not generate a replacement, uninstall or change the package to make an update install. Explain data/grant migration consequences before any separate decision.
+
+**Status:** owner-held encrypted backups and a tested restore are not established. No private transfer, backup, key generation or rotation is performed by this documentation. Key continuity does not back up Library metadata or original media. Manifest `allowBackup=false` remains unchanged; see [database/recovery limits](database-migrations.md).
+
+### Future trusted CI configuration (proposal, not enabled)
+
+Suggested encrypted GitHub secret names: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Base64 is transport encoding only; secrecy comes from protected encrypted storage/access controls. An owner or authorized administrator enters values through GitHub's secure settings, never chat. Codex can prepare a reviewed workflow/Gradle integration without seeing or publishing values; it cannot infer that a secret exists just because its name is documented.
+
+The reviewed job should materialize the key only under `RUNNER_TEMP` with restricted permissions, pass passwords through protected inputs/environment without echo or shell tracing, sign only trusted reviewed code, verify the expected public certificate and remove temporary material even on failure. Use a protected environment/minimal permissions and do not execute arbitrary fork/PR sources with secrets or use `pull_request_target` to do so. Do not rely on log masking alone. Enabling this configuration or production signing requires its own reviewed decision; nothing here changes the current setup.
+
+### Production is a separate signing line
+
+The existing debug key is not a production release identity. Play App Signing/app-signing certificate and the upload key have separate roles. A future production signer may not update the existing test app in place, particularly on Android9. Explain the exact effect on this package, valuable Library data and SAF grants before approval; no silent key transition, reset or uninstall. [Release planning](release-and-update.md) lists the remaining gates.
+
+## Historical Phase 03.2 investigation
+
+The following evidence explains the old build#9 mismatch; it no longer defines today's owner-installed signing line. Historical blockers/authorization statements apply to that stage. The new-installation note at the end records the subsequent owner decision.
+
 
 Updated 2026-11-13 (Asia/Dhaka). No custom signing configuration, key generation, key rotation or uninstall is authorized by this document.
 

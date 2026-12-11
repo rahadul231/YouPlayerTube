@@ -19,6 +19,8 @@ internal fun api37PlayerBuilder(context: Context): ExoPlayer.Builder =
 /** Media3 1.8/API37: detachOutputSurface can reach an already released codec on PiP close.
  * Use Media3's existing placeholder-surface path, retaining its decoder/security checks.
  * This factory is selected only on API37+; older Android uses the unmodified factory.
+ * Revalidate/remove on a Media3 upgrade only after playing/paused PiP close/reopen,
+ * background-window and queue checks pass; this hook is an unstable Media3 API.
  */
 @OptIn(UnstableApi::class)
 internal class Api37RenderersFactory(context: Context) : DefaultRenderersFactory(context) {

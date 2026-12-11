@@ -13,6 +13,8 @@ class AppContainer(context: Context) {
     private val database by lazy { YouPlayerTubeDatabase.open(appContext) }
     val library: LibraryRepository = RoomLibraryRepository { database }
     private val documentAccess = com.youplayertube.app.platform.AndroidDocumentAccess(appContext)
+    // Import and recovery must share this lock: rollback must not revoke a grant
+    // concurrently adopted by a relink/remove/import through another use case.
     private val libraryMutation = kotlinx.coroutines.sync.Mutex()
     val importer = LocalMediaImporter(documentAccess, library, libraryMutation)
     val libraryManager = LocalLibraryManager(documentAccess, library, libraryMutation, invalidatePlayback = { id ->
