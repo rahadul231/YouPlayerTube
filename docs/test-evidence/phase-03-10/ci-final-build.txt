@@ -1,0 +1,6 @@
+Run48609531485/sourcef1a2e76 job149377752904
+BUILD SUCCESSFUL in 4m 17s
+BUILD SUCCESSFUL in 27s
+Executed 81 unit tests
+package: name='com.youplayertube.app' versionCode='11' versionName='0.0.12-phase03.10' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates

@@ -1,0 +1,46 @@
+Run48657669444/sourcec0def2f job149549781040
+Upgrade checkpoint count=2; order:baseline prepare,upgrade verify,replacement prepare,replacement verify (later steps unrun if only2)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.436
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.167
+
+OK (1 test)
+
+
+
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=55899 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=58272 event=before-finish foreground=true pip=true state=3 position=2116 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=59057 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=2535 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=59065 event=error:ExoPlaybackException:MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES | MediaCodecVideoDecoderException:Decoder failed: c2.android.avc.decoder | CodecException:android.media.MediaCodec.error_neg_-2147483648:code=-2147483648:recoverable=false:transient=false foreground=false pip=false state=1 position=2535 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=59081 event=after-destroy foreground=false pip=false state=1 position=2535 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=59086 event=before-reopen foreground=false pip=false state=1 position=2535 intent=false
+BASELINE DIAGNOSTIC ONLY: executed1, failures=1; failed tests remain failed, not counted in current-version passes
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=248923 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=250463 event=before-finish foreground=true pip=true state=3 position=1226 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=250485 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=1226 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=250559 event=after-destroy foreground=false pip=false state=1 position=1233 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=250564 event=before-reopen foreground=false pip=false state=1 position=1233 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=250823 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=1233 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=251152 event=reopened-ready foreground=true pip=false state=3 position=1233 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=251314 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=1233 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=251748 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=255942 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=8000 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=256468 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258057 event=before-finish foreground=true pip=true state=3 position=1246 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258081 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=1246 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258145 event=after-destroy foreground=false pip=false state=3 position=1335 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258147 event=before-reopen foreground=false pip=false state=3 position=1335 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258403 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=3 position=1366 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258679 event=reopened-ready foreground=true pip=false state=3 position=1369 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=258889 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=1498 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=259836 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=263809 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=5685 intent=false
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=264367 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=264978 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=242 intent=false

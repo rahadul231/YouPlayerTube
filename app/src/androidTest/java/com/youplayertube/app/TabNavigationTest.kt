@@ -13,7 +13,8 @@ class TabNavigationTest {
         tab("Downloads").performClick().assertIsSelected()
         compose.onNodeWithText("No downloads yet").assertIsDisplayed()
         tab("Library").performClick().assertIsSelected()
-        compose.onNodeWithText("Your library is empty").assertIsDisplayed()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Import audio or video").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Import audio or video").performScrollTo().assertIsDisplayed()
         tab("Settings").performClick().assertIsSelected()
         compose.activityRule.scenario.recreate()
         tab("Settings").assertIsSelected()
