@@ -181,8 +181,14 @@ jobs:
           cp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0311-v13/app/src/androidTest/java/com/youplayertube/app/
           cp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0311-v13/app/src/androidTest/java/com/youplayertube/app/
           cp app/src/androidTest/AndroidManifest.xml ../phase0311-v13/app/src/androidTest/AndroidManifest.xml
-          (cd ../phase0311-v13 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)
+          # Keep resolver failures and their transport cause, not only UnknownPluginException.
+          # pipefail preserves the required baseline build gate when tee saves diagnostics.
+          set -euo pipefail
+          (cd ../phase0311-v13 && sh ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest) 2>&1 | tee baseline-dependency-resolution.txt
           sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Probe public Compose metadata after a failure
+        if: failure()
+        run: python scripts/diagnose-compose-resolution.py | tee compose-repository-probe.json
       - name: Start Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
       - name: Record v13 same-emulator lifecycle controls (diagnostic only)
@@ -275,6 +281,8 @@ jobs:
             talkback-availability.txt
             control-v13-*
             current-v14-*
+            baseline-dependency-resolution.txt
+            compose-repository-probe.json
             baseline-prepare.txt
             baseline-verify.txt
             prepare.txt
