@@ -2,13 +2,15 @@
 
 Updated 2026-12-12 (Asia/Dhaka). This guide describes the current review tree, not just the older `main`. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
+Latest CI-review branch: `codex/api28-dependency-resolution`/[PR16](https://github.com/rahadul231/YouPlayerTube/pull/16), based on this handover branch, retains resolver diagnostics and verifies the previously blocked Android9 gate. [Evidence and historical-cause limits](test-evidence/api28-dependency-resolution/report.md). Application/toolchain/signing/data inputs are unchanged; no merge is performed.
+
 ## Get the right source
 
 ```sh
 git clone https://github.com/rahadul231/YouPlayerTube.git
 cd YouPlayerTube
 git fetch origin
-git switch --track origin/codex/developer-handover
+git switch --track origin/codex/api28-dependency-resolution
 git status --short --branch
 git rev-parse HEAD
 ```

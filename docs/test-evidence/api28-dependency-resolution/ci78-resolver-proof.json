@@ -1,0 +1,18 @@
+{
+  "jobId": 150803608121,
+  "run": 78,
+  "source": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+  "selectedLogLines": [
+    "2026-12-12T21:19:20.1780471Z Gradle User Home cache not found. Will initialize empty.",
+    "2026-12-12T21:19:49.4856505Z Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download11838353367391896640bin",
+    "2026-12-12T21:19:49.4859244Z Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false]",
+    "2026-12-12T21:19:49.7707418Z Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download466476109944477216bin",
+    "2026-12-12T21:19:49.8704638Z Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.module to /home/runner/.gradle/.tmp/gradle_download13288377792529867887bin",
+    "2026-12-12T21:19:54.6712514Z Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10-gradle813.jar to /home/runner/.gradle/.tmp/gradle_download15565000413472942765bin",
+    "2026-12-12T21:20:11.2703253Z Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10']",
+    "2026-12-12T21:29:49.7270056Z PASS: saved task restored Library after real background process termination",
+    "2026-12-12T21:29:49.7271199Z PASS: fresh launch after force-stop starts at Home"
+  ],
+  "transportErrorLines": [],
+  "historicalTransportCause": "Not recoverable from CI77 aggregate error; no specific outage attribution"
+}

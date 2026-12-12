@@ -1,3 +1,7 @@
+## API28 resolver verification — 2026-12-13
+
+No version/dependency/repository change: current code14/name0.0.15-phase03.11 and verified JDK17/Gradle9.6.0/Kotlin2.4.10/SDK37 remain. CI78 empty-cache baseline resolves the exact published Compose marker and implementation, builds both APK pairs and passes88JVM/64API28 cases plus retention/restoration. API36/37 reuse identical-input77 evidence. Exact old77 HTTP/service cause remains unconfirmed; no speculative upgrade or permanent-network-fix claim. [Full report](test-evidence/api28-dependency-resolution/report.md). No new owner APK/signing action.
+
 ## Integration review — 2026-12-13
 
 Application code14/name0.0.15-phase03.11, SDK/toolchain/dependencies/schema unchanged. Full Actions77 at85327ac passes build/88JVM and64Android cases each on36/37, but both API28 attempts fail baseline Compose2.4.10 resolution before emulator/runtime; overallFAILED, API28 checksUNRUN. No compatibility downgrade, dependency upgrade, signing change or new APK. [Exact results and blocker](test-evidence/integration-review-2026-12-13/report.md), [merge plan for approval](integration-plan-2026-12-13.md).
