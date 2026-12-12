@@ -1,0 +1,12 @@
+{
+  "api": "36",
+  "run": 77,
+  "attempt": 1,
+  "jobId": 150749009701,
+  "source": "85327ac003195e23ff2cfc444f8da14b8452eda1",
+  "completedJobLogExcerptOnly": true,
+  "lines": [
+    "2026-12-12T18:46:43.5340485Z PASS: saved task restored Library after real background process termination",
+    "2026-12-12T18:46:43.5341926Z PASS: fresh launch after force-stop starts at Home"
+  ]
+}

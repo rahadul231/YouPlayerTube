@@ -1,0 +1,18 @@
+{
+  "api": "36",
+  "source": "85327ac003195e23ff2cfc444f8da14b8452eda1",
+  "run": 77,
+  "attemptExecuted": 1,
+  "originalJobId": 150749009701,
+  "artifactId": 16632906958,
+  "artifactZipSha256": "da0e31b3c2ce8cd0b64094b14b53be76aab02492a0d8f804639c2d88e84a8693",
+  "suite": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "upgradeReplacementCheckpoints": 4,
+  "restartOutcomes": 2,
+  "rerunRequested": false
+}

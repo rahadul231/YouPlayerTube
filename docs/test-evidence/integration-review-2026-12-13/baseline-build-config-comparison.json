@@ -1,0 +1,18 @@
+[
+  {
+    "path": "build.gradle.kts",
+    "baselineV13EqualsCandidate": true
+  },
+  {
+    "path": "settings.gradle.kts",
+    "baselineV13EqualsCandidate": true
+  },
+  {
+    "path": "gradle/libs.versions.toml",
+    "baselineV13EqualsCandidate": true
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "baselineV13EqualsCandidate": true
+  }
+]

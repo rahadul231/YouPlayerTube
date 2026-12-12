@@ -1,3 +1,7 @@
+## Integration review — 2026-12-13
+
+Application code14/name0.0.15-phase03.11, SDK/toolchain/dependencies/schema unchanged. Full Actions77 at85327ac passes build/88JVM and64Android cases each on36/37, but both API28 attempts fail baseline Compose2.4.10 resolution before emulator/runtime; overallFAILED, API28 checksUNRUN. No compatibility downgrade, dependency upgrade, signing change or new APK. [Exact results and blocker](test-evidence/integration-review-2026-12-13/report.md), [merge plan for approval](integration-plan-2026-12-13.md).
+
 ## Developer handover verification — 2026-12-12
 
 No dependency, SDK, schema or application-version change: code14/name0.0.15-phase03.11 retained. Fresh remote clone at696fc4f compiled unsigned release with JDK17/Gradle9.6.0/SDK37 and existing pinned AGP9.5.0/Kotlin2.4.10/Room2.8.5/KSP2.3.13/DataStore1.3.0;88JVM executed, lint0errors/19warnings. Actions76 build-only passed debug/test-APK compilation,88JVM and lint0errors/26warnings (seven additional available-version advisories). These establish compatibility of the pinned build here, not that every pin is the newest available version. No automatic upgrade. [Portable setup](developer-handover.md), [raw evidence/limits](test-evidence/developer-handover/report.md). Android runtime checks reused only for unchanged executable source; no new phone or production-signing result.

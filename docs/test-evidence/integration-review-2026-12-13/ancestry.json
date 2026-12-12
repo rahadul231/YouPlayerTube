@@ -1,0 +1,132 @@
+[
+  {
+    "number": 3,
+    "head": "de3e1eed2b8af4d81b451dd8500808bff3b28ec1",
+    "branch": "codex/phase-03-2-persistence",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 4,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 4,
+    "head": "03d088bc479732b977a20133ac7241438430017e",
+    "branch": "codex/phase-03-3-local-playback",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 5,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 5,
+    "head": "7b1165410d417be6c471b3455d388f2ffa255b43",
+    "branch": "codex/player-fullscreen",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 6,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 6,
+    "head": "d8250fa3c465b8cd16e146d66cb9849e5748ca3e",
+    "branch": "codex/overlay-media-formats",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 7,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 7,
+    "head": "28857d004c177a3999b4c34ad90ecef6c3f8e1c8",
+    "branch": "codex/local-background-playback",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 8,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 8,
+    "head": "6faad65b4958398a2e6818f5d98dba7e0955339a",
+    "branch": "codex/local-video-pip",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 9,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 9,
+    "head": "28dd2879e094919c6bc93060b7a6bafe5285da5f",
+    "branch": "codex/release-readiness-audit",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 10,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 10,
+    "head": "6802357daef1a0e1919239ab6e80d112bd1767bb",
+    "branch": "codex/library-recovery-accessibility",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 11,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 11,
+    "head": "823851b623990ce99683e8f115e43b130918f7ee",
+    "branch": "codex/local-playback-queue",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 12,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 12,
+    "head": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "branch": "codex/multiple-file-import",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 13,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 13,
+    "head": "4f0b9ca6c7688f74e237440962d01c6160fdf549",
+    "branch": "codex/fullscreen-video-orientation",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 14,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 14,
+    "head": "49394119de4a7ad036874b5ed8421d640f9c707f",
+    "branch": "codex/launcher-branding-proposal",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": 15,
+    "ancestorOfNext": true
+  },
+  {
+    "number": 15,
+    "head": "85327ac003195e23ff2cfc444f8da14b8452eda1",
+    "branch": "codex/developer-handover",
+    "ancestorOfPR15": true,
+    "ownOnlyCommitsVersusPR15": "0",
+    "exclusiveCommits": [],
+    "nextPR": null,
+    "ancestorOfNext": null
+  }
+]

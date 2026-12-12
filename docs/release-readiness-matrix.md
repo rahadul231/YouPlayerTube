@@ -1,4 +1,4 @@
-# Approved requirements versus current release scope — updated 2026-12-12
+# Approved requirements versus current release scope — updated 2026-12-13
 
 All 58 original requirement IDs/definitions remain in requirements.md unchanged. TESTED below is limited to named existing local-media checks; it does not mean every acceptance detail or Google Play approval. FOUNDATIONS means contracts/storage exist but no complete user workflow. No release-scope reduction is approved by this audit.
 
@@ -40,7 +40,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access and normal media-service/wake-lock permissions; no network-state/broad storage/overlay/Internet permission in current manifest |
-| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added/tested in Phase03.11 onAPI28/36/37; Samsung icon acceptance pending. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
+| YPT-037 | IMPLEMENTED PERSONAL TEST ICON / PUBLIC REVIEW BLOCKED | Owner supplied/selected original symbol; exact-source adaptive/legacy/themed resources added/tested in Phase03.11 onAPI28/36/37; Samsung normal icon and retained Library/preferences owner-confirmed on2026-12-13; other unreported checks unverified. Generated alternatives unused. Public naming/logo association and policy/rights review remain unresolved |
 | YPT-038 | TESTED PALETTE / PARTIAL RELEASE | Phase03.8 explicitly fixes button/action text colors; JVM contrast assertions pass. Original launcher source is now supplied; overall ten-screen release visual QA remains incomplete |
 | YPT-039 | NO ACCOUNT FEATURE CURRENTLY | No custom login or provider login; future accounts require provider route |
 | YPT-040 | PARTIAL | Confirmed metadata-only Library removal and file relink implemented in Phase03.8; storage/cache/export management remains planned |

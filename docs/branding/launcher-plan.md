@@ -76,3 +76,8 @@ The original art is the approved source. No repeat A/B approval is required for 
 [Verification complete within recorded scope](../test-evidence/phase-03-11-launcher/report.md): source047e2b9, test-only correction9b31488. CI75passes28/36; validAPI37job reused fromCI74.64Android cases+4upgrade/replacement+2restart perAPI,88JVM, lint0errors19warnings. All3native icon methods pass; APK certificate matches delivered13. Native renders were downloaded/visually inspected; actual v26fallback passes on28, optionalmonochrome36/37 passes. Raw failures/unrun checks remain: initialround-metadata test defect and isolatedGoldfish decoder error. Decoder error did not reproduce in fullcurrent75 nor3v14+3v13 repetitions; rootcauseunestablished, assertionsunchanged, no production decoder fix claimed.
 
 Owner testAPK14uses exactoriginal supplied art, not generatedA/B. Samsung icon recognition/cache/themedbehaviour and update smoke checks remainunverified. PR14is unmerged; public Play/brand/key transition gates remain separate. No further design-selection question is needed for this original-source implementation.
+
+
+## Samsung follow-up — 2026-12-13
+
+Owner confirms the normal launcher icon/update and retained Library/preferences in response to that specific question: “Everything was perfect 100%”. [User-reported physical record](../test-evidence/phase-03-11-launcher/samsung-confirmation.md). Other unreported checks, newer-device themed appearance and public-brand/policy clearance remain separate; no artwork, package, signing or data change. [Integration plan](../integration-plan-2026-12-13.md) is for approval only; no PR merged.

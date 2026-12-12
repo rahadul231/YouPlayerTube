@@ -1,6 +1,6 @@
 # Phase 03.11 — original-source launcher icons
 
-Date: **2026-12-12, Asia/Dhaka**. **IMPLEMENTED / AUTOMATED VERIFICATION COMPLETE; Samsung icon acceptance remains UNVERIFIED.** PR14 stays unmerged. The original supplied symbol is used, without the wordmark or a generative redraw. AlternativeB and the generated approximateA are not production sources.
+Date: **2026-12-12, Asia/Dhaka**. **IMPLEMENTED / AUTOMATED VERIFICATION COMPLETE; Samsung normal-icon/Library-preference retention now user-confirmed2026-12-13; see [physical scope](samsung-confirmation.md).** PR14 stays unmerged. The original supplied symbol is used, without the wordmark or a generative redraw. AlternativeB and the generated approximateA are not production sources.
 
 Application/resource source: `047e2b90d544b60e359c816e94e8332438f026f0`.
 Final test/workflow source: `9b31488b00020fa77a52c9886bfb58a217de0c08` (test/diagnostic-only changes; production APK/resources identical).
@@ -72,7 +72,7 @@ Previous12warnings − resolvedMissingApplicationIcon +8new icon warnings =19. A
 
 Actual deliveredv13 and builtv14 APK certificates match. Package/version/resources were read back from the APK. Private keystore/passwords were not displayed, copied, uploaded, regenerated or rotated. Actions APKs use isolated test signing; the owner update is the separately verified Cloud-built APK. Original full wordmark/source JPEG and historical proposal board are outside app resources and are not substituted into the launcher.
 
-## Samsung checklist — new icon checks UNVERIFIED
+## Samsung checklist — original checklist; limited confirmation now recorded
 
 1. Install the exact deliveredAPK as Update. Do not uninstall or clear app/launcher data. Confirm Library imports, sort and background preference remain.
 2. Inspect Home shortcut and Apps drawer: original red orbital-play symbol, no wordmark inside the icon, retained white backdrop, full orbit/proportions recognizable at normal size. Label remainsYouPlayerTube. Open it.
@@ -80,7 +80,7 @@ Actual deliveredv13 and builtv14 APK certificates match. Package/version/resourc
 4. Briefly play imported media, use queue, fullscreen/rotation, background notification/Stop and PiP/return. Report regressions separately.
 5. Android9 does not support Android13 themed icons. Newer supported launchers' actual wallpaper/theme behaviour remains a separate manual check.
 
-Prior Samsung portrait/landscape fullscreen, multiple import and other reported playback confirmations remain separate from these new icon checks. Calls, headphone disconnection, removal/relink and spoken TalkBack remain unverified unless separately confirmed. Numeric emulator assertions are not physical Samsung recognition/cache tests.
+On2026-12-13 the owner replied “Everything was perfect 100%” to the launcher/Library/preferences question; [exact words and limits](samsung-confirmation.md). Normal-icon appearance and retained Library/preferences are confirmed; cache procedure, individual playback regressions and newer-device theming are not inferred. Prior Samsung portrait/landscape fullscreen, multiple import and other reported playback confirmations remain separate. Calls, headphone disconnection, removal/relink and spoken TalkBack remain unverified unless separately confirmed. Numeric emulator assertions are not physical Samsung recognition/cache tests.
 
 ## Remaining release limits
 

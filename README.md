@@ -2,9 +2,11 @@
 
 Existing Kotlin/Compose Android application, package `com.youplayertube.app`. Operational review scope: local audio/video single and multiple import, Room Library with removal/relinking, saved sorting and background preference, Media3 playback, fullscreen overlays/orientation, background media controls, native video PiP and ordered session queues. Home YouTube integration, Downloads, collections editors and most Settings remain unfinished.
 
+[Integration review and merge plan for approval](docs/integration-plan-2026-12-13.md) records the verified cumulative PR dependencies, current gates and next proposed functional milestone. Current premerge API28 gate is blocked by baseline plugin resolution; no merge is authorized by the plan.
+
 **Start here: [developer handover and build guide](docs/developer-handover.md).** It covers a clone without private keys and links architecture, testing, supported devices/formats, migrations and release/update procedures.
 
-Current review baseline is versionCode **14**, versionName **0.0.15-phase03.11**. Launcher resources use the owner's supplied original symbol without its wordmark; Samsung launcher acceptance remains unverified. The original PDF is not in Git; the supplied ten-screen image and actual logo artwork are recorded in [visual QA](docs/visual-qa.md) and [launcher provenance](artwork/launcher/source-provenance.json). Earlier milestone reports describe historical versions, not necessarily today's behaviour.
+Current review baseline is versionCode **14**, versionName **0.0.15-phase03.11**. Launcher resources use the owner's supplied original symbol without its wordmark; Samsung normal-icon appearance and retained Library/preferences are now [owner-confirmed](docs/test-evidence/phase-03-11-launcher/samsung-confirmation.md) (2026-12-13); other unreported checks remain unverified. The original PDF is not in Git; the supplied ten-screen image and actual logo artwork are recorded in [visual QA](docs/visual-qa.md) and [launcher provenance](artwork/launcher/source-provenance.json). Earlier milestone reports describe historical versions, not necessarily today's behaviour.
 
 At handover, `main` remains `37999db` (foundation plus planning). Implementation PRs #3–#14 are stacked and unmerged; the current handover branch is `codex/developer-handover`, based on PR #14. Cloning only `main` will not give the current functional app. Review and merge order requires owner approval; do not merge automatically.
 

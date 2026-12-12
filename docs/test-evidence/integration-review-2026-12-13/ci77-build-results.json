@@ -1,0 +1,21 @@
+{
+  "source": "85327ac003195e23ff2cfc444f8da14b8452eda1",
+  "run": 77,
+  "runId": 49010718421,
+  "buildJob": 150749009502,
+  "build": "PASS",
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 26
+  },
+  "debugAndTestApkCompile": "PASS",
+  "deterministicArtworkRegeneration": "PASS",
+  "ciSignerMatchesOwner": false,
+  "artifactId": 16632675728,
+  "artifactSha256": "efb35bd5da3ef53b24c82a03240e8f847310c7ef98c901d6be888060a5889b5a"
+}

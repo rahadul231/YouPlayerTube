@@ -1,0 +1,19 @@
+{
+  "base": "85327ac003195e23ff2cfc444f8da14b8452eda1",
+  "docsAndEvidenceOnly": true,
+  "original58AndAdditional8DefinitionsUnchanged": true,
+  "authoredMarkdownLinksChecked": 115,
+  "missingLinks": [],
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android36and37SuiteTestsEach": 64,
+  "api28Attempts": 2,
+  "api28Runtime": "UNRUN both attempts",
+  "overallCI": "FAILED both attempts",
+  "mergeGate": "BLOCKED",
+  "mainUnchanged": true
+}
