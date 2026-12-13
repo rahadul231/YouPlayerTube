@@ -1,0 +1,7 @@
+Selected completed build/test/signing output; unrelated output omitted.
+2026-12-12T21:22:23.6970706Z BUILD SUCCESSFUL in 3m 4s
+2026-12-12T21:22:43.7341737Z > Task :app:testDebugUnitTest
+2026-12-12T21:22:43.7342902Z BUILD SUCCESSFUL in 18s
+2026-12-12T21:22:44.1000747Z Executed 88 unit tests
+2026-12-12T21:22:44.3920482Z [36;1mresult = 'MATCH: owner Phase 03.2 signing identity' if actual == expected else 'TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates'[0m
+2026-12-12T21:22:44.8044665Z TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates

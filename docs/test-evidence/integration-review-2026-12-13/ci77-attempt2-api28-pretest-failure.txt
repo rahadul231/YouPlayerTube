@@ -1,0 +1,450 @@
+2026-12-12T18:47:39.6087545Z Current runner version: '2.338.2'
+2026-12-12T18:47:39.6106902Z ##[group]Runner Image Provisioner
+2026-12-12T18:47:39.6107590Z Hosted Compute Agent
+2026-12-12T18:47:39.6108020Z Version: 20261111.635
+2026-12-12T18:47:39.6108475Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T18:47:39.6108977Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T18:47:39.6109516Z Worker ID: {59710849-c30d-407a-995b-e2c3cd51516f}
+2026-12-12T18:47:39.6110026Z Region: us-west-2
+2026-12-12T18:47:39.6110391Z Cloud: AWS
+2026-12-12T18:47:39.6110789Z ##[endgroup]
+2026-12-12T18:47:39.6112016Z ##[group]Operating System
+2026-12-12T18:47:39.6112486Z Ubuntu
+2026-12-12T18:47:39.6112863Z 24.04.5
+2026-12-12T18:47:39.6113201Z LTS
+2026-12-12T18:47:39.6113587Z ##[endgroup]
+2026-12-12T18:47:39.6113961Z ##[group]Runner Image
+2026-12-12T18:47:39.6114391Z Image: ubuntu-24.04
+2026-12-12T18:47:39.6114801Z Version: 20261129.29.1
+2026-12-12T18:47:39.6115740Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T18:47:39.6116826Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T18:47:39.6117735Z ##[endgroup]
+2026-12-12T18:47:39.6118619Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T18:47:39.6120437Z Actions: read
+2026-12-12T18:47:39.6120835Z Contents: read
+2026-12-12T18:47:39.6121228Z Metadata: read
+2026-12-12T18:47:39.6121841Z ##[endgroup]
+2026-12-12T18:47:39.6123575Z Secret source: Actions
+2026-12-12T18:47:39.6124226Z Cache mode: write
+2026-12-12T18:47:39.6124699Z Prepare workflow directory
+2026-12-12T18:47:39.6356351Z Prepare all required actions
+2026-12-12T18:47:39.6408800Z Getting action download info
+2026-12-12T18:47:40.1336473Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T18:47:41.4745122Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-12T18:47:41.9770170Z Download action repository 'gradle/actions@v6' (SHA:e8fca55a592a1b6a1217db26eec54c8faaf5aceb)
+2026-12-12T18:47:42.8977851Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-12T18:47:43.1180355Z Complete job name: android-device-tests (28)
+2026-12-12T18:47:43.1792157Z ##[group]Run actions/checkout@v7
+2026-12-12T18:47:43.1792800Z with:
+2026-12-12T18:47:43.1793082Z   fetch-depth: 0
+2026-12-12T18:47:43.1793379Z   repository: rahadul231/YouPlayerTube
+2026-12-12T18:47:43.1795627Z   token: ***
+2026-12-12T18:47:43.1795892Z   ssh-strict: true
+2026-12-12T18:47:43.1796166Z   ssh-user: git
+2026-12-12T18:47:43.1796456Z   persist-credentials: true
+2026-12-12T18:47:43.1796738Z   clean: true
+2026-12-12T18:47:43.1797013Z   sparse-checkout-cone-mode: true
+2026-12-12T18:47:43.1797331Z   fetch-tags: false
+2026-12-12T18:47:43.1797595Z   show-progress: true
+2026-12-12T18:47:43.1797841Z   lfs: false
+2026-12-12T18:47:43.1798103Z   submodules: false
+2026-12-12T18:47:43.1798364Z   set-safe-directory: true
+2026-12-12T18:47:43.1798692Z   allow-unsafe-pr-checkout: false
+2026-12-12T18:47:43.1799166Z ##[endgroup]
+2026-12-12T18:47:46.1509958Z Syncing repository: rahadul231/YouPlayerTube
+2026-12-12T18:47:46.1511162Z ##[group]Getting Git version info
+2026-12-12T18:47:46.1512363Z Working directory is '/home/runner/work/YouPlayerTube/YouPlayerTube'
+2026-12-12T18:47:46.1513129Z [command]/usr/bin/git version
+2026-12-12T18:47:46.4598760Z git version 2.56.1
+2026-12-12T18:47:46.4614654Z ##[endgroup]
+2026-12-12T18:47:46.4623300Z Temporarily overriding HOME='/home/runner/work/_temp/16ee0dd0-5832-4ad1-99d7-e7e8fcbb4433' before making global git config changes
+2026-12-12T18:47:46.4624302Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:47:46.4627997Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-12T18:47:46.4989135Z Deleting the contents of '/home/runner/work/YouPlayerTube/YouPlayerTube'
+2026-12-12T18:47:46.4991753Z ##[group]Determining repository object format
+2026-12-12T18:47:46.4993191Z ##[endgroup]
+2026-12-12T18:47:46.4993778Z ##[group]Initializing the repository
+2026-12-12T18:47:46.4997364Z [command]/usr/bin/git init /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-12T18:47:46.6131005Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T18:47:46.6131827Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T18:47:46.6132562Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T18:47:46.6132936Z hint: call:
+2026-12-12T18:47:46.6133151Z hint:
+2026-12-12T18:47:46.6133450Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T18:47:46.6133731Z hint:
+2026-12-12T18:47:46.6134027Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T18:47:46.6134462Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T18:47:46.6134818Z hint:
+2026-12-12T18:47:46.6135055Z hint: 	git branch -m <name>
+2026-12-12T18:47:46.6135328Z hint:
+2026-12-12T18:47:46.6135712Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T18:47:46.6136739Z Initialized empty Git repository in /home/runner/work/YouPlayerTube/YouPlayerTube/.git/
+2026-12-12T18:47:46.6148182Z [command]/usr/bin/git remote add origin https://github.com/rahadul231/YouPlayerTube
+2026-12-12T18:47:46.6205855Z ##[endgroup]
+2026-12-12T18:47:46.6206555Z ##[group]Disabling automatic garbage collection
+2026-12-12T18:47:46.6207806Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T18:47:46.6233434Z ##[endgroup]
+2026-12-12T18:47:46.6234098Z ##[group]Setting up auth
+2026-12-12T18:47:46.6234738Z Removing SSH command configuration
+2026-12-12T18:47:46.6237403Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:47:46.6271469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:47:47.0505735Z Removing HTTP extra header
+2026-12-12T18:47:47.0510485Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:47:47.0539924Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:47:47.0686543Z Removing includeIf entries pointing to credentials config files
+2026-12-12T18:47:47.0697213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:47:47.0725913Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:47:47.0867063Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T18:47:47.0896187Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path /home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:47:47.0918462Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:47:47.0942528Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:47:47.0965719Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:47:47.0985917Z ##[endgroup]
+2026-12-12T18:47:47.0986429Z ##[group]Fetching the repository
+2026-12-12T18:47:47.0991202Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T18:47:48.0270999Z From https://github.com/rahadul231/YouPlayerTube
+2026-12-12T18:47:48.0271750Z  * [new branch]      codex/developer-handover -> origin/codex/developer-handover
+2026-12-12T18:47:48.0272498Z  * [new branch]      codex/fullscreen-video-orientation -> origin/codex/fullscreen-video-orientation
+2026-12-12T18:47:48.0273212Z  * [new branch]      codex/launcher-branding-proposal -> origin/codex/launcher-branding-proposal
+2026-12-12T18:47:48.0273866Z  * [new branch]      codex/library-recovery-accessibility -> origin/codex/library-recovery-accessibility
+2026-12-12T18:47:48.0274457Z  * [new branch]      codex/local-background-playback -> origin/codex/local-background-playback
+2026-12-12T18:47:48.0275015Z  * [new branch]      codex/local-playback-queue -> origin/codex/local-playback-queue
+2026-12-12T18:47:48.0275575Z  * [new branch]      codex/local-video-pip   -> origin/codex/local-video-pip
+2026-12-12T18:47:48.0276156Z  * [new branch]      codex/multiple-file-import -> origin/codex/multiple-file-import
+2026-12-12T18:47:48.0276762Z  * [new branch]      codex/overlay-media-formats -> origin/codex/overlay-media-formats
+2026-12-12T18:47:48.0277335Z  * [new branch]      codex/phase-03-1-foundation -> origin/codex/phase-03-1-foundation
+2026-12-12T18:47:48.0277922Z  * [new branch]      codex/phase-03-2-persistence -> origin/codex/phase-03-2-persistence
+2026-12-12T18:47:48.0278513Z  * [new branch]      codex/phase-03-2-plan   -> origin/codex/phase-03-2-plan
+2026-12-12T18:47:48.0279135Z  * [new branch]      codex/phase-03-3-local-playback -> origin/codex/phase-03-3-local-playback
+2026-12-12T18:47:48.0279749Z  * [new branch]      codex/player-fullscreen -> origin/codex/player-fullscreen
+2026-12-12T18:47:48.0280423Z  * [new branch]      codex/release-readiness-audit -> origin/codex/release-readiness-audit
+2026-12-12T18:47:48.0281071Z  * [new branch]      main                    -> origin/main
+2026-12-12T18:47:48.0282867Z [command]/usr/bin/git branch --list --remote origin/codex/developer-handover
+2026-12-12T18:47:48.0334401Z   origin/codex/developer-handover
+2026-12-12T18:47:48.0341169Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/developer-handover
+2026-12-12T18:47:48.0359734Z 85327ac003195e23ff2cfc444f8da14b8452eda1
+2026-12-12T18:47:48.0361725Z ##[endgroup]
+2026-12-12T18:47:48.0362304Z ##[group]Determining the checkout info
+2026-12-12T18:47:48.0363280Z ##[endgroup]
+2026-12-12T18:47:48.0366975Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T18:47:48.0428760Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T18:47:48.0450065Z ##[group]Checking out the ref
+2026-12-12T18:47:48.0453555Z [command]/usr/bin/git checkout --progress --force -B codex/developer-handover refs/remotes/origin/codex/developer-handover
+2026-12-12T18:47:48.1033228Z Switched to a new branch 'codex/developer-handover'
+2026-12-12T18:47:48.1041969Z branch 'codex/developer-handover' set up to track 'origin/codex/developer-handover'.
+2026-12-12T18:47:48.1049999Z ##[endgroup]
+2026-12-12T18:47:48.1091127Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T18:47:48.1112569Z 85327ac003195e23ff2cfc444f8da14b8452eda1
+2026-12-12T18:47:48.1356533Z ##[group]Run actions/setup-java@v6
+2026-12-12T18:47:48.1356853Z with:
+2026-12-12T18:47:48.1357081Z   distribution: temurin
+2026-12-12T18:47:48.1357323Z   java-version: 17
+2026-12-12T18:47:48.1357546Z   java-package: jdk
+2026-12-12T18:47:48.1357780Z   check-latest: false
+2026-12-12T18:47:48.1358019Z   force-download: false
+2026-12-12T18:47:48.1358233Z   set-default: true
+2026-12-12T18:47:48.1358477Z   server-id: github
+2026-12-12T18:47:48.1358719Z   mvn-repositories-include-central: true
+2026-12-12T18:47:48.1359043Z   mvn-repositories-prioritize-central: true
+2026-12-12T18:47:48.1359392Z   overwrite-settings: true
+2026-12-12T18:47:48.1359627Z   cache-read-only: false
+2026-12-12T18:47:48.1359980Z   job-status: success
+2026-12-12T18:47:48.1362229Z   token: ***
+2026-12-12T18:47:48.1362472Z   show-download-progress: false
+2026-12-12T18:47:48.1362836Z   problem-matcher: false
+2026-12-12T18:47:48.1363057Z ##[endgroup]
+2026-12-12T18:47:48.1899949Z ##[group]Installed distributions
+2026-12-12T18:47:48.2700642Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-12T18:47:48.2701229Z Setting Java 17.0.21+2 as the default
+2026-12-12T18:47:48.2706617Z 
+2026-12-12T18:47:48.2707098Z Java configuration:
+2026-12-12T18:47:48.2707571Z   Distribution: temurin
+2026-12-12T18:47:48.2707902Z   Version: 17.0.21+2
+2026-12-12T18:47:48.2708302Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:47:48.2708644Z 
+2026-12-12T18:47:48.2709053Z ##[endgroup]
+2026-12-12T18:47:48.2727375Z Creating settings.xml with server-id: github
+2026-12-12T18:47:48.2731900Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-12T18:47:48.2734425Z Writing to /home/runner/.m2/settings.xml
+2026-12-12T18:47:48.2775905Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-12T18:47:48.2779698Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-12T18:47:48.3003339Z ##[group]Run gradle/actions/setup-gradle@v6
+2026-12-12T18:47:48.3003712Z with:
+2026-12-12T18:47:48.3004027Z   gradle-version: wrapper
+2026-12-12T18:47:48.3004405Z   cache-provider: enhanced
+2026-12-12T18:47:48.3004680Z   cache-disabled: false
+2026-12-12T18:47:48.3004933Z   cache-read-only: true
+2026-12-12T18:47:48.3005179Z   cache-write-only: false
+2026-12-12T18:47:48.3005490Z   cache-overwrite-existing: false
+2026-12-12T18:47:48.3005745Z   cache-cleanup: on-success
+2026-12-12T18:47:48.3006031Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-12T18:47:48.3006350Z   add-job-summary: always
+2026-12-12T18:47:48.3006629Z   add-job-summary-as-pr-comment: never
+2026-12-12T18:47:48.3006927Z   dependency-graph: disabled
+2026-12-12T18:47:48.3007248Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-12T18:47:48.3007581Z   dependency-graph-continue-on-failure: true
+2026-12-12T18:47:48.3007885Z   build-scan-publish: false
+2026-12-12T18:47:48.3008213Z   validate-wrappers: true
+2026-12-12T18:47:48.3008509Z   allow-snapshot-wrappers: false
+2026-12-12T18:47:48.3008828Z   gradle-home-cache-strict-match: false
+2026-12-12T18:47:48.3009111Z   workflow-job-context: {
+  "api": 28
+}
+2026-12-12T18:47:48.3011362Z   github-token: ***
+2026-12-12T18:47:48.3011791Z env:
+2026-12-12T18:47:48.3012190Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:47:48.3012745Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:47:48.3013169Z   MAVEN_ARGS: -ntp
+2026-12-12T18:47:48.3013429Z ##[endgroup]
+2026-12-12T18:47:50.5800335Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-12T18:47:50.5803915Z Enhanced Caching: This build is using the proprietary 'gradle-actions-caching' provider for optimized caching support. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for terms of use and opt-out instructions.
+2026-12-12T18:47:50.6404425Z ##[group]Restore Gradle state from cache
+2026-12-12T18:47:50.9265637Z Gradle User Home cache not found. Will initialize empty.
+2026-12-12T18:47:50.9266359Z ##[endgroup]
+2026-12-12T18:47:50.9389114Z ##[group]All Gradle Wrapper jars are valid
+2026-12-12T18:47:50.9390073Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-12T18:47:50.9390615Z   7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172 gradle/wrapper/gradle-wrapper.jar
+2026-12-12T18:47:50.9391228Z ##[endgroup]
+2026-12-12T18:47:50.9491118Z ##[group]Run git worktree add ../phase0311-v13 707c43d8645fdb69d961c89672f4fe7220512a7b
+2026-12-12T18:47:50.9492015Z [36;1mgit worktree add ../phase0311-v13 707c43d8645fdb69d961c89672f4fe7220512a7b[0m
+2026-12-12T18:47:50.9492492Z [36;1m# Only tests/diagnostics change; baseline production sources stay at owner v13.[0m
+2026-12-12T18:47:50.9493272Z [36;1mcp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0311-v13/app/src/androidTest/java/com/youplayertube/app/[0m
+2026-12-12T18:47:50.9494090Z [36;1mcp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0311-v13/app/src/androidTest/java/com/youplayertube/app/[0m
+2026-12-12T18:47:50.9494778Z [36;1mcp app/src/androidTest/AndroidManifest.xml ../phase0311-v13/app/src/androidTest/AndroidManifest.xml[0m
+2026-12-12T18:47:50.9495354Z [36;1m(cd ../phase0311-v13 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)[0m
+2026-12-12T18:47:50.9495957Z [36;1msh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest[0m
+2026-12-12T18:47:51.4360380Z shell: /usr/bin/bash -e {0}
+2026-12-12T18:47:51.4360715Z env:
+2026-12-12T18:47:51.4361201Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:47:51.4361864Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:47:51.4362265Z   MAVEN_ARGS: -ntp
+2026-12-12T18:47:51.4362534Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-12T18:47:51.4362806Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-12T18:47:51.4363104Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-12T18:47:51.4363491Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-12T18:47:51.4363994Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-12T18:47:51.4364346Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-12T18:47:51.4364622Z ##[endgroup]
+2026-12-12T18:47:51.4450787Z Preparing worktree (detached HEAD 707c43d)
+2026-12-12T18:47:51.4828625Z HEAD is now at 707c43d Record passing fullscreen orientation gates, retained failures and signed v13 delivery [skip ci]
+2026-12-12T18:47:52.2477273Z Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
+2026-12-12T18:47:54.4719055Z .............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+2026-12-12T18:47:55.6682209Z 
+2026-12-12T18:47:55.6692133Z Welcome to Gradle 9.6.0!
+2026-12-12T18:47:55.6712038Z 
+2026-12-12T18:47:55.6712737Z Here are the highlights of this release:
+2026-12-12T18:47:55.6713234Z  - Improved Configuration Cache hit rates
+2026-12-12T18:47:55.6713617Z  - Additional CLI rendering options
+2026-12-12T18:47:55.6714097Z  - Important project hierarchy lookup deprecations
+2026-12-12T18:47:55.6714408Z 
+2026-12-12T18:47:55.6714725Z For more details see https://docs.gradle.org/9.6.0/release-notes.html
+2026-12-12T18:47:55.6715029Z 
+2026-12-12T18:47:55.6715964Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-12T18:47:56.6662897Z Daemon will be stopped at the end of the build 
+2026-12-12T18:48:20.3661148Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797101279794.json
+2026-12-12T18:48:20.3662189Z 
+2026-12-12T18:48:20.3662592Z FAILURE: Build failed with an exception.
+2026-12-12T18:48:20.3662813Z 
+2026-12-12T18:48:20.3662974Z * Where:
+2026-12-12T18:48:20.3663385Z Build file '/home/runner/work/YouPlayerTube/phase0311-v13/build.gradle.kts' line: 17
+2026-12-12T18:48:20.3663703Z 
+2026-12-12T18:48:20.3675433Z * What went wrong:
+2026-12-12T18:48:20.3676626Z Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false] was not found in any of the following sources:
+2026-12-12T18:48:20.3677617Z 
+2026-12-12T18:48:20.3677947Z - Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+2026-12-12T18:48:20.3678519Z - Included Builds (No included builds contain this plugin)
+2026-12-12T18:48:20.3679567Z - Plugin Repositories (could not resolve plugin artifact 'org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.10')
+2026-12-12T18:48:20.3681117Z   Searched in the following repositories:
+2026-12-12T18:48:20.3681988Z     Google
+2026-12-12T18:48:20.3682376Z     MavenRepo
+2026-12-12T18:48:20.3682784Z     Gradle Central Plugin Repository
+2026-12-12T18:48:20.3683162Z 
+2026-12-12T18:48:20.3683416Z * Try:
+2026-12-12T18:48:20.3684136Z > Run with --stacktrace option to get the stack trace.
+2026-12-12T18:48:20.3701848Z > Run with --info or --debug option to get more log output.
+2026-12-12T18:48:20.3709227Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-12T18:48:20.3709966Z > Get more help at https://help.gradle.org.
+2026-12-12T18:48:20.3710489Z 
+2026-12-12T18:48:20.3711005Z BUILD FAILED in 28s
+2026-12-12T18:48:20.5124739Z ##[error]Process completed with exit code 1.
+2026-12-12T18:48:20.5194206Z ##[group]Run timeout 15 adb logcat -d > logcat.txt || true
+2026-12-12T18:48:20.5194697Z [36;1mtimeout 15 adb logcat -d > logcat.txt || true[0m
+2026-12-12T18:48:20.5195091Z [36;1m# Preserve the causal decoder error, not only the final100 general events.[0m
+2026-12-12T18:48:20.5195636Z [36;1madb logcat -d -s ExoPlayerImplInternal:E NotificationService:W | tail -350 || true[0m
+2026-12-12T18:48:20.5196167Z [36;1madb shell pm list packages com.google.android.marvin.talkback > talkback-availability.txt || true[0m
+2026-12-12T18:48:20.5196588Z [36;1mmkdir -p player-screenshots[0m
+2026-12-12T18:48:20.5196945Z [36;1mfor name in portrait-enter portrait-exit wide-enter wide-exit; do[0m
+2026-12-12T18:48:20.5197477Z [36;1m  adb exec-out run-as com.youplayertube.app cat "files/layout-$name.png" > "player-screenshots/$name.png" || true[0m
+2026-12-12T18:48:20.5197912Z [36;1mdone[0m
+2026-12-12T18:48:20.5198139Z [36;1mfor orientation in 1 0; do[0m
+2026-12-12T18:48:20.5198742Z [36;1m  adb exec-out run-as com.youplayertube.app cat "files/library-a11y-$orientation.png" > "player-screenshots/library-a11y-$orientation.png" || true[0m
+2026-12-12T18:48:20.5199308Z [36;1mdone[0m
+2026-12-12T18:48:20.5199516Z [36;1mmkdir -p launcher-renders[0m
+2026-12-12T18:48:20.5199946Z [36;1madb shell run-as com.youplayertube.app ls files | grep "^launcher-.*png$" | while read -r name; do[0m
+2026-12-12T18:48:20.5200470Z [36;1m  adb exec-out run-as com.youplayertube.app cat "files/$name" > "launcher-renders/$name"[0m
+2026-12-12T18:48:20.5200843Z [36;1mdone[0m
+2026-12-12T18:48:20.5201107Z [36;1mfor name in playing portrait-paused; do[0m
+2026-12-12T18:48:20.5202185Z [36;1m  adb exec-out run-as com.youplayertube.app cat "files/pip-$name.png" > "player-screenshots/pip-$name.png" || true[0m
+2026-12-12T18:48:20.5202676Z [36;1mdone[0m
+2026-12-12T18:48:20.5203265Z [36;1mgrep -E 'AndroidRuntime|MediaFixture|TestRunner|MediaMetadataRetriever|FATAL EXCEPTION|Timeout|ExoPlayer|MediaCodec|AudioFocus|AudioTrack' logcat.txt | tail -100 || true[0m
+2026-12-12T18:48:20.5232440Z shell: /usr/bin/bash -e {0}
+2026-12-12T18:48:20.5232694Z env:
+2026-12-12T18:48:20.5233054Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:48:20.5233500Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:48:20.5233871Z   MAVEN_ARGS: -ntp
+2026-12-12T18:48:20.5234160Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-12T18:48:20.5234431Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-12T18:48:20.5234728Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-12T18:48:20.5235118Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-12T18:48:20.5235544Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-12T18:48:20.5235854Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-12T18:48:20.5236101Z ##[endgroup]
+2026-12-12T18:48:20.5305889Z timeout: failed to run command ‘adb’: No such file or directory
+2026-12-12T18:48:20.5309264Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 3: adb: command not found
+2026-12-12T18:48:20.5334264Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 4: adb: command not found
+2026-12-12T18:48:20.5347205Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 7: adb: command not found
+2026-12-12T18:48:20.5349802Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 7: adb: command not found
+2026-12-12T18:48:20.5352872Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 7: adb: command not found
+2026-12-12T18:48:20.5355739Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 7: adb: command not found
+2026-12-12T18:48:20.5358664Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 10: adb: command not found
+2026-12-12T18:48:20.5361786Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 10: adb: command not found
+2026-12-12T18:48:20.5373868Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 13: adb: command not found
+2026-12-12T18:48:20.5385918Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 17: adb: command not found
+2026-12-12T18:48:20.5388220Z /home/runner/work/_temp/5f6b3120-424e-4899-920f-5eb469445c02.sh: line 17: adb: command not found
+2026-12-12T18:48:20.5464795Z ##[group]Run actions/upload-artifact@v7
+2026-12-12T18:48:20.5465225Z with:
+2026-12-12T18:48:20.5465471Z   name: android-api-28-reports
+2026-12-12T18:48:20.5466517Z   path: app/build/reports/androidTests/
+app/build/outputs/androidTest-results/
+codec-hardware-property.txt
+emulator.log
+logcat.txt
+player-screenshots/
+launcher-renders/
+device-tests.txt
+talkback-availability.txt
+control-v13-*
+current-v14-*
+baseline-prepare.txt
+baseline-verify.txt
+prepare.txt
+verify.txt
+restoration-window.xml
+
+2026-12-12T18:48:20.5467533Z   if-no-files-found: warn
+2026-12-12T18:48:20.5467756Z   compression-level: 6
+2026-12-12T18:48:20.5468001Z   overwrite: false
+2026-12-12T18:48:20.5468221Z   include-hidden-files: false
+2026-12-12T18:48:20.5468476Z   archive: true
+2026-12-12T18:48:20.5468713Z env:
+2026-12-12T18:48:20.5468981Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:48:20.5469506Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-12T18:48:20.5469884Z   MAVEN_ARGS: -ntp
+2026-12-12T18:48:20.5470166Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-12T18:48:20.5470455Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-12T18:48:20.5470726Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-12T18:48:20.5471116Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-12T18:48:20.5471671Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-12T18:48:20.5472017Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-12T18:48:20.5472297Z ##[endgroup]
+2026-12-12T18:48:20.6686564Z With the provided path, there will be 10 files uploaded
+2026-12-12T18:48:20.6689165Z Artifact name is valid!
+2026-12-12T18:48:20.6689795Z Root directory input is valid!
+2026-12-12T18:48:21.0230916Z Uploading artifact: android-api-28-reports.zip
+2026-12-12T18:48:21.0257130Z Beginning upload of artifact content to blob storage
+2026-12-12T18:48:21.4735968Z Uploaded bytes 1608
+2026-12-12T18:48:21.5630544Z Finished uploading artifact content to blob storage!
+2026-12-12T18:48:21.5631399Z SHA256 digest of uploaded artifact is 970fd1aa500e1a30a800903f58cc23cfb8731bf7f81b8b1bd4be21c12876548a
+2026-12-12T18:48:21.5632334Z Finalizing artifact upload
+2026-12-12T18:48:22.0799696Z Artifact android-api-28-reports successfully finalized. Artifact ID 16633335842
+2026-12-12T18:48:22.0800540Z Artifact android-api-28-reports has been successfully uploaded! Final size is 1608 bytes. Artifact ID is 16633335842
+2026-12-12T18:48:22.0803441Z Artifact download URL: https://github.com/rahadul231/YouPlayerTube/actions/runs/49010718421/artifacts/16633335842
+2026-12-12T18:48:22.0993619Z Post job cleanup.
+2026-12-12T18:48:22.3194127Z In post-action step
+2026-12-12T18:48:22.3201725Z Enhanced Caching: This build is using the proprietary 'gradle-actions-caching' provider for optimized caching support. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for terms of use and opt-out instructions.
+2026-12-12T18:48:22.3826244Z Cache is read-only: will not save state for use in subsequent builds.
+2026-12-12T18:48:22.3827076Z ##[group]Generating Job Summary
+2026-12-12T18:48:22.3832826Z 
+2026-12-12T18:48:22.3832833Z 
+2026-12-12T18:48:22.3833260Z <table>
+2026-12-12T18:48:22.3833568Z     <tr>
+2026-12-12T18:48:22.3833985Z         <th>Gradle Root Project</th>
+2026-12-12T18:48:22.3834373Z         <th>Requested Tasks</th>
+2026-12-12T18:48:22.3834707Z         <th>Gradle Version</th>
+2026-12-12T18:48:22.3835071Z         <th>Build Outcome</th>
+2026-12-12T18:48:22.3835673Z         <th>Build&nbsp;Scan®</th>
+2026-12-12T18:48:22.3836024Z     </tr>
+2026-12-12T18:48:22.3836374Z     <tr>
+2026-12-12T18:48:22.3836618Z         <td>YouPlayerTube</td>
+2026-12-12T18:48:22.3836948Z         <td>:app:assembleDebug :app:assembleDebugAndroidTest</td>
+2026-12-12T18:48:22.3837303Z         <td align='center'>9.6.0 :information_source:</td>
+2026-12-12T18:48:22.3837659Z         <td align='center'>:x:</td>
+2026-12-12T18:48:22.3838256Z         <td><a href="https://scans.gradle.com" rel="nofollow" target="_blank"><img src="https://img.shields.io/badge/Not%20published-lightgrey" alt="Build Scan not published" /></a></td>
+2026-12-12T18:48:22.3838873Z     </tr>
+2026-12-12T18:48:22.3839103Z </table>
+2026-12-12T18:48:22.3839198Z 
+2026-12-12T18:48:22.3839893Z <p>:information_source: Gradle version is out of date — consider upgrading. See <a href="https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support">Gradle release lifecycle</a></p>
+2026-12-12T18:48:22.3840451Z 
+2026-12-12T18:48:22.3840538Z ============================
+2026-12-12T18:48:22.3841021Z <h4>Gradle State Caching - ⚡ Enhanced (read-only)</h4>
+2026-12-12T18:48:22.3841241Z 
+2026-12-12T18:48:22.3842311Z **[Enhanced Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#enhanced-caching)** uses the proprietary `gradle-actions-caching` provider. See [DISTRIBUTION.md](https://github.com/gradle/actions/blob/main/DISTRIBUTION.md) for terms of use and opt-out instructions.
+2026-12-12T18:48:22.3843357Z 
+2026-12-12T18:48:22.3843472Z <details>
+2026-12-12T18:48:22.3843934Z <summary>Entries: 0 restored, 0 saved - Expand for more details</summary>
+2026-12-12T18:48:22.3844222Z 
+2026-12-12T18:48:22.3845096Z [Cache was read-only](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#using-the-cache-read-only) — by default, the action only writes to the cache for jobs running on the default branch.
+2026-12-12T18:48:22.3845914Z 
+2026-12-12T18:48:22.3846058Z <pre>
+2026-12-12T18:48:22.3846390Z Entry: Gradle User Home
+2026-12-12T18:48:22.3847063Z     Requested Key : gradle-home-v2|Linux-X64|android-device-tests[da89b674339c0c00795875a48d285bf1]-85327ac003195e23ff2cfc444f8da14b8452eda1
+2026-12-12T18:48:22.3847760Z     Restored  Key : 
+2026-12-12T18:48:22.3848036Z               Size: 
+2026-12-12T18:48:22.3848389Z               Time: 
+2026-12-12T18:48:22.3848688Z               (Entry not restored: no match found)
+2026-12-12T18:48:22.3849028Z     Saved     Key : 
+2026-12-12T18:48:22.3849313Z               Size: 
+2026-12-12T18:48:22.3849606Z               Time: 
+2026-12-12T18:48:22.3849987Z               (Entry not saved: cache is read-only)
+2026-12-12T18:48:22.3850345Z </pre>
+2026-12-12T18:48:22.3850596Z </details>
+2026-12-12T18:48:22.3850814Z 
+2026-12-12T18:48:22.3875331Z ##[endgroup]
+2026-12-12T18:48:22.3886573Z ##[notice]Gradle 9.6.0 is out of date: consider updating to the latest Gradle version. See https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support
+2026-12-12T18:48:22.3887887Z Completed post-action step
+2026-12-12T18:48:22.4057324Z Post job cleanup.
+2026-12-12T18:48:22.4796767Z Post job cleanup.
+2026-12-12T18:48:22.5482739Z [command]/usr/bin/git version
+2026-12-12T18:48:22.5516655Z git version 2.56.1
+2026-12-12T18:48:22.5539407Z Temporarily overriding HOME='/home/runner/work/_temp/9e2309bc-7e89-4f78-b030-853ce53e31f5' before making global git config changes
+2026-12-12T18:48:22.5540728Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:48:22.5542144Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-12T18:48:22.5570012Z Removing SSH command configuration
+2026-12-12T18:48:22.5576098Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:48:22.5603206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:48:22.5776283Z Removing HTTP extra header
+2026-12-12T18:48:22.5777269Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:48:22.5797229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:48:22.5984393Z Removing includeIf entries pointing to credentials config files
+2026-12-12T18:48:22.6012493Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:48:22.6052460Z includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path
+2026-12-12T18:48:22.6055627Z includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path
+2026-12-12T18:48:22.6082484Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T18:48:22.6102819Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T18:48:22.6104289Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path
+2026-12-12T18:48:22.6105082Z /home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:48:22.6106625Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2496bffb\-716e\-45db\-8f40\-6ca0fae038ab\.config
+2026-12-12T18:48:22.6114519Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path
+2026-12-12T18:48:22.6143135Z /home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:48:22.6150550Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2496bffb\-716e\-45db\-8f40\-6ca0fae038ab\.config
+2026-12-12T18:48:22.6175367Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T18:48:22.6190860Z /github/runner_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:48:22.6196517Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2496bffb\-716e\-45db\-8f40\-6ca0fae038ab\.config
+2026-12-12T18:48:22.6218989Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T18:48:22.6236554Z /github/runner_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config
+2026-12-12T18:48:22.6239891Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2496bffb\-716e\-45db\-8f40\-6ca0fae038ab\.config
+2026-12-12T18:48:22.6272247Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:48:22.6432621Z Removing credentials config '/home/runner/work/_temp/git-credentials-2496bffb-716e-45db-8f40-6ca0fae038ab.config'
+2026-12-12T18:48:22.6542327Z Cleaning up orphan processes

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "owner_decision": "Use original symbol unchanged, no wordmark; B rejected; prior milestone authorizes Android launcher assets after approval",
+  "upload": "1793991313985_IMG_7010.JPG.zip",
+  "upload_sha256": "93842d365058cdcda756a13d021d034258237072260394767dd3f93dd553230f",
+  "source": "original-logo.jpeg",
+  "source_sha256": "a03efffb273246aa1a4e02e5f9a989257067e9262a85a79505bfe746a94a8477",
+  "source_dimensions": [
+    1600,
+    900
+  ],
+  "crop_xywh": [
+    400,
+    40,
+    810,
+    500
+  ],
+  "crop_sha256": "fdbb240cf610e60d93bd5041f5da5a336ba0327e7cb3ec29c0daa1a740d2dd1e",
+  "pixel_preservation": "405000 decodedRGB pixels of source region verified identical in losslessPNG; source JPEG bytes unchanged",
+  "processing": "Deterministic JDK ImageIO crop and uniform density scaling only; white backdrop retained; no generative redraw/background replacement/recolouring of normal icon",
+  "generator": "scripts/GenerateLauncherIcons.java",
+  "monochrome": "Optional Android33+ system-tint alpha silhouette from same original red geometry; transparent white play/negative space; normal-colour icon unaffected",
+  "not_used": "Generated optionA/B comparison board is historical proposal only and not a production source"
+}

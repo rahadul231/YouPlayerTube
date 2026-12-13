@@ -1,0 +1,9 @@
+Run48498603463 source246406d994ca0e19e934dc3b2125fd9d660e1bfc build-debug job148986999898.
+Wrote HTML report to file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/build/reports/lint-results-debug.sarif
+BUILD SUCCESSFUL in 3m 17s
+BUILD SUCCESSFUL in 20s
+Executed 73 unit tests
+package: name='com.youplayertube.app' versionCode='10' versionName='0.0.11-phase03.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+[36;1mresult = 'MATCH: owner Phase 03.2 signing identity' if actual == expected else 'TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates'[0m
+TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates

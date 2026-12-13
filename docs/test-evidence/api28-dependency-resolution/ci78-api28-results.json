@@ -1,0 +1,21 @@
+{
+  "source": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+  "runId": 49027560488,
+  "jobId": 150803608121,
+  "artifactId": 16640106379,
+  "artifactZipSha256": "9a599b9b7162b20e93369db27ca5780f2669a0cb590ec4755f7a5427b490af91",
+  "suite": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "upgradeReplacementCheckpoints": 4,
+  "restartOutcomes": 2,
+  "emptyGradleCache": true,
+  "repositoryConfigurationChanged": false,
+  "dependencyPinsChanged": false,
+  "baselineResolutionTranscriptSha256": "11b5382b008e07dfeda4251c5a65211d1867836833e0e9029f3e0b863b9998df",
+  "diagnosticCommandsChanged": true,
+  "ciFailureProbe": "SKIPPED because baseline build succeeded; Cloud HTTP probe executed separately"
+}

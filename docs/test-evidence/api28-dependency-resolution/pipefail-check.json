@@ -1,0 +1,6 @@
+{
+  "type": "Synthetic Bash pipeline guard, not Android/JVM test",
+  "expectedExit": 17,
+  "actualExit": 17,
+  "followingCommandDidNotRun": true
+}

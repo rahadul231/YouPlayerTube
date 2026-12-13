@@ -1,0 +1,9 @@
+{
+  "source": "696fc4fd3f7f43f7daa55ae18f15c6c691e13cb4",
+  "statusBeforeBuild": "",
+  "localPropertiesPresent": false,
+  "privateSigningFilesInClone": [],
+  "buildDirectoryPresent": false,
+  "gradleDirectoryPresent": false,
+  "environmentScope": "Fresh remote source clone; existing provisioned JDK17/SDK37 and dependency cache. No owner signing files copied; unsigned release only."
+}

@@ -1,0 +1,62 @@
+{
+  "kotlinVersion": "2.4.10",
+  "diagnosticOnly": true,
+  "client": "Python urllib; not Java/Gradle",
+  "repositories": [
+    {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom",
+      "status": 200,
+      "finalUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom",
+      "sha256": "a34cd5d78df696fd0f9c29a37c2ff700df7c2095117afdfe0c47c41b215a2f4c",
+      "bytes": 1434,
+      "publicHeaders": {
+        "Date": "Sat, 12 Dec 2026 21:19:05 GMT",
+        "Server": "envoy"
+      },
+      "pom": {
+        "groupId": "org.jetbrains.kotlin.plugin.compose",
+        "artifactId": "org.jetbrains.kotlin.plugin.compose.gradle.plugin",
+        "version": "2.4.10",
+        "packaging": "pom"
+      },
+      "matchesPinnedVersion": true
+    },
+    {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom",
+      "status": 200,
+      "finalUrl": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom",
+      "sha256": "0c101ab316081659050fe9c0144b1b4bf725ebf9aa9943113bc221e923473d04",
+      "bytes": 705,
+      "publicHeaders": {
+        "Date": "Sat, 12 Dec 2026 21:19:05 GMT",
+        "Server": "envoy",
+        "Via": "2.0 heroku-router"
+      },
+      "pom": {
+        "groupId": "org.jetbrains.kotlin.plugin.compose",
+        "artifactId": "org.jetbrains.kotlin.plugin.compose.gradle.plugin",
+        "version": "2.4.10",
+        "packaging": "pom"
+      },
+      "matchesPinnedVersion": true
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.pom",
+      "status": 200,
+      "finalUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.pom",
+      "sha256": "c90ad507f2da1cab594a3ed9fe43cb65eb8aebecbaf2ec560e4ce8f6de950e6d",
+      "bytes": 4080,
+      "publicHeaders": {
+        "Date": "Sat, 12 Dec 2026 21:19:05 GMT",
+        "Server": "envoy"
+      },
+      "pom": {
+        "groupId": "org.jetbrains.kotlin",
+        "artifactId": "compose-compiler-gradle-plugin",
+        "version": "2.4.10",
+        "packaging": null
+      },
+      "matchesPinnedVersion": true
+    }
+  ]
+}

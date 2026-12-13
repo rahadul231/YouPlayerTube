@@ -1,0 +1,3 @@
+VERIFIED: same owner test certificate; package unchanged; versionCode 13 > 12
+Public certificate SHA-256: 1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2
+APK file SHA-256: e7b24a5b1e8b2807dc5ddaf78cde1c1f2a2ec06c58a52bb0a2d9adb44f100300

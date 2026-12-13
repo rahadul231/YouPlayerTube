@@ -1,0 +1,892 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BackgroundPlaybackTest:
+INSTRUMENTATION_STATUS: test=notificationPlayRestartsAnEndedFileAndStopRemovesSession
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=notificationPlayRestartsAnEndedFileAndStopRemovesSession
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=disabledBackgroundPausesAndDoesNotPostPlaybackNotification
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=disabledBackgroundPausesAndDoesNotPostPlaybackNotification
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=removingActiveLibraryEntryEndsBackgroundPlaybackAndNotificationWithoutDeletingFile
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removingActiveLibraryEntryEndsBackgroundPlaybackAndNotificationWithoutDeletingFile
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=enabledHomeScreenOffMediaControlsReturnSinglePlayerAndExplicitStop
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=enabledHomeScreenOffMediaControlsReturnSinglePlayerAndExplicitStop
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=importedVideoAudioContinuesBehindHomeAndDisablingStopsBackgroundPolicy
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=importedVideoAudioContinuesBehindHomeAndDisablingStopsBackgroundPolicy
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundSettingsUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BackgroundSettingsUiTest:
+INSTRUMENTATION_STATUS: test=settingsSwitchPersistsAndDoesNotReplaceExistingSort
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BackgroundSettingsUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=settingsSwitchPersistsAndDoesNotReplaceExistingSort
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.FullscreenOverlayTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.FullscreenOverlayTest:
+INSTRUMENTATION_STATUS: test=tapsToggleOverlayWithoutResizingOrRestartingAndControlsConsumeTouches
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.FullscreenOverlayTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tapsToggleOverlayWithoutResizingOrRestartingAndControlsConsumeTouches
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryAccessibilityTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LibraryAccessibilityTest:
+INSTRUMENTATION_STATUS: test=twoHundredPercentLibraryActionsAndRemovalConfirmationRemainUsableInBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryAccessibilityTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=twoHundredPercentLibraryActionsAndRemovalConfirmationRemainUsableInBothOrientations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryAccessibilityTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=playerHasLabeled48DpControlsWithoutBlankOverlayAccessibilityActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryAccessibilityTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=playerHasLabeled48DpControlsWithoutBlankOverlayAccessibilityActions
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LibraryDatabaseTest:
+INSTRUMENTATION_STATUS: test=reactiveSummaryUpdatesAfterAWrite
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reactiveSummaryUpdatesAfterAWrite
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=onDiskDatabaseSurvivesCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=onDiskDatabaseSurvivesCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=playlistReorderIsAtomicAndInvalidOrderDoesNotLoseEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=playlistReorderIsAtomicAndInvalidOrderDoesNotLoseEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidStoredSourceIsAnErrorNotAnEmptyOrNativeLibrary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidStoredSourceIsAnErrorNotAnEmptyOrNativeLibrary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realDatabaseRoundTripUpdateRemoveAndReactiveCounts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realDatabaseRoundTripUpdateRemoveAndReactiveCounts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownSchemaVersionIsNotDestructivelyRecreated
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownSchemaVersionIsNotDestructivelyRecreated
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=clearingHistoryDoesNotDeleteMetadataOrBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=clearingHistoryDoesNotDeleteMetadataOrBytes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=corruptDatabaseReportsFailureAndPreservesOriginalBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=corruptDatabaseReportsFailureAndPreservesOriginalBytes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sourceUniquenessAndForeignKeysAreEnforced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sourceUniquenessAndForeignKeysAreEnforced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realDatabaseSortFilterBoundsAndSourceCounts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryDatabaseTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realDatabaseSortFilterBoundsAndSourceCounts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LibraryRecoveryDatabaseTest:
+INSTRUMENTATION_STATUS: test=actualRevokedPermissionIsReportedAndSameFileRelinkRestoresIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualRevokedPermissionIsReportedAndSameFileRelinkRestoresIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=duplicateReimportAfterRelinkKeepsIdAndOldSourceRemainsImportable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateReimportAfterRelinkKeepsIdAndOldSourceRemainsImportable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=removeMetadataKeepsOriginalBytesAndOtherEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeMetadataKeepsOriginalBytesAndOtherEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=duplicateRelinkAndStaleSourceCannotOverwriteAnotherEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateRelinkAndStaleSourceCannotOverwriteAnotherEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=movedFileRelinksWithoutLosingCollectionsAndSurvivesDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LibraryRecoveryDatabaseTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=movedFileRelinksWithoutLosingCollectionsAndSurvivesDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalMediaWorkflowTest:
+INSTRUMENTATION_STATUS: test=realContentMetadataImportRoomReopenAndDuplicate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: begin audio import
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: reading content://com.youplayertube.app.test.fixtures/tone.wav
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: metadata read: AUDIO
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: audio saved; begin video import
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: reading content://com.youplayertube.app.test.fixtures/clip.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: metadata read: VIDEO
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: video saved; reimport
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: reading content://com.youplayertube.app.test.fixtures/tone.wav
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: metadata read: AUDIO
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=Local workflow checkpoint: reopen database
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realContentMetadataImportRoomReopenAndDuplicate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=deniedOrMissingContentDoesNotSaveAnEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=deniedOrMissingContentDoesNotSaveAnEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=media3ActuallyDecodesLocalAudioAndSeeks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalMediaWorkflowTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=media3ActuallyDecodesLocalAudioAndSeeks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalPlaybackUiTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalPlaybackUiTest:
+INSTRUMENTATION_STATUS: test=realLibraryRowPlaysAndRecreationKeepsPlayingOrPausedThenBackCloses
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalPlaybackUiTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realLibraryRowPlaysAndRecreationKeepsPlayingOrPausedThenBackCloses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalVideoPipTest:
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:44)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:234)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda66.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:65)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:53)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:217)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:246)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:43)
+	... 15 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in closingPipWithBackgroundOffPausesAndReturnsSameItem(com.youplayertube.app.LocalVideoPipTest):
+java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:44)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:234)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda66.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:65)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:53)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:217)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:246)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:43)
+	... 15 more
+
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=portraitPausedPipAndReturnKeepPositionAndAspectRatio
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=32 taskAfter=32 ownTasks=1 position=8000 playWhenReady=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=portraitPausedPipAndReturnKeepPositionAndAspectRatio
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOnContinuesWithNotification
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOnContinuesWithNotification
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=audioHasNoVideoPipButtonAndEntryIsRejected
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=audioHasNoVideoPipButtonAndEntryIsRejected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=playingPipNativeActionsAndReturnPreserveOnePlayerAndFullscreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=39 taskAfter=39 ownTasks=1 position=5695 playWhenReady=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=playingPipNativeActionsAndReturnPreserveOnePlayerAndFullscreen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=androidDisabledPipReportsReasonAndKeepsVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=androidDisabledPipReportsReasonAndKeepsVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackFormatMatrixTest:
+INSTRUMENTATION_STATUS: test=unsupportedPlaybackReportsErrorAndKeepsLibraryEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unsupportedPlaybackReportsErrorAndKeepsLibraryEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=damagedAndAsfContainersAreRejectedByActualExtractors
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=damagedAndAsfContainersAreRejectedByActualExtractors
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=representativeContainersParseAndDecodeInActualPlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT mp4 codecs=video/avc|audio/mp4a-latm
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT mkv codecs=video/avc|audio/mp4a-latm
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT webm codecs=video/x-vnd.on2.vp9|audio/opus
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT mp3 codecs=audio/mpeg
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT m4a codecs=audio/mp4a-latm
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT wav codecs=audio/raw
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT ogg codecs=audio/vorbis
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=VERIFIED FORMAT flac codecs=audio/flac
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackFormatMatrixTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=representativeContainersParseAndDecodeInActualPlayer
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlayerLayoutTransitionTest:
+INSTRUMENTATION_STATUS: test=smallLandscapeWideVideoAndControlsFitWithoutScrolling
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=44
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=smallLandscapeWideVideoAndControlsFitWithoutScrolling
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=smallLandscapePortraitVideoAndControlsFitWithoutScrolling
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-portrait.mp4 decoder=c2.android.avc.decoder initializationMs=41
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=smallLandscapePortraitVideoAndControlsFitWithoutScrolling
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rotationFullscreenAndBackPreservePlayerPositionAndPlayingOrPausedState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=43
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rotationFullscreenAndBackPreservePlayerPositionAndPlayingOrPausedState
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=leavingFullscreenAppStillPausesInsteadOfAddingBackgroundPlayback
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=31
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlayerLayoutTransitionTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=leavingFullscreenAppStillPausesInsteadOfAddingBackgroundPlayback
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.QueuePlaybackTest:
+INSTRUMENTATION_STATUS: test=mediaSessionAndNotificationTransportStayConsistentBehindHomeAndScreenLock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mediaSessionAndNotificationTransportStayConsistentBehindHomeAndScreenLock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queueDialogReorderAndRemovalPreserveLibraryOriginalBytesAndCurrentPosition
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queueDialogReorderAndRemovalPreserveLibraryOriginalBytesAndCurrentPosition
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missingAndDamagedEntriesSkipWithoutLoopingOrDeletingLibraryRows
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missingAndDamagedEntriesSkipWithoutLoopingOrDeletingLibraryRows
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullscreenRotationRecreationAndMixedMediaPipKeepSameQueueAndPlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=63 taskAfter=63 ownTasks=1 position=7000 playWhenReady=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullscreenRotationRecreationAndMixedMediaPipKeepSameQueueAndPlayer
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualLostReadGrantForUpcomingItemIsSkippedAndItsLibraryEntryKept
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualLostReadGrantForUpcomingItemIsSkippedAndItsLibraryEntryKept
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queueLookupCompletingAfterHomeDoesNotStartPlaybackWithBackgroundDisabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queueLookupCompletingAfterHomeDoesNotStartPlaybackWithBackgroundDisabled
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=twoHundredPercentSmallLandscapeQueueControlsRemainReachable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=twoHundredPercentSmallLandscapeQueueControlsRemainReachable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=librarySelectionTransportAndNativeCompletionFollowOrderedQueue
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.QueuePlaybackTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=librarySelectionTransportAndNativeCompletionFollowOrderedQueue
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.TabNavigationTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.TabNavigationTest:
+INSTRUMENTATION_STATUS: test=tabsAndBackAndRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.TabNavigationTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tabsAndBackAndRecreation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 246.024
+There was 1 failure:
+1) closingPipWithBackgroundOffPausesAndReturnsSameItem(com.youplayertube.app.LocalVideoPipTest)
+java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:44)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:234)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda66.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:65)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:53)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:217)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:246)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:43)
+	... 15 more
+
+FAILURES!!!
+Tests run: 50,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

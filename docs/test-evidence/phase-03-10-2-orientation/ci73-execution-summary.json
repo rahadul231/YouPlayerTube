@@ -1,0 +1,35 @@
+{
+  "28": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "upgrade_replacement_checkpoints": 4,
+    "process_fresh_launch_outcomes": 2,
+    "new_orientation_cases": 5,
+    "rotation_setting_completed_loops": 10
+  },
+  "36": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "upgrade_replacement_checkpoints": 4,
+    "process_fresh_launch_outcomes": 2,
+    "new_orientation_cases": 5,
+    "rotation_setting_completed_loops": 10
+  },
+  "37.0": {
+    "name": "AndroidJUnitRunner",
+    "tests": "61",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "upgrade_replacement_checkpoints": 4,
+    "process_fresh_launch_outcomes": 2,
+    "new_orientation_cases": 5,
+    "rotation_setting_completed_loops": 10
+  }
+}

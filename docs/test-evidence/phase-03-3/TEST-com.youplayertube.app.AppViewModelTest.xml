@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.AppViewModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-08T17:01:32.371Z" hostname="25d5464a4e8f" time="0.386">
+  <properties/>
+  <testcase name="freshLaunchIgnoresDurableSortForNavigation" classname="com.youplayertube.app.AppViewModelTest" time="0.233"/>
+  <testcase name="playerRestoresPositionPausedAndBackClosesBeforeChangingTab" classname="com.youplayertube.app.AppViewModelTest" time="0.041"/>
+  <testcase name="databaseErrorIsNotAnEmptyLibraryAndRetryRecovers" classname="com.youplayertube.app.AppViewModelTest" time="0.029"/>
+  <testcase name="backUpdatesBothVisibleAndSavedState" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="corruptSavedSelectionRecoversWithoutDemoData" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="latePositionCallbackCannotCorruptNewPlayerOrReopenClosedPlayer" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="pickerCancellationMakesNoImportOrNavigationChanges" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="sortChangeDrivesRepositoryQuery" classname="com.youplayertube.app.AppViewModelTest" time="0.007"/>
+  <testcase name="preferenceWriteFailureIsVisibleAndDoesNotChangeSort" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="preferenceReadFailureDoesNotBecomeDefaults" classname="com.youplayertube.app.AppViewModelTest" time="0.046"/>
+  <testcase name="selectionWritesSavedStateAndNewModelRestoresIt" classname="com.youplayertube.app.AppViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

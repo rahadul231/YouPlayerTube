@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalVideoPipTest:
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=71094 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=2 position=0 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=73544 event=before-finish foreground=true pip=true state=3 position=1898 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74074 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=3 position=2281 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74084 event=after-destroy foreground=false pip=false state=3 position=2281 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74092 event=before-reopen foreground=false pip=false state=3 position=2281 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74583 event=decoder-initialized:OMX.google.h264.decoder foreground=true pip=false state=3 position=2281 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=74767 event=reopened-ready foreground=true pip=false state=3 position=2281 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=75122 event=decoder-released:OMX.google.h264.decoder foreground=false pip=false state=1 position=0 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 10.36
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

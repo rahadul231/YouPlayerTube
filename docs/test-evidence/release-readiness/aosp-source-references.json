@@ -1,0 +1,26 @@
+[
+  {
+    "file": "pie-RecentTasks.java",
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-9.0.0_r61/services/core/java/com/android/server/am/RecentTasks.java",
+    "retrieved": "2026-12-10 Asia/Dhaka",
+    "sha256": "fc04268afd014775db1f69889132e8bfa77002212119b54205ea7bb02428dd51"
+  },
+  {
+    "file": "current-RecentTasks.java",
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/master/services/core/java/com/android/server/wm/RecentTasks.java",
+    "retrieved": "2026-12-10 Asia/Dhaka",
+    "sha256": "e3fdea0c98c000fe10a2482270ec3c19bf5452a6d5228fbffb2175c7a20e4920"
+  },
+  {
+    "file": "pie-PipMenuView.java",
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-9.0.0_r61/packages/SystemUI/src/com/android/systemui/pip/phone/PipMenuActivity.java",
+    "retrieved": "2026-12-10 Asia/Dhaka",
+    "sha256": "69d08d1efb216093259611d9fd6e17b0119dc869f2c51f5ff140b9cd19f0ad3d"
+  },
+  {
+    "file": "current-PipMenuView.java",
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/master/libs/WindowManager/Shell/src/com/android/wm/shell/pip/phone/PipMenuView.java",
+    "retrieved": "2026-12-10 Asia/Dhaka",
+    "sha256": "96ae92816e532cfccaa6266f475a8aea5356e5cac4a409455bedb94a9a0f3835"
+  }
+]

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.DisplayedVideoShapeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T18:27:19.877Z" hostname="ea779401e28b" time="0.002">
+  <properties/>
+  <testcase name="nonSquarePixelsAffectDisplayedShape" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <testcase name="pixelAspectCanProduceSquare" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <testcase name="tallOutputRequestsPortrait" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <testcase name="squareOutputKeepsOrientation" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <testcase name="invalidGeometryDoesNotGuess" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <testcase name="squareRoundingDoesNotFlipAxis" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.001"/>
+  <testcase name="wideOutputRequestsLandscape" classname="com.youplayertube.app.DisplayedVideoShapeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

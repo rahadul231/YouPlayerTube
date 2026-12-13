@@ -1,0 +1,38 @@
+[
+  {
+    "path": "app",
+    "unchangedObject": "404150dcaa7203dc850b63f5a6ba0aacb15a9470"
+  },
+  {
+    "path": "gradle",
+    "unchangedObject": "3bdc855eae7eafe7eb8dcf563a9972641f8c06ae"
+  },
+  {
+    "path": "build.gradle.kts",
+    "unchangedObject": "bb546632652b2236d84b456a022b3793edfe362b"
+  },
+  {
+    "path": "settings.gradle.kts",
+    "unchangedObject": "da9e0eec700cd90fa43722533c26965f1a6d9d12"
+  },
+  {
+    "path": "scripts/run-device-tests.sh",
+    "unchangedObject": "43b8b134601b4207d988f132275a74143abe4c4b"
+  },
+  {
+    "path": "scripts/start-ci-emulator.sh",
+    "unchangedObject": "3cd6b02458b34e085a0ee25f7e76f5bbceeecaab"
+  },
+  {
+    "path": "scripts/restoration-test.py",
+    "unchangedObject": "91e172e02e6158b5b41fb9ad6ef6398aa9fff247"
+  },
+  {
+    "path": "scripts/verify-owner-apk.py",
+    "unchangedObject": "1d02318ec336af7a50b82ddbc027051adae9c6f6"
+  },
+  {
+    "path": "docs/requirements.md",
+    "unchangedObject": "de333a20f1aadb4ba3d305323fb03f3d2a842202"
+  }
+]

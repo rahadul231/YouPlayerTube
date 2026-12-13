@@ -1,0 +1,99 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalVideoPipTest:
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=56870 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=59694 event=before-finish foreground=true pip=true state=3 position=2280 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=60901 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=2727 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=60935 event=error:ExoPlaybackException:MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES | MediaCodecVideoDecoderException:Decoder failed: c2.android.avc.decoder | IllegalStateException:Invalid to call at Released state; only valid in Executing states
+ foreground=false pip=false state=1 position=2727 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=60952 event=after-destroy foreground=false pip=false state=1 position=2727 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=60969 event=before-reopen foreground=false pip=false state=1 position=2727 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: PiP reopen: foreground=true, pip=false, id=pip-clip-wide.mp4, state=1, pwr=false, playing=false, size=androidx.media3.common.VideoSize@3f832e99, disabled=[], selected=true, supported=true, uiError=Unavailable or unsupported file. Library entry and original file are kept., failures={pip-clip-wide.mp4=Unavailable or unsupported file. Library entry and original file are kept.}, error=androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:269)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:80)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:55)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:238)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:280)
+	... 63 trimmed
+Caused by: java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:46)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:261)
+	... 69 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:45)
+	... 70 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in closingPipWithBackgroundOffPausesAndReturnsSameItem(com.youplayertube.app.LocalVideoPipTest):
+java.lang.AssertionError: PiP reopen: foreground=true, pip=false, id=pip-clip-wide.mp4, state=1, pwr=false, playing=false, size=androidx.media3.common.VideoSize@3f832e99, disabled=[], selected=true, supported=true, uiError=Unavailable or unsupported file. Library entry and original file are kept., failures={pip-clip-wide.mp4=Unavailable or unsupported file. Library entry and original file are kept.}, error=androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:269)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:80)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:55)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:238)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:280)
+	... 63 trimmed
+Caused by: java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:46)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:261)
+	... 69 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:45)
+	... 70 more
+
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 30.672
+There was 1 failure:
+1) closingPipWithBackgroundOffPausesAndReturnsSameItem(com.youplayertube.app.LocalVideoPipTest)
+java.lang.AssertionError: PiP reopen: foreground=true, pip=false, id=pip-clip-wide.mp4, state=1, pwr=false, playing=false, size=androidx.media3.common.VideoSize@3f832e99, disabled=[], selected=true, supported=true, uiError=Unavailable or unsupported file. Library entry and original file are kept., failures={pip-clip-wide.mp4=Unavailable or unsupported file. Library entry and original file are kept.}, error=androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:269)
+	at com.youplayertube.app.LocalVideoPipTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo(LocalVideoPipTest.kt:80)
+	at com.youplayertube.app.LocalVideoPipTest.launchVideo$default(LocalVideoPipTest.kt:55)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy(LocalVideoPipTest.kt:238)
+	at com.youplayertube.app.LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem(LocalVideoPipTest.kt:280)
+	... 63 trimmed
+Caused by: java.lang.AssertionError: reopened PiP item must still be readable without a decoder error
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:46)
+	at com.youplayertube.app.LocalVideoPipTest.closePolicy$lambda$0(LocalVideoPipTest.kt:261)
+	... 69 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.youplayertube.app.LocalVideoPipTest.waitFor(LocalVideoPipTest.kt:45)
+	... 70 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,14 @@
+Selected resolver/result lines from hash-verified baseline-dependency-resolution.txt; unrelated build output omitted.
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download11838353367391896640bin
+Resource missing. [HTTP HEAD: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.jar]
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false]
+Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.4.10/org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download466476109944477216bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10.module to /home/runner/.gradle/.tmp/gradle_download13288377792529867887bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.10/compose-compiler-gradle-plugin-2.4.10-gradle813.jar to /home/runner/.gradle/.tmp/gradle_download15565000413472942765bin
+Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/compose-compiler-gradle-plugin/2.4.10/380183bbebcd293bd84e8738d012bc3b0403408c/compose-compiler-gradle-plugin-2.4.10-gradle813.jar because:
+Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/compose-compiler-gradle-plugin/2.4.10/380183bbebcd293bd84e8738d012bc3b0403408c/compose-compiler-gradle-plugin-2.4.10-gradle813.jar because:
+Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/compose-compiler-gradle-plugin/2.4.10/380183bbebcd293bd84e8738d012bc3b0403408c/compose-compiler-gradle-plugin-2.4.10-gradle813.jar because:
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10']
+BUILD SUCCESSFUL in 3m

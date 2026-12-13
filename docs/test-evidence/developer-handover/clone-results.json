@@ -1,0 +1,26 @@
+{
+  "source": "696fc4fd3f7f43f7daa55ae18f15c6c691e13cb4",
+  "build": "PASS",
+  "command": "sh ./gradlew --no-daemon -Dorg.gradle.jvmargs='-Xmx4096m -Dfile.encoding=UTF-8' -Pkotlin.compiler.execution.strategy=in-process :app:assembleRelease :app:testDebugUnitTest :app:lintDebug",
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvmSuites": 12,
+  "lint": {
+    "Warning": 19
+  },
+  "unsignedRelease": {
+    "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+    "package": "com.youplayertube.app",
+    "versionCode": 14,
+    "sha256": "9b69f2b6dd7bff86101171d739c8423912fef34e84fe5bec77607865d507e12e",
+    "signatureVerification": "Expected rejection: unsigned; not delivered"
+  },
+  "sourceStatusAfterBuild": "clean",
+  "androidRuntime": "UNRUN this revision; prior unchanged functional evidence reused",
+  "cleanOSAndWindowsSetup": "UNVERIFIED",
+  "ownerKeyCopiedOrChanged": false
+}

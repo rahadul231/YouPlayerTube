@@ -1,0 +1,46 @@
+OK (1 test)
+OK (1 test)
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 file=clip-wide.mp4 displayAxis=2 FIT=true controlsDoNotResize=true restore=PORTRAIT
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 file=clip-portrait.mp4 displayAxis=1 FIT=true controlsDoNotResize=true restore=PORTRAIT
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=0 completed; globalAutoStill=0
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 file=clip-wide.mp4 displayAxis=2 FIT=true controlsDoNotResize=true restore=PORTRAIT
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 file=clip-portrait.mp4 displayAxis=1 FIT=true controlsDoNotResize=true restore=PORTRAIT
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=1 completed; globalAutoStill=1
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 queue=clip-portrait.mp4 axis=1 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 queue=orientation-square.mp4 axis=1 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 queue=orientation-rot270.mp4 axis=2 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=0 completed; globalAutoStill=0
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 queue=clip-portrait.mp4 axis=1 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 queue=orientation-square.mp4 axis=1 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 queue=orientation-rot270.mp4 axis=2 paused=true canonicalQueue=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=1 completed; globalAutoStill=1
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=28 taskAfter=28 ownTasks=1 position=8851 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 PiP restores policy; native expand retains player/position/playing and fullscreen axis
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=0 completed; globalAutoStill=0
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=30 taskAfter=30 ownTasks=1 position=12786 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 PiP restores policy; native expand retains player/position/playing and fullscreen axis
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=1 completed; globalAutoStill=1
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 metadataFile=orientation-rot90.mp4 encodedRotation=270 displayed=androidx.media3.common.VideoSize@3f856a29 requestedAxis=1
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 metadataFile=orientation-rot270.mp4 encodedRotation=90 displayed=androidx.media3.common.VideoSize@3f870109 requestedAxis=2
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=0 completed; globalAutoStill=0
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 metadataFile=orientation-rot90.mp4 encodedRotation=270 displayed=androidx.media3.common.VideoSize@3f856a29 requestedAxis=1
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 metadataFile=orientation-rot270.mp4 encodedRotation=90 displayed=androidx.media3.common.VideoSize@3f870109 requestedAxis=2
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=1 completed; globalAutoStill=1
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 exit=button exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 exit=back exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 exit=close exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=0 exit=recreate exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=0 completed; globalAutoStill=0
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 exit=button exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 exit=back exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 exit=close exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: auto=1 exit=recreate exactPolicyRestored=true
+INSTRUMENTATION_STATUS: stream=FULLSCREEN_ORIENTATION: autoRotate=1 completed; globalAutoStill=1
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=51 taskAfter=51 ownTasks=1 position=8000 playWhenReady=false
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=58 taskAfter=58 ownTasks=1 position=7276 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=97 taskAfter=97 ownTasks=1 position=7000 playWhenReady=false
+OK (61 tests)
+OK (1 test)
+OK (1 test)
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home

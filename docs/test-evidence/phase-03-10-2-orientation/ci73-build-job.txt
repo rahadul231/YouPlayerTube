@@ -1,0 +1,768 @@
+﻿2026-12-11T15:22:07.3473241Z Current runner version: '2.338.2'
+2026-12-11T15:22:07.3491944Z ##[group]Runner Image Provisioner
+2026-12-11T15:22:07.3492642Z Hosted Compute Agent
+2026-12-11T15:22:07.3493053Z Version: 20261111.635
+2026-12-11T15:22:07.3493566Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T15:22:07.3494083Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T15:22:07.3494607Z Worker ID: {0825ec73-e3ce-444f-91a3-be9017eb4a33}
+2026-12-11T15:22:07.3495110Z Region: us-west-2
+2026-12-11T15:22:07.3495505Z Cloud: AWS
+2026-12-11T15:22:07.3495899Z ##[endgroup]
+2026-12-11T15:22:07.3496954Z ##[group]Operating System
+2026-12-11T15:22:07.3497389Z Ubuntu
+2026-12-11T15:22:07.3497762Z 24.04.5
+2026-12-11T15:22:07.3498143Z LTS
+2026-12-11T15:22:07.3498517Z ##[endgroup]
+2026-12-11T15:22:07.3498895Z ##[group]Runner Image
+2026-12-11T15:22:07.3499352Z Image: ubuntu-24.04
+2026-12-11T15:22:07.3499755Z Version: 20261129.29.1
+2026-12-11T15:22:07.3500961Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T15:22:07.3502054Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T15:22:07.3502756Z ##[endgroup]
+2026-12-11T15:22:07.3503638Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T15:22:07.3505261Z Actions: read
+2026-12-11T15:22:07.3505670Z Contents: read
+2026-12-11T15:22:07.3506059Z Metadata: read
+2026-12-11T15:22:07.3506474Z ##[endgroup]
+2026-12-11T15:22:07.3507963Z Secret source: Actions
+2026-12-11T15:22:07.3508631Z Cache mode: write
+2026-12-11T15:22:07.3509112Z Prepare workflow directory
+2026-12-11T15:22:07.3740876Z Prepare all required actions
+2026-12-11T15:22:07.3793187Z Getting action download info
+2026-12-11T15:22:07.8556842Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T15:22:08.9097349Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-11T15:22:09.4170671Z Download action repository 'gradle/actions@v6' (SHA:8da46b539cd8fe6ab27ca75128919a18d757604c)
+2026-12-11T15:22:10.3362011Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-11T15:22:10.6221654Z Complete job name: build-debug
+2026-12-11T15:22:10.6800060Z ##[group]Run actions/checkout@v7
+2026-12-11T15:22:10.6800751Z with:
+2026-12-11T15:22:10.6801061Z   repository: rahadul231/YouPlayerTube
+2026-12-11T15:22:10.6802960Z   token: ***
+2026-12-11T15:22:10.6803214Z   ssh-strict: true
+2026-12-11T15:22:10.6803442Z   ssh-user: git
+2026-12-11T15:22:10.6803658Z   persist-credentials: true
+2026-12-11T15:22:10.6803933Z   clean: true
+2026-12-11T15:22:10.6804160Z   sparse-checkout-cone-mode: true
+2026-12-11T15:22:10.6804424Z   fetch-depth: 1
+2026-12-11T15:22:10.6804654Z   fetch-tags: false
+2026-12-11T15:22:10.6804869Z   show-progress: true
+2026-12-11T15:22:10.6805094Z   lfs: false
+2026-12-11T15:22:10.6805343Z   submodules: false
+2026-12-11T15:22:10.6805582Z   set-safe-directory: true
+2026-12-11T15:22:10.6805854Z   allow-unsafe-pr-checkout: false
+2026-12-11T15:22:10.6806251Z ##[endgroup]
+2026-12-11T15:22:13.9528911Z Syncing repository: rahadul231/YouPlayerTube
+2026-12-11T15:22:13.9530041Z ##[group]Getting Git version info
+2026-12-11T15:22:13.9531058Z Working directory is '/home/runner/work/YouPlayerTube/YouPlayerTube'
+2026-12-11T15:22:13.9531719Z [command]/usr/bin/git version
+2026-12-11T15:22:14.2048760Z git version 2.56.1
+2026-12-11T15:22:14.2064510Z ##[endgroup]
+2026-12-11T15:22:14.2073805Z Temporarily overriding HOME='/home/runner/work/_temp/307c7871-b432-478c-bd90-5c826be41557' before making global git config changes
+2026-12-11T15:22:14.2074833Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T15:22:14.2078381Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-11T15:22:14.2536273Z Deleting the contents of '/home/runner/work/YouPlayerTube/YouPlayerTube'
+2026-12-11T15:22:14.2538796Z ##[group]Determining repository object format
+2026-12-11T15:22:14.2540114Z ##[endgroup]
+2026-12-11T15:22:14.2540960Z ##[group]Initializing the repository
+2026-12-11T15:22:14.2544743Z [command]/usr/bin/git init /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-11T15:22:14.3759459Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T15:22:14.3760146Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T15:22:14.3760841Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T15:22:14.3761242Z hint: call:
+2026-12-11T15:22:14.3761475Z hint:
+2026-12-11T15:22:14.3761769Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T15:22:14.3762062Z hint:
+2026-12-11T15:22:14.3762343Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T15:22:14.3762762Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T15:22:14.3763108Z hint:
+2026-12-11T15:22:14.3763314Z hint: 	git branch -m <name>
+2026-12-11T15:22:14.3763603Z hint:
+2026-12-11T15:22:14.3763994Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T15:22:14.3775514Z Initialized empty Git repository in /home/runner/work/YouPlayerTube/YouPlayerTube/.git/
+2026-12-11T15:22:14.3784259Z [command]/usr/bin/git remote add origin https://github.com/rahadul231/YouPlayerTube
+2026-12-11T15:22:14.3836499Z ##[endgroup]
+2026-12-11T15:22:14.3837089Z ##[group]Disabling automatic garbage collection
+2026-12-11T15:22:14.3839966Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T15:22:14.3865928Z ##[endgroup]
+2026-12-11T15:22:14.3866469Z ##[group]Setting up auth
+2026-12-11T15:22:14.3866769Z Removing SSH command configuration
+2026-12-11T15:22:14.3870710Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T15:22:14.3899664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T15:22:14.6674760Z Removing HTTP extra header
+2026-12-11T15:22:14.6679100Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T15:22:14.6706827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T15:22:14.6856414Z Removing includeIf entries pointing to credentials config files
+2026-12-11T15:22:14.6859506Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T15:22:14.6884939Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T15:22:14.7035262Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T15:22:14.7063921Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path /home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:22:14.7086704Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:22:14.7109276Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:22:14.7131678Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:22:14.7151808Z ##[endgroup]
+2026-12-11T15:22:14.7152257Z ##[group]Fetching the repository
+2026-12-11T15:22:14.7156453Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2c10a089aa8be54836bbcd09d1c05a23bef0b027:refs/remotes/pull/13/merge
+2026-12-11T15:22:15.3574419Z From https://github.com/rahadul231/YouPlayerTube
+2026-12-11T15:22:15.3575278Z  * [new ref]         2c10a089aa8be54836bbcd09d1c05a23bef0b027 -> pull/13/merge
+2026-12-11T15:22:15.3578367Z ##[endgroup]
+2026-12-11T15:22:15.3578912Z ##[group]Determining the checkout info
+2026-12-11T15:22:15.3584022Z ##[endgroup]
+2026-12-11T15:22:15.3591017Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T15:22:15.3654777Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T15:22:15.3676527Z ##[group]Checking out the ref
+2026-12-11T15:22:15.3678472Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/13/merge
+2026-12-11T15:22:15.3941234Z Note: switching to 'refs/remotes/pull/13/merge'.
+2026-12-11T15:22:15.3941733Z 
+2026-12-11T15:22:15.3942142Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T15:22:15.3942782Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T15:22:15.3943221Z state without impacting any branches by switching back to a branch.
+2026-12-11T15:22:15.3943457Z 
+2026-12-11T15:22:15.3943640Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T15:22:15.3944046Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T15:22:15.3944292Z 
+2026-12-11T15:22:15.3944428Z   git switch -c <new-branch-name>
+2026-12-11T15:22:15.3944612Z 
+2026-12-11T15:22:15.3944739Z Or undo this operation with:
+2026-12-11T15:22:15.3944888Z 
+2026-12-11T15:22:15.3944995Z   git switch -
+2026-12-11T15:22:15.3945108Z 
+2026-12-11T15:22:15.3945312Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T15:22:15.3945574Z 
+2026-12-11T15:22:15.3945845Z HEAD is now at 2c10a08 Merge 567fcb0e63150667659ce1e65b41b439e5f7c322 into 37999dbc9e388d3a98166bd1ab3a78d2eb93516f
+2026-12-11T15:22:15.3953200Z ##[endgroup]
+2026-12-11T15:22:15.3991251Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T15:22:15.4011247Z 2c10a089aa8be54836bbcd09d1c05a23bef0b027
+2026-12-11T15:22:15.4266956Z ##[group]Run actions/setup-java@v6
+2026-12-11T15:22:15.4267234Z with:
+2026-12-11T15:22:15.4267446Z   distribution: temurin
+2026-12-11T15:22:15.4267679Z   java-version: 17
+2026-12-11T15:22:15.4267891Z   java-package: jdk
+2026-12-11T15:22:15.4268132Z   check-latest: false
+2026-12-11T15:22:15.4268361Z   force-download: false
+2026-12-11T15:22:15.4268568Z   set-default: true
+2026-12-11T15:22:15.4268798Z   server-id: github
+2026-12-11T15:22:15.4269056Z   mvn-repositories-include-central: true
+2026-12-11T15:22:15.4269570Z   mvn-repositories-prioritize-central: true
+2026-12-11T15:22:15.4269865Z   overwrite-settings: true
+2026-12-11T15:22:15.4270093Z   cache-read-only: false
+2026-12-11T15:22:15.4270339Z   job-status: success
+2026-12-11T15:22:15.4272545Z   token: ***
+2026-12-11T15:22:15.4272848Z   show-download-progress: false
+2026-12-11T15:22:15.4273091Z   problem-matcher: false
+2026-12-11T15:22:15.4273300Z ##[endgroup]
+2026-12-11T15:22:15.4821922Z ##[group]Installed distributions
+2026-12-11T15:22:15.5206784Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-11T15:22:15.5207265Z Setting Java 17.0.21+2 as the default
+2026-12-11T15:22:15.5212278Z 
+2026-12-11T15:22:15.5212546Z Java configuration:
+2026-12-11T15:22:15.5213102Z   Distribution: temurin
+2026-12-11T15:22:15.5213428Z   Version: 17.0.21+2
+2026-12-11T15:22:15.5213888Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:15.5214210Z 
+2026-12-11T15:22:15.5231738Z ##[endgroup]
+2026-12-11T15:22:15.5233238Z Creating settings.xml with server-id: github
+2026-12-11T15:22:15.5235263Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-11T15:22:15.5238040Z Writing to /home/runner/.m2/settings.xml
+2026-12-11T15:22:15.5246959Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-11T15:22:15.5253435Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-11T15:22:15.5366597Z ##[group]Run java -version
+2026-12-11T15:22:15.5367181Z [36;1mjava -version[0m
+2026-12-11T15:22:15.5367583Z [36;1mecho "ANDROID_HOME=${ANDROID_HOME:-}"[0m
+2026-12-11T15:22:15.5368061Z [36;1mecho "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"[0m
+2026-12-11T15:22:15.5368531Z [36;1mls "${ANDROID_HOME:-/nonexistent}" || true[0m
+2026-12-11T15:22:15.5368944Z [36;1mecho "--- platforms ---"[0m
+2026-12-11T15:22:15.5369388Z [36;1mls "${ANDROID_HOME:-/nonexistent}/platforms" || true[0m
+2026-12-11T15:22:15.5369867Z [36;1mecho "--- build-tools ---"[0m
+2026-12-11T15:22:15.5370344Z [36;1mls "${ANDROID_HOME:-/nonexistent}/build-tools" || true[0m
+2026-12-11T15:22:15.5371125Z [36;1mecho "--- cmdline-tools ---"[0m
+2026-12-11T15:22:15.5371584Z [36;1mls "${ANDROID_HOME:-/nonexistent}/cmdline-tools" || true[0m
+2026-12-11T15:22:16.0885840Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:22:16.0886178Z env:
+2026-12-11T15:22:16.0886626Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:16.0887052Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:16.0887393Z   MAVEN_ARGS: -ntp
+2026-12-11T15:22:16.0887633Z ##[endgroup]
+2026-12-11T15:22:17.5078106Z openjdk version "17.0.21.1" 2026-11-17
+2026-12-11T15:22:17.5078645Z OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+2026-12-11T15:22:17.5079087Z OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+2026-12-11T15:22:17.5140951Z ANDROID_HOME=/usr/local/lib/android/sdk
+2026-12-11T15:22:17.5141306Z ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+2026-12-11T15:22:17.5429786Z build-tools
+2026-12-11T15:22:17.5430244Z cmake
+2026-12-11T15:22:17.5430772Z cmdline-tools
+2026-12-11T15:22:17.5431123Z extras
+2026-12-11T15:22:17.5431375Z licenses
+2026-12-11T15:22:17.5431618Z ndk
+2026-12-11T15:22:17.5431924Z packages-list.txt
+2026-12-11T15:22:17.5432270Z platform-tools
+2026-12-11T15:22:17.5432556Z platforms
+2026-12-11T15:22:17.5432837Z --- platforms ---
+2026-12-11T15:22:17.5718246Z android-34
+2026-12-11T15:22:17.5718561Z android-34-ext10
+2026-12-11T15:22:17.5718946Z android-34-ext11
+2026-12-11T15:22:17.5719215Z android-34-ext12
+2026-12-11T15:22:17.5719420Z android-34-ext8
+2026-12-11T15:22:17.5719625Z android-35
+2026-12-11T15:22:17.5719815Z android-35-ext14
+2026-12-11T15:22:17.5720027Z android-35-ext15
+2026-12-11T15:22:17.5720241Z android-36
+2026-12-11T15:22:17.5720426Z android-36-ext18
+2026-12-11T15:22:17.5720918Z android-36-ext19
+2026-12-11T15:22:17.5721124Z android-36.1
+2026-12-11T15:22:17.5721324Z android-37.0
+2026-12-11T15:22:17.5721545Z android-37.1
+2026-12-11T15:22:17.5721759Z android-37.2
+2026-12-11T15:22:17.5721984Z android-37.2-beta1
+2026-12-11T15:22:17.5722194Z android-37.2-beta2
+2026-12-11T15:22:17.5722399Z android-37.2-beta3
+2026-12-11T15:22:17.5722649Z --- build-tools ---
+2026-12-11T15:22:17.5732691Z 34.0.0
+2026-12-11T15:22:17.5733054Z 35.0.0
+2026-12-11T15:22:17.5733259Z 35.0.1
+2026-12-11T15:22:17.5733467Z 36.0.0
+2026-12-11T15:22:17.5733735Z 36.1.0
+2026-12-11T15:22:17.5733970Z 37.0.0
+2026-12-11T15:22:17.5734189Z --- cmdline-tools ---
+2026-12-11T15:22:17.5746807Z latest
+2026-12-11T15:22:17.5784311Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+2026-12-11T15:22:17.5784731Z [36;1mSDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"[0m
+2026-12-11T15:22:17.5785024Z [36;1mecho "SDK_ROOT=${SDK_ROOT:-not set}"[0m
+2026-12-11T15:22:17.5785350Z [36;1mNEED=""[0m
+2026-12-11T15:22:17.5785616Z [36;1mif [ -d "$SDK_ROOT/platforms/android-37.0" ]; then[0m
+2026-12-11T15:22:17.5785931Z [36;1m  echo "present: platforms/android-37.0"[0m
+2026-12-11T15:22:17.5786196Z [36;1melse[0m
+2026-12-11T15:22:17.5786464Z [36;1m  echo "::warning::platforms/android-37.0 not found on this runner"[0m
+2026-12-11T15:22:17.5786837Z [36;1m  NEED="$NEED platforms;android-37.0"[0m
+2026-12-11T15:22:17.5787095Z [36;1mfi[0m
+2026-12-11T15:22:17.5787416Z [36;1mif [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then[0m
+2026-12-11T15:22:17.5787725Z [36;1m  echo "present: build-tools/36.0.0"[0m
+2026-12-11T15:22:17.5788015Z [36;1melse[0m
+2026-12-11T15:22:17.5788394Z [36;1m  echo "::warning::build-tools/36.0.0 not found on this runner"[0m
+2026-12-11T15:22:17.5788701Z [36;1m  NEED="$NEED build-tools;36.0.0"[0m
+2026-12-11T15:22:17.5788973Z [36;1mfi[0m
+2026-12-11T15:22:17.5789185Z [36;1mif [ -n "$NEED" ]; then[0m
+2026-12-11T15:22:17.5789485Z [36;1m  SDKM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-11T15:22:17.5789857Z [36;1m  if [ ! -x "$SDKM" ]; then SDKM="$(command -v sdkmanager || true)"; fi[0m
+2026-12-11T15:22:17.5790225Z [36;1m  echo "installing:$NEED with ${SDKM:-sdkmanager not found}"[0m
+2026-12-11T15:22:17.5790794Z [36;1m  printf 'y\n%.0s' $(seq 1 50) | "$SDKM" --licenses > /dev/null || true[0m
+2026-12-11T15:22:17.5791165Z [36;1m  # shellcheck disable=SC2086[0m
+2026-12-11T15:22:17.5791596Z [36;1m  "$SDKM" $NEED || echo "::warning::sdkmanager could not install:$NEED (AGP may still download it during the build)"[0m
+2026-12-11T15:22:17.5792099Z [36;1mfi[0m
+2026-12-11T15:22:17.5819975Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:22:17.5820268Z env:
+2026-12-11T15:22:17.5820777Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:17.5821199Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:17.5821520Z   MAVEN_ARGS: -ntp
+2026-12-11T15:22:17.5821777Z ##[endgroup]
+2026-12-11T15:22:17.5862652Z SDK_ROOT=/usr/local/lib/android/sdk
+2026-12-11T15:22:17.6181960Z present: platforms/android-37.0
+2026-12-11T15:22:17.6187443Z present: build-tools/36.0.0
+2026-12-11T15:22:17.6332144Z ##[group]Run gradle/actions/setup-gradle@v6
+2026-12-11T15:22:17.6332448Z with:
+2026-12-11T15:22:17.6332678Z   gradle-version: wrapper
+2026-12-11T15:22:17.6333172Z   cache-provider: enhanced
+2026-12-11T15:22:17.6333412Z   cache-disabled: false
+2026-12-11T15:22:17.6333648Z   cache-read-only: true
+2026-12-11T15:22:17.6333900Z   cache-write-only: false
+2026-12-11T15:22:17.6334182Z   cache-overwrite-existing: false
+2026-12-11T15:22:17.6334453Z   cache-cleanup: on-success
+2026-12-11T15:22:17.6334722Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-11T15:22:17.6335004Z   add-job-summary: always
+2026-12-11T15:22:17.6335320Z   add-job-summary-as-pr-comment: never
+2026-12-11T15:22:17.6335598Z   dependency-graph: disabled
+2026-12-11T15:22:17.6335884Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-11T15:22:17.6336216Z   dependency-graph-continue-on-failure: true
+2026-12-11T15:22:17.6336493Z   build-scan-publish: false
+2026-12-11T15:22:17.6336853Z   validate-wrappers: true
+2026-12-11T15:22:17.6337092Z   allow-snapshot-wrappers: false
+2026-12-11T15:22:17.6337379Z   gradle-home-cache-strict-match: false
+2026-12-11T15:22:17.6337644Z   workflow-job-context: null
+2026-12-11T15:22:17.6339483Z   github-token: ***
+2026-12-11T15:22:17.6339715Z env:
+2026-12-11T15:22:17.6339995Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:17.6340436Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:17.6340995Z   MAVEN_ARGS: -ntp
+2026-12-11T15:22:17.6341213Z ##[endgroup]
+2026-12-11T15:22:18.1011252Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-11T15:22:18.1031979Z Enhanced Caching: This build is using the proprietary 'gradle-actions-caching' provider for optimized caching support. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for terms of use and opt-out instructions.
+2026-12-11T15:22:18.1708910Z ##[group]Restore Gradle state from cache
+2026-12-11T15:22:18.4765075Z Gradle User Home cache not found. Will initialize empty.
+2026-12-11T15:22:18.4765912Z ##[endgroup]
+2026-12-11T15:22:18.4871165Z ##[group]All Gradle Wrapper jars are valid
+2026-12-11T15:22:18.4872199Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-11T15:22:18.4872826Z   7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172 gradle/wrapper/gradle-wrapper.jar
+2026-12-11T15:22:18.4873980Z ##[endgroup]
+2026-12-11T15:22:18.4959624Z ##[group]Run sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+2026-12-11T15:22:18.4960261Z [36;1msh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug[0m
+2026-12-11T15:22:18.4989344Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:22:18.4989632Z env:
+2026-12-11T15:22:18.4989932Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:18.4990608Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:22:18.4990976Z   MAVEN_ARGS: -ntp
+2026-12-11T15:22:18.4991242Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:22:18.4991539Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:22:18.4991812Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:22:18.4992194Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:22:18.4992710Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:22:18.4993013Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:22:18.4993256Z ##[endgroup]
+2026-12-11T15:22:19.0004983Z Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
+2026-12-11T15:22:21.0590045Z .............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+2026-12-11T15:22:22.2535302Z 
+2026-12-11T15:22:22.2536177Z Welcome to Gradle 9.6.0!
+2026-12-11T15:22:22.2536495Z 
+2026-12-11T15:22:22.2537826Z Here are the highlights of this release:
+2026-12-11T15:22:22.2547860Z  - Improved Configuration Cache hit rates
+2026-12-11T15:22:22.2548863Z  - Additional CLI rendering options
+2026-12-11T15:22:22.2549510Z  - Important project hierarchy lookup deprecations
+2026-12-11T15:22:22.2549817Z 
+2026-12-11T15:22:22.2550124Z For more details see https://docs.gradle.org/9.6.0/release-notes.html
+2026-12-11T15:22:22.2550697Z 
+2026-12-11T15:22:22.2551661Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-11T15:22:23.1542718Z Daemon will be stopped at the end of the build 
+2026-12-11T15:23:04.3553317Z > Task :app:preBuild UP-TO-DATE
+2026-12-11T15:23:04.3554396Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-11T15:23:04.3554953Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-12-11T15:23:04.4534848Z > Task :app:generateDebugResources
+2026-12-11T15:23:04.5530443Z > Task :app:packageDebugResources
+2026-12-11T15:23:10.3530919Z > Task :app:processDebugNavigationResources
+2026-12-11T15:23:13.0554420Z > Task :app:parseDebugLocalResources
+2026-12-11T15:23:14.5581608Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-11T15:23:14.6536791Z > Task :app:javaPreCompileDebug
+2026-12-11T15:23:14.6559607Z > Task :app:generateDebugRFile
+2026-12-11T15:23:14.6592188Z > Task :app:mergeDebugAssets
+2026-12-11T15:23:18.2542903Z > Task :app:compressDebugAssets
+2026-12-11T15:23:20.9530901Z > Task :app:generateDebugGlobalSynthetics
+2026-12-11T15:23:21.7543060Z > Task :app:desugarDebugFileDependencies
+2026-12-11T15:23:21.7551882Z > Task :app:checkDebugDuplicateClasses
+2026-12-11T15:23:21.8534510Z > Task :app:checkDebugAarMetadata
+2026-12-11T15:23:33.0530703Z > Task :app:kspDebugKotlin
+2026-12-11T15:23:51.8542097Z > Task :app:mergeExtDexDebug
+2026-12-11T15:24:07.3530169Z > Task :app:mergeLibDexDebug
+2026-12-11T15:24:07.3530839Z > Task :app:mapDebugSourceSetPaths
+2026-12-11T15:24:07.7532064Z > Task :app:compileDebugNavigationResources
+2026-12-11T15:24:08.8576867Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-11T15:24:08.8661964Z > Task :app:extractDeepLinksDebug
+2026-12-11T15:24:09.4552054Z > Task :app:processDebugMainManifest
+2026-12-11T15:24:09.6533884Z > Task :app:processDebugManifest
+2026-12-11T15:24:09.6534526Z > Task :app:mergeDebugJniLibFolders
+2026-12-11T15:24:09.6602149Z > Task :app:mergeDebugResources
+2026-12-11T15:24:09.7557929Z > Task :app:processDebugManifestForPackage
+2026-12-11T15:24:09.7582294Z > Task :app:mergeDebugNativeLibs
+2026-12-11T15:24:10.7541239Z 
+2026-12-11T15:24:10.7552232Z > Task :app:stripDebugDebugSymbols
+2026-12-11T15:24:10.7582206Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+2026-12-11T15:24:10.9529463Z 
+2026-12-11T15:24:10.9556103Z > Task :app:processDebugResources
+2026-12-11T15:24:11.7571753Z > Task :app:validateSigningDebug
+2026-12-11T15:24:11.7572284Z > Task :app:writeDebugAppMetadata
+2026-12-11T15:24:11.7572896Z > Task :app:writeDebugSigningConfigVersions
+2026-12-11T15:24:11.7573348Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-12-11T15:24:11.8548890Z > Task :app:generateDebugAndroidTestResources
+2026-12-11T15:24:11.8601809Z > Task :app:packageDebugAndroidTestResources
+2026-12-11T15:24:11.8641988Z > Task :app:processDebugAndroidTestNavigationResources
+2026-12-11T15:24:11.8701526Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2026-12-11T15:24:11.8775811Z > Task :app:javaPreCompileDebugAndroidTest
+2026-12-11T15:24:11.8831415Z > Task :app:parseDebugAndroidTestLocalResources
+2026-12-11T15:24:12.9539897Z > Task :app:mergeDebugAndroidTestAssets
+2026-12-11T15:24:13.0567353Z > Task :app:generateDebugAndroidTestRFile
+2026-12-11T15:24:13.1573524Z > Task :app:compressDebugAndroidTestAssets
+2026-12-11T15:24:14.1532362Z > Task :app:generateDebugAndroidTestGlobalSynthetics
+2026-12-11T15:24:14.3542200Z > Task :app:checkDebugAndroidTestDuplicateClasses
+2026-12-11T15:24:14.3571976Z > Task :app:desugarDebugAndroidTestFileDependencies
+2026-12-11T15:24:20.0542266Z > Task :app:mergeLibDexDebugAndroidTest
+2026-12-11T15:24:20.0601675Z > Task :app:checkDebugAndroidTestAarMetadata
+2026-12-11T15:24:20.1542033Z > Task :app:mapDebugAndroidTestSourceSetPaths
+2026-12-11T15:24:20.1591695Z > Task :app:compileDebugAndroidTestNavigationResources
+2026-12-11T15:24:20.6561881Z > Task :app:mergeDebugAndroidTestManifest
+2026-12-11T15:24:20.6581871Z > Task :app:processDebugAndroidTestManifest
+2026-12-11T15:24:20.6591527Z > Task :app:mergeDebugAndroidTestJniLibFolders
+2026-12-11T15:24:20.7552010Z > Task :app:mergeDebugAndroidTestResources
+2026-12-11T15:24:20.7581904Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2026-12-11T15:24:20.7607365Z > Task :app:mergeExtDexDebugAndroidTest
+2026-12-11T15:24:20.9558500Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2026-12-11T15:24:20.9600708Z > Task :app:validateSigningDebugAndroidTest
+2026-12-11T15:24:20.9621683Z > Task :app:writeDebugAndroidTestSigningConfigVersions
+2026-12-11T15:24:20.9632608Z > Task :app:extractProguardFiles
+2026-12-11T15:24:20.9691559Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-11T15:24:21.1562224Z > Task :app:processDebugAndroidTestResources
+2026-12-11T15:24:29.5538856Z > Task :app:compileDebugKotlin
+2026-12-11T15:24:32.5573035Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:52:35 'static field FLAG_HANDLES_MEDIA_BUTTONS: Int' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5618078Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:52:78 'static field FLAG_HANDLES_TRANSPORT_CONTROLS: Int' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5647136Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:123:64 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5703394Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:124:40 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5718493Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:126:60 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5752319Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt:127:40 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+2026-12-11T15:24:32.5754623Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/main/java/com/youplayertube/app/ui/YouPlayerTubeApp.kt:72:48 Unnecessary safe call on a non-null receiver of type 'WindowInsetsControllerCompat'.
+2026-12-11T15:24:33.2561368Z 
+2026-12-11T15:24:33.2603008Z > Task :app:compileDebugJavaWithJavac NO-SOURCE
+2026-12-11T15:24:33.2636530Z > Task :app:compressDebugJavaRes
+2026-12-11T15:24:33.4569993Z > Task :app:mergeDebugJavaResource
+2026-12-11T15:24:34.3552146Z > Task :app:dexBuilderDebug
+2026-12-11T15:24:34.4532279Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-11T15:24:34.5530910Z > Task :app:mergeProjectDexDebug
+2026-12-11T15:24:36.1564025Z > Task :app:generateDebugLintReportModel
+2026-12-11T15:24:36.6538703Z > Task :app:kspDebugAndroidTestKotlin
+2026-12-11T15:24:36.6573324Z > Task :app:packageDebug
+2026-12-11T15:24:36.6588273Z > Task :app:createDebugApkListingFileRedirect
+2026-12-11T15:24:36.6589033Z > Task :app:assembleDebug
+2026-12-11T15:24:36.9532332Z > Task :app:generateDebugAndroidTestLintModel
+2026-12-11T15:24:37.4541928Z > Task :app:generateDebugUnitTestLintModel
+2026-12-11T15:24:44.6551409Z 
+2026-12-11T15:24:44.6612120Z > Task :app:compileDebugAndroidTestKotlin
+2026-12-11T15:24:44.6687102Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/BackgroundPlaybackTest.kt:44:52 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+2026-12-11T15:24:44.6694461Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/BackgroundSettingsUiTest.kt:12:24 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6700293Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/FullscreenOrientationTest.kt:27:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6763813Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/FullscreenOverlayTest.kt:14:24 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6823890Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/LibraryAccessibilityTest.kt:26:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6883310Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/LocalPlaybackUiTest.kt:16:29 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6913770Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/LocalVideoPipTest.kt:36:29 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.6974168Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/MultipleImportAndroidTest.kt:28:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.7033628Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/PlaybackWindowLifecycleTest.kt:21:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.7063424Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/PlayerLayoutTransitionTest.kt:38:29 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.7123738Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/QueuePlaybackTest.kt:31:27 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:44.7151959Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/QueuePlaybackTest.kt:143:60 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+2026-12-11T15:24:44.7194239Z w: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/TabNavigationTest.kt:9:29 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+2026-12-11T15:24:56.2541427Z 
+2026-12-11T15:24:56.2572052Z > Task :app:compileDebugAndroidTestJavaWithJavac
+2026-12-11T15:24:56.2603218Z > Task :app:compressDebugAndroidTestJavaRes
+2026-12-11T15:24:56.4552141Z > Task :app:mergeDebugAndroidTestJavaResource
+2026-12-11T15:24:58.3562251Z > Task :app:dexBuilderDebugAndroidTest
+2026-12-11T15:24:58.5552428Z > Task :app:mergeProjectDexDebugAndroidTest
+2026-12-11T15:24:58.7529494Z > Task :app:packageDebugAndroidTest
+2026-12-11T15:24:58.7570129Z > Task :app:createDebugAndroidTestApkListingFileRedirect
+2026-12-11T15:24:58.7596284Z > Task :app:assembleDebugAndroidTest
+2026-12-11T15:25:05.8531107Z > Task :app:lintAnalyzeDebugUnitTest
+2026-12-11T15:25:07.4562094Z > Task :app:lintAnalyzeDebug
+2026-12-11T15:25:12.2530808Z > Task :app:lintAnalyzeDebugAndroidTest
+2026-12-11T15:25:22.9531885Z 
+2026-12-11T15:25:22.9533173Z > Task :app:lintReportDebug
+2026-12-11T15:25:22.9534347Z Wrote HTML report to file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/build/reports/lint-results-debug.html
+2026-12-11T15:25:22.9535336Z Wrote SARIF report to file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/build/reports/lint-results-debug.sarif
+2026-12-11T15:25:22.9535961Z 
+2026-12-11T15:25:22.9536159Z > Task :app:lintDebug
+2026-12-11T15:25:23.0529953Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797002546359.json
+2026-12-11T15:25:23.0531122Z 
+2026-12-11T15:25:23.0531895Z [Incubating] Problems report is available at: file:///home/runner/work/YouPlayerTube/YouPlayerTube/build/reports/problems/problems-report.html
+2026-12-11T15:25:23.0532762Z 
+2026-12-11T15:25:23.0533071Z BUILD SUCCESSFUL in 3m 4s
+2026-12-11T15:25:23.0533555Z 79 actionable tasks: 79 executed
+2026-12-11T15:25:23.0534343Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+2026-12-11T15:25:23.3913084Z ##[group]Run sh ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+2026-12-11T15:25:23.3913598Z [36;1msh ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest[0m
+2026-12-11T15:25:23.3913962Z [36;1mpython - <<'PYTEST'[0m
+2026-12-11T15:25:23.3914252Z [36;1mimport glob, xml.etree.ElementTree as ET[0m
+2026-12-11T15:25:23.3914704Z [36;1mreports = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml')][0m
+2026-12-11T15:25:23.3915234Z [36;1mcount = sum(int(r.attrib['tests']) - int(r.attrib.get('skipped', 0)) for r in reports)[0m
+2026-12-11T15:25:23.3915632Z [36;1massert count > 0, 'No unit tests executed'[0m
+2026-12-11T15:25:23.3916280Z [36;1massert all(int(r.attrib['failures']) == 0 and int(r.attrib['errors']) == 0 for r in reports)[0m
+2026-12-11T15:25:23.3916697Z [36;1mprint(f'Executed {count} unit tests')[0m
+2026-12-11T15:25:23.3916992Z [36;1mPYTEST[0m
+2026-12-11T15:25:23.3945448Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:25:23.3945997Z env:
+2026-12-11T15:25:23.3946581Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:23.3947030Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:23.3947365Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:23.3947617Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:23.3947950Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:23.3948212Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:23.3948609Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:23.3949004Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:23.3949305Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:23.3949579Z ##[endgroup]
+2026-12-11T15:25:23.8563049Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-11T15:25:24.5562056Z Daemon will be stopped at the end of the build 
+2026-12-11T15:25:30.8582752Z > Task :app:preBuild UP-TO-DATE
+2026-12-11T15:25:30.8617632Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-11T15:25:30.8630404Z > Task :app:generateDebugResources UP-TO-DATE
+2026-12-11T15:25:30.8642143Z > Task :app:packageDebugResources UP-TO-DATE
+2026-12-11T15:25:31.1553656Z > Task :app:processDebugNavigationResources UP-TO-DATE
+2026-12-11T15:25:31.1569691Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-12-11T15:25:31.1570192Z > Task :app:generateDebugRFile UP-TO-DATE
+2026-12-11T15:25:31.3586951Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-12-11T15:25:31.4550678Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-12-11T15:25:31.4555248Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-12-11T15:25:31.4555899Z > Task :app:compileDebugJavaWithJavac NO-SOURCE
+2026-12-11T15:25:31.5558497Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-12-11T15:25:31.5560940Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-12-11T15:25:31.5563574Z > Task :app:compileDebugNavigationResources UP-TO-DATE
+2026-12-11T15:25:31.5564686Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-12-11T15:25:31.5565274Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-12-11T15:25:31.5565824Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-12-11T15:25:31.6591568Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-12-11T15:25:31.6592128Z > Task :app:processDebugManifest UP-TO-DATE
+2026-12-11T15:25:31.6592708Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-12-11T15:25:31.7592162Z > Task :app:processDebugResources UP-TO-DATE
+2026-12-11T15:25:31.8552378Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2026-12-11T15:25:31.8588718Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-11T15:25:32.0557192Z > Task :app:kspDebugUnitTestKotlin
+2026-12-11T15:25:32.0567922Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-11T15:25:32.9553284Z > Task :app:javaPreCompileDebugUnitTest
+2026-12-11T15:25:32.9561749Z > Task :app:compressDebugJavaRes UP-TO-DATE
+2026-12-11T15:25:41.0578606Z > Task :app:compileDebugUnitTestKotlin
+2026-12-11T15:25:41.0601632Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-11T15:25:41.0627288Z > Task :app:compressDebugUnitTestJavaRes
+2026-12-11T15:25:41.0651488Z > Task :app:extractDebugUnitTestJavaRes
+2026-12-11T15:25:43.6574732Z > Task :app:testDebugUnitTest
+2026-12-11T15:25:43.6576031Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797002725813.json
+2026-12-11T15:25:43.7191441Z 
+2026-12-11T15:25:43.7234170Z BUILD SUCCESSFUL in 20s
+2026-12-11T15:25:43.7251779Z 27 actionable tasks: 7 executed, 20 up-to-date
+2026-12-11T15:25:43.7263330Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+2026-12-11T15:25:44.1080251Z Executed 88 unit tests
+2026-12-11T15:25:44.1141404Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+2026-12-11T15:25:44.1141806Z [36;1mSDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"[0m
+2026-12-11T15:25:44.1142156Z [36;1mecho "--- platforms ---";   ls "$SDK_ROOT/platforms"   || true[0m
+2026-12-11T15:25:44.1142523Z [36;1mecho "--- build-tools ---"; ls "$SDK_ROOT/build-tools" || true[0m
+2026-12-11T15:25:44.1169958Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:25:44.1170303Z env:
+2026-12-11T15:25:44.1170839Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.1171306Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.1171643Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:44.1171876Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:44.1172199Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:44.1172475Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:44.1172943Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:44.1173325Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:44.1173609Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:44.1173870Z ##[endgroup]
+2026-12-11T15:25:44.1216850Z --- platforms ---
+2026-12-11T15:25:44.1226324Z android-34
+2026-12-11T15:25:44.1226585Z android-34-ext10
+2026-12-11T15:25:44.1226839Z android-34-ext11
+2026-12-11T15:25:44.1227150Z android-34-ext12
+2026-12-11T15:25:44.1227413Z android-34-ext8
+2026-12-11T15:25:44.1227704Z android-35
+2026-12-11T15:25:44.1227957Z android-35-ext14
+2026-12-11T15:25:44.1228224Z android-35-ext15
+2026-12-11T15:25:44.1228500Z android-36
+2026-12-11T15:25:44.1228725Z android-36-ext18
+2026-12-11T15:25:44.1228982Z android-36-ext19
+2026-12-11T15:25:44.1229278Z android-36.1
+2026-12-11T15:25:44.1229529Z android-37.0
+2026-12-11T15:25:44.1229805Z android-37.1
+2026-12-11T15:25:44.1230045Z android-37.2
+2026-12-11T15:25:44.1230288Z android-37.2-beta1
+2026-12-11T15:25:44.1230845Z android-37.2-beta2
+2026-12-11T15:25:44.1231111Z android-37.2-beta3
+2026-12-11T15:25:44.1231442Z --- build-tools ---
+2026-12-11T15:25:44.1235589Z 34.0.0
+2026-12-11T15:25:44.1235873Z 35.0.0
+2026-12-11T15:25:44.1236119Z 35.0.1
+2026-12-11T15:25:44.1236347Z 36.0.0
+2026-12-11T15:25:44.1236595Z 36.1.0
+2026-12-11T15:25:44.1236815Z 37.0.0
+2026-12-11T15:25:44.1264214Z ##[group]Run APK=app/build/outputs/apk/debug/app-debug.apk
+2026-12-11T15:25:44.1264618Z [36;1mAPK=app/build/outputs/apk/debug/app-debug.apk[0m
+2026-12-11T15:25:44.1264919Z [36;1mls -l "$APK"[0m
+2026-12-11T15:25:44.1265158Z [36;1msha256sum "$APK"[0m
+2026-12-11T15:25:44.1265492Z [36;1mAAPT2="$(find "${ANDROID_HOME}/build-tools" -name aapt2 2>/dev/null | sort | tail -1)"[0m
+2026-12-11T15:25:44.1265889Z [36;1mecho "aapt2: ${AAPT2:-not found}"[0m
+2026-12-11T15:25:44.1266171Z [36;1mif [ -n "$AAPT2" ]; then[0m
+2026-12-11T15:25:44.1266582Z [36;1m  "$AAPT2" dump badging "$APK" | grep -E "^package:|^sdkVersion|^targetSdkVersion|^application-label:" || true[0m
+2026-12-11T15:25:44.1267039Z [36;1mfi[0m
+2026-12-11T15:25:44.1288281Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:25:44.1288534Z env:
+2026-12-11T15:25:44.1288943Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.1289442Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.1289807Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:44.1290056Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:44.1290361Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:44.1290908Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:44.1291299Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:44.1291749Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:44.1292212Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:44.1292483Z ##[endgroup]
+2026-12-11T15:25:44.1338002Z -rw-r--r-- 1 runner runner 16340522 Dec 11 15:24 app/build/outputs/apk/debug/app-debug.apk
+2026-12-11T15:25:44.1464077Z 3b94cc54b2d3a90adb8c1db67f404efe08b8182ca4557e43b6031ad6f4a80c22  app/build/outputs/apk/debug/app-debug.apk
+2026-12-11T15:25:44.3347945Z aapt2: /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2
+2026-12-11T15:25:44.5707057Z package: name='com.youplayertube.app' versionCode='13' versionName='0.0.14-phase03.10.2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+2026-12-11T15:25:44.5707884Z targetSdkVersion:'37'
+2026-12-11T15:25:44.5708147Z application-label:'YouPlayerTube'
+2026-12-11T15:25:44.5737450Z ##[group]Run mkdir -p app/build/reports/signing
+2026-12-11T15:25:44.5737989Z [36;1mmkdir -p app/build/reports/signing[0m
+2026-12-11T15:25:44.5738525Z [36;1m"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > app/build/reports/signing/review.txt[0m
+2026-12-11T15:25:44.5739103Z [36;1mpython - <<'PYCERT'[0m
+2026-12-11T15:25:44.5739382Z [36;1mfrom pathlib import Path[0m
+2026-12-11T15:25:44.5739752Z [36;1mexpected = '1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2'[0m
+2026-12-11T15:25:44.5740185Z [36;1mtext = Path('app/build/reports/signing/review.txt').read_text()[0m
+2026-12-11T15:25:44.5740877Z [36;1mactual = next(line.split(': ',1)[1] for line in text.splitlines() if 'certificate SHA-256 digest:' in line)[0m
+2026-12-11T15:25:44.5741738Z [36;1mresult = 'MATCH: owner Phase 03.2 signing identity' if actual == expected else 'TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates'[0m
+2026-12-11T15:25:44.5742345Z [36;1mprint(result)[0m
+2026-12-11T15:25:44.5742650Z [36;1mPath('app/build/reports/signing/result.txt').write_text(result + '\n')[0m
+2026-12-11T15:25:44.5743008Z [36;1mPYCERT[0m
+2026-12-11T15:25:44.5771360Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:25:44.5771633Z env:
+2026-12-11T15:25:44.5771948Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.5772455Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.5772802Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:44.5773101Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:44.5773387Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:44.5773666Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:44.5774078Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:44.5774483Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:44.5774796Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:44.5775051Z ##[endgroup]
+2026-12-11T15:25:44.8461295Z TEST ONLY: CI key differs from owner Phase 03.2 installation; use verified Cloud review APK for phone updates
+2026-12-11T15:25:44.8533246Z ##[group]Run actions/upload-artifact@v7
+2026-12-11T15:25:44.8533517Z with:
+2026-12-11T15:25:44.8533751Z   path: app/build/outputs/apk/debug/app-debug.apk
+2026-12-11T15:25:44.8534001Z   archive: false
+2026-12-11T15:25:44.8534240Z   if-no-files-found: error
+2026-12-11T15:25:44.8534479Z   name: artifact
+2026-12-11T15:25:44.8534694Z   compression-level: 6
+2026-12-11T15:25:44.8534897Z   overwrite: false
+2026-12-11T15:25:44.8535082Z   include-hidden-files: false
+2026-12-11T15:25:44.8535669Z env:
+2026-12-11T15:25:44.8535931Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.8536322Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:44.8536641Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:44.8625848Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:44.8626116Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:44.8626348Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:44.8626927Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:44.8627265Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:44.8627485Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:44.8627667Z ##[endgroup]
+2026-12-11T15:25:44.9700172Z With the provided path, there will be 1 file uploaded
+2026-12-11T15:25:44.9700841Z Artifact name is valid!
+2026-12-11T15:25:44.9701107Z Root directory input is valid!
+2026-12-11T15:25:45.3938557Z Uploading artifact: app-debug.apk
+2026-12-11T15:25:45.3963662Z Beginning upload of artifact content to blob storage
+2026-12-11T15:25:46.5671030Z Uploaded bytes 8388608
+2026-12-11T15:25:46.9025624Z Uploaded bytes 16340522
+2026-12-11T15:25:46.9923990Z Finished uploading artifact content to blob storage!
+2026-12-11T15:25:46.9924851Z SHA256 digest of uploaded artifact is 3b94cc54b2d3a90adb8c1db67f404efe08b8182ca4557e43b6031ad6f4a80c22
+2026-12-11T15:25:46.9925483Z Finalizing artifact upload
+2026-12-11T15:25:47.5534882Z Artifact app-debug.apk successfully finalized. Artifact ID 16535549294
+2026-12-11T15:25:47.5535342Z Artifact artifact has been successfully uploaded! Final size is 16340522 bytes. Artifact ID is 16535549294
+2026-12-11T15:25:47.5537787Z Artifact download URL: https://github.com/rahadul231/YouPlayerTube/actions/runs/48812628795/artifacts/16535549294
+2026-12-11T15:25:47.5670073Z ##[group]Run actions/upload-artifact@v7
+2026-12-11T15:25:47.5670396Z with:
+2026-12-11T15:25:47.5670892Z   name: verification-reports
+2026-12-11T15:25:47.5671212Z   path: app/build/reports/
+app/build/test-results/
+
+2026-12-11T15:25:47.5671542Z   if-no-files-found: warn
+2026-12-11T15:25:47.5671787Z   compression-level: 6
+2026-12-11T15:25:47.5672026Z   overwrite: false
+2026-12-11T15:25:47.5672256Z   include-hidden-files: false
+2026-12-11T15:25:47.5672571Z   archive: true
+2026-12-11T15:25:47.5672890Z env:
+2026-12-11T15:25:47.5673237Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:47.5673735Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-11T15:25:47.5674101Z   MAVEN_ARGS: -ntp
+2026-12-11T15:25:47.5674323Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T15:25:47.5674648Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T15:25:47.5674946Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T15:25:47.5675460Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T15:25:47.5675955Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T15:25:47.5676299Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T15:25:47.5676581Z ##[endgroup]
+2026-12-11T15:25:47.6776965Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T15:25:47.6778330Z The least common ancestor is /home/runner/work/YouPlayerTube/YouPlayerTube/app/build. This will be the root directory of the artifact
+2026-12-11T15:25:47.6779132Z With the provided path, there will be 36 files uploaded
+2026-12-11T15:25:47.6791234Z Artifact name is valid!
+2026-12-11T15:25:47.6791942Z Root directory input is valid!
+2026-12-11T15:25:48.0759294Z Uploading artifact: verification-reports.zip
+2026-12-11T15:25:48.0785889Z Beginning upload of artifact content to blob storage
+2026-12-11T15:25:48.7116806Z Uploaded bytes 76406
+2026-12-11T15:25:48.7999885Z Finished uploading artifact content to blob storage!
+2026-12-11T15:25:48.8000660Z SHA256 digest of uploaded artifact is 69110c7305549b3cd7750eb5c6b228f25c80ec4b91a308e912b048b1dc7cc319
+2026-12-11T15:25:48.8001182Z Finalizing artifact upload
+2026-12-11T15:25:49.3860125Z Artifact verification-reports successfully finalized. Artifact ID 16536323569
+2026-12-11T15:25:49.3860947Z Artifact verification-reports has been successfully uploaded! Final size is 76406 bytes. Artifact ID is 16536323569
+2026-12-11T15:25:49.3863893Z Artifact download URL: https://github.com/rahadul231/YouPlayerTube/actions/runs/48812628795/artifacts/16536323569
+2026-12-11T15:25:49.4025559Z Post job cleanup.
+2026-12-11T15:25:49.6090185Z In post-action step
+2026-12-11T15:25:49.6097382Z Enhanced Caching: This build is using the proprietary 'gradle-actions-caching' provider for optimized caching support. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for terms of use and opt-out instructions.
+2026-12-11T15:25:49.6692241Z Cache is read-only: will not save state for use in subsequent builds.
+2026-12-11T15:25:49.6696285Z ##[group]Generating Job Summary
+2026-12-11T15:25:49.6698762Z 
+2026-12-11T15:25:49.6698766Z 
+2026-12-11T15:25:49.6698869Z <table>
+2026-12-11T15:25:49.6699071Z     <tr>
+2026-12-11T15:25:49.6699273Z         <th>Gradle Root Project</th>
+2026-12-11T15:25:49.6699496Z         <th>Requested Tasks</th>
+2026-12-11T15:25:49.6699688Z         <th>Gradle Version</th>
+2026-12-11T15:25:49.6699871Z         <th>Build Outcome</th>
+2026-12-11T15:25:49.6700330Z         <th>Build&nbsp;Scan®</th>
+2026-12-11T15:25:49.6700727Z     </tr>
+2026-12-11T15:25:49.6701051Z     <tr>
+2026-12-11T15:25:49.6701245Z         <td>YouPlayerTube</td>
+2026-12-11T15:25:49.6702056Z         <td><div title=':app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug'>:app:assembleDebug :app:assembleDebugAndroidTest :app:lintD…</div></td>
+2026-12-11T15:25:49.6702683Z         <td align='center'>9.6.0</td>
+2026-12-11T15:25:49.6702967Z         <td align='center'>:white_check_mark:</td>
+2026-12-11T15:25:49.6703657Z         <td><a href="https://scans.gradle.com" rel="nofollow" target="_blank"><img src="https://img.shields.io/badge/Not%20published-lightgrey" alt="Build Scan not published" /></a></td>
+2026-12-11T15:25:49.6704153Z     </tr>
+2026-12-11T15:25:49.6704302Z     <tr>
+2026-12-11T15:25:49.6704451Z         <td>YouPlayerTube</td>
+2026-12-11T15:25:49.6704650Z         <td>:app:testDebugUnitTest</td>
+2026-12-11T15:25:49.6704865Z         <td align='center'>9.6.0</td>
+2026-12-11T15:25:49.6705074Z         <td align='center'>:white_check_mark:</td>
+2026-12-11T15:25:49.6705595Z         <td><a href="https://scans.gradle.com" rel="nofollow" target="_blank"><img src="https://img.shields.io/badge/Not%20published-lightgrey" alt="Build Scan not published" /></a></td>
+2026-12-11T15:25:49.6706073Z     </tr>
+2026-12-11T15:25:49.6706208Z </table>
+2026-12-11T15:25:49.6706292Z 
+2026-12-11T15:25:49.6706362Z ============================
+2026-12-11T15:25:49.6706689Z <h4>Gradle State Caching - ⚡ Enhanced (read-only)</h4>
+2026-12-11T15:25:49.6706897Z 
+2026-12-11T15:25:49.6707590Z **[Enhanced Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#enhanced-caching)** uses the proprietary `gradle-actions-caching` provider. See [DISTRIBUTION.md](https://github.com/gradle/actions/blob/main/DISTRIBUTION.md) for terms of use and opt-out instructions.
+2026-12-11T15:25:49.6708423Z 
+2026-12-11T15:25:49.6708497Z <details>
+2026-12-11T15:25:49.6708820Z <summary>Entries: 0 restored, 0 saved - Expand for more details</summary>
+2026-12-11T15:25:49.6709121Z 
+2026-12-11T15:25:49.6709898Z [Cache was read-only](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#using-the-cache-read-only) — by default, the action only writes to the cache for jobs running on the default branch.
+2026-12-11T15:25:49.6710777Z 
+2026-12-11T15:25:49.6710867Z <pre>
+2026-12-11T15:25:49.6711066Z Entry: Gradle User Home
+2026-12-11T15:25:49.6711642Z     Requested Key : gradle-home-v2|Linux-X64|build-debug[69bfcfab71c0da12610b915ca74e098f]-2c10a089aa8be54836bbcd09d1c05a23bef0b027
+2026-12-11T15:25:49.6712222Z     Restored  Key : 
+2026-12-11T15:25:49.6712439Z               Size: 
+2026-12-11T15:25:49.6712646Z               Time: 
+2026-12-11T15:25:49.6712890Z               (Entry not restored: no match found)
+2026-12-11T15:25:49.6713160Z     Saved     Key : 
+2026-12-11T15:25:49.6713364Z               Size: 
+2026-12-11T15:25:49.6713516Z               Time: 
+2026-12-11T15:25:49.6713695Z               (Entry not saved: cache is read-only)
+2026-12-11T15:25:49.6713915Z </pre>
+2026-12-11T15:25:49.6714058Z </details>
+2026-12-11T15:25:49.6714455Z 
+2026-12-11T15:25:49.6721407Z ##[endgroup]
+2026-12-11T15:25:49.6723078Z Completed post-action step
+2026-12-11T15:25:49.6818323Z Post job cleanup.
+2026-12-11T15:25:49.7464139Z Post job cleanup.
+2026-12-11T15:25:49.8150282Z [command]/usr/bin/git version
+2026-12-11T15:25:49.8183333Z git version 2.56.1
+2026-12-11T15:25:49.8206775Z Temporarily overriding HOME='/home/runner/work/_temp/f8e0268b-4e5a-4817-80c1-be356e315641' before making global git config changes
+2026-12-11T15:25:49.8207711Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T15:25:49.8209873Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/YouPlayerTube/YouPlayerTube
+2026-12-11T15:25:49.8235600Z Removing SSH command configuration
+2026-12-11T15:25:49.8240109Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T15:25:49.8265281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T15:25:49.8426557Z Removing HTTP extra header
+2026-12-11T15:25:49.8430835Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T15:25:49.8466211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T15:25:49.8628707Z Removing includeIf entries pointing to credentials config files
+2026-12-11T15:25:49.8633918Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T15:25:49.8657970Z includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path
+2026-12-11T15:25:49.8658545Z includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path
+2026-12-11T15:25:49.8659014Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T15:25:49.8659392Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T15:25:49.8665524Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path
+2026-12-11T15:25:49.8681943Z /home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:25:49.8690065Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e64bda47\-9579\-411c\-a0ad\-a7254775141c\.config
+2026-12-11T15:25:49.8727065Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path
+2026-12-11T15:25:49.8745231Z /home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:25:49.8752982Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/YouPlayerTube/YouPlayerTube/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e64bda47\-9579\-411c\-a0ad\-a7254775141c\.config
+2026-12-11T15:25:49.8800612Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T15:25:49.8824095Z /github/runner_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:25:49.8834467Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e64bda47\-9579\-411c\-a0ad\-a7254775141c\.config
+2026-12-11T15:25:49.8862608Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T15:25:49.8884011Z /github/runner_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config
+2026-12-11T15:25:49.8890045Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e64bda47\-9579\-411c\-a0ad\-a7254775141c\.config
+2026-12-11T15:25:49.8920751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T15:25:49.9083233Z Removing credentials config '/home/runner/work/_temp/git-credentials-e64bda47-9579-411c-a0ad-a7254775141c.config'
+2026-12-11T15:25:49.9189571Z Cleaning up orphan processes

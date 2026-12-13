@@ -1,0 +1,6 @@
+Verified original SHA256 a03efffb273246aa1a4e02e5f9a989257067e9262a85a79505bfe746a94a8477
+Lossless source-region crop: x400,y40,width810,height500; decoded RGB equality verified for all405000pixels.
+Uniform scaling only; white source background retained; no RGB palette changes/background removal/redraw.
+Adaptive432px canvas:108units; artwork60units wide. Legacy:72unit canvas, artwork60units wide.
+4 simulated masks ×4 actual sizes: no red source geometry clipped. Native Android checks still required.
+Monochrome is optional system-tint alpha silhouette from original red support; normal artwork colours are unchanged.

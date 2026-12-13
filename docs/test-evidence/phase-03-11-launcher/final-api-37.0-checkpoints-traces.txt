@@ -1,0 +1,15 @@
+OK (1 test)
+OK (1 test)
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=31 taskAfter=31 ownTasks=1 position=7945 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=33 taskAfter=33 ownTasks=1 position=7726 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=LAUNCHER_ICON: all10 packaged legacy density PNGs decode with expected sizes; native adaptive + round resolve; original white/play/red geometry retained; entrypoint/package/label unchanged
+INSTRUMENTATION_STATUS: stream=LAUNCHER_ICON: native API33+ monochrome loaded; original-derived silhouette/transparent play cutout; system tint representation only, normal original colours unchanged
+INSTRUMENTATION_STATUS: stream=LAUNCHER_ICON: 4 Android Canvas mask shapes x4 exact pixel sizes; red geometry unclipped (simulated alternate masks, actual platform layer bounds)
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=54 taskAfter=54 ownTasks=1 position=8000 playWhenReady=false
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=61 taskAfter=61 ownTasks=1 position=5498 playWhenReady=true
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=100 taskAfter=100 ownTasks=1 position=7000 playWhenReady=false
+OK (64 tests)
+OK (1 test)
+OK (1 test)
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home

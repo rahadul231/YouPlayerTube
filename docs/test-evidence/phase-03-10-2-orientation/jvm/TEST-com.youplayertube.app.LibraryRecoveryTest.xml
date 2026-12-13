@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.LibraryRecoveryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-11T15:07:05.090Z" hostname="ea779401e28b" time="0.058">
+  <properties/>
+  <testcase name="sameFilenameDifferentUrisRemainSeparate" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.014"/>
+  <testcase name="typeMismatchAndDamagedFileKeepEntryBeforeAcquiringGrant" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.001"/>
+  <testcase name="relinkPreservesIdentityCreationAndStopsOldPlaybackBeforeReleasingAccess" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.004"/>
+  <testcase name="duplicateConflictKeepsBothEntriesAndExistingGrants" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.001"/>
+  <testcase name="canceledRelinkPreservesEntryAndReleasesNewGrant" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.003"/>
+  <testcase name="reimportAfterRelinkUsesRetainedIdAndOldUriCanBeImportedAgain" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.007"/>
+  <testcase name="metadataRemovalStopsOnlyAfterSuccessfulWrite" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.024"/>
+  <testcase name="accessStatesNeverRemoveRecords" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.001"/>
+  <testcase name="failedRelinkRollsBackOnlyNewGrantAndDoesNotStopPlayback" classname="com.youplayertube.app.LibraryRecoveryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

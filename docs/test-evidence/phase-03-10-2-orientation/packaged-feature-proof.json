@@ -1,0 +1,17 @@
+{
+  "apk_sha256": "e7b24a5b1e8b2807dc5ddaf78cde1c1f2a2ec06c58a52bb0a2d9adb44f100300",
+  "packaged_feature_markers": {
+    "Lcom/youplayertube/app/platform/playback/FullscreenOrientationController;": [
+      "classes9.dex",
+      "classes7.dex"
+    ],
+    "Lcom/youplayertube/app/domain/DisplayedVideoShape;": [
+      "classes3.dex",
+      "classes7.dex"
+    ],
+    "fullscreen.orientation.previousPolicy": [
+      "classes7.dex"
+    ]
+  },
+  "scope": "Checks packaged code presence; does not replace runtime Android tests."
+}

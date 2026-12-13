@@ -1,0 +1,80 @@
+{
+  "28": {
+    "suite_tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "launcher_cases": 3,
+    "upgrade_replacement_checkpoints": 4,
+    "restart_outcomes": 2,
+    "run": 75,
+    "source_commit": "9b31488b00020fa77a52c9886bfb58a217de0c08",
+    "reused_unchanged_application": false
+  },
+  "36": {
+    "suite_tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "launcher_cases": 3,
+    "upgrade_replacement_checkpoints": 4,
+    "restart_outcomes": 2,
+    "run": 75,
+    "source_commit": "9b31488b00020fa77a52c9886bfb58a217de0c08",
+    "reused_unchanged_application": false
+  },
+  "37.0": {
+    "suite_tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "launcher_cases": 3,
+    "upgrade_replacement_checkpoints": 4,
+    "restart_outcomes": 2,
+    "run": 74,
+    "source_commit": "047e2b90d544b60e359c816e94e8332438f026f0",
+    "reused_unchanged_application": true
+  },
+  "api36_separate_lifecycle_repetitions": {
+    "control-v13": [
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "current-v14": [
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}

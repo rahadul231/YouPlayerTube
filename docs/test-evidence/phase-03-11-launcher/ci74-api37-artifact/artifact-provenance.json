@@ -1,0 +1,9 @@
+{
+  "run": 48848024073,
+  "job": 150205637161,
+  "artifact": 16558051301,
+  "source_commit": "047e2b90d544b60e359c816e94e8332438f026f0",
+  "zip_sha256": "244ae5e959f5b43f9c8f39b95b4dcdf927d186bacc06c2d9be4f814460f063e5",
+  "scope": "API37 complete passing job reused for unchanged production APK; test-only fix permits legitimate round selection on API28 and adds window diagnostics without altering assertions",
+  "current_main_resource_diff": "unchanged from047e2b9 to9b31488"
+}

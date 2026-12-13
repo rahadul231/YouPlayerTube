@@ -1,0 +1,11 @@
+# Release-readiness verification evidence — 2026-12-10
+
+Fresh source38154c1 passed Actions48393564894:53 debug JVM tests;34 real Android tests per API28/36/37; four additional sequenced upgrade/replacement tests per API; real process-death/restoration and fresh-launch checks. Read raw transcripts/converted XML and native-expand-results.json. Native expand uses SystemUI, not launching another task. Paused8000ms and playing from5000ms retain the same Activity/task/player, exactly one app task. Phone exact-position/call/headphone/200%/TalkBack checks remain unreported.
+
+Cloud bundleRelease/lintRelease/runtime dependency preflight succeeded; AAB unsigned, not production signing or Play acceptance. Native ELF alignment and default-theme contrast are static structural/calculated checks, not a16KB runtime or screen-reader test. Current official Play pages could not be retrieved due network policy; no current numeric deadlines/tester counts verified. No Console/account purchase/key change/upload/publication.
+
+53 debug JVM tests are established by fresh CI XML guard/output; no fresh Cloud release-unit count is claimed. testReleaseUnitTest task selection failed and0 tests executed. Registered task-name inspection confirms debug unit task only. Generic tasks--all also fails Compose Preview/resource configuration. These failures are preserved, not treated as passing tests. Unit/lint/report artifacts remain with the linked Actions run; Android transcripts here are the actual runner output, XML produced by the existing strict parser.
+
+Prior failed native test-menu synchronization/coordinate attempts are preserved, distinct from final passing evidence. They changed instrumentation tests only; production application source is unchanged from Phase03.7. Earlier dependency-resolution failures are pre-test infrastructure outcomes, not app test failures/passes.
+
+Inventory:90 resolved runtime artifacts with SHA256 and declared/inherited POM licenses,89 Apache2-family/1 BSD3. Eight native ELF LOAD alignments0x4000; existing owner debug APK also passes16KB zipalign. No final Play-generated split-APK/16KB runtime validation or complete license/legal clearance claimed. Theme Material3 resolved1.4.0 default onPrimary#381E72 against app primary#EF202B yields3.07584:1; raw JSON includes method/thresholds. No app color changed.

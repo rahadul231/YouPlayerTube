@@ -1,0 +1,14 @@
+{
+  "file": "app-release.aab",
+  "versionCode": 8,
+  "versionName": "0.0.9-phase03.7",
+  "package": "com.youplayertube.app",
+  "sha256": "f97dc5971ce2b7f64c49cf2b53a6fc544cbefee8c3e6d0bafaeb4982c08e763e",
+  "size": 11295986,
+  "signature": "UNSIGNED; not for Play submission",
+  "mergedReleaseDebuggable": "attribute absent; Android default false",
+  "nativeLibraries": 8,
+  "nativeLoadSegmentsAll16KBAligned": true,
+  "sameApplicationSource": "6faad65 / Phase03.7; audit changes tests/docs only",
+  "notUploaded": true
+}

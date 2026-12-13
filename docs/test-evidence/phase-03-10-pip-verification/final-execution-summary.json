@@ -1,0 +1,57 @@
+{
+  "workflowRun": 48660855477,
+  "applicationSource": "c0def2f569d895aa906ea1e38de293e75b56936b",
+  "testSource": "30f4b9c42dcb4b2f669584a2594f36028b6f68e2",
+  "currentVersionRequiredGates": "PASS",
+  "baselineDiagnosticsAreSeparate": true,
+  "android": {
+    "28": {
+      "baseline-final": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "final": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "36": {
+      "baseline-final": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "final": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "37": {
+      "baseline-final": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "final": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "jvmExecuted": 81,
+  "jvmFailures": 0,
+  "lintErrors": 0,
+  "lintWarnings": 12,
+  "upgradeCheckpointInvocationsPerApi": 4,
+  "restartOutcomesPerApi": 2
+}

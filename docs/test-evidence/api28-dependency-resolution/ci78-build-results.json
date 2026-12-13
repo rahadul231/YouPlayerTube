@@ -1,0 +1,17 @@
+{
+  "source": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+  "run": 78,
+  "runId": 49027560488,
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 26
+  },
+  "artifactId": 16639702570,
+  "artifactZipSha256": "7dc75d84deb23f71600e0adf2f22ec235086cdecb7027d0197301c8be307fc48",
+  "ownerUpdateApkDelivered": false
+}

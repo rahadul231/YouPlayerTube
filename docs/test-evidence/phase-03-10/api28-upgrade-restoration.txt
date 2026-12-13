@@ -1,0 +1,29 @@
+Run48606035743 attempt2/source17671e job149374675603
+Order:baseline prepare,upgrade verify,replacement prepare,replacement verify
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.903
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.282
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.303
+
+OK (1 test)
+
+com.youplayertube.app.UpgradePersistenceTest:.
+
+Time: 0.082
+
+OK (1 test)
+
+PASS: saved task restored Library after real background process termination
+PASS: fresh launch after force-stop starts at Home

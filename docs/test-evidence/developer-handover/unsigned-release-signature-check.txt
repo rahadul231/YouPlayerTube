@@ -1,0 +1,4 @@
+Expected unsigned compilation artifact; not installable / not an owner update.
+Picked up JAVA_TOOL_OPTIONS:  -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+DOES NOT VERIFY
+ERROR: Missing META-INF/MANIFEST.MF

@@ -1,0 +1,6 @@
+Run48504879087 sourcef06097166f86f8fc96ce77aa2cc58f7a7ea12e14 attempt1.
+Zero tests executed by this failed job: existing Compose2.4.10 plugin resolution failed before compilation. Successful API28/36 jobs retained; isolated retry requested.
+FAILURE: Build failed with an exception.
+Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false] was not found in any of the following sources:
+org.gradle.api.plugins.UnknownPluginException: Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false] was not found in any of the following sources:
+BUILD FAILED in 27s

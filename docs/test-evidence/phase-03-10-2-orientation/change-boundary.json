@@ -1,0 +1,10 @@
+{
+  "app/src/main/java/com/youplayertube/app/data": [],
+  "app/src/main/java/com/youplayertube/app/domain": [
+    "app/src/main/java/com/youplayertube/app/domain/DisplayedVideoShape.kt"
+  ],
+  "app/src/main/java/com/youplayertube/app/ui": [],
+  "app/src/main/java/com/youplayertube/app/platform/playback": [
+    "app/src/main/java/com/youplayertube/app/platform/playback/FullscreenOrientationController.kt"
+  ]
+}

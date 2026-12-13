@@ -1,0 +1,65 @@
+{
+  "protectedConfigurationAndSchemaUnchanged": [
+    "app/build.gradle.kts",
+    "app/src/main/AndroidManifest.xml",
+    "gradle/libs.versions.toml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "app/schemas/com.youplayertube.app.data.local.YouPlayerTubeDatabase/1.json"
+  ],
+  "baseline": "49394119de4a7ad036874b5ed8421d640f9c707f",
+  "original58RowsIdentical": true,
+  "newRequirements": 8,
+  "totalRequirementRows": 66,
+  "kotlinCommentOnly": [
+    {
+      "path": "app/src/main/java/com/youplayertube/app/AppContainer.kt",
+      "tokenCount": 232,
+      "equal": true,
+      "tokenSha256": "b85206ec715e6f3097ca39bac05df632a3c9a7e81e0d1ef375dbfc5e0b43d482"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/RoomLibraryRepository.kt",
+      "tokenCount": 1055,
+      "equal": true,
+      "tokenSha256": "b48a100c89de566a1f3e8b398da4c532a7dec25ce37fb135e2c99a20acdacbde"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/local/LibraryDao.kt",
+      "tokenCount": 453,
+      "equal": true,
+      "tokenSha256": "dea17fb5a6915842e82b6a1948f1628c817cd7f0daf4c1f2edc02c4b6ed2905c"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/preferences/DataStorePreferencesRepository.kt",
+      "tokenCount": 173,
+      "equal": true,
+      "tokenSha256": "c885e045f0ffc2edebcd6d0b780ecbdbfe7540f2b008ddaa428606bd3f16d984"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/platform/playback/Api37RenderersFactory.kt",
+      "tokenCount": 276,
+      "equal": true,
+      "tokenSha256": "ffc832d2cbb9af169c4a573241f53664b06724a469e8003ab43dd8f070c6f23a"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/platform/playback/FullscreenOrientationController.kt",
+      "tokenCount": 466,
+      "equal": true,
+      "tokenSha256": "61c4fab10f472d0c5e0c3c8b230f5382773de577097c49120496bd577ebdc6e7"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt",
+      "tokenCount": 1726,
+      "equal": true,
+      "tokenSha256": "ea83d9b3c08b63bcb443b983fd88da3285da5ce51f19ce8511cd0228edbd701f"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/platform/playback/PlaybackEngine.kt",
+      "tokenCount": 2749,
+      "equal": true,
+      "tokenSha256": "987d8de90e19c5530d53c05d5ecc208d050ad5f8547a92bf73cb3fe51ac26e2c"
+    }
+  ],
+  "localLinksChecked": 82,
+  "missingLinks": []
+}

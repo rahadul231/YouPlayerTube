@@ -1,0 +1,12 @@
+2026-12-09T12:30:24.5555415Z Gradle User Home cache not found. Will initialize empty.
+2026-12-09T12:30:54.6820992Z FAILURE: Build failed with an exception.
+2026-12-09T12:30:54.6850874Z * What went wrong:
+2026-12-09T12:30:54.6851540Z Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.10', apply: false] was not found in any of the following sources:
+2026-12-09T12:30:54.6853820Z - Plugin Repositories (could not resolve plugin artifact 'org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.10')
+2026-12-09T12:30:54.6854593Z   Searched in the following repositories:
+2026-12-09T12:30:54.6855621Z     Gradle Central Plugin Repository
+2026-12-09T12:30:54.6859141Z BUILD FAILED in 29s
+2026-12-09T12:30:54.8387956Z /home/runner/work/_temp/6fb55aa2-7a35-45d1-aa59-9b569f54b0c6.sh: line 4: adb: command not found
+2026-12-09T12:30:54.8390638Z /home/runner/work/_temp/6fb55aa2-7a35-45d1-aa59-9b569f54b0c6.sh: line 4: adb: command not found
+2026-12-09T12:30:54.8393726Z /home/runner/work/_temp/6fb55aa2-7a35-45d1-aa59-9b569f54b0c6.sh: line 4: adb: command not found
+2026-12-09T12:30:54.8396431Z /home/runner/work/_temp/6fb55aa2-7a35-45d1-aa59-9b569f54b0c6.sh: line 4: adb: command not found

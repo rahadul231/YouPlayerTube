@@ -1,0 +1,55 @@
+{
+  "apk_source": "7492f2d9ed37ca7e514786db61cc2c39161595c2",
+  "apk_filename": "YouPlayerTube-0.0.11-phase03.9-v10-75e77949.apk",
+  "apk_sha256": "75e77949039198ec6ae935e78ab03f2526a57bcfe1dd4dfed571c4c49ed0f605",
+  "version_code": 10,
+  "unit_tests": 73,
+  "unit_failures": 0,
+  "lint_errors": 0,
+  "lint_warnings": 11,
+  "final_build_run": 48577986782,
+  "final_build_job": 149263603705,
+  "android": {
+    "28": {
+      "source": "f060971",
+      "run": 48504879087,
+      "job": 149008460704,
+      "tests": 50,
+      "failures": 0,
+      "checkpoints": 4,
+      "restoration_outcomes": 2,
+      "reused": true
+    },
+    "36": {
+      "source": "f060971",
+      "run": 48504879087,
+      "job": 149008460717,
+      "tests": 50,
+      "failures": 0,
+      "checkpoints": 4,
+      "restoration_outcomes": 2,
+      "reused": true
+    },
+    "37": {
+      "source": "dc6caf5",
+      "run": 48575287275,
+      "job": 149254026907,
+      "tests": 50,
+      "failures": 0,
+      "checkpoints": 4,
+      "restoration_outcomes": 2,
+      "reused": false
+    }
+  },
+  "unverified_samsung": [
+    "new queue workflow",
+    "update/data retention",
+    "removal",
+    "relink",
+    "TalkBack",
+    "calls",
+    "headphone disconnection"
+  ],
+  "branding": "deferred",
+  "merged": false
+}

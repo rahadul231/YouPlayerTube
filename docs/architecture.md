@@ -1,25 +1,60 @@
-# Phase 03.1 architecture
+# Current application architecture
 
-Status: IMPLEMENTED; validation evidence belongs in progress.md.
+Updated 2026-12-12. This describes the cumulative review branch, version14. Earlier milestone plans are history, not competing current ownership rules. See [handover](developer-handover.md) for the correct branch, [requirements](requirements.md) for scope and [progress](progress.md) for evidence.
 
-Existing :app module and package com.youplayertube.app are retained. Manual AppContainer injection avoids an unnecessary DI framework. MainActivity is the platform entry point; AppViewModel owns immutable AppUiState exposed as StateFlow. Compose collects with lifecycle awareness. SavedStateHandle stores the selected tab; a SaveableStateHolder preserves each tab's scroll state across supported Android saved-state recreation. This is not permanent storage and does not promise restoration after force-stop/clear-data.
+## Modules and boundaries
 
-## Navigation
-Home is the initial destination. Home, Downloads, Library, Settings are the only current routes. Selecting a tab replaces the root, without growing history. Back from another tab returns Home; Back from Home delegates to Android. There are no invented child routes. Add independent child stacks and pop children before returning Home when later milestones implement them. NavigationState is pure Kotlin and tested on the JVM; a Compose instrumentation test covers actual clicks, recreation and back dispatch when a device is available.
+One Android `:app` module uses Kotlin, Compose, MVVM, coroutines/Flow, Room and Preferences DataStore. `YouPlayerTubeApplication` owns `AppContainer`, which wires interfaces manually. No Hilt/Koin is installed. Separate packages provide boundaries without speculative module splitting.
 
-## Boundaries
-- domain/: MediaSource, NativeSource, YouTubeReference, eligibility and repository/platform contracts. No Android UI dependencies.
-- data/: EmptyLibraryRepository, which returns genuine zero counts because import and persistence do not yet exist.
-- ui/: lifecycle-aware MVVM state, navigation and Compose screens.
-- MainActivity/AppContainer: Android entry and manual construction.
+| Location under `app/src/main/java/com/youplayertube/app` | Responsibility |
+|---|---|
+| `ui/` and `MainActivity.kt` | Compose screens/navigation, UI state and Android window lifecycle; ViewModels call contracts, not SQL |
+| `domain/` | Typed media/source eligibility, repositories, import/recovery use cases and ordered queue rules |
+| `data/` and `data/local/` | Room entities/DAO/mappers/repository and Preferences DataStore implementation |
+| `platform/` | SAF access/inspection and `playback/` engine, service/session, PiP/orientation adapters |
+| `AppContainer.kt` | Application-scoped database, repositories, shared mutation lock and one playback engine |
 
-YouTubeReference has only a validated video ID and cannot be passed to NativePlayback.open(NativeSource) or AuthorizedDownloader.enqueue(AuthorizedRemote). LocalUri requires a SAF content URI. AuthorizedRemote requires HTTPS without credentials and rejects YouTube/provider media hosts. Explicit download rights are required by downloadEligibility; future download implementations MUST recheck rights, actual source capabilities, redirects and destination hosts at execution. These contracts do not constitute a complete network security or rights-verification implementation. There is no downloader, player, extractor or network client in this milestone.
+`YouTubeReference` holds metadata IDs only, never a stream. `LocalUri` is a validated content URI. `AuthorizedRemote` requires explicit rights/provenance and durable locator rules. Source identity cannot be reclassified through an ordinary save. YouTube references cannot become native-player/download input. Currently only local import/native playback is a user workflow; remote and YouTube contracts do not imply implemented providers. See [provider boundaries](provider-boundaries.md).
 
-## Dependencies
-Existing AGP/Kotlin/Compose/SDK pins remain. Added lifecycle ViewModel/runtime Compose 2.11.0 for MVVM and lifecycle collection, JUnit 4.13.2, Compose UI testing via the existing BOM, and Android test runner 1.6.2. No navigation/DI/icon/network/database SDK is needed for four root screens. Versions are integration-verified by the recorded build, not assumed from availability.
+## State ownership and lifetime
 
-## Visual and accessibility scope
-Black surfaces/red accents follow the written approved defaults; final fidelity awaits the original PDF/logo. Original line icons are navigation symbols, not substitute branding. Material navigation items provide selection semantics and touch targets, paired with visible labels. Content scrolls at larger font scales and uses centered maximum-width layouts. No fake content, functioning-setting claims, demo progress, player or download controls are shown.
+| State | Owner / lifetime | Restoration guarantee and limit |
+|---|---|---|
+| Library and collection metadata | Room `youplayertube.db`, application | Durable across compatible updates/restarts; original files stay with document providers |
+| Sort/background preference | One application Preferences DataStore | Durable; read/write failures surface rather than reset |
+| Selection, player ID/position/fullscreen, pending relink | `AppViewModel` SavedStateHandle / saved task | Same-task restoration where Android supplies saved state; fresh force-stop launches Home; restored playback does not auto-start |
+| Tab scroll and overlay visibility | Compose saved state | Retained through supported recreation; no promise after arbitrary task removal |
+| Native player and ordered queue | Process-owned `PlaybackEngine` | One player across Activity/service/fullscreen/PiP; queue is a **session**, not persisted to Room; Stop/process loss can clear it |
+| Window orientation, immersive bars and PiP | Activity adapters | Save/restore previous orientation policy; never own a second player or global rotation setting |
 
-## Planned next steps
-Persistent state/repository design and expanded restoration tests, then approved visual tokens/branding when originals are available. Room, DataStore, Media3, services, PiP, online API integration and downloads remain PLANNED. All 58 requirements and provider prohibitions are retained.
+`LocalPlaybackViewModel` is a facade over the shared engine, not its owner. Never create ExoPlayer per screen or service. A new Activity attaches to the same engine. Repository lookup is asynchronous; stale load tokens prevent an earlier selection overwriting a newer one. Saved UI state is not a second durable queue. Process restoration, force-stop and in-process rotation are different tests.
+
+## Local import and recovery
+
+`OpenMultipleDocuments` accepts generic document MIME because MKV/WebM providers may report binary data. `AndroidDocumentAccess` inspects actual Media3 tracks on IO with a timeout; name/extension/MIME alone is not proof. Optional platform metadata supplies duration. The app stores metadata and content URIs, not copies of media bytes; a remote document provider may fetch its own content.
+
+`LocalMediaImporter` processes a batch in order, deduplicates identical URIs and reports per-file success/failure without rolling back successes. Persisted read access is retained per source. Room uniqueness prevents repeated source ownership; duplicate detection is exact URI identity, not byte hashing or detection of different aliases to one file.
+
+Importer and `LocalLibraryManager` share one mutation mutex: grant ownership and repository changes must not race across import/relink/remove. Rollback releases only a newly acquired grant proven unused. Removal deletes metadata, invalidates affected playback and may release unused access; it never deletes the original document. Relink checks old source/type and updates the same ID/creation identity atomically, rejecting another entry's source. Collection FKs remain attached. Completion/cleanup protects cancellation-sensitive committed changes. Availability probes are transient; a failed probe never silently deletes a record. Epoch guards reject stale UI probe results.
+
+Room mappings validate stored source payloads before presentation. Errors produce explicit failed states rather than fabricated zero counts. Text search uses literal matching; sort has an ID tie-breaker. UI currently displays the first100 items (query maximum500); full search/pagination UI is unfinished. See [schema/migrations](database-migrations.md).
+
+## Playback, service and windows
+
+`PlaybackEngine` owns one ExoPlayer/native playlist. Previous/Next, completion, seeking and reorder/removal all update that engine. Missing/unreadable items are marked and skipped in a bounded direction; generation/current-ID guards prevent delayed failures advancing a replacement queue. Library entries survive errors. Stop clears session playback and ends notification/service, not Library/preferences.
+
+Audio focus and becoming-noisy handling are delegated to Media3 using media audio attributes. With background playback disabled, leaving both app and PiP pauses/stops prepared decoders while retaining the session; returning prepares the same player paused. Enabled background mode retains audio, with the hidden video track disabled. A delayed Library load after Home must not illegally start a foreground service; the app can return prepared/paused for explicit Play.
+
+`LocalMediaService` is a **framework Service plus framework `android.media.session.MediaSession`**, not Media3 `MediaSessionService`. This is the documented difference from the initial YPT-029 stack wording. It exposes a media-style foreground notification, lock-screen transport and ordered session queue. Stable queue IDs are independent of positions. Notifications coalesce native event bursts. `START_NOT_STICKY` avoids surprise restart after process death. The manifest declares mediaPlayback foreground-service permissions/type and wake lock. Active media-session notification exemptions are narrow; do not assume future ordinary notifications or service-start paths share them. See [release audit](release-readiness-plan.md).
+
+PiP is native Activity PiP for local video only, gated by platform feature/access/readiness. System actions use the same engine. Final PiP-close callbacks are retired before a finishing Activity can overwrite a replacement Activity's state; background preference controls remaining audio. The singleTop Activity uses no duplicate-task workaround. A missing Recent Apps card while native PiP is active was consistent with AOSP observations; Samsung task behaviour still needs its own precise checks.
+
+Fullscreen hides app navigation, uses FIT/letterboxing and independent overlays, and never resizes/recreates the player when controls toggle. Explicit fullscreen derives axis from displayed Media3 `VideoSize` including pixel ratio; decoder-applied rotation must not be applied twice. Landscape/portrait request their sensor axis even with auto-rotate off; square locks the current orientation and unknown geometry waits. Queue changes reevaluate the axis. Exit/Back/Close/PiP/hidden Activity restore the captured prior policy. Android Back exits fullscreen first, then player, then tab/Home navigation.
+
+API37+ uses `Api37RenderersFactory` to avoid the Media3 1.8 detached-surface path that reached a released codec during PiP close; older systems use default renderers. This uses an unstable API, adds no decoders and must be revisited on Media3/platform upgrades with paused/playing PiP close/reopen, background-window and queue tests. A later intermittent API36 Goldfish codec failure is recorded separately, not claimed fixed by this adapter.
+
+## Change safely
+
+Keep platform lifecycle work on its owning thread, use IO for document/database work, propagate coroutine cancellation and retain identity/epoch guards. Review source rules before accepting new inputs. Database exceptions must preserve files; no destructive fallback. Backup/signing are separate concerns from playback restoration. [Testing/support](testing-and-support.md), [migrations](database-migrations.md), [signing](signing.md) and [release/update](release-and-update.md) give the corresponding gates.
+
+Historical design/evidence: [persistence](phase-03-2-plan.md), [local workflow](phase-03-3-local-workflow.md), [fullscreen](phase-03-4-fullscreen.md), [overlay/formats](phase-03-5-overlay-formats.md), [queues](phase-03-9-playback-queue.md). Where a historical plan differs, inspected current code and explicit status/evidence take precedence; do not silently mark the original requirement fulfilled.

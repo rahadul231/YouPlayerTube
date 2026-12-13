@@ -1,0 +1,102 @@
+{
+  "run_id": 48138366009,
+  "source_commit": "502a799b2c52c7416121bcb0eb69636da1580a74",
+  "application_source_commit": "f4e799c7cb8663d4ea79e8c82aa02357c9098431",
+  "build_job": 147732900081,
+  "jvm_executed": 48,
+  "runtimes": {
+    "28": {
+      "job_id": 147732900579,
+      "suite_passed": 19,
+      "baseline_prepare_verify": [
+        1,
+        1
+      ],
+      "replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true,
+      "decoder_events": [
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=OMX.google.h264.decoder initializationMs=51",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-portrait.mp4 decoder=OMX.google.h264.decoder initializationMs=84",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=OMX.google.h264.decoder initializationMs=66",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=OMX.google.h264.decoder initializationMs=41",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4"
+      ],
+      "report_artifact_id": "16203871150"
+    },
+    "36": {
+      "job_id": 147732900581,
+      "suite_passed": 19,
+      "baseline_prepare_verify": [
+        1,
+        1
+      ],
+      "replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true,
+      "decoder_events": [
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.goldfish.h264.decoder initializationMs=82",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-portrait.mp4 decoder=c2.goldfish.h264.decoder initializationMs=68",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.goldfish.h264.decoder initializationMs=58",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.goldfish.h264.decoder initializationMs=141",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4"
+      ],
+      "report_artifact_id": "16202313824"
+    },
+    "37": {
+      "job_id": 147732900620,
+      "suite_passed": 19,
+      "baseline_prepare_verify": [
+        1,
+        1
+      ],
+      "replacement_prepare_verify": [
+        1,
+        1
+      ],
+      "actual_process_restoration": true,
+      "force_stop_home": true,
+      "decoder_events": [
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=110",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-portrait.mp4 decoder=c2.android.avc.decoder initializationMs=135",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-portrait.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=45",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=Video decoder initialized: fixture=clip-wide.mp4 decoder=c2.android.avc.decoder initializationMs=50",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4",
+        "INSTRUMENTATION_STATUS: stream=First video frame rendered: fixture=clip-wide.mp4"
+      ],
+      "report_artifact_id": "16203047181"
+    }
+  }
+}

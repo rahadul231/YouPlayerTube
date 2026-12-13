@@ -1,0 +1,65 @@
+{
+  "main": "37999dbc9e388d3a98166bd1ab3a78d2eb93516f",
+  "testedCandidate": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+  "readOnlyMergeTree": "aebb934bb73e4b6424d539af06eeb3d9075d8eba",
+  "treeEqualsCandidate": true,
+  "allOpenHeadsIncluded": [
+    {
+      "headRefOid": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+      "number": 16
+    },
+    {
+      "headRefOid": "e20116a8131940c0d58fa9ccfdde61f31bce5b8e",
+      "number": 15
+    },
+    {
+      "headRefOid": "49394119de4a7ad036874b5ed8421d640f9c707f",
+      "number": 14
+    },
+    {
+      "headRefOid": "4f0b9ca6c7688f74e237440962d01c6160fdf549",
+      "number": 13
+    },
+    {
+      "headRefOid": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+      "number": 12
+    },
+    {
+      "headRefOid": "823851b623990ce99683e8f115e43b130918f7ee",
+      "number": 11
+    },
+    {
+      "headRefOid": "6802357daef1a0e1919239ab6e80d112bd1767bb",
+      "number": 10
+    },
+    {
+      "headRefOid": "28dd2879e094919c6bc93060b7a6bafe5285da5f",
+      "number": 9
+    },
+    {
+      "headRefOid": "6faad65b4958398a2e6818f5d98dba7e0955339a",
+      "number": 8
+    },
+    {
+      "headRefOid": "28857d004c177a3999b4c34ad90ecef6c3f8e1c8",
+      "number": 7
+    },
+    {
+      "headRefOid": "d8250fa3c465b8cd16e146d66cb9849e5748ca3e",
+      "number": 6
+    },
+    {
+      "headRefOid": "7b1165410d417be6c471b3455d388f2ffa255b43",
+      "number": 5
+    },
+    {
+      "headRefOid": "03d088bc479732b977a20133ac7241438430017e",
+      "number": 4
+    },
+    {
+      "headRefOid": "de3e1eed2b8af4d81b451dd8500808bff3b28ec1",
+      "number": 3
+    }
+  ],
+  "actualMergePerformed": false
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.PlaybackQueueTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T21:16:39.512Z" hostname="runnervmdxvd2" time="0.009">
+  <properties/>
+  <testcase name="youtubeRemoteAndUnknownTypesCannotBecomeLocalQueueItems" classname="com.youplayertube.app.PlaybackQueueTest" time="0.001"/>
+  <testcase name="boundsAndInvalidMovesAreRejectedWithoutChangingPlan" classname="com.youplayertube.app.PlaybackQueueTest" time="0.0"/>
+  <testcase name="selectionOrderAndIdentityAreIndependentOfTitlesAndLibrarySorting" classname="com.youplayertube.app.PlaybackQueueTest" time="0.0"/>
+  <testcase name="maximumIsEnforcedAndEmptyQueueHasNoTransportActions" classname="com.youplayertube.app.PlaybackQueueTest" time="0.006"/>
+  <testcase name="movingAndRemovingOnlyChangesTheQueueCopy" classname="com.youplayertube.app.PlaybackQueueTest" time="0.001"/>
+  <testcase name="boundariesReflectCurrentIdentityAfterReordering" classname="com.youplayertube.app.PlaybackQueueTest" time="0.0"/>
+  <testcase name="duplicateSelectionKeepsOneItemInFirstSelectionOrder" classname="com.youplayertube.app.PlaybackQueueTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+{
+  "testedSource": "2b798d7e03d30fa2414288b0f72641b18f65e620",
+  "workflowConclusion": "SUCCESS",
+  "jvmExecuted": 88,
+  "api28SuiteExecuted": 64,
+  "upgradeReplacementCheckpoints": 4,
+  "restartOutcomes": 2,
+  "api36and37": "Reused CI77 actual results, unchanged protected inputs",
+  "all66RequirementDefinitionsUnchanged": true,
+  "applicationSigningDataInputsUnchanged": true,
+  "authoredLinksChecked": 109,
+  "historicalHTTPTransportCause": "Unconfirmed; old logs lack transport error; no permanent-network-fix claim",
+  "actualMergePerformed": false
+}

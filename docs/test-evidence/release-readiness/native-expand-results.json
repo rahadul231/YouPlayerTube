@@ -1,0 +1,56 @@
+[
+  {
+    "api": 28,
+    "sameActivity": true,
+    "taskBefore": 24,
+    "taskAfter": 24,
+    "ownTasks": 1,
+    "positionMs": 8000,
+    "playWhenReady": false
+  },
+  {
+    "api": 28,
+    "sameActivity": true,
+    "taskBefore": 31,
+    "taskAfter": 31,
+    "ownTasks": 1,
+    "positionMs": 7067,
+    "playWhenReady": true
+  },
+  {
+    "api": 36,
+    "sameActivity": true,
+    "taskBefore": 26,
+    "taskAfter": 26,
+    "ownTasks": 1,
+    "positionMs": 8000,
+    "playWhenReady": false
+  },
+  {
+    "api": 36,
+    "sameActivity": true,
+    "taskBefore": 33,
+    "taskAfter": 33,
+    "ownTasks": 1,
+    "positionMs": 5647,
+    "playWhenReady": true
+  },
+  {
+    "api": 37,
+    "sameActivity": true,
+    "taskBefore": 27,
+    "taskAfter": 27,
+    "ownTasks": 1,
+    "positionMs": 8000,
+    "playWhenReady": false
+  },
+  {
+    "api": 37,
+    "sameActivity": true,
+    "taskBefore": 34,
+    "taskAfter": 34,
+    "ownTasks": 1,
+    "positionMs": 5599,
+    "playWhenReady": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "primary": "#EF202B",
+  "defaultDarkOnPrimary": "#381E72",
+  "contrastRatio": 3.075843578977836,
+  "normalTextThreshold": 4.5,
+  "largeTextThreshold": 3,
+  "source": "Resolved Material3 1.4.0 ColorDarkTokens reflection; app sets primary but leaves onPrimary default. Static color calculation, not a TalkBack or screenshot test."
+}
