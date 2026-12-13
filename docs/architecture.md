@@ -1,6 +1,6 @@
 # Current application architecture
 
-Updated 2026-12-12. This describes the cumulative review branch, version14. Earlier milestone plans are history, not competing current ownership rules. See [handover](developer-handover.md) for the correct branch, [requirements](requirements.md) for scope and [progress](progress.md) for evidence.
+Updated 2026-12-13. This describes the YPT-019 review branch, version15. Earlier milestone plans are history, not competing current ownership rules. See [handover](developer-handover.md) for the correct branch, [requirements](requirements.md) for scope and [progress](progress.md) for evidence.
 
 ## Modules and boundaries
 
@@ -22,7 +22,7 @@ One Android `:app` module uses Kotlin, Compose, MVVM, coroutines/Flow, Room and 
 |---|---|---|
 | Library and collection metadata | Room `youplayertube.db`, application | Durable across compatible updates/restarts; original files stay with document providers |
 | Sort/background preference | One application Preferences DataStore | Durable; read/write failures surface rather than reset |
-| Selection, player ID/position/fullscreen, pending relink | `AppViewModel` SavedStateHandle / saved task | Same-task restoration where Android supplies saved state; fresh force-stop launches Home; restored playback does not auto-start |
+| Selection, Library query/page, player ID/position/fullscreen, pending relink | `AppViewModel` SavedStateHandle / saved task | Same-task restoration where Android supplies saved state; fresh force-stop launches Home; restored playback does not auto-start |
 | Tab scroll and overlay visibility | Compose saved state | Retained through supported recreation; no promise after arbitrary task removal |
 | Native player and ordered queue | Process-owned `PlaybackEngine` | One player across Activity/service/fullscreen/PiP; queue is a **session**, not persisted to Room; Stop/process loss can clear it |
 | Window orientation, immersive bars and PiP | Activity adapters | Save/restore previous orientation policy; never own a second player or global rotation setting |
@@ -37,7 +37,7 @@ One Android `:app` module uses Kotlin, Compose, MVVM, coroutines/Flow, Room and 
 
 Importer and `LocalLibraryManager` share one mutation mutex: grant ownership and repository changes must not race across import/relink/remove. Rollback releases only a newly acquired grant proven unused. Removal deletes metadata, invalidates affected playback and may release unused access; it never deletes the original document. Relink checks old source/type and updates the same ID/creation identity atomically, rejecting another entry's source. Collection FKs remain attached. Completion/cleanup protects cancellation-sensitive committed changes. Availability probes are transient; a failed probe never silently deletes a record. Epoch guards reject stale UI probe results.
 
-Room mappings validate stored source payloads before presentation. Errors produce explicit failed states rather than fabricated zero counts. Text search uses literal matching; sort has an ID tie-breaker. UI currently displays the first100 items (query maximum500); full search/pagination UI is unfinished. See [schema/migrations](database-migrations.md).
+Room mappings validate stored source payloads before presentation. Errors produce explicit failed states rather than fabricated zero counts. Text search uses literal matching; sort has an ID tie-breaker. Library now requests50-row offset pages with a real matching count. Search is a literal filename/title substring; SQLite lower() provides ASCII case-insensitivity, not full Unicode case folding or accent normalization. All rows remain browsable; the per-query500 maximum is a page-size guard, not a Library ceiling. Room performs page/count/summary SQL in one transaction on its executor, invalidated by metadata/collection table changes even when counts stay the same. The ViewModel debounces typing250ms, cancels superseded queries, resets page on query/sort change, clamps a shrinking final page and saves query/page in SavedStateHandle. Queue selection uses stable IDs across windows and is not pruned to visible results. No FTS table/schema migration is introduced; substring scans/offset sort cost grows with database size and is not an unbounded-performance guarantee. See [schema/migrations](database-migrations.md).
 
 ## Playback, service and windows
 

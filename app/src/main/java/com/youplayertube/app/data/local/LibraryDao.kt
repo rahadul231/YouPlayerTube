@@ -7,6 +7,14 @@ import kotlinx.coroutines.flow.Flow
 abstract class LibraryDao {
     @Query("SELECT * FROM media_items WHERE instr(lower(title), lower(:text)) > 0 ORDER BY CASE WHEN :sort = 'NAME' THEN lower(title) END ASC, CASE WHEN :sort = 'TYPE' THEN kind END ASC, CASE WHEN :sort = 'DATE' THEN createdAt END DESC, id ASC LIMIT :limit")
     abstract fun observeItems(text: String, sort: String, limit: Int): Flow<List<MediaEntity>>
+    // Page reads and their count are consumed in one repository transaction. The
+    // stable ID tie-breaker prevents equal names/dates/types changing order per page.
+    @Query("SELECT * FROM media_items WHERE instr(lower(title), lower(:text)) > 0 ORDER BY CASE WHEN :sort = 'NAME' THEN lower(title) END ASC, CASE WHEN :sort = 'TYPE' THEN kind END ASC, CASE WHEN :sort = 'DATE' THEN createdAt END DESC, id ASC LIMIT :limit OFFSET :offset")
+    abstract suspend fun pageItems(text: String, sort: String, limit: Int, offset: Int): List<MediaEntity>
+    @Query("SELECT count(*) FROM media_items WHERE instr(lower(title), lower(:text)) > 0")
+    abstract suspend fun countMatching(text: String): Int
+    @Query("SELECT (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='VIDEO') AS videos, (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='AUDIO') AS music, (SELECT count(*) FROM playlists) AS playlists, (SELECT count(*) FROM favorites) AS favorites, (SELECT count(*) FROM watch_later) AS watchLater, (SELECT count(*) FROM history_entries) AS history")
+    abstract suspend fun summaryNow(): SummaryRow
     @Query("SELECT * FROM media_items WHERE id = :id") abstract suspend fun find(id: String): MediaEntity?
     @Query("SELECT * FROM media_items WHERE sourceKey = :key") abstract suspend fun findBySource(key: String): MediaEntity?
     @Query("SELECT * FROM media_items") abstract suspend fun all(): List<MediaEntity>

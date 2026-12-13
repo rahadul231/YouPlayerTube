@@ -13,6 +13,8 @@ data class AppUiState(
     val navigation: NavigationState,
     val library: LoadState<LibraryData> = LoadState.Loading,
     val sort: LibrarySort = LibrarySort.DATE,
+    val librarySearch: String = "",
+    val libraryPage: Int = 0,
     val backgroundPlayback: Boolean = false,
     val importing: Boolean = false,
     val importProgress: ImportProgress? = null,
@@ -28,9 +30,15 @@ data class AppUiState(
     val playbackPosition: Long = 0,
     val preferenceWriteError: String? = null,
 )
+private data class LibraryWindow(val search: String, val page: Int, val debounce: Boolean = false)
+
 class AppViewModel(private val savedState: SavedStateHandle, private val repository: LibraryRepository,
     private val preferences: PreferencesRepository, private val importer: LocalMediaImporter? = null, private val manager: LocalLibraryManager? = null) : ViewModel() {
-    private val mutableState = MutableStateFlow(AppUiState(NavigationState.restore(savedState["selectedTab"])))
+    private val window = MutableStateFlow(LibraryWindow(
+        (savedState.get<Any>("librarySearch") as? String).orEmpty().take(200),
+        ((savedState.get<Any>("libraryPage") as? Int) ?: 0).coerceIn(0, Int.MAX_VALUE / LibraryQuery.PAGE_SIZE)))
+    private val mutableState = MutableStateFlow(AppUiState(NavigationState.restore(savedState["selectedTab"]),
+        librarySearch = window.value.search, libraryPage = window.value.page))
     val state = mutableState.asStateFlow()
     private var observation: Job? = null
     init {
@@ -105,14 +113,19 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         if (id == null) importDocument(uri)
         else if (uri != null) change(id) { requireNotNull(manager).relink(id, uri) }
     }
-    fun remove(item: MediaRecord) { change(item.id) { requireNotNull(manager).remove(item.id) } }
-    private fun change(id: String, action: suspend () -> LibraryChange) {
+    fun remove(item: MediaRecord) { change(item.id, removeSelection = true) { requireNotNull(manager).remove(item.id) } }
+    private fun change(id: String, removeSelection: Boolean = false, action: suspend () -> LibraryChange) {
         if (mutableState.value.importing || manager == null) return
         mutableState.update { it.copy(importing = true, importMessage = null) }
         viewModelScope.launch {
             try {
                 val result = action()
                 if (result.changed && mutableState.value.playing?.id == id) closePlayer()
+                if (result.changed && removeSelection) {
+                    val remaining = mutableState.value.queueSelection - id
+                    savedState["queueSelection"] = ArrayList(remaining)
+                    mutableState.update { it.copy(queueSelection = remaining) }
+                }
                 mutableState.update { it.copy(importMessage = result.message,
                     availability = it.availability - id, checkingEpoch = it.checkingEpoch + 1) }
             } finally { mutableState.update { it.copy(importing = false) } }
@@ -189,15 +202,60 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
         savedState["selectedTab"] = navigation.save()
         mutableState.update { it.copy(navigation = navigation) }
     }
+    private fun changeWindow(search: String = window.value.search, page: Int = window.value.page, debounce: Boolean = false) {
+        val next = LibraryWindow(search.take(200), page.coerceIn(0, Int.MAX_VALUE / LibraryQuery.PAGE_SIZE), debounce)
+        savedState["librarySearch"] = next.search
+        savedState["libraryPage"] = next.page
+        mutableState.update { it.copy(librarySearch = next.search, libraryPage = next.page, library = LoadState.Loading) }
+        window.value = next
+    }
+    fun setLibrarySearch(text: String) {
+        if (text.take(200) != window.value.search) changeWindow(text, 0, debounce = true)
+    }
+    fun nextLibraryPage() {
+        val data = (mutableState.value.library as? LoadState.Ready<LibraryData>)?.value ?: return
+        if ((window.value.page.toLong() + 1) * LibraryQuery.PAGE_SIZE < data.totalMatches) changeWindow(page = window.value.page + 1)
+    }
+    fun previousLibraryPage() {
+        if (mutableState.value.library is LoadState.Ready && window.value.page > 0) changeWindow(page = window.value.page - 1)
+    }
     fun retry() {
         observation?.cancel()
         mutableState.update { it.copy(library = LoadState.Loading) }
         observation = viewModelScope.launch {
+            var lastSort: LibrarySort? = null
+            var appliedSearch = window.value.search
             try {
                 preferences.preferences.distinctUntilChanged().collectLatest { prefs ->
+                    if (lastSort != null && lastSort != prefs.librarySort) changeWindow(page = 0)
+                    lastSort = prefs.librarySort
                     mutableState.update { it.copy(sort = prefs.librarySort, backgroundPlayback = prefs.backgroundPlayback) }
-                    repository.observe(LibraryQuery(sort = prefs.librarySort)).collect { library ->
-                        mutableState.update { it.copy(library = library) }
+                    window.collectLatest { requested ->
+                        mutableState.update { it.copy(library = LoadState.Loading) }
+                        if (requested.debounce && requested.search != appliedSearch) delay(250)
+                        appliedSearch = requested.search
+                        val query = LibraryQuery(prefs.librarySort, requested.search.trim(),
+                            LibraryQuery.PAGE_SIZE, requested.page * LibraryQuery.PAGE_SIZE)
+                        try {
+                            repository.observe(query).collect { library ->
+                                currentCoroutineContext().ensureActive()
+                                // Cancelled/obsolete requests must not replace newer search results.
+                                if (requested != window.value || prefs.librarySort != mutableState.value.sort) return@collect
+                                if (library is LoadState.Ready) {
+                                    val lastPage = ((library.value.totalMatches - 1).coerceAtLeast(0)) / LibraryQuery.PAGE_SIZE
+                                    // A removal or relink can shrink the result while the user is on
+                                    // its last page. Refresh a valid page without discarding selection.
+                                    if (requested.page > lastPage) {
+                                        changeWindow(page = lastPage)
+                                        return@collect
+                                    }
+                                }
+                                mutableState.update { it.copy(library = library) }
+                            }
+                        } catch (cause: Exception) {
+                            if (cause is CancellationException) throw cause
+                            mutableState.update { it.copy(library = LoadState.Failed("Library could not be loaded. Stored data has not been reset. Retry.")) }
+                        }
                     }
                 }
             } catch (cause: Exception) {
