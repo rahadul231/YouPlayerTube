@@ -1,0 +1,11 @@
+{
+  "api": "37.0",
+  "run": 79,
+  "jobId": 150922712680,
+  "source": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "actualRestartLogLines": [
+    "2026-12-13T04:09:50.8845905Z PASS: saved task restored Library after real background process termination",
+    "2026-12-13T04:09:50.8846944Z PASS: fresh launch after force-stop starts at Home"
+  ],
+  "logExcerptOnly": true
+}

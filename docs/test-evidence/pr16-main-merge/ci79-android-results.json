@@ -1,0 +1,53 @@
+[
+  {
+    "api": "28",
+    "source": "4818aefeb049b38924abb76d9e69276048d6cee8",
+    "run": 79,
+    "jobId": 150922712705,
+    "artifactId": 16655302702,
+    "artifactZipSha256": "cd2889f2c37f5ed84e776cd77778c8db4551bfc5b312bc43c187465341012c73",
+    "suite": {
+      "tests": 64,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "upgradeReplacementCheckpoints": 4,
+    "restartOutcomes": 2,
+    "newExecutionOnMain": true
+  },
+  {
+    "api": "36",
+    "source": "4818aefeb049b38924abb76d9e69276048d6cee8",
+    "run": 79,
+    "jobId": 150922712690,
+    "artifactId": 16654509924,
+    "artifactZipSha256": "d44f50361d37ebd2c2a6526ea366d02d836995f1602da84a4393351622c0403b",
+    "suite": {
+      "tests": 64,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "upgradeReplacementCheckpoints": 4,
+    "restartOutcomes": 2,
+    "newExecutionOnMain": true
+  },
+  {
+    "api": "37.0",
+    "source": "4818aefeb049b38924abb76d9e69276048d6cee8",
+    "run": 79,
+    "jobId": 150922712680,
+    "artifactId": 16655162972,
+    "artifactZipSha256": "f73d9b7a8434d4637aa895238588a0411307c47e0c9bc3fa327e0f608c82cf21",
+    "suite": {
+      "tests": 64,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "upgradeReplacementCheckpoints": 4,
+    "restartOutcomes": 2,
+    "newExecutionOnMain": true
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "mergedMain": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "approvedHead": "8714f930ab0713d2bbedd8c1498f958865f85496",
+  "mainCI79": "SUCCESS",
+  "jvmExecuted": 88,
+  "androidSuiteExecutedPerAPI": 64,
+  "APIs": [
+    "28",
+    "36",
+    "37.0"
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "separateUpgradeReplacementCheckpointsPerAPI": 4,
+  "restartOutcomesPerAPI": 2,
+  "lintErrors": 0,
+  "lintWarnings": 26,
+  "allPR3Through16Merged": true,
+  "branchesRetained": true,
+  "documentationFollowupOnly": true,
+  "all66RequirementDefinitionsUnchanged": true,
+  "relativeLinksChecked": 116,
+  "noAdditionalMergeAuthorizedOrPerformed": true,
+  "playPublication": false
+}

@@ -1,0 +1,14 @@
+{
+  "approvedHead": "8714f930ab0713d2bbedd8c1498f958865f85496",
+  "base": "37999dbc9e388d3a98166bd1ab3a78d2eb93516f",
+  "headUnchanged": true,
+  "noUnreviewedChanges": true,
+  "CI78SuccessAndCodeIdentical": true,
+  "CI77ModernInputsIdentical": true,
+  "evidenceFilesVerified": 32,
+  "allPR3Through15Included": true,
+  "mergeMethod": "merge",
+  "autoDeleteBranches": false,
+  "simulatedTree": "010d847b8d5df0540b978992ca08a0d8a47d80bf",
+  "actualMergePerformed": false
+}

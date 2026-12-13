@@ -1,0 +1,21 @@
+{
+  "source": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "event": "push",
+  "run": 79,
+  "runId": 49064237351,
+  "jobId": 150922712475,
+  "build": "PASS",
+  "jvm": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 26
+  },
+  "appAndAndroidTestApkCompilation": "PASS",
+  "artworkRegeneration": "PASS",
+  "artifactId": 16654843115,
+  "artifactZipSha256": "143cbf719ad428bc26777723d098fdc34e65780ace8bd5aa631b36c28d50af3d"
+}
