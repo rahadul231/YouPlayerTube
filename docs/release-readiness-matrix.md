@@ -22,7 +22,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-016 | PLANNED | No server-supported download pause/resume |
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
 | YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
-| YPT-019 | PARTIAL | Persistent sort and virtualized first100 list; search/pagination UI remains planned |
+| YPT-019 | IMPLEMENTED / TESTED AUTOMATED SCOPE | Phase03.12 adds filename/title search, bounded50-row paging over all rows, stable name/date/type sorts, saved-task query/page and cross-window selection. CI80:94JVM and69Android cases per28/36/37, including1005-row Room and125-row real-playback/UI checks. Owner-compatible APK delivery blocked by Cloud access; Samsung search/paging/performance/TalkBack remain unverified. [Evidence/limits](test-evidence/phase-03-12-library-search/report.md) |
 | YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 report records the PiP correction; later exact-build phone regressions remain unverified beyond individually reported checks |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
 | YPT-022 | FOUNDATIONS | Room favorite storage, no complete favorite UI |
