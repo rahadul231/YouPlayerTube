@@ -1,0 +1,219 @@
+{
+  "main": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "pr17_head": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+  "pr18_head_before_review": "0f714ea8047f67058bfac3755572138a5cdfe23f",
+  "tested_source_ci80": "3c3603331b38f7a9e956b002b3cca3e114907b99",
+  "pr17_documents_only": true,
+  "pr17_changed_files": 51,
+  "shared_merge_base": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "pr17_retained_evidence_hashes_verified": 44,
+  "protected_blobs": [
+    {
+      "path": "docs/requirements.md",
+      "main_blob": "de333a20f1aadb4ba3d305323fb03f3d2a842202",
+      "pr18_blob": "de333a20f1aadb4ba3d305323fb03f3d2a842202",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "main_blob": "48ccdbf6e507afc8318146b652fb6d322bac2905",
+      "pr18_blob": "48ccdbf6e507afc8318146b652fb6d322bac2905",
+      "unchanged": true
+    },
+    {
+      "path": "app/schemas/com.youplayertube.app.data.local.YouPlayerTubeDatabase/1.json",
+      "main_blob": "565cff6f304ac6cd7d5baaf1d385f34374c5eb83",
+      "pr18_blob": "565cff6f304ac6cd7d5baaf1d385f34374c5eb83",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
+      "main_blob": "d66af4ba656044ae6329ad96ca2c56bfc80f6ab6",
+      "pr18_blob": "d66af4ba656044ae6329ad96ca2c56bfc80f6ab6",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/preferences/DataStorePreferencesRepository.kt",
+      "main_blob": "9a7e819a38609928357aa83abee5dcfd0ce1be8e",
+      "pr18_blob": "9a7e819a38609928357aa83abee5dcfd0ce1be8e",
+      "unchanged": true
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "main_blob": "ef8d4063a3eb0d0d8b1daaaf14aedc1b4ad9f090",
+      "pr18_blob": "ef8d4063a3eb0d0d8b1daaaf14aedc1b4ad9f090",
+      "unchanged": true
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "main_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "pr18_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "unchanged": true
+    }
+  ],
+  "ci79_all_four_jobs_live_pass": true,
+  "ci80_all_four_jobs_live_pass": true,
+  "ci80_runtime_inputs_equal_pr18": true,
+  "branch_protection": "Legacy endpoint403; rulesets empty; required four CI jobs independently verified",
+  "submitted_reviews": 0,
+  "inline_threads": 0,
+  "owner_report": "Scoped v15 Samsung and encrypted test-key backup/restore confirmation, not independently audited",
+  "new_application_tests_or_builds_run": false,
+  "no_key_or_phone_data_operations": true,
+  "new_relative_links_checked": [
+    {
+      "from": "docs/pr17-pr18-merge-plan.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "samsung-acceptance.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../../pr17-pr18-merge-plan.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-build-job.txt"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api28-tests.txt"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api36-tests.txt"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api37-tests.txt"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api28-cases.json"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api36-cases.json"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-api37-cases.json"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "ci80-evidence.json"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../pr17-pr18-review/ci80-artifact-validation.json"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "samsung-acceptance.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../../developer-handover.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../../testing-and-support.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../../architecture.md"
+    },
+    {
+      "from": "docs/test-evidence/phase-03-12-library-search/report.md",
+      "target": "../../pr17-pr18-merge-plan.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "release-and-update.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "developer-handover.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "database-migrations.md"
+    },
+    {
+      "from": "docs/signing.md",
+      "target": "release-and-update.md"
+    }
+  ],
+  "simulation": {
+    "kind": "read-only merge-tree; no branch merged",
+    "pr17_head": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+    "unpublished_candidate_commit": "f3bc8f2bed1064b74e045cf0cf9690ef9e2f1547",
+    "candidate_tree": "54a396086def5c4786958b34b0fdb3f85bb6059d",
+    "simulated_integrated_tree": "fb89362c3096b12cd2a7ae4d873e4dc883a17bbf",
+    "exit_code": 0,
+    "conflicts": [],
+    "only_additional_pr17_documentation": [
+      "README.md",
+      "docs/developer-handover.md",
+      "docs/integration-plan-2026-12-13.md",
+      "docs/progress.md",
+      "docs/test-evidence/pr16-main-merge/SHA256SUMS",
+      "docs/test-evidence/pr16-main-merge/ci79-android-results.json",
+      "docs/test-evidence/pr16-main-merge/ci79-api28-restart-proof.json",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/TEST-device.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/baseline-prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/baseline-verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/device-tests.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api28/verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api36-restart-proof.json",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/TEST-device.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/baseline-prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/baseline-verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/device-tests.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api36/verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0-restart-proof.json",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/TEST-device.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/baseline-prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/baseline-verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/device-tests.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/prepare.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-api37.0/verify.txt",
+      "docs/test-evidence/pr16-main-merge/ci79-build-results.json",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.AppViewModelTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.MediaMappingTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.MultipleImportTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.NavigationTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-jvm/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-lint-results-debug.xml",
+      "docs/test-evidence/pr16-main-merge/ci79-run.json",
+      "docs/test-evidence/pr16-main-merge/ci79-signing-result.txt",
+      "docs/test-evidence/pr16-main-merge/merge-commit.json",
+      "docs/test-evidence/pr16-main-merge/pr-statuses.json",
+      "docs/test-evidence/pr16-main-merge/premerge-check.json",
+      "docs/test-evidence/pr16-main-merge/report.md",
+      "docs/test-evidence/pr16-main-merge/structure-check.json",
+      "docs/test-evidence/pr16-main-merge/validation.json",
+      "docs/testing-and-support.md",
+      "docs/versions.md"
+    ]
+  }
+}

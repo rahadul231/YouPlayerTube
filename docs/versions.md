@@ -1,10 +1,12 @@
-## Phase03.12 — YPT-019, 2026-12-13
-
-VersionCode **15**, versionName **0.0.16-phase03.12**, higher than delivered14. Existing package, owner signer requirement, Roomv1 identity, preferences/backup, SDK and pinned toolchain/dependencies remain unchanged. Search/pagination changes queries and UI state, not stored records. CI pins integrated main4818 as production v14 baseline for upgrade tests and checks exported schema/resources for drift. CI80 at3c360333 passes assembly/lint,94JVM and69Android cases per28/36/37, with4upgrade/replacement+2restart outcomes each. Owner-signature/APK verification remains BLOCKED by Cloud execution access; complete evidence/limits are in the [milestone report](test-evidence/phase-03-12-library-search/report.md); an isolated CI signer is never an owner-compatible delivery. No key generation/rotation or production signing change.
-
 ## API28 resolver verification — 2026-12-13
 
 No version/dependency/repository change: current code14/name0.0.15-phase03.11 and verified JDK17/Gradle9.6.0/Kotlin2.4.10/SDK37 remain. CI78 empty-cache baseline resolves the exact published Compose marker and implementation, builds both APK pairs and passes88JVM/64API28 cases plus retention/restoration. API36/37 reuse identical-input77 evidence. Exact old77 HTTP/service cause remains unconfirmed; no speculative upgrade or permanent-network-fix claim. [Full report](test-evidence/api28-dependency-resolution/report.md). No new owner APK/signing action.
+
+## Phase03.12 — YPT-019, 2026-12-13
+
+VersionCode **15**, versionName **0.0.16-phase03.12**, higher than delivered14. Existing package, owner signer requirement, Roomv1 identity, preferences/backup, SDK and pinned toolchain/dependencies remain unchanged. Search/pagination changes queries and UI state, not stored records. CI pins integrated main4818 as production v14 baseline for upgrade tests and checks exported schema/resources for drift. CI80 at3c360333 passes assembly/lint,94JVM and69Android cases per28/36/37, with4upgrade/replacement+2restart outcomes each. At the original CI80 checkpoint owner-APK verification was blocked by Cloud access. The owner now reports successful Samsung v15 acceptance and encrypted key-backup/restore completion; no installed APK/certificate receipt is independently supplied. Commands work again. Complete evidence/limits are in the [milestone report](test-evidence/phase-03-12-library-search/report.md); an isolated CI signer is never an owner-compatible delivery. No key generation/rotation or production signing change.
+
+Current review downloads/hashes/parses the existing CI80 XML:94JVM and69Android cases per28/36/37,0failures/errors/skips, lint0errors/26warnings. No tests/builds rerun, new APK/version bump, key operation or production signing change. [Acceptance](test-evidence/phase-03-12-library-search/samsung-acceptance.md), [integration plan](pr17-pr18-merge-plan.md).
 
 ## Integration review — 2026-12-13
 
