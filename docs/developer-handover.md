@@ -1,8 +1,8 @@
 # Developer handover
 
-Updated 2026-12-12 (Asia/Dhaka). This guide describes the current review tree, not just the older `main`. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
+Updated 2026-12-13 (Asia/Dhaka). This guide now starts from integrated `main` after the owner-approved PR16 merge. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
-Latest CI-review branch: `codex/api28-dependency-resolution`/[PR16](https://github.com/rahadul231/YouPlayerTube/pull/16), based on this handover branch, retains resolver diagnostics and verifies the previously blocked Android9 gate. [Evidence and historical-cause limits](test-evidence/api28-dependency-resolution/report.md). Application/toolchain/signing/data inputs are unchanged; no merge is performed.
+[PR16](https://github.com/rahadul231/YouPlayerTube/pull/16) merged at4818aefeb049b38924abb76d9e69276048d6cee8, preserving all3–15 heads and retaining resolver diagnostics. [Approved merge/main CI record](test-evidence/pr16-main-merge/report.md), [earlier resolver evidence/limits](test-evidence/api28-dependency-resolution/report.md). The merge does not install an APK, change signing or touch owner data.
 
 ## Get the right source
 
@@ -10,12 +10,12 @@ Latest CI-review branch: `codex/api28-dependency-resolution`/[PR16](https://gith
 git clone https://github.com/rahadul231/YouPlayerTube.git
 cd YouPlayerTube
 git fetch origin
-git switch --track origin/codex/api28-dependency-resolution
+git switch main
 git status --short --branch
 git rev-parse HEAD
 ```
 
-`main` at inspection is `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`. PRs #3–#14 are cumulative, unmerged implementation history; this branch includes their code and adds documentation/comments. Review [PR #14](https://github.com/rahadul231/YouPlayerTube/pull/14) and the subsequent handover PR before choosing a ref. Do not reset saved work, merge the stack or replace the repository. After approved integration, update these clone instructions to the integrated ref and its evidence; do not leave a deleted review branch as the handover entry point. For a reproducible build record the full checked-out SHA, dirty status and command. Develop each approved change in a separate branch and PR targeting `main`; disclose its dependency on unmerged work.
+`main` integration baseline is `4818aefeb049b38924abb76d9e69276048d6cee8`. PRs #3–#16 are incorporated with original heads preserved; branches were not deleted. Do not reapply their patches or reset saved work. Record the full checked-out SHA, dirty status and command for reproducible evidence. Develop each approved change in a separate branch/PR from current main. Do not merge new PRs automatically or without owner approval. This postmerge documentation is itself a separate review change; main stays at the approved merge until another merge is authorized.
 
 ## Prerequisites and pins
 

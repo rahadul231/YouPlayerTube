@@ -1,3 +1,7 @@
+## Approved main integration — 2026-12-13
+
+PR16 merged at4818aefeb049b38924abb76d9e69276048d6cee8 with parents37999db and approved8714f93; tree identical to the approved head. Application code14/name0.0.15-phase03.11, toolchain/dependency pins, schema, backup and signer setup unchanged. Automatic main CI79 SUCCESS:88JVM,64Android tests perAPI28/36/37 with0failures/errors/skips;4separate replacement checkpoints+2restart outcomes each; lint0errors/26warnings. Raw evidence verified. [Postmerge evidence](test-evidence/pr16-main-merge/report.md). No new owner APK, key operation, branch deletion or Play publication.
+
 ## API28 resolver verification — 2026-12-13
 
 No version/dependency/repository change: current code14/name0.0.15-phase03.11 and verified JDK17/Gradle9.6.0/Kotlin2.4.10/SDK37 remain. CI78 empty-cache baseline resolves the exact published Compose marker and implementation, builds both APK pairs and passes88JVM/64API28 cases plus retention/restoration. API36/37 reuse identical-input77 evidence. Exact old77 HTTP/service cause remains unconfirmed; no speculative upgrade or permanent-network-fix claim. [Full report](test-evidence/api28-dependency-resolution/report.md). No new owner APK/signing action.

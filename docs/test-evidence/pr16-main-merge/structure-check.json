@@ -1,0 +1,26 @@
+{
+  "main": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "parents": [
+    "37999dbc9e388d3a98166bd1ab3a78d2eb93516f",
+    "8714f930ab0713d2bbedd8c1498f958865f85496"
+  ],
+  "treeMatchesApprovedHead": true,
+  "allPR3Through15CommitsPreserved": true,
+  "allPremergeBranchesStillExist": true,
+  "pr3Through16Statuses": {
+    "3": "MERGED",
+    "4": "MERGED",
+    "5": "MERGED",
+    "6": "MERGED",
+    "7": "MERGED",
+    "8": "MERGED",
+    "9": "MERGED",
+    "10": "MERGED",
+    "11": "MERGED",
+    "12": "MERGED",
+    "13": "MERGED",
+    "14": "MERGED",
+    "15": "MERGED",
+    "16": "MERGED"
+  }
+}

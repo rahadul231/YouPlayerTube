@@ -1,6 +1,6 @@
 # Integration review and next functional milestone
 
-Date: 2026-12-13 (Asia/Dhaka). **PLAN FOR OWNER APPROVAL — no merge performed. CI78 now passes the affected API28 gate; latest cumulative candidate is PR16, awaiting explicit owner approval.** Audited main: `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`; cumulative candidate PR15: `85327ac003195e23ff2cfc444f8da14b8452eda1` before this documentation addendum. Updates in this review change documentation/evidence only, not the app, test logic, workflow, version14, package, signing, database or preferences. [Authoritative progress](progress.md), [requirements/status](release-readiness-matrix.md), [audit evidence](test-evidence/integration-review-2026-12-13/report.md).
+Date: 2026-12-13 (Asia/Dhaka). **OWNER APPROVED AND MERGED PR16 at4818aefeb049b38924abb76d9e69276048d6cee8; main CI79 SUCCESS (88JVM;64Android cases perAPI28/36/37 plus retention/restoration).** [Postmerge record](test-evidence/pr16-main-merge/report.md). The plan and earlier blocked/pending findings below are historical scope/evidence, not permission to merge any new PR. Audited main: `37999dbc9e388d3a98166bd1ab3a78d2eb93516f`; cumulative candidate PR15: `85327ac003195e23ff2cfc444f8da14b8452eda1` before this documentation addendum. Updates in this review change documentation/evidence only, not the app, test logic, workflow, version14, package, signing, database or preferences. [Authoritative progress](progress.md), [requirements/status](release-readiness-matrix.md), [audit evidence](test-evidence/integration-review-2026-12-13/report.md).
 
 ## Samsung result now recorded
 
@@ -36,7 +36,7 @@ A read-only `git merge-tree --write-tree` simulation of main plus PR15 is confli
 
 The initial13-PR inventory and blocked77 findings above/below are historical inspection evidence. The current proposed top merge target is **PR16**, not15; the history-preserving method, whole-stack review and owner-approval boundaries are unchanged.
 
-## Recommended concrete merge plan
+## Approved integration procedure — now executed for PR16
 
 **Prefer one cumulative, history-preserving merge of PR16 into main**, after the gates below and explicit owner approval. This includes **all work in PR3–15** plus verified CI diagnostics, not just the handover or icon. Review each original PR's incremental scope before approving that whole stack. It avoids publishing intermediate old revisions merely to satisfy numerical order.
 
