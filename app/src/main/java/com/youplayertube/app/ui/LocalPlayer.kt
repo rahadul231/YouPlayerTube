@@ -171,25 +171,28 @@ fun LocalPlayer(record: MediaRecord, initialPosition: Long, autoplay: Boolean,
             }
         }
     }
-    if (fullscreen || pictureInPicture) {
-        Box(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
-            video(Modifier.fillMaxSize())
-            if (!pictureInPicture) Box(Modifier.fillMaxSize().testTag("video-toggle")
+    // Keep AndroidView at one composition location. Moving it between layout
+    // branches releases PlayerView/SurfaceView while MediaCodec can still render.
+    // Also avoid a zero-height video when PiP shrinks the window before its mode
+    // callback reaches Compose: use overlays once normal chrome cannot fit.
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
+        val overlay = fullscreen || pictureInPicture || maxHeight < 192.dp
+        Column(Modifier.fillMaxSize()) {
+            if (!overlay) header()
+            video(Modifier.fillMaxWidth().weight(1f))
+            if (!overlay) footer()
+        }
+        if (overlay && !pictureInPicture) {
+            Box(Modifier.fillMaxSize().testTag("video-toggle")
                 .semantics { contentDescription = if (controlsVisible) "Hide playback controls" else "Show playback controls" }
                 .clickable(role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = if (controlsVisible) "Hide playback controls" else "Show playback controls") { controlsVisible = !controlsVisible })
-            if (controlsVisible && !pictureInPicture) {
+            if (controlsVisible) {
                 Box(Modifier.align(Alignment.TopCenter).background(Color.Black.copy(alpha = 0.72f))
                     .pointerInput(Unit) { detectTapGestures { } }) { header() }
                 Box(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = 0.72f))
                     .pointerInput(Unit) { detectTapGestures { } }) { footer() }
             }
-        }
-    } else {
-        Column(Modifier.fillMaxSize().background(Color.Black).testTag("player-screen")) {
-            header()
-            video(Modifier.fillMaxWidth().weight(1f))
-            footer()
         }
     }
 }
