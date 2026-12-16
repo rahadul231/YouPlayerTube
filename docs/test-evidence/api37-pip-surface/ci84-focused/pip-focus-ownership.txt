@@ -1,0 +1,106 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PipSurfaceHandoffTest:
+INSTRUMENTATION_STATUS: test=pipEntryAndNativeExpansionKeepTheAttachedVideoView
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=58212 event=observing view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=59817 event=changed:7x4 view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60232 event=changed:49x28 view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=61454 event=changed:192x108 view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=61565 event=pip-attached view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=63513 event=changed:320x180 view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=SYSTEM_PIP_EXPAND: sameActivity=true taskBefore=9 taskAfter=9 ownTasks=1 position=5000 playWhenReady=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=63925 event=expanded-attached view=92848742 surfaceView=183203205 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=64159 event=destroyed view=92848742 surfaceView=183203205 attached=true valid=true foreground=false pip=false state=1 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pipEntryAndNativeExpansionKeepTheAttachedVideoView
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=67297 event=observing view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=67517 event=changed:526x296 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=67565 event=changed:568x320 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=67770 event=fullscreen:true view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=67871 event=changed:312x176 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68153 event=changed:320x180 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68420 event=fullscreen:false view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68589 event=changed:526x296 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5089 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68627 event=changed:568x320 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5134 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68719 event=fullscreen:true view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5227 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=68939 event=changed:170x96 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5444 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=69066 event=changed:320x180 view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5569 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=69235 event=fullscreen:false view=55418907 surfaceView=170918413 attached=true valid=true foreground=true pip=false state=3 position=5743 intent=true error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=69656 event=destroyed view=55418907 surfaceView=170918413 attached=true valid=true foreground=false pip=false state=1 position=5810 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 18.164
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1

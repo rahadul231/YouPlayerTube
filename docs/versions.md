@@ -1,3 +1,9 @@
+## Phase03.13 — PiP surface-lifetime correction, 2026-12-16
+
+Version code **16**, version name **0.0.17-phase03.13**, higher than owner-accepted v15. Application build source **9b3823261649d5f97516f75fbf323321cb309536**. Test-only9e77cbc strengthens paused-PiP screenshot synchronization without changing production bytes. No SDK, toolchain, dependency, manifest/package, permission, Roomv1/schema, preference-key, backup-policy, signing configuration or artwork change.
+
+Owner APK assembled in Cloud with existing-key fail-closed guard and verified owner certificate/package/code; SHA256 `6680d050fdf94cd894ad14c2f8377b90649bedab35b5e4723fe44ade6462ce7b`. CI84 passes94JVM,71Android cases perAPI28/36/37, focused8/8 and update/restoration gates; lint0errors/26warnings. Strengthened CI85 passes focused9/9,94 JVM and71 Android cases perAPI28/36/37 plus all update/restoration gates;0 failures/errors/skips, lint0 errors/26 warnings. The final evidence-only commit reuses these exact-input results without a new execution. Exact source mapping, before/after failures, raw cases, screenshot evidence, update receipt and remaining codec/phone uncertainty: [investigation report](test-evidence/api37-pip-surface/report.md). No new production signer or Play release.
+
 ## Approved main integration — 2026-12-13
 
 PR16 merged at4818aefeb049b38924abb76d9e69276048d6cee8 with parents37999db and approved8714f93; tree identical to the approved head. Application code14/name0.0.15-phase03.11, toolchain/dependency pins, schema, backup and signer setup unchanged. Automatic main CI79 SUCCESS:88JVM,64Android tests perAPI28/36/37 with0failures/errors/skips;4separate replacement checkpoints+2restart outcomes each; lint0errors/26warnings. Raw evidence verified. [Postmerge evidence](test-evidence/pr16-main-merge/report.md). No new owner APK, key operation, branch deletion or Play publication.

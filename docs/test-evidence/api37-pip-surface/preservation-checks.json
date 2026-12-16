@@ -1,0 +1,62 @@
+{
+  "base": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "application_head": "9b3823261649d5f97516f75fbf323321cb309536",
+  "checks": [
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob 48ccdbf6e507afc8318146b652fb6d322bac2905\tapp/src/main/AndroidManifest.xml"
+    },
+    {
+      "path": "app/schemas",
+      "unchanged": true,
+      "head_tree_entry": "040000 tree e35307f32a330cdd5bdad40075a9096ebc39e00e\tapp/schemas"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data",
+      "unchanged": true,
+      "head_tree_entry": "040000 tree 9b821bb4cbe891daa834d3b0d84d9957e6660359\tapp/src/main/java/com/youplayertube/app/data"
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/platform/playback",
+      "unchanged": true,
+      "head_tree_entry": "040000 tree 55d056d21c674c14a1d57f56bbe850ba40abfdab\tapp/src/main/java/com/youplayertube/app/platform/playback"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob ef8d4063a3eb0d0d8b1daaaf14aedc1b4ad9f090\tgradle/libs.versions.toml"
+    },
+    {
+      "path": "gradle/wrapper",
+      "unchanged": true,
+      "head_tree_entry": "040000 tree 336fcc0fdf3baf82c3def52212a44a887afc431c\tgradle/wrapper"
+    },
+    {
+      "path": "docs/requirements.md",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob de333a20f1aadb4ba3d305323fb03f3d2a842202\tdocs/requirements.md"
+    },
+    {
+      "path": "artwork/launcher",
+      "unchanged": true,
+      "head_tree_entry": "040000 tree e69fe7990e48a9c04d1d31ab0492013ceb38c1d8\tartwork/launcher"
+    },
+    {
+      "path": "app/src/androidTest/java/com/youplayertube/app/LocalVideoPipTest.kt",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob 5e33ba7db8e0b3b98dec0c13bc5449678c97c74a\tapp/src/androidTest/java/com/youplayertube/app/LocalVideoPipTest.kt"
+    },
+    {
+      "path": "app/src/androidTest/java/com/youplayertube/app/PlaybackWindowLifecycleTest.kt",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob 70d2957878953dcd09de54f7f12e48868264a258\tapp/src/androidTest/java/com/youplayertube/app/PlaybackWindowLifecycleTest.kt"
+    },
+    {
+      "path": "app/src/androidTest/java/com/youplayertube/app/FullscreenOverlayTest.kt",
+      "unchanged": true,
+      "head_tree_entry": "100644 blob 5e6f23c203bfd76af2ded36893b5d95d6773ebc9\tapp/src/androidTest/java/com/youplayertube/app/FullscreenOverlayTest.kt"
+    }
+  ],
+  "note": "Static byte/tree equality, distinct from runtime update tests. Docs-only PR19 is not an ancestor."
+}

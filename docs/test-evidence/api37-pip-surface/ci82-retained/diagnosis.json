@@ -1,0 +1,30 @@
+{
+  "run_id": 49709058387,
+  "attempt": 1,
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "api37_counts": {
+    "tests": 69,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "case": "LocalVideoPipTest.closingPipWithBackgroundOffPausesAndReturnsSameItem",
+  "first_error": "SurfaceView BufferQueue abandoned (dequeue/queue error -19), then c2.android.avc.decoder queueBuffer13 and MediaCodec0x80000000 during PiP entry",
+  "trace_error_elapsed_ms": 334770,
+  "trace_before_finish_elapsed_ms": 335587,
+  "error_precedes_finish_by_ms": 817,
+  "secondary_cleanup_error": "flush() while Released",
+  "not_established": [
+    "pure emulator defect",
+    "production application defect root cause",
+    "permanent fix",
+    "Samsung reproduction"
+  ],
+  "test_assertion_status": "Meaningful unmodified failure; not a test-only timeout false positive",
+  "test_source_changed": false,
+  "application_source_changed": false,
+  "reproduction_plan": "One full API37 job rerun at unchanged main; reuse successful build/API28/API36 jobs. Preserve failed attempt and later unrun replacement/restart gates.",
+  "hardware_decoder_property": "empty, not host AVC property value2; actual failing codec name c2.android.avc.decoder",
+  "data_integrity": "Failure trace retains same player/record ID and a generic surface/decoder error UI, with no missing-file/revoked-grant cause. This PiP fixture is opened directly, not imported into Room; it is not a Library-retention assertion. Separate real Library/database tests passed.",
+  "next_diagnostic_if_reproduced": "Instrument SurfaceHolder/PlayerView attachment-release order and Media3 output switching across PiP entry on an isolated device. Do not suppress playerError or relax same-item/position/readiness assertions."
+}

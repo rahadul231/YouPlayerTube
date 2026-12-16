@@ -1,0 +1,19 @@
+{
+  "head_commit": "9b3823261649d5f97516f75fbf323321cb309536",
+  "ci_checkout_commit": "d16abd1fb5a3a9cc9adefeb40730a8466d7d861a",
+  "checkout_parents": [
+    "9ff8406b9eee696147659e6232e92a05aed45285",
+    "9b3823261649d5f97516f75fbf323321cb309536"
+  ],
+  "tree_identical_to_head": "612dd5abceb8111b21cae2e5fdf50e038d69ba2c",
+  "note": "GitHub pull_request checkout is the synthetic merge with unchanged current main. Git commit tree is exactly the application head tree; no merge to main was performed.",
+  "strengthened_test_head": "9e77cbc8ce765f992d3da7a50ffd2041b571fa84",
+  "strengthened_test_production_equal_to_apk_source": true,
+  "strengthened_test_checkout": "c98c36e9d96404a8909f5b0fb673274add16ec48",
+  "strengthened_test_tree": "f60a33ab347342410ee6afb69032d85bd7a0aa04",
+  "strengthened_test_checkout_tree_matches_head": true,
+  "unchanged_original_close_methods": [
+    "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+    "closingPipWithBackgroundOnContinuesWithNotification"
+  ]
+}

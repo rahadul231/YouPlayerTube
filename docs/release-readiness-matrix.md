@@ -31,7 +31,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-025 | PLANNED | No service-owned sleep timer |
 | YPT-026 | FOUNDATIONS | Playlist/watch-later writes, no complete editor workflow |
 | YPT-027 | PLANNED | No in-app compact/miniplayer; PiP is distinct |
-| YPT-028 | TESTED LOCAL SCOPE | Native PiP implemented, emulator checks and generic Samsung confirmation; task/expand audit adds exact checks |
+| YPT-028 | TESTED LOCAL SCOPE / BOUNDED LIFECYCLE CORRECTION | Native PiP implemented with earlier scoped Samsung confirmation. Phase03.13 fixes confirmed composition/view ownership during PiP/fullscreen; CI83 failing baseline and CI84 passing focused/full suites preserve the evidence. CI85 strengthens paused-PiP visual synchronization and passes focused9/9 plus71 Android cases/update/restoration perAPI28/36/37. Exact historical AVC failure remains intermittent; no universal platform fix or new v16 Samsung pass is claimed. [Diagnosis/tests/limits](test-evidence/api37-pip-surface/report.md) |
 | YPT-029 | TESTED LOCAL SCOPE / ARCHITECTURE DIFFERENCE | Background local audio works; actual implementation uses framework Service+MediaSession, not Media3 MediaSessionService; document/review this distinction |
 | YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
