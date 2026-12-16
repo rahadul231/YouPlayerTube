@@ -1,0 +1,214 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.SavedPlaylistDatabaseTest:
+INSTRUMENTATION_STATUS: test=onDiskV1DefinitionSurvivesReopenAndRetainsNamesOrderAndIdentity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=onDiskV1DefinitionSurvivesReopenAndRetainsNamesOrderAndIdentity
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=editingAndDeletingOnlyPlaylistMetadataPreservesLibraryAndOriginalBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=editingAndDeletingOnlyPlaylistMetadataPreservesLibraryAndOriginalBytes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=corruptDatabaseIsAnExplicitPlaylistFailureAndIsNotReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=corruptDatabaseIsAnExplicitPlaylistFailureAndIsNotReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=libraryCascadeGapsAndLegacyAppendNeverCollideOrLoseSurvivors
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=libraryCascadeGapsAndLegacyAppendNeverCollideOrLoseSurvivors
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oversizedAdditionFailsWithoutPartialMembershipOrDataLoss
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oversizedAdditionFailsWithoutPartialMembershipOrDataLoss
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=reactiveDetailFollowsLibraryMetadataAndMembershipRemoval
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reactiveDetailFollowsLibraryMetadataAndMembershipRemoval
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleMissingAndProviderAdditionsAreAtomicAndCannotResurrectDeletedPlaylists
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleMissingAndProviderAdditionsAreAtomicAndCannotResurrectDeletedPlaylists
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.SavedPlaylistUiTest:
+INSTRUMENTATION_STATUS: test=missingMemberIsExplainedAndSkippedWithoutDeletingItsSavedReference
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missingMemberIsExplainedAndSkippedWithoutDeletingItsSavedReference
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Open playlist Accessible saved mix' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.description(SavedPlaylistUiTest.kt:39)
+	at com.youplayertube.app.SavedPlaylistUiTest.recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations(SavedPlaylistUiTest.kt:136)
+
+INSTRUMENTATION_STATUS: stream=
+Error in recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations(com.youplayertube.app.SavedPlaylistUiTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Open playlist Accessible saved mix' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.description(SavedPlaylistUiTest.kt:39)
+	at com.youplayertube.app.SavedPlaylistUiTest.recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations(SavedPlaylistUiTest.kt:136)
+
+INSTRUMENTATION_STATUS: test=recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.SavedPlaylistUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Saved playlists' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.click(SavedPlaylistUiTest.kt:37)
+	at com.youplayertube.app.SavedPlaylistUiTest.createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue(SavedPlaylistUiTest.kt:69)
+
+INSTRUMENTATION_STATUS: stream=
+Error in createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue(com.youplayertube.app.SavedPlaylistUiTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Saved playlists' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.click(SavedPlaylistUiTest.kt:37)
+	at com.youplayertube.app.SavedPlaylistUiTest.createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue(SavedPlaylistUiTest.kt:69)
+
+INSTRUMENTATION_STATUS: test=createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 26.164
+There were 2 failures:
+1) recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations(com.youplayertube.app.SavedPlaylistUiTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Open playlist Accessible saved mix' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.description(SavedPlaylistUiTest.kt:39)
+	at com.youplayertube.app.SavedPlaylistUiTest.recoveryLabelsAndEditingTargetsWorkAtTwoHundredPercentInBothOrientations(SavedPlaylistUiTest.kt:136)
+2) createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue(com.youplayertube.app.SavedPlaylistUiTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Saved playlists' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+	at com.youplayertube.app.SavedPlaylistUiTest.click(SavedPlaylistUiTest.kt:37)
+	at com.youplayertube.app.SavedPlaylistUiTest.createAddDuplicateRenameReorderRemoveAndPlaySavedOrderThroughSharedQueue(SavedPlaylistUiTest.kt:69)
+
+FAILURES!!!
+Tests run: 10,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

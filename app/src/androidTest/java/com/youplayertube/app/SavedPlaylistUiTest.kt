@@ -34,9 +34,22 @@ class SavedPlaylistUiTest {
     private fun <T> main(block:()->T):T {val v=AtomicReference<T>();instrument.runOnMainSync{v.set(block())};return v.get()}
     private fun shell(command:String)=ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
     private fun waitFor(label:String,block:()->Boolean){try{compose.waitUntil(25000,block)}catch(cause:Throwable){throw AssertionError(label,cause)}}
-    private fun click(text:String){compose.onNodeWithText(text).performScrollTo().performClick()}
+    private fun scrollTo(matcher:SemanticsMatcher) {
+        // A lazy row may have no semantics node until the list scrolls to it.
+        // Search the foremost modal list, never the Library behind the dialog.
+        waitFor("playlist loading did not finish") {
+            compose.onAllNodesWithText("Loading playlists…").fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodesWithText("Loading playlist…").fetchSemanticsNodes().isEmpty()
+        }
+        val tag=listOf("playlist-target-list","saved-playlist-list","library-list").first {
+            compose.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(tag).performScrollToNode(matcher)
+        compose.onNode(matcher).performScrollTo().assertIsDisplayed()
+    }
+    private fun click(text:String){val matcher=hasText(text) and hasClickAction();scrollTo(matcher);compose.onNode(matcher).performClick()}
     private fun direct(text:String){compose.onNodeWithText(text).assertIsDisplayed().performClick()}
-    private fun description(text:String){compose.onNodeWithContentDescription(text).performScrollTo().performClick()}
+    private fun description(text:String){val matcher=hasContentDescription(text);scrollTo(matcher);compose.onNode(matcher).performClick()}
     private fun detail(id:String)=runBlocking {repo.observePlaylist(id).filterIsInstance<LoadState.Ready<SavedPlaylist?>>().first().value!!}
     private fun catalog()=runBlocking {repo.observePlaylists().filterIsInstance<LoadState.Ready<List<PlaylistSummary>>>().first().value}
     @Before fun prepare(){
