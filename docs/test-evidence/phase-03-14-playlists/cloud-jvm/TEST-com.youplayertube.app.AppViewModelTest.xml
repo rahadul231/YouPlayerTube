@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.AppViewModelTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-16T17:34:09.603Z" hostname="d8c7769a65ad" time="0.714">
+  <properties/>
+  <testcase name="freshLaunchIgnoresDurableSortForNavigation" classname="com.youplayertube.app.AppViewModelTest" time="0.406"/>
+  <testcase name="fullscreenTaskRestoresPausedAndClosingOrNewSelectionClearsIt" classname="com.youplayertube.app.AppViewModelTest" time="0.07"/>
+  <testcase name="playerRestoresPositionPausedAndBackClosesBeforeChangingTab" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="databaseErrorIsNotAnEmptyLibraryAndRetryRecovers" classname="com.youplayertube.app.AppViewModelTest" time="0.102"/>
+  <testcase name="backUpdatesBothVisibleAndSavedState" classname="com.youplayertube.app.AppViewModelTest" time="0.001"/>
+  <testcase name="corruptSavedSelectionRecoversWithoutDemoData" classname="com.youplayertube.app.AppViewModelTest" time="0.001"/>
+  <testcase name="fullscreenBackExitsBeforeClosingAndTabNavigationReturnsAfterward" classname="com.youplayertube.app.AppViewModelTest" time="0.001"/>
+  <testcase name="latePositionCallbackCannotCorruptNewPlayerOrReopenClosedPlayer" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="fullscreenCannotOpenWithoutMedia" classname="com.youplayertube.app.AppViewModelTest" time="0.001"/>
+  <testcase name="pickerCancellationMakesNoImportOrNavigationChanges" classname="com.youplayertube.app.AppViewModelTest" time="0.001"/>
+  <testcase name="sortChangeDrivesRepositoryQuery" classname="com.youplayertube.app.AppViewModelTest" time="0.008"/>
+  <testcase name="preferenceWriteFailureIsVisibleAndDoesNotChangeSort" classname="com.youplayertube.app.AppViewModelTest" time="0.003"/>
+  <testcase name="preferenceReadFailureDoesNotBecomeDefaults" classname="com.youplayertube.app.AppViewModelTest" time="0.052"/>
+  <testcase name="selectionWritesSavedStateAndNewModelRestoresIt" classname="com.youplayertube.app.AppViewModelTest" time="0.002"/>
+  <testcase name="queueSelectionRetainsTapOrderAcrossRecreationAndCanBeCleared" classname="com.youplayertube.app.AppViewModelTest" time="0.011"/>
+  <testcase name="queueLaunchAcknowledgementDoesNotRepeatOrResetFullscreen" classname="com.youplayertube.app.AppViewModelTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

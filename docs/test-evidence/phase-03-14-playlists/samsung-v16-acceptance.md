@@ -1,0 +1,3 @@
+# Samsung v16 acceptance — owner reported
+
+The owner reports: “playing/paused PiP, expansion, retained position, closing with background playback off/on, fullscreen, rotation, queues, Library and preferences all passed.” Device: previously identified Samsung Galaxy J4+ SM-J415F, Android9. This is physical/user-reported acceptance of v16, separate from CI85 automated evidence. No new installed APK hash/device log was supplied. Do not extend this to calls, headphone disconnection, spoken TalkBack, Library removal/relink or future v17 playlists. Encrypted signing backup/restore remains the earlier separately reported result; no secrets included.

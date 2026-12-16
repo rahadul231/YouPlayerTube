@@ -6,7 +6,7 @@ import com.youplayertube.app.domain.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 
-class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository {
+class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository, SavedPlaylistRepository {
     override suspend fun find(id: String): MediaRecord? = database().library().find(id)?.toDomain()
     override suspend fun findLocal(source: LocalUri): MediaRecord? = database().library().findBySource("LOCAL:${source.uri}")?.toDomain()
     override suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord): RelinkResult = try {
@@ -64,6 +64,66 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         }
     }
     override suspend fun removeMetadata(id: String) = write { database().library().remove(id) }
+    override fun observePlaylists(): Flow<LoadState<List<PlaylistSummary>>> = flow {
+        emitAll(database().library().observePlaylists().map { rows ->
+            LoadState.Ready(rows.map { PlaylistSummary(Playlist(it.id,it.name,it.createdAt),it.itemCount) }) as LoadState<List<PlaylistSummary>>
+        })
+    }.onStart { emit(LoadState.Loading) }.catch { cause ->
+        if (cause is CancellationException) throw cause
+        emit(LoadState.Failed("Playlists could not be loaded. Stored data has not been reset. Retry."))
+    }
+    override fun observePlaylist(id: String): Flow<LoadState<SavedPlaylist?>> = flow {
+        val db = database(); val dao = db.library()
+        // The catalog query watches playlist/membership/media tables. Read detail in
+        // one transaction so a Library cascade/relink cannot produce a mixed snapshot.
+        emitAll(dao.observePlaylists().map {
+            val value = db.withTransaction {
+                dao.playlist(id)?.let { p -> SavedPlaylist(Playlist(p.id,p.name,p.createdAt),
+                    dao.entries(id).map { entry -> requireNotNull(dao.find(entry.mediaId)).toDomain() }) }
+            }
+            LoadState.Ready(value) as LoadState<SavedPlaylist?>
+        })
+    }.onStart { emit(LoadState.Loading) }.catch { cause ->
+        if (cause is CancellationException) throw cause
+        emit(LoadState.Failed("This playlist could not be loaded. Its stored data has not been reset. Retry."))
+    }
+    override suspend fun renamePlaylist(id: String, name: String) = write {
+        if (database().library().renamePlaylist(id,SavedPlaylistRules.name(name)) != 1)
+            throw PlaylistProblem("This playlist was removed. Return to Saved playlists.")
+    }
+    override suspend fun addLocalPlaylistItems(id: String, mediaIds: List<String>) = write {
+        val db = database(); val dao = db.library()
+        db.withTransaction {
+            if (dao.playlist(id) == null) throw PlaylistProblem("This playlist was removed. Choose another playlist.")
+            if (mediaIds.isEmpty()) throw PlaylistProblem("Select imported Library items first.")
+            mediaIds.distinct().forEach { mediaId ->
+                val item = dao.find(mediaId)?.toDomain()
+                if (item == null || localPlaybackSource(item) == null || item.kind == MediaKind.UNKNOWN)
+                    throw PlaylistProblem("A selected item is no longer an imported Library file. Refresh and select again.")
+            }
+            val next = SavedPlaylistRules.appended(dao.entries(id).map { it.mediaId },mediaIds)
+            // Library cascades can leave position gaps in v1. Rebuild atomically;
+            // appending at row count could otherwise collide with a surviving position.
+            dao.clearEntries(id)
+            dao.addEntries(next.mapIndexed { index, mediaId -> PlaylistEntryEntity(id,mediaId,index) })
+        }
+    }
+    override suspend fun movePlaylistItem(id: String, mediaId: String, delta: Int) = write {
+        val db = database(); db.withTransaction {
+            val dao = db.library()
+            val next = SavedPlaylistRules.moved(dao.entries(id).map { it.mediaId },mediaId,delta)
+            dao.reorder(id,next)
+        }
+    }
+    override suspend fun removePlaylistItem(id: String, mediaId: String) = write {
+        val db = database(); db.withTransaction {
+            val dao = db.library()
+            if (dao.playlist(id) == null) throw PlaylistProblem("This playlist was removed. Return to Saved playlists.")
+            val remaining = dao.entries(id).filterNot { it.mediaId == mediaId }
+            dao.clearEntries(id)
+            dao.addEntries(remaining.mapIndexed { index, entry -> entry.copy(position=index) })
+        }
+    }
     override suspend fun savePlaylist(playlist: Playlist) = write {
         database().library().savePlaylist(PlaylistEntity(playlist.id, playlist.name, playlist.createdAt))
     }
@@ -71,7 +131,7 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         val dao = database().library()
         database().withTransaction {
             val current = dao.entries(playlistId)
-            if (current.none { it.mediaId == mediaId }) dao.addEntries(listOf(PlaylistEntryEntity(playlistId, mediaId, current.size)))
+            if (current.none { it.mediaId == mediaId }) dao.addEntries(listOf(PlaylistEntryEntity(playlistId, mediaId, (current.maxOfOrNull { it.position } ?: -1) + 1)))
         }
     }
     override suspend fun reorderPlaylist(playlistId: String, mediaIds: List<String>) = write { database().library().reorder(playlistId, mediaIds) }
@@ -92,6 +152,6 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         block(); WriteResult.Saved
     } catch (cause: Exception) {
         if (cause is CancellationException) throw cause
-        WriteResult.Failed("The change could not be saved. Stored media files were not deleted.")
+        WriteResult.Failed(if (cause is PlaylistProblem) requireNotNull(cause.message) else "The change could not be saved. Stored media files were not deleted.")
     }
 }

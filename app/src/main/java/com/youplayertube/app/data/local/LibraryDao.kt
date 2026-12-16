@@ -25,6 +25,10 @@ abstract class LibraryDao {
     @Query("DELETE FROM media_items WHERE id = :id") abstract suspend fun remove(id: String)
     @Query("SELECT (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='VIDEO') AS videos, (SELECT count(*) FROM media_items WHERE sourceType='LOCAL' AND kind='AUDIO') AS music, (SELECT count(*) FROM playlists) AS playlists, (SELECT count(*) FROM favorites) AS favorites, (SELECT count(*) FROM watch_later) AS watchLater, (SELECT count(*) FROM history_entries) AS history")
     abstract fun observeSummary(): Flow<SummaryRow>
+    @Query("SELECT p.id,p.name,p.createdAt,count(e.mediaId) AS itemCount FROM playlists p LEFT JOIN playlist_entries e ON e.playlistId=p.id LEFT JOIN media_items m ON m.id=e.mediaId GROUP BY p.id ORDER BY lower(p.name),p.id")
+    abstract fun observePlaylists(): Flow<List<PlaylistSummaryRow>>
+    @Query("SELECT * FROM playlists WHERE id=:id") abstract suspend fun playlist(id: String): PlaylistEntity?
+    @Query("UPDATE playlists SET name=:name WHERE id=:id") abstract suspend fun renamePlaylist(id: String, name: String): Int
     @Upsert abstract suspend fun savePlaylist(entity: PlaylistEntity)
     @Query("DELETE FROM playlists WHERE id=:id") abstract suspend fun removePlaylist(id: String)
     @Insert abstract suspend fun addEntries(entries: List<PlaylistEntryEntity>)
@@ -46,3 +50,5 @@ abstract class LibraryDao {
     }
 }
 data class SummaryRow(val videos: Int, val music: Int, val playlists: Int, val favorites: Int, val watchLater: Int, val history: Int)
+
+data class PlaylistSummaryRow(val id: String, val name: String, val createdAt: Long, val itemCount: Int)
