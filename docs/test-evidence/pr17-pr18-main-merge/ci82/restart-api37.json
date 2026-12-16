@@ -1,0 +1,17 @@
+{
+  "run_id": 49709058387,
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "attempt": 2,
+  "api": 37,
+  "summary": [
+    "OK (1 test)",
+    "OK (1 test)",
+    "OK (69 tests)",
+    "INSTRUMENTATION_CODE: -1",
+    "Executed 69 Android tests; all passed",
+    "OK (1 test)",
+    "OK (1 test)",
+    "PASS: saved task restored Library after real background process termination",
+    "PASS: fresh launch after force-stop starts at Home"
+  ]
+}

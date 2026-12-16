@@ -31,7 +31,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-025 | PLANNED | No service-owned sleep timer |
 | YPT-026 | FOUNDATIONS | Playlist/watch-later writes, no complete editor workflow |
 | YPT-027 | PLANNED | No in-app compact/miniplayer; PiP is distinct |
-| YPT-028 | TESTED LOCAL SCOPE | Native PiP implemented, emulator checks and generic Samsung confirmation; task/expand audit adds exact checks |
+| YPT-028 | TESTED LOCAL SCOPE / API37 SURFACE RISK OPEN | Native PiP and generic Samsung acceptance retained. CI82 attempt1 API37 executes69cases with1real surface/decoder failure during PiP entry before close/reopen; later37replacement/restart gates unrun. Controlled affected-job rerun and latest disposition are recorded in the [main verification report](test-evidence/pr17-pr18-main-merge/report.md). No pure-emulator/permanent-fix claim; keep meaningful assertions |
 | YPT-029 | TESTED LOCAL SCOPE / ARCHITECTURE DIFFERENCE | Background local audio works; actual implementation uses framework Service+MediaSession, not Media3 MediaSessionService; document/review this distinction |
 | YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |

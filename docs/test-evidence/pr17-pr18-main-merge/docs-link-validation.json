@@ -1,0 +1,538 @@
+{
+  "checked_links": 133,
+  "scope": "Changed documentation relative targets; stored XML/digest and source checks, not additional app tests",
+  "targets": [
+    {
+      "file": "README.md",
+      "target": "docs/test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/integration-plan-2026-12-13.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/test-evidence/api28-dependency-resolution/report.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/developer-handover.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/test-evidence/phase-03-11-launcher/samsung-confirmation.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/visual-qa.md"
+    },
+    {
+      "file": "README.md",
+      "target": "artwork/launcher/source-provenance.json"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/requirements.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/release-readiness-matrix.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/progress.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/architecture.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/release-readiness-plan.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/signing.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/release-and-update.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/pr16-main-merge/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/api28-dependency-resolution/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-12-library-search/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "pr17-pr18-merge-plan.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/integration-review-2026-12-13/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "integration-plan-2026-12-13.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "developer-handover.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-11-launcher/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-10-2-orientation/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-10-pip-verification/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-10/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-9/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-7/report.md"
+    },
+    {
+      "file": "docs/versions.md",
+      "target": "test-evidence/phase-03-6/report.md"
+    },
+    {
+      "file": "docs/pr17-pr18-merge-plan.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/pr17-pr18-merge-plan.md",
+      "target": "test-evidence/pr17-pr18-review/validation.json"
+    },
+    {
+      "file": "docs/pr17-pr18-merge-plan.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "progress.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "release-readiness-matrix.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "test-evidence/pr16-main-merge/report.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "test-evidence/api28-dependency-resolution/report.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "versions.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "signing.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "release-and-update.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "architecture.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "database-migrations.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "testing-and-support.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "provider-boundaries.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "signing.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "release-and-update.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "testing-and-support.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "release-readiness-plan.md"
+    },
+    {
+      "file": "docs/developer-handover.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "developer-handover.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-12-library-search/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-12-library-search/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-12-library-search/samsung-acceptance.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/pr17-pr18-review/ci80-artifact-validation.json"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "pr17-pr18-merge-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-1/README.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-2/compatibility-gate.txt"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-2/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-2-device-checklist.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "signing.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-3-local-workflow.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-4/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-4-fullscreen.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-5-overlay-formats.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-5/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-6/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-6-background.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-7/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-7-pip.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "release-readiness-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "release-readiness-matrix.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/release-readiness/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-8/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-8-library-recovery.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-9/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-9-playback-queue.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-10/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "phase-03-10-multiple-import.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-10-pip-verification/samsung-confirmation.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-10-pip-verification/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-10-2-orientation/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-10-2-orientation/samsung-confirmation.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "branding/launcher-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "branding/previews/launcher-options-v1.png"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "branding/launcher-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "branding/launcher-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "branding/launcher-plan.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-11-launcher/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "developer-handover.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/phase-03-11-launcher/samsung-confirmation.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "integration-plan-2026-12-13.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/integration-review-2026-12-13/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/integration-review-2026-12-13/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/api28-dependency-resolution/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/pr16-main-merge/report.md"
+    },
+    {
+      "file": "docs/progress.md",
+      "target": "test-evidence/pr16-main-merge/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "developer-handover.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/pr17-pr18-main-merge/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/pr16-main-merge/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/phase-03-11-launcher/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/developer-handover/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/phase-03-11-launcher/samsung-confirmation.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "phase-03-5-overlay-formats.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/phase-03-12-library-search/report.md"
+    },
+    {
+      "file": "docs/testing-and-support.md",
+      "target": "test-evidence/pr17-pr18-main-merge/ci82-attempt1-api37/diagnosis.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "preflight-pr17.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "preflight-pr18.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "pr17-merge-receipt.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "pr18-merge-receipt.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "pr18-merge-commit.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "pr18-premerge-confirmation.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci81/artifact-validation.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82/artifact-validation.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci81-jobs.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci81-artifacts.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-attempt1-api37/results.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-attempt1-api37/failure-timeline.txt"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-attempt1-api37/full-log-provenance.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-attempt2-run.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-attempt2-jobs.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82/api37-attempt2-job-tests.txt"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "ci82-rerun-scope.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "structure-check.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "branch-retention.json"
+    },
+    {
+      "file": "docs/test-evidence/pr17-pr18-main-merge/report.md",
+      "target": "../phase-03-12-library-search/samsung-acceptance.md"
+    }
+  ]
+}

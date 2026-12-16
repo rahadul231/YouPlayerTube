@@ -1,0 +1,58 @@
+{
+  "main_before": "4818aefeb049b38924abb76d9e69276048d6cee8",
+  "main_after17": "40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "main_after18": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "reviewed17": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+  "reviewed18": "6e838e65c3cff16f6f502e95bc878f03c3f74b8d",
+  "expected_final_tree": "98c843e1512a3e903700f8bd80ffcb7fc4951714",
+  "actual_final_tree": "98c843e1512a3e903700f8bd80ffcb7fc4951714",
+  "final_runtime_equal_reviewed18_and_ci80": true,
+  "approved_and_earlier_cumulative_heads_are_ancestors": true,
+  "protected_blobs": [
+    {
+      "path": "docs/requirements.md",
+      "base_blob": "de333a20f1aadb4ba3d305323fb03f3d2a842202",
+      "final_blob": "de333a20f1aadb4ba3d305323fb03f3d2a842202",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "base_blob": "48ccdbf6e507afc8318146b652fb6d322bac2905",
+      "final_blob": "48ccdbf6e507afc8318146b652fb6d322bac2905",
+      "unchanged": true
+    },
+    {
+      "path": "app/schemas/com.youplayertube.app.data.local.YouPlayerTubeDatabase/1.json",
+      "base_blob": "565cff6f304ac6cd7d5baaf1d385f34374c5eb83",
+      "final_blob": "565cff6f304ac6cd7d5baaf1d385f34374c5eb83",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
+      "base_blob": "d66af4ba656044ae6329ad96ca2c56bfc80f6ab6",
+      "final_blob": "d66af4ba656044ae6329ad96ca2c56bfc80f6ab6",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/youplayertube/app/data/preferences/DataStorePreferencesRepository.kt",
+      "base_blob": "9a7e819a38609928357aa83abee5dcfd0ce1be8e",
+      "final_blob": "9a7e819a38609928357aa83abee5dcfd0ce1be8e",
+      "unchanged": true
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "base_blob": "ef8d4063a3eb0d0d8b1daaaf14aedc1b4ad9f090",
+      "final_blob": "ef8d4063a3eb0d0d8b1daaaf14aedc1b4ad9f090",
+      "unchanged": true
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "base_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "final_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "unchanged": true
+    }
+  ],
+  "no_working_branch_or_phone_data_reset": true,
+  "signing_configuration_changed": false,
+  "owner_private_key_accessed": false
+}

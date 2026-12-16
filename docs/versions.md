@@ -1,3 +1,9 @@
+## Approved PR17/18 main integration
+
+Final main `9ff8406b9eee696147659e6232e92a05aed45285` incorporates reviewed17/936e604 and18/6e838e6 through two ordered merge commits. Main CI81 at40ad3ab passed88JVM/64Android per28/36/37 and all update/restart gates before18 merged. CI82 at9ff8406 passed94JVM and69Android per28/36 but attempt1 failed1of69API37 cases with an abandoned-surface/AVC error; follow-up37gates were unrun. One unchanged-source37 rerun passes69cases/all update-restart gates; latest82SUCCESS reuses the passing build/28/36 executions. Original failure and root-cause risk stayopen in the [actual results](test-evidence/pr17-pr18-main-merge/report.md). No result is inferred from the presence of an APK.
+
+Code15/name0.0.16-phase03.12, package, owner signing expectation, toolchain/dependency pins, Roomv1/schema, DataStore and backup policy remain as reviewed. No new owner APK, key operation or phone install is performed. Current follow-up changes documentation only and stays unmerged. Samsung acceptance and encrypted test-key backup/restore remain scoped owner reports; production signing and Play publication are separate and unauthorized.
+
 ## Approved main integration — 2026-12-13
 
 PR16 merged at4818aefeb049b38924abb76d9e69276048d6cee8 with parents37999db and approved8714f93; tree identical to the approved head. Application code14/name0.0.15-phase03.11, toolchain/dependency pins, schema, backup and signer setup unchanged. Automatic main CI79 SUCCESS:88JVM,64Android tests perAPI28/36/37 with0failures/errors/skips;4separate replacement checkpoints+2restart outcomes each; lint0errors/26warnings. Raw evidence verified. [Postmerge evidence](test-evidence/pr16-main-merge/report.md). No new owner APK, key operation, branch deletion or Play publication.
