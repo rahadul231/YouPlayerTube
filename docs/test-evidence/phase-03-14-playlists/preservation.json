@@ -1,7 +1,7 @@
 {
   "baseline": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
-  "app_source": "9334e69272c808ae2b4822804b34200ec2860493",
-  "test_source": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "app_source": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "test_source": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
   "unchanged_paths": [
     "docs/requirements.md",
     "docs/provider-boundaries.md",
@@ -17,6 +17,6 @@
     "gradle/wrapper",
     "artwork/launcher"
   ],
-  "production_equal_after_test_fix": true,
+  "production_equal_after_test_fix": "Not applicable: final55b28408 includes a narrow recovery-feedback UI change. Protected database/engine/source/backup inputs remain unchanged.",
   "schema": "1; no migration needed or claimed executed"
 }

@@ -1,0 +1,16 @@
+{
+  "filename": "YouPlayerTube-0.0.18-phase03.14-v17-55b28408.apk",
+  "path": "/workspace/work/phase0314-delivery/YouPlayerTube-0.0.18-phase03.14-v17-55b28408.apk",
+  "source_commit": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "version_code": 17,
+  "version_name": "0.0.18-phase03.14",
+  "package": "com.youplayertube.app",
+  "sha256": "a838d12aa12a36623c17e58399013a44059b61db41c3266331fc056f884c1466",
+  "bytes": 16790749,
+  "public_signer_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "build": "Changed recovery UI source assembled/Android tests compiled successfully in Cloud; assembleDebug at committed55b28408 then validates37UP-TO-DATE tasks under existing-key guard. No new compilation/execution claimed for cached tasks.",
+  "ci_payload_match": "All392 uncompressed entries /301DEX-manifest-resource entries equal CI88 APK",
+  "runtime_status": "TESTED: CI88 focus10/JVM103/API28,36,37 each81; five retained-data checkpoints +two actual restart outcomes each. Zero failures/errors/skips.",
+  "publication": "No GitHub release or Play submission; review APK is delivered through chat after complete checks",
+  "direct_certificate_comparison": "Retained delivered v16 and final v17 APKs both verify with identical expected public signer; no private-key content inspected."
+}

@@ -1,3 +1,9 @@
+## Phase03.14 — saved local playlists, 2026-12-16
+
+VersionCode **17**, versionName **0.0.18-phase03.14**, source55b28408643f79a1aeea3ea01c0cdf20bdf145af, higher than owner-accepted16. Existing package/signer, Roomschema1, preference keys, backup policy, permissions, dependencies, SDK and toolchain pins remain unchanged; no SQL migration. Owner APK SHA256a838d12aa12a36623c17e58399013a44059b61db41c3266331fc056f884c1466; all392uncompressed payloads match tested CI88. No release/Play publication.
+
+CI88 passes103JVM, focused10,81Android cases perAPI28/36/37;0failures/errors/skips, lint0errors/25warnings. Each platform passes5retention checkpoints (v16→v17/replacement/post-restart) and2actual navigation-restart outcomes. Earlier failed86 and initial successful87 evidence/source mappings remain separate. [Complete report/limits/phone checks](test-evidence/phase-03-14-playlists/report.md). Samsung v16 acceptance is owner-reported; v17 remains unverified. Final report-only head reuses exact-input results without claiming another execution.
+
 ## Phase03.13 — PiP surface-lifetime correction, 2026-12-16
 
 Version code **16**, version name **0.0.17-phase03.13**, higher than owner-accepted v15. Application build source **9b3823261649d5f97516f75fbf323321cb309536**. Test-only9e77cbc strengthens paused-PiP screenshot synchronization without changing production bytes. No SDK, toolchain, dependency, manifest/package, permission, Roomv1/schema, preference-key, backup-policy, signing configuration or artwork change.
