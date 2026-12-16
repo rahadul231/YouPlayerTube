@@ -202,6 +202,11 @@ class LocalVideoPipTest {
         waitFor("seek not settled") { onMain { abs(engine.player.currentPosition-8_000)<300 && engine.player.playbackState==Player.STATE_READY } }
         enter(activity)
         assertTrue(onMain { !engine.player.playWhenReady && abs(engine.player.currentPosition-8_000)<300 })
+        // The OS PiP bit can precede the managed Compose frame. Synchronize on
+        // actual hidden chrome before capturing a paused video, which emits no
+        // advancing video frames to mask a stale pre-PiP snapshot.
+        compose.onAllNodesWithContentDescription("Close player").assertCountEquals(0)
+        compose.onAllNodesWithText("Home").assertCountEquals(0)
         instrument.runOnMainSync { assertEquals(144f/256,activity.pictureInPictureAspectRatio,0.01f) }
         assertFittedVideo(activity,144f/256)
         screenshot("portrait-paused")

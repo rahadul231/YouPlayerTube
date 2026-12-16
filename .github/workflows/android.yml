@@ -327,6 +327,7 @@ jobs:
           path: |
             pip-focus-*.txt
             pip-focus-*.xml
+            pip-focus-*.png
             pip-focused-logcat.txt
             pip-focused-source.txt
             emulator.log

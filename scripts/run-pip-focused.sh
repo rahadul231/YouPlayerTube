@@ -5,9 +5,11 @@ set -euo pipefail
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 status=0
-for group in ownership close-1 close-2 close-3; do
+for group in ownership portrait-paused close-1 close-2 close-3; do
   if [ "$group" = ownership ]; then
     cases=com.youplayertube.app.PipSurfaceHandoffTest
+  elif [ "$group" = portrait-paused ]; then
+    cases=com.youplayertube.app.LocalVideoPipTest#portraitPausedPipAndReturnKeepPositionAndAspectRatio
   else
     cases=com.youplayertube.app.LocalVideoPipTest#closingPipWithBackgroundOffPausesAndReturnsSameItem,com.youplayertube.app.LocalVideoPipTest#closingPipWithBackgroundOnContinuesWithNotification
   fi
@@ -20,5 +22,10 @@ for group in ownership close-1 close-2 close-3; do
     status=1
   fi
   adb logcat -d > "pip-focus-$group-logcat.txt"
+  if [ "$group" = portrait-paused ]; then
+    if ! adb exec-out run-as com.youplayertube.app cat files/pip-portrait-paused.png > pip-focus-portrait-paused.png; then
+      status=1
+    fi
+  fi
 done
 exit "$status"
