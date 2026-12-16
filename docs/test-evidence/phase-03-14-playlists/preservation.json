@@ -1,0 +1,22 @@
+{
+  "baseline": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+  "app_source": "9334e69272c808ae2b4822804b34200ec2860493",
+  "test_source": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "unchanged_paths": [
+    "docs/requirements.md",
+    "docs/provider-boundaries.md",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/youplayertube/app/data/local/Entities.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/PreservingOpenHelperFactory.kt",
+    "app/src/main/java/com/youplayertube/app/data/preferences",
+    "app/src/main/java/com/youplayertube/app/platform/playback",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt",
+    "app/schemas",
+    "gradle/libs.versions.toml",
+    "gradle/wrapper",
+    "artwork/launcher"
+  ],
+  "production_equal_after_test_fix": true,
+  "schema": "1; no migration needed or claimed executed"
+}

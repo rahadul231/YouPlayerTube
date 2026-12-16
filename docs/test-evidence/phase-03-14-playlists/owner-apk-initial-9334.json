@@ -1,0 +1,13 @@
+{
+  "filename": "YouPlayerTube-0.0.18-phase03.14-v17-9334e692.apk",
+  "source_commit": "9334e69272c808ae2b4822804b34200ec2860493",
+  "version_code": 17,
+  "version_name": "0.0.18-phase03.14",
+  "package": "com.youplayertube.app",
+  "sha256": "1283aab8d466424dee3c937d2383fd5f1ae7a79d489f7e2056eaee17c98b5fbc",
+  "bytes": 16789704,
+  "public_signer_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "delivery": "Chat file review APK; no release/Play publication authorized",
+  "build": "Cloud JDK17/wrapper/assembleDebug with existing-key fail-closed guard; successful",
+  "runtime_verification": "CI87 initial functional matrix passed; this preliminary APK predates final recovery-feedback UI correction and is not the final delivery"
+}

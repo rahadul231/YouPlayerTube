@@ -28,7 +28,7 @@ Choose the actual relevant class; examine raw output plus failures/errors/skips/
 
 ## GitHub Actions and retaining evidence
 
-`Android debug build` runs on PRs/main and manual dispatch. Dispatch input `api`: `all`, `28`, `36`, `37.0`, `modern` (36/37), `28-and-36`, or `build-only`. For example, after pushing your approved development branch:
+`Android debug build` runs on PRs/main and manual dispatch. Dispatch input `api`: `all`, `28`, `36`, `37.0`, `modern` (36/37), `28-and-36`, `build-only`, `pip-focused`, or `playlist-focused`. For example, after pushing your approved development branch:
 
 ```sh
 gh workflow run android.yml --ref YOUR_DEVELOPMENT_BRANCH -f api=build-only
@@ -84,3 +84,9 @@ python scripts/instrumentation-report.py browse-tests.txt browse-tests.xml
 ```
 
 Use an isolated emulator only; these fixtures mutate their own test Library/preferences and viewport settings. Reassemble the matching app/test APK pair after source changes. The milestone workflow tests v14→v15 with one controlled runner signer, existing permissions/data, same-package replacement and true process-death restoration. [Current result/limitations ledger](test-evidence/phase-03-12-library-search/report.md) distinguishes pending checks from passes. Search uses literal SQLite substring matching with ASCII case-insensitivity; no full Unicode folding or measured unbounded-size latency claim. Owner TalkBack speech/order, actual Samsung large-library responsiveness and new-version update retention require separate phone results.
+
+## Saved-playlist verification
+
+Phase03.14 adds7 real SQLite and3 UI/native queue/accessibility cases; expected complete suite81 cases, with10-case API28 playlist focus before full regressions on its review branch. JVM suite103 includes9 new rule/ViewModel cases. These are expected counts until the [actual report](test-evidence/phase-03-14-playlists/report.md) verifies XML; no compilation-only or failed/unrun gate counts as a pass. Existing general playback/PiP/background/import/search/launcher checks stay enabled.
+
+Upgrade baseline is delivered v16/dec055c6. A v1 playlist is seeded before replacement using old-compatible DAO APIs, then checked with Library/grants/preferences at normal replacement gates and after real process restart (five separate retained-data checkpoint cases, two navigation restart outcomes). Schema1 is unchanged: no SQL migration is run or claimed. Full-suite aggregate budget600s accommodates10added cases; per-case90s assertions/timeouts stay. Use isolated emulators only; never run fixture/reset commands on the owner's phone. No private keys or real owner Library names/URIs belong in artifacts.

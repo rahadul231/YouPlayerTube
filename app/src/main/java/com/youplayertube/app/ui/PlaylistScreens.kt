@@ -94,6 +94,8 @@ fun PlaylistBrowser(state: PlaylistUiState, model: PlaylistViewModel, librarySta
         LazyColumn(Modifier.fillMaxSize().testTag("saved-playlist-list"),contentPadding=PaddingValues(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             item { Text("Saved on this device. Editing/deleting playlists never deletes Library files or changes the playing queue. Press Play playlist to load its saved order into the queue. Up to ${SavedPlaylistRules.MAX_ITEMS} imported items per playlist.") }
             state.message?.let { item { Text(it,Modifier.semantics { liveRegion=LiveRegionMode.Polite }) } }
+            libraryState.importMessage?.let { item { Text(it,Modifier.semantics { liveRegion=LiveRegionMode.Polite }) } }
+            if(libraryState.importing) item { Text("Updating Library access…",Modifier.semantics {liveRegion=LiveRegionMode.Polite}) }
             if(state.selectedId==null) {
                 item { PlaylistAction("Create playlist",!state.busy) {naming=true} }
                 when(val catalog=state.catalog) {
@@ -119,7 +121,7 @@ fun PlaylistBrowser(state: PlaylistUiState, model: PlaylistViewModel, librarySta
                                 PlaylistAction("Add Library items",!state.busy) {onClose()}
                                 Text("In Library, use Add to playlist for a file, or select files and choose Add selected to playlist.")
                                 val playable=detail.items.isNotEmpty() && detail.items.size<=SavedPlaylistRules.MAX_ITEMS && detail.items.all { localPlaybackSource(it)!=null && it.kind!=MediaKind.UNKNOWN }
-                                PlaylistAction("Play playlist",playable&&!state.busy) {onPlay(detail.items.map {it.id})}
+                                PlaylistAction("Play playlist",playable&&!state.busy&&!libraryState.importing) {onPlay(detail.items.map {it.id})}
                                 if(!playable && detail.items.isNotEmpty())Text("Playback accepts up to ${SavedPlaylistRules.MAX_ITEMS} imported audio/video items. Existing external references or larger legacy definitions are kept, but cannot be played as a local queue.")
                                 queueMessage?.let {Text(it,Modifier.semantics {liveRegion=LiveRegionMode.Polite})}
                                 Text("Missing files stay listed with Locate file. Removing an entry from Library also removes its playlist memberships; remaining items keep their order.")
@@ -137,7 +139,7 @@ fun PlaylistBrowser(state: PlaylistUiState, model: PlaylistViewModel, librarySta
                                     PlaylistAction("Move up",index>0&&!state.busy,"Move ${item.title} up in playlist") {model.move(detail.playlist.id,item.id,-1)}
                                     PlaylistAction("Move down",index<detail.items.lastIndex&&!state.busy,"Move ${item.title} down in playlist") {model.move(detail.playlist.id,item.id,1)}
                                     PlaylistAction("Remove from playlist",!state.busy,"Remove ${item.title} from playlist") {model.remove(detail.playlist.id,item.id)}
-                                    if(localPlaybackSource(item)!=null) PlaylistAction("Locate file",!state.busy,"Locate file for playlist item ${item.title}") {locate(item)}
+                                    if(localPlaybackSource(item)!=null) PlaylistAction("Locate file",!state.busy&&!libraryState.importing,"Locate file for playlist item ${item.title}") {locate(item)}
                                 }
                             }
                         }

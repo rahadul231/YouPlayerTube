@@ -21,7 +21,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-015 | PLANNED | Downloads is a planned-state card, no queue/progress |
 | YPT-016 | PLANNED | No server-supported download pause/resume |
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
-| YPT-018 | PARTIAL | Local video/music list and real counts; collections UI absent |
+| YPT-018 | PARTIAL | Local video/music and saved-playlist editor/counts implemented; favorites/watch-later/history UI remains unfinished. [Playlist scope](phase-03-14-saved-playlists.md) |
 | YPT-019 | IMPLEMENTED / AUTOMATED TESTS / SCOPED SAMSUNG PASS | Phase03.12 adds filename/title search, bounded50-row paging over all rows, stable name/date/type sorts, saved-task query/page and cross-window selection. CI80:94JVM and69Android cases per28/36/37, including1005-row Room and125-row real-playback/UI checks. Owner reports Samsung v15 search, browsing, playback, queue selection, retained data and restart PASS; no independent installed APK/cert receipt. TalkBack/200%font, recovery and arbitrary-size performance remain unverified. [Phone scope](test-evidence/phase-03-12-library-search/samsung-acceptance.md). [Evidence/limits](test-evidence/phase-03-12-library-search/report.md) |
 | YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 report records the PiP correction; later exact-build phone regressions remain unverified beyond individually reported checks |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
@@ -29,13 +29,13 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-023 | PLANNED | Repeat not exposed |
 | YPT-024 | PLANNED | Shuffle remains unimplemented; ordered session queues do not establish shuffle support |
 | YPT-025 | PLANNED | No service-owned sleep timer |
-| YPT-026 | FOUNDATIONS | Playlist/watch-later writes, no complete editor workflow |
+| YPT-026 | PARTIAL | Phase03.14 adds imported local Library items to saved playlists with duplicate-safe ordered membership. Watch-later and provider integration remain unfinished; YouTube metadata never becomes a native stream |
 | YPT-027 | PLANNED | No in-app compact/miniplayer; PiP is distinct |
 | YPT-028 | TESTED LOCAL SCOPE / BOUNDED LIFECYCLE CORRECTION | Native PiP implemented with earlier scoped Samsung confirmation. Phase03.13 fixes confirmed composition/view ownership during PiP/fullscreen; CI83 failing baseline and CI84 passing focused/full suites preserve the evidence. CI85 strengthens paused-PiP visual synchronization and passes focused9/9 plus71 Android cases/update/restoration perAPI28/36/37. Exact historical AVC failure remains intermittent; no universal platform fix or new v16 Samsung pass is claimed. [Diagnosis/tests/limits](test-evidence/api37-pip-surface/report.md) |
 | YPT-029 | TESTED LOCAL SCOPE / ARCHITECTURE DIFFERENCE | Background local audio works; actual implementation uses framework Service+MediaSession, not Media3 MediaSessionService; document/review this distinction |
 | YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
-| YPT-032 | FOUNDATIONS | Room playlist schema/reorder contracts and session queue editor; saved playlist workflow/process-death queue persistence remain planned |
+| YPT-032 | IMPLEMENTED / FOCUSED TESTED; FULL VERIFICATION PENDING | Saved local playlist create/rename/delete, ordered membership/reorder/remove, durable v1 definitions and Play through canonical queue. Explicit100-item cap; definitions/playing queue independent. API28 focused10cases pass; full matrix/update/restart pending. Active session/position restoration after process death remains separate. [Exact evidence](test-evidence/phase-03-14-playlists/report.md) |
 | YPT-033 | FOUNDATIONS | History schema/clear repository tested; playback does not record history and no clear UI |
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |

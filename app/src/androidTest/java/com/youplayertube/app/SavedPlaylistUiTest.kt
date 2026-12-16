@@ -132,6 +132,20 @@ class SavedPlaylistUiTest {
                 access==FileAvailability.MISSING
             }
             compose.onNodeWithText(FileAvailability.MISSING.message).performScrollTo().assertIsDisplayed()
+            scenario.onActivity {
+                val model=ViewModelProvider(it)[AppViewModel::class.java]
+                model.beginRelink(missing)
+                model.selectedDocument("content://com.youplayertube.app.test.fixtures/not-readable.mp4")
+            }
+            var recoveryMessage:String?=null
+            waitFor("failed relink result was not published"){
+                scenario.onActivity{recoveryMessage=ViewModelProvider(it)[AppViewModel::class.java].state.value.importMessage}
+                recoveryMessage?.startsWith("Could not relink.")==true
+            }
+            val message=requireNotNull(recoveryMessage)
+            compose.onNodeWithTag("saved-playlist-list").performScrollToNode(hasText(message))
+            compose.onNode(hasText(message) and hasAnyAncestor(hasTestTag("saved-playlist-list"))).performScrollTo().assertIsDisplayed()
+            assertEquals(missing.source,runBlocking{library.find(missing.id)}!!.source)
             click("Play playlist")
             waitFor("missing member did not advance to readable video"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
             assertTrue(main{engine.queue.value.failures.containsKey(missing.id)})
