@@ -1,0 +1,203 @@
+{
+  "source_commit": "3c3603331b38f7a9e956b002b3cca3e114907b99",
+  "verification": "Existing CI80 reports downloaded and parsed; no tests rerun",
+  "artifacts": [
+    {
+      "artifact_id": 16688799656,
+      "sha256": "ed12a815c4db8e7b1124306c94b28c2251ed8649cd80e9d6950037438fff22ce",
+      "results": [
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cc312a9b5fd0bd11cb717adbbd8319c28c346100815ded8e003f7f550eb9643b"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.AppViewModelTest.xml",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "7418caa630a6505c626cbce6aec631e74544093af0fbfd531d935a660ad68450"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d91adc6c48fe4690600945dded37336c166532a5ddf3adc9c3c7d8a145566433"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "385529bd852e7afb57cca0ddcac2475adf53413c1cab37bd3e1c2b3ed7479fa4"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "4100253f832a57797901b3836524919ea652344a733264d561f5144d8022a608"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "677daa5d0d320088cd846831a613bb2756f59c12c19fbc5c3696621be9ce4f1e"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.MediaMappingTest.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "73c0c4c8d18ff6a66b302e755941edcfe71d78afad9e998603e1a3abb8587745"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.MultipleImportTest.xml",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "e033611377d2bf0405dfb94a693be043edcb83fb7422c0735d331aab0872b733"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.NavigationTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cf59a94403494b99fbec8f771e2cda43a31712b94e36dc3fc545f264a781a5ea"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "455c4dde30d9a81996bfa3462a889fb2e4b82ee68eba83b82936c30c3d042e98"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "69665774bb395dbdfcbed85c49a8ea8afed44fe42bc03e763a8afd858fa47a8a"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "bf11ffc382a1b9d51ebf255499270f42b693168b967cf6f12a72984e7153ae60"
+        },
+        {
+          "path": "ci80-xml/jvm/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "dc16d4ff96fafab648a718a18aafca699a2ad8117f8e050d04e9b4adf87f39d6"
+        }
+      ],
+      "totals": {
+        "tests": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint_severity_counts": {
+        "Warning": 26
+      }
+    },
+    {
+      "artifact_id": 16689928640,
+      "sha256": "e2e092940d267e249c87b608b65140841ca293b75096bd63953cee7645b8cbff",
+      "results": [
+        {
+          "path": "ci80-xml/api28/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      }
+    },
+    {
+      "artifact_id": 16690031918,
+      "sha256": "bc1eca8be5d5094465447d1cc6f151d0b8c707921cfbcbd415915c14745f6d1d",
+      "results": [
+        {
+          "path": "ci80-xml/api36/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      }
+    },
+    {
+      "artifact_id": 16689972068,
+      "sha256": "319720f97c6011f2e9702f099cb133e1090d325e99a895d3c6456fa8e865283e",
+      "results": [
+        {
+          "path": "ci80-xml/api37/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      }
+    }
+  ]
+}

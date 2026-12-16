@@ -3,6 +3,11 @@ package com.youplayertube.app.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -19,16 +24,52 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 @Composable
 fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
     queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit) {
+    val listState = rememberLazyListState()
+    val focus = LocalFocusManager.current
+    var shownPage by rememberSaveable { mutableIntStateOf(state.libraryPage) }
+    var shownSort by rememberSaveable { mutableStateOf(state.sort) }
+    var shownSearch by rememberSaveable { mutableStateOf(state.librarySearch) }
+    LaunchedEffect(state.libraryPage, state.sort, state.librarySearch, state.library is LoadState.Ready) {
+        if (shownSearch != state.librarySearch) {
+            // Typing must keep the text field mounted/focused, even when resetting page.
+            shownSearch = state.librarySearch
+            shownPage = state.libraryPage
+            shownSort = state.sort
+        } else if (state.library is LoadState.Ready && (shownPage != state.libraryPage || shownSort != state.sort)) {
+            // Header, search, actions and summary precede the page controls.
+            listState.scrollToItem(4)
+            shownPage = state.libraryPage
+            shownSort = state.sort
+        }
+    }
     var removing by remember { mutableStateOf<MediaRecord?>(null) }
     var showImportResults by rememberSaveable { mutableStateOf(false) }
     if (showImportResults && state.importResults.isNotEmpty()) ImportResultsDialog(state.importResults) { showImportResults = false }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refreshAccess() }
-    LazyColumn(Modifier.fillMaxSize().widthIn(max = 720.dp).testTag("library-list"), contentPadding = PaddingValues(24.dp),
+    LazyColumn(Modifier.fillMaxSize().widthIn(max = 720.dp).testTag("library-list"), state = listState, contentPadding = PaddingValues(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("YouPlayerTube", color = AccessiblePalette.actionText, style = MaterialTheme.typography.labelLarge)
                 Text("Library", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
+            }
+        }
+        item(key = "library-search") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = state.librarySearch, onValueChange = model::setLibrarySearch,
+                    label = { Text("Search Library") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("library-search-input")
+                        .semantics { contentDescription = "Search Library filenames and titles" },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }))
+                OutlinedButton(onClick = { model.setLibrarySearch(""); focus.clearFocus() },
+                    enabled = state.librarySearch.isNotEmpty(),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("clear-library-search"),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Clear search") }
+            }
+        }
+        item(key = "library-actions") {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = importFile, enabled = !state.importing && state.library is LoadState.Ready) {
                     Text(state.importProgress?.let { "Importing ${it.completed} of ${it.total}…" }
                         ?: if (state.importing) "Working…" else "Import audio or video")
@@ -62,7 +103,12 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
             is LoadState.Ready -> {
                 val data = library.value
                 item { Text("Videos · ${data.summary.videos}    Music · ${data.summary.music}") }
-                if (data.items.isEmpty()) item { Text("Your library is empty. Tap Import audio or video to choose a file.") }
+                item(key = "page-top") { LibraryPageControls(state, data, model, "top") }
+                if (data.items.isEmpty()) item {
+                    Text(if (state.librarySearch.isBlank()) "Your library is empty. Tap Import audio or video to choose a file."
+                        else "No matching media. Try another filename or title, or clear search.",
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
                 items(data.items, key = { it.id }) { item ->
                     LaunchedEffect(item.id, item.source, state.checkingEpoch) { model.checkAccess(item) }
                     val access = state.availability[item.id]?.takeIf { it.first == item.source }?.second ?: FileAvailability.UNCHECKED
@@ -95,7 +141,8 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                         }
                     }
                 }
-                item { Text("Showing up to 100 metadata entries. Playlists · ${data.summary.playlists}   Favorites · ${data.summary.favorites}   Watch Later · ${data.summary.watchLater}   History · ${data.summary.history}", style = MaterialTheme.typography.bodySmall) }
+                item(key = "page-bottom") { LibraryPageControls(state, data, model, "bottom") }
+                item { Text("Playlists · ${data.summary.playlists}   Favorites · ${data.summary.favorites}   Watch Later · ${data.summary.watchLater}   History · ${data.summary.history}", style = MaterialTheme.typography.bodySmall) }
             }
         }
     }
@@ -104,5 +151,23 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
             text = { Text("${item.title}\n\nOnly this Library entry and its collection/history associations will be removed. The original file stays on your device.", Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState())) },
             confirmButton = { Button(onClick = { model.remove(item); removing = null }) { Text("Remove entry") } },
             dismissButton = { OutlinedButton(onClick = { removing = null }, colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Cancel") } })
+    }
+}
+
+@Composable
+private fun LibraryPageControls(state: AppUiState, data: LibraryData, model: AppViewModel, position: String) {
+    val first = if (data.totalMatches == 0) 0 else state.libraryPage * LibraryQuery.PAGE_SIZE + 1
+    val last = (state.libraryPage.toLong() * LibraryQuery.PAGE_SIZE + data.items.size).coerceAtMost(data.totalMatches.toLong())
+    val pages = ((data.totalMatches - 1).coerceAtLeast(0)) / LibraryQuery.PAGE_SIZE + 1
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Showing $first–$last of ${data.totalMatches} · Page ${state.libraryPage + 1} of $pages",
+            Modifier.testTag("library-page-info-$position").semantics { liveRegion = LiveRegionMode.Polite })
+        OutlinedButton(onClick = model::previousLibraryPage, enabled = state.libraryPage > 0 && !state.importing,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("library-previous-page-$position"),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Previous page") }
+        OutlinedButton(onClick = model::nextLibraryPage,
+            enabled = (state.libraryPage.toLong() + 1) * LibraryQuery.PAGE_SIZE < data.totalMatches && !state.importing,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("library-next-page-$position"),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Next page") }
     }
 }

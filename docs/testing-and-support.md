@@ -71,3 +71,16 @@ Actual inspection/extraction is not a guarantee of device decoding. Other codecs
 Existing automated recovery/accessibility/window tests cover semantics/actions, touch-target/layout bounds and font scaling with synthetic content. They do not establish spoken TalkBack order, every translated label or all OEM rendering. For UI changes check contrast, meaningful labels, focus order, 48dp targets and 200% font in portrait/landscape/fullscreen; record automation and manual checks separately. Do not rely on colour alone for status. Keep video FIT aspect ratio and overlays independent of video size.
 
 Short owner checklist for relevant future updates: install a signer/version-verified update without uninstall/clear-data; check existing imports/sort/background setting, duplicate/multiple import, queue transport, rotation/fullscreen, Home/lock notification and PiP return. Add the affected recovery/accessibility/interruption check one at a time. No phone action is required for this documentation-only change.
+
+
+## YPT-019 search and complete Library browsing
+
+New tests: `LibraryBrowseViewModelTest` (debounce/cancellation, page bounds/clamping, saved state, failure/retry and cross-page selection), `LibraryBrowseDatabaseTest` (real Room/SQLite with 1,005 rows and stable ties in all sorts, literal searches, relink invalidation and real disk reopen), and `LibraryBrowseUiTest` (125 seeded records backed by a real test WAV; play item112 through the shared player/queue, 200% font small landscape, saved-task recreation and non-destructive removal). Run all existing regressions for this change; targeted commands help investigate an affected failure:
+
+```sh
+sh ./gradlew --no-daemon :app:testDebugUnitTest --tests com.youplayertube.app.LibraryBrowseViewModelTest
+adb shell am instrument -r -w -e class com.youplayertube.app.LibraryBrowseDatabaseTest,com.youplayertube.app.LibraryBrowseUiTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner > browse-tests.txt
+python scripts/instrumentation-report.py browse-tests.txt browse-tests.xml
+```
+
+Use an isolated emulator only; these fixtures mutate their own test Library/preferences and viewport settings. Reassemble the matching app/test APK pair after source changes. The milestone workflow tests v14→v15 with one controlled runner signer, existing permissions/data, same-package replacement and true process-death restoration. [Current result/limitations ledger](test-evidence/phase-03-12-library-search/report.md) distinguishes pending checks from passes. Search uses literal SQLite substring matching with ASCII case-insensitivity; no full Unicode folding or measured unbounded-size latency claim. Owner TalkBack speech/order, actual Samsung large-library responsiveness and new-version update retention require separate phone results.

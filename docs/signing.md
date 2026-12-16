@@ -2,20 +2,20 @@
 
 ## Current procedure — 2026-12-12
 
-The owner independently started a fresh Cloud-signed installation on 2026-12-08. Its current update identity is the existing Cloud **test/debug** certificate, not Actions build#9. Package remains `com.youplayertube.app`; latest delivered code14. Public SHA-256 certificate digest:
+The owner independently started a fresh Cloud-signed installation on 2026-12-08. Its current update identity is the existing Cloud **test/debug** certificate, not Actions build#9. Package remains `com.youplayertube.app`; latest owner-reported installed code15 (see the scoped [Samsung acceptance](test-evidence/phase-03-12-library-search/samsung-acceptance.md)). Public SHA-256 certificate digest:
 
 `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`
 
 A public certificate fingerprint is safe to compare; it is not a password, private key or APK-file checksum. Current Gradle files do not configure reusable CI secrets/release signing. The workflow uses default CI debug signing; its APK may not update the owner installation. Use [release/update gates](release-and-update.md) for every delivery. A new developer can follow the [unsigned clone build](developer-handover.md) without any owner credential. Never let a missing owner key be silently regenerated or change the verifier fingerprint to accept a different key.
 
-### Secure backup runbook (owner-controlled; not executed here)
+### Secure backup runbook (owner-controlled; owner now reports completion)
 
 1. Verify the existing key is available in its trusted private signing environment; do not print, attach or commit its contents/passwords. Retain its alias, public certificate fingerprint and recovery instructions. An APK only contains the public certificate and cannot recover a lost private key.
 2. Arrange an explicitly authorized private transfer to owner-controlled secure storage. Keep **two independent encrypted backups**, for example an encrypted offline drive and a separately controlled encrypted backup service. Keep recovery credentials in a password manager with a recovery plan, separate from the backups. A Cloud workspace, a single disk or base64 encoding is not a secure backup. Do not put the key/passwords in chat, GitHub Releases/artifacts, issues or the public repository.
 3. Test restoration in an isolated private environment: decrypt privately, inspect only the public certificate/alias, match the known fingerprint and verify signing capability on a disposable test artifact without exposing key material. Do not install a differently signed artifact on the owner phone. Record backup locations/status and restore date privately, never secret values in public docs.
 4. Restrict access and retain encrypted backup copies across Cloud replacement. If the key is unavailable, stop owner-update delivery and investigate authorized backups. Do not generate a replacement, uninstall or change the package to make an update install. Explain data/grant migration consequences before any separate decision.
 
-**Status:** owner-held encrypted backups and a tested restore are not established. No private transfer, backup, key generation or rotation is performed by this documentation. Key continuity does not back up Library metadata or original media. Manifest `allowBackup=false` remains unchanged; see [database/recovery limits](database-migrations.md).
+**Status — OWNER-REPORTED COMPLETE:** the owner explicitly confirms an encrypted signing-key backup and verified restoration. [Exact record and limits](test-evidence/phase-03-12-library-search/samsung-acceptance.md). Codex did not execute or independently audit that restore; copy count, backup locations, restore method and secrets are not supplied or requested. The two-independent-copies procedure above remains guidance, not a claim both copies were verified. No private transfer, key generation or rotation is performed by this documentation. Key continuity does not back up Library metadata or original media. Manifest `allowBackup=false` remains unchanged; see [database/recovery limits](database-migrations.md).
 
 ### Future trusted CI configuration (proposal, not enabled)
 

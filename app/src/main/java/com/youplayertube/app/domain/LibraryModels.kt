@@ -4,8 +4,9 @@ import java.net.URI
 
 enum class MediaKind { VIDEO, AUDIO, UNKNOWN }
 enum class LibrarySort { NAME, DATE, TYPE }
-data class LibraryQuery(val sort: LibrarySort = LibrarySort.DATE, val text: String = "", val limit: Int = 100) {
-    init { require(limit in 1..500); require(text.length <= 200) }
+data class LibraryQuery(val sort: LibrarySort = LibrarySort.DATE, val text: String = "", val limit: Int = 100, val offset: Int = 0) {
+    init { require(limit in 1..500); require(text.length <= 200); require(offset >= 0) }
+    companion object { const val PAGE_SIZE = 50 }
 }
 data class MediaRecord(
     val id: String, val source: MediaSource, val title: String, val kind: MediaKind,
@@ -34,7 +35,7 @@ data class MediaRecord(
 }
 data class LibrarySnapshot(val videos: Int = 0, val music: Int = 0, val playlists: Int = 0,
     val favorites: Int = 0, val watchLater: Int = 0, val history: Int = 0)
-data class LibraryData(val summary: LibrarySnapshot, val items: List<MediaRecord>)
+data class LibraryData(val summary: LibrarySnapshot, val items: List<MediaRecord>, val totalMatches: Int = items.size)
 sealed interface LoadState<out T> {
     data object Loading : LoadState<Nothing>
     data class Ready<T>(val value: T) : LoadState<T>

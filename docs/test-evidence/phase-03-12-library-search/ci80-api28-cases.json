@@ -1,0 +1,416 @@
+[
+  {
+    "class": "com.youplayertube.app.BackgroundPlaybackTest",
+    "numtests": "69",
+    "test": "notificationPlayRestartsAnEndedFileAndStopRemovesSession",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.BackgroundPlaybackTest",
+    "numtests": "69",
+    "test": "disabledBackgroundPausesAndDoesNotPostPlaybackNotification",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.BackgroundPlaybackTest",
+    "numtests": "69",
+    "test": "removingActiveLibraryEntryEndsBackgroundPlaybackAndNotificationWithoutDeletingFile",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.BackgroundPlaybackTest",
+    "numtests": "69",
+    "test": "enabledHomeScreenOffMediaControlsReturnSinglePlayerAndExplicitStop",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.BackgroundPlaybackTest",
+    "numtests": "69",
+    "test": "importedVideoAudioContinuesBehindHomeAndDisablingStopsBackgroundPolicy",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.BackgroundSettingsUiTest",
+    "numtests": "69",
+    "test": "settingsSwitchPersistsAndDoesNotReplaceExistingSort",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOrientationTest",
+    "numtests": "69",
+    "test": "explicitFullscreenUsesDisplayAxisAndSquareKeepsCurrentWithAutoRotateOffAndOn",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOrientationTest",
+    "numtests": "69",
+    "test": "mixedFullscreenQueueReevaluatesAxisWithoutReplacingPlayer",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOrientationTest",
+    "numtests": "69",
+    "test": "pipRestoresPriorPolicyAndExpandsSamePlayingFullscreenPlayer",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOrientationTest",
+    "numtests": "69",
+    "test": "realRotationMetadataDeterminesDisplayedRatherThanEncodedAxis",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOrientationTest",
+    "numtests": "69",
+    "test": "buttonBackCloseAndRecreationRestoreExactPreviousPolicy",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.FullscreenOverlayTest",
+    "numtests": "69",
+    "test": "tapsToggleOverlayWithoutResizingOrRestartingAndControlsConsumeTouches",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LauncherIconAndroidTest",
+    "numtests": "69",
+    "test": "launcherResolvesOriginalAdaptiveAndLegacyArtworkWithUnchangedEntryPoint",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LauncherIconAndroidTest",
+    "numtests": "69",
+    "test": "themedIconIsVersionScopedAndKeepsOriginalPlayCutout",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LauncherIconAndroidTest",
+    "numtests": "69",
+    "test": "realAndroidCanvasMasksAndSmallSizesDoNotClipSymbol",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryAccessibilityTest",
+    "numtests": "69",
+    "test": "twoHundredPercentLibraryActionsAndRemovalConfirmationRemainUsableInBothOrientations",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryAccessibilityTest",
+    "numtests": "69",
+    "test": "playerHasLabeled48DpControlsWithoutBlankOverlayAccessibilityActions",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryBrowseDatabaseTest",
+    "numtests": "69",
+    "test": "unchangedCountRelinkRefreshesSearchAndSelectedIdentityWithoutReclassifying",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryBrowseDatabaseTest",
+    "numtests": "69",
+    "test": "moreThanOneHundredRowsAndTheirSortedPagesSurviveRealDatabaseReopen",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryBrowseDatabaseTest",
+    "numtests": "69",
+    "test": "everyEntryBeyondOneThousandIsReachableInEachStableSortAndLiteralSearch",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryBrowseUiTest",
+    "numtests": "69",
+    "test": "largeFontLandscapeEmptySearchRestoreAndRemovalRemainAccessibleAndNonDestructive",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryBrowseUiTest",
+    "numtests": "69",
+    "test": "findAndReallyPlayBeyondOneHundredWithCrossPageSelectionSearchAndSort",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "reactiveSummaryUpdatesAfterAWrite",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "onDiskDatabaseSurvivesCloseAndReopen",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "playlistReorderIsAtomicAndInvalidOrderDoesNotLoseEntries",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "invalidStoredSourceIsAnErrorNotAnEmptyOrNativeLibrary",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "realDatabaseRoundTripUpdateRemoveAndReactiveCounts",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "unknownSchemaVersionIsNotDestructivelyRecreated",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "clearingHistoryDoesNotDeleteMetadataOrBytes",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "corruptDatabaseReportsFailureAndPreservesOriginalBytes",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "sourceUniquenessAndForeignKeysAreEnforced",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryDatabaseTest",
+    "numtests": "69",
+    "test": "realDatabaseSortFilterBoundsAndSourceCounts",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryRecoveryDatabaseTest",
+    "numtests": "69",
+    "test": "actualRevokedPermissionIsReportedAndSameFileRelinkRestoresIt",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryRecoveryDatabaseTest",
+    "numtests": "69",
+    "test": "duplicateReimportAfterRelinkKeepsIdAndOldSourceRemainsImportable",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryRecoveryDatabaseTest",
+    "numtests": "69",
+    "test": "removeMetadataKeepsOriginalBytesAndOtherEntries",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryRecoveryDatabaseTest",
+    "numtests": "69",
+    "test": "duplicateRelinkAndStaleSourceCannotOverwriteAnotherEntry",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LibraryRecoveryDatabaseTest",
+    "numtests": "69",
+    "test": "movedFileRelinksWithoutLosingCollectionsAndSurvivesDatabaseReopen",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalMediaWorkflowTest",
+    "numtests": "69",
+    "test": "realContentMetadataImportRoomReopenAndDuplicate",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalMediaWorkflowTest",
+    "numtests": "69",
+    "test": "deniedOrMissingContentDoesNotSaveAnEntry",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalMediaWorkflowTest",
+    "numtests": "69",
+    "test": "media3ActuallyDecodesLocalAudioAndSeeks",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalPlaybackUiTest",
+    "numtests": "69",
+    "test": "realLibraryRowPlaysAndRecreationKeepsPlayingOrPausedThenBackCloses",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "portraitPausedPipAndReturnKeepPositionAndAspectRatio",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "closingPipWithBackgroundOnContinuesWithNotification",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "audioHasNoVideoPipButtonAndEntryIsRejected",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "playingPipNativeActionsAndReturnPreserveOnePlayerAndFullscreen",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.LocalVideoPipTest",
+    "numtests": "69",
+    "test": "androidDisabledPipReportsReasonAndKeepsVideo",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.MultipleImportAndroidTest",
+    "numtests": "69",
+    "test": "mixedExistingDamagedAndGoodFilesReportIndividuallyAndKeepSuccesses",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.MultipleImportAndroidTest",
+    "numtests": "69",
+    "test": "oneFileAndCancelledSelectionStillWorkWithoutDuplicateRows",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.MultipleImportAndroidTest",
+    "numtests": "69",
+    "test": "threeFilesFromOnePickerResultRetainAllGrantsAndReopenInRoom",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.MultipleImportAndroidTest",
+    "numtests": "69",
+    "test": "importingThreeKeepsExistingQueuePositionSelectionAndPreferences",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlaybackFormatMatrixTest",
+    "numtests": "69",
+    "test": "unsupportedPlaybackReportsErrorAndKeepsLibraryEntry",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlaybackFormatMatrixTest",
+    "numtests": "69",
+    "test": "damagedAndAsfContainersAreRejectedByActualExtractors",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlaybackFormatMatrixTest",
+    "numtests": "69",
+    "test": "representativeContainersParseAndDecodeInActualPlayer",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlaybackWindowLifecycleTest",
+    "numtests": "69",
+    "test": "finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlaybackWindowLifecycleTest",
+    "numtests": "69",
+    "test": "hiddenPausedWindowReleasesDecodersAndRestoresSameQueuePositionTwice",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlayerLayoutTransitionTest",
+    "numtests": "69",
+    "test": "smallLandscapeWideVideoAndControlsFitWithoutScrolling",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlayerLayoutTransitionTest",
+    "numtests": "69",
+    "test": "smallLandscapePortraitVideoAndControlsFitWithoutScrolling",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlayerLayoutTransitionTest",
+    "numtests": "69",
+    "test": "rotationFullscreenAndBackPreservePlayerPositionAndPlayingOrPausedState",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.PlayerLayoutTransitionTest",
+    "numtests": "69",
+    "test": "leavingFullscreenAppStillPausesInsteadOfAddingBackgroundPlayback",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "mediaSessionAndNotificationTransportStayConsistentBehindHomeAndScreenLock",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "queueDialogReorderAndRemovalPreserveLibraryOriginalBytesAndCurrentPosition",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "missingAndDamagedEntriesSkipWithoutLoopingOrDeletingLibraryRows",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "fullscreenRotationRecreationAndMixedMediaPipKeepSameQueueAndPlayer",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "actualLostReadGrantForUpcomingItemIsSkippedAndItsLibraryEntryKept",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "queueLookupCompletingAfterHomeDoesNotStartPlaybackWithBackgroundDisabled",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "twoHundredPercentSmallLandscapeQueueControlsRemainReachable",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.QueuePlaybackTest",
+    "numtests": "69",
+    "test": "librarySelectionTransportAndNativeCompletionFollowOrderedQueue",
+    "code": 0
+  },
+  {
+    "class": "com.youplayertube.app.TabNavigationTest",
+    "numtests": "69",
+    "test": "tabsAndBackAndRecreation",
+    "code": 0
+  }
+]

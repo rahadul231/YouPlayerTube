@@ -33,11 +33,18 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
     }
     override fun observe(query: LibraryQuery): Flow<LoadState<LibraryData>> = flow {
         val dao = database().library()
-        emitAll(combine(dao.observeSummary(), dao.observeItems(query.text, query.sort.name, query.limit)) { counts, rows ->
-            // Validate each row before presenting metadata. Never coerce corrupt sources.
-            val items = rows.map { it.toDomain() }
-            LoadState.Ready(LibraryData(LibrarySnapshot(counts.videos, counts.music, counts.playlists,
-                counts.favorites, counts.watchLater, counts.history), items)) as LoadState<LibraryData>
+        // Observe all Library/collection tables, then read one consistent snapshot.
+        // Room runs the bounded SQL on its executor; never materialize the full Library.
+        val db = database()
+        emitAll(dao.observeSummary().map {
+            db.withTransaction {
+                val counts = dao.summaryNow()
+                val rows = dao.pageItems(query.text, query.sort.name, query.limit, query.offset)
+                val matches = dao.countMatching(query.text)
+                val items = rows.map { it.toDomain() }
+                LoadState.Ready(LibraryData(LibrarySnapshot(counts.videos, counts.music, counts.playlists,
+                    counts.favorites, counts.watchLater, counts.history), items, matches)) as LoadState<LibraryData>
+            }
         })
     }.onStart { emit(LoadState.Loading) }.catch { cause ->
         if (cause is CancellationException) throw cause
