@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.LibraryBrowseViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-17T07:02:38.358Z" hostname="d8c7769a65ad" time="0.179">
+  <properties/>
+  <testcase name="failedSearchAndRetryPreserveInputSelectionAndExistingPlayer" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.075"/>
+  <testcase name="rapidTypingDebouncesAndCancelsTheObsoleteRepositoryRequest" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.013"/>
+  <testcase name="invalidSavedPageAndOversizedInputCannotOverflowOrEraseLibrary" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.009"/>
+  <testcase name="deletingTheLastResultPageRefreshesAValidWindowWithoutLosingOtherSelection" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.021"/>
+  <testcase name="savedQueryAndPageRestoreAndEmptyWhitespaceSearchReturnsTheLibrary" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.013"/>
+  <testcase name="navigationBeyondFiveHundredKeepsBoundedPagesAndHiddenSelection" classname="com.youplayertube.app.LibraryBrowseViewModelTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

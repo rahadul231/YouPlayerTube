@@ -1,0 +1,12 @@
+{
+  "run": 50073031987,
+  "source": "0e3075b4823d980888a43d18161ad1ab0524337e",
+  "overall": "FAILED",
+  "focus": "11/11 perAPI28/36/37",
+  "build": "112JVM pass,lint0errors26warnings",
+  "full": "API28/37 each92pass plus5retention/2restart; API36 92executed/91pass/1fail,0errors/skips; later36replacement/restartUNRUN",
+  "observed_API36_failure": "expectedQuery=Collection UI, kind=WATCH_LATER; data=Ready with4unfiltered entries; search empty; native EditableText/InputText empty and Focused=true. Database is not stuck Loading.",
+  "classification": "Native text-entry/editor-handoff test synchronization issue; exact internal IME/Compose clearing mechanism untraced. A passing API37 run is not a fix.",
+  "supported_test_correction": "Real editor tap, Compose focused assertion, actual native editable input-focus readiness BEFORE SetText, plus visible text/query/focus assertions. Same25s budgets, no sleeps/retries/model-search bypass.",
+  "independent_app_bug": "Deterministic JVM-reproduced equal/conflated window Loading stall fixed by process-local request revision; not falsely attributed to the observed Ready/empty native failure."
+}

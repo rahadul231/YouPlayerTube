@@ -1,0 +1,11 @@
+{
+  "CI93_artifact_id": 17090532380,
+  "archive_digest": "sha256:e2066bfb17bdfa24eefd973bce9f62b80acb90268b09f81e9d26d03763b7a398",
+  "CI93_source": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
+  "owner_sha256": "2c2b70ed02da35333ec48ef72870dcc5688941431fe49ceb77d298f5ea09f18c",
+  "payload_entries": 392,
+  "owner_payload_entries": 392,
+  "differences": [],
+  "identical_application_payload": true,
+  "CI93_modern_tests": "FAILED focus assertion; payload comparison does not imply runtime gate passed"
+}

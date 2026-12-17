@@ -1,0 +1,1607 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="AndroidJUnitRunner" tests="12" failures="5" errors="0" skipped="0"><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="schemaV1HistorySurvivesActualDiskCloseAndReopen" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="newestFirstSearchAndPagingCoverEveryEntryBeyondHundred" /><testcase classname="com.youplayertube.app.PlaybackHistoryDatabaseTest" name="historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings" /><testcase classname="com.youplayertube.app.PlaybackHistoryUiTest" name="missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations"><failure message="java.lang.AssertionError: native history editor focus">INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryDatabaseTest:
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryUiTest:
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+Error in savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryEngineTest:
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 130.994
+There were 5 failures:
+1) missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+2) historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+3) pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+4) savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+5) backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+FAILURES!!!
+Tests run: 12,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.PlaybackHistoryUiTest" name="historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime"><failure message="java.lang.AssertionError: native history editor focus">INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryDatabaseTest:
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryUiTest:
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+Error in savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryEngineTest:
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 130.994
+There were 5 failures:
+1) missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+2) historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+3) pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+4) savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+5) backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+FAILURES!!!
+Tests run: 12,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.PlaybackHistoryUiTest" name="pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi"><failure message="java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!">INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryDatabaseTest:
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryUiTest:
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+Error in savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryEngineTest:
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 130.994
+There were 5 failures:
+1) missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+2) historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+3) pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+4) savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+5) backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+FAILURES!!!
+Tests run: 12,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.PlaybackHistoryUiTest" name="savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer"><failure message="java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container">INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryDatabaseTest:
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryUiTest:
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+Error in savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryEngineTest:
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 130.994
+There were 5 failures:
+1) missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+2) historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+3) pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+4) savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+5) backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+FAILURES!!!
+Tests run: 12,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.PlaybackHistoryEngineTest" name="backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt"><failure message="java.lang.AssertionError: Activity never becomes requested state &quot;[RESUMED]&quot; (last lifecycle transition = &quot;STOPPED&quot;)">INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryDatabaseTest:
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removeAndClearPreserveOriginalBytesGrantsLibraryPlaylistsAndBothCollections
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyDuplicatesBrowseOnceAndActualReplayUpdatesOneLatestRowNewestFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relinkKeepsHistoryIdentityAndLibraryDeletionCascadesOnlyItsEntries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schemaV1HistorySurvivesActualDiskCloseAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=providerReferencesStayMetadataOnlyAndCorruptHistoryDatabaseIsNeverReset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newestFirstSearchAndPagingCoverEveryEntryBeyondHundred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryDatabaseTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyPreferenceDefaultsOnAndOptOutSurvivesReopenWithOldSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryUiTest:
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+
+INSTRUMENTATION_STATUS: test=historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+Error in savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest):
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+
+INSTRUMENTATION_STATUS: test=savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PlaybackHistoryEngineTest:
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PlaybackHistoryEngineTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 130.994
+There were 5 failures:
+1) missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.missingRelinkAndClearControlsStayAccessibleAtTwoHundredPercentBothOrientations(PlaybackHistoryUiTest.kt:142)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+2) historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: native history editor focus
+	at com.youplayertube.app.PlaybackHistoryUiTest.waitFor(PlaybackHistoryUiTest.kt:36)
+	at com.youplayertube.app.PlaybackHistoryUiTest.search(PlaybackHistoryUiTest.kt:55)
+	at com.youplayertube.app.PlaybackHistoryUiTest.historyPagingSearchBeyondHundredReplaysActualVideoAndUpdatesItsLatestTime(PlaybackHistoryUiTest.kt:126)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 12 more
+3) pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Play' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.youplayertube.app.PlaybackHistoryUiTest.pausedOpenDoesNotRecordAndLibraryReplayRemoveClearAndOptOutWorkThroughUi(PlaybackHistoryUiTest.kt:76)
+4) savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(com.youplayertube.app.PlaybackHistoryUiTest)
+java.lang.AssertionError: No node found that matches ContentDescription = 'Open playlist History route mix' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #939 at (l=0.0, t=24.0, r=320.0, b=560.0)px, Tag: 'library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@fc35905'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3272.0, maxValue=3272.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:258)
+	at com.youplayertube.app.PlaybackHistoryUiTest.scroll(PlaybackHistoryUiTest.kt:43)
+	at com.youplayertube.app.PlaybackHistoryUiTest.describe(PlaybackHistoryUiTest.kt:47)
+	at com.youplayertube.app.PlaybackHistoryUiTest.savedPlaylistBothCollectionsAndQueueAdvanceRecordThroughTheSamePlayer(PlaybackHistoryUiTest.kt:105)
+5) backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(com.youplayertube.app.PlaybackHistoryEngineTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at com.youplayertube.app.PlaybackHistoryEngineTest.backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(PlaybackHistoryEngineTest.kt:53)
+
+FAILURES!!!
+Tests run: 12,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase></testsuite>

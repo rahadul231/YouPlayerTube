@@ -1,0 +1,9 @@
+{
+  "source": "6cf3356824f78b2144a4f88a60c174b595ad1c82",
+  "build": "SUCCESS3m43s;79tasks15executed64up-to-date",
+  "lint": {
+    "errors": 0,
+    "warnings": 19
+  },
+  "tests": "No new JVM/native execution in this assembly/lint command. Affected8JVM pass retained separately. NativeCI99 failed."
+}

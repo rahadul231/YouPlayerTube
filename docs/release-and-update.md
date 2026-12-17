@@ -4,7 +4,7 @@ This app is a test/review build, not Play-ready. Read [signing and backups](sign
 
 ## Identify the build
 
-Current review package: `com.youplayertube.app`, code14/name`0.0.15-phase03.11`, schema1. App/resource source `047e2b90d544b60e359c816e94e8332438f026f0`; test/workflow source `9b31488b00020fa77a52c9886bfb58a217de0c08`; later handover changes are documentation/comments only. A future functional APK needs a versionCode greater than the owner's installed version, not a guessed value from an old About-screen string.
+Current package: `com.youplayertube.app`, schema1. Integrated main4725cb6 is owner-accepted code17; Phase03.15 review branch/PR22 is **code18/name0.0.19-phase03.15** with Favorites/Watch Later. [Exact source/build/test/signature/delivery status](test-evidence/phase-03-15-collections/report.md) is authoritative. Earlier milestone source/version tuples remain historical. A future update requires a code higher than the then-installed build, not an obsolete About-screen string.
 
 1. Inspect Git status/full SHA and dependencies; do not package unrecorded functional changes or claim `main` when building a review branch. Record exact toolchain and commands.
 2. Bump `versionCode`/`versionName` for a new functional update and review the owner verifier's expected version. Never change the expected public signer to make a mismatch pass. Keep namespace/applicationId and existing key. A docs/comment-only PR needs no update APK/version bump.
@@ -17,7 +17,7 @@ sh ./gradlew --no-daemon -I /workspace/work/apk-review/require-existing-key.init
 python scripts/verify-owner-apk.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The script verifies public certificate/package and the **currently pinned code14**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
+The script verifies public certificate/package and the **currently pinned code18**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
 
 6. Record APK SHA-256 separately from certificate SHA-256, plus filename, source SHA, version metadata, test report and known limitations. Use `apksigner verify --print-certs` and SDK `aapt dump badging` when independently inspecting artifacts. Inspect real Library/settings/player as needed to catch stale downloads; About copy alone is insufficient. Compare the final downloaded bytes to the published APK checksum.
 7. Deliver a clearly labelled test artifact with an exact filename and link. When uploading is authorized, attach APK/checksum/report only; never a keystore, signing properties, passwords, real app data or private media. If an upload endpoint is blocked, report that honestly and provide an allowed direct artifact rather than inventing a GitHub release URL. Expiring Actions links require sign-in/retention awareness and a signer check.
@@ -36,3 +36,12 @@ The existing debug key is not a production signing identity. Plan a production k
 `sh ./gradlew --no-daemon :app:bundleRelease` currently produces an **unsigned** AAB under `app/build/outputs/bundle/release/`; this is not proof of a signed, accepted Play upload. Production signing, bundle validation, policy/target compatibility, privacy policy/Data safety, dependency licences, distinct branding assessment and internal/any required closed testing are unresolved gates in the saved audit. Official policy access was blocked in that audit; do not claim current requirements verified. Console account-specific testing requirements remain unknown until the owner configures/checks it. Development can continue independently; guide account steps one at a time when needed.
 
 Rollback means a reviewed forward fix with a higher versionCode and compatible schema/data. Do not force a lower-code install, destructive DB downgrade or storage reset on the owner's device. Retain previous source/reports privately as appropriate, but an old APK is not a safe data rollback procedure.
+
+
+Phase03.15 review artifact: `YouPlayerTube-0.0.19-phase03.15-v18-fee0b1cc.apk`, tested sourcefee0b1cc41b80efe3ff4a9671dba88d02100e2ed. Existing owner certificate matches17; all392payloads match CI98. [Receipt and exact checksum](test-evidence/phase-03-15-collections/ci98-owner-delivery.json). Choose Update; never substitute the differently signed CI APK or uninstall to resolve an unexpected mismatch. No production-key or backup-policy change.
+
+
+Phase03.16 targets an in-place owner v18→v19 test update, keeping the existing owner certificate, package, Roomv1, Library/collections/playlists/grants and backup policy. History is local-only and recording defaultsON when its new preference key is absent; OFF retains existing history, and subsequent actual play/resume after enabling can record. No production signing transition is authorized. APK identity/payload and actual update evidence must pass before delivery; [current report](test-evidence/phase-03-16-history/report.md).
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

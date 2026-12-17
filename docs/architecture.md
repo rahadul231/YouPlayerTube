@@ -1,6 +1,6 @@
 # Current application architecture
 
-Updated 2026-12-13. This describes the YPT-019 review branch, version15. Earlier milestone plans are history, not competing current ownership rules. See [handover](developer-handover.md) for the correct branch, [requirements](requirements.md) for scope and [progress](progress.md) for evidence.
+Current review architecture: Phase03.16 / version19 on codex/playback-history, based on all of unmerged PR22/c2062cd. Main remains4725cb6. [Actual status/evidence](test-evidence/phase-03-16-history/report.md); earlier sections retain their historical milestones.
 
 ## Modules and boundaries
 
@@ -64,3 +64,27 @@ Historical design/evidence: [persistence](phase-03-2-plan.md), [local workflow](
 SavedPlaylistRepository and PlaylistViewModel add durable definitions over the unchanged Roomv1 tables. RoomLibraryRepository provides reactive catalog/detail reads and transactional local-member validation/deduplication/position rebuilding. Rename updates only the name, retaining ID/creation time. A Library FK cascade removes membership, never a file; the editor explains this and exposes existing access/Locate recovery. [Detailed scope and limits](phase-03-14-saved-playlists.md).
 
 Playlist browser/target dialogs live under Library, with saved selected identity/pending additions and normal Back handling. Every edit is metadata-only and leaves the active engine/queue untouched. Explicit Play playlist passes its saved ordered IDs through existing startLibraryQueue, which re-resolves Library sources and owns all missing-file/transport/background/PiP logic.100-item capacity is explicit; no silent truncation or provider-stream conversion. Definitions persist; a stopped/dead process's active queue is not automatically restored. Package/backup/signing/data lifetimes are unchanged. About now reads actual APK version metadata to avoid stale hardcoded milestone identity.
+
+
+## Phase03.15 — app-local collections
+
+SavedCollectionRepository exposes bounded reactive reads, explicit local membership set/unset and bounded ordered member resolution. RoomLibraryRepository reuses v1 favorites/watch_later with insert-ignore for duplicate additions, per-page flag reads and transactional page/counts. External legacy metadata is kept; new additions require local known media. Removal deletes only the association. SavedCollectionViewModel owns task query/page/selection, safe pending writes, observer restart after read failure and stale-membership validation; collection selection is separate from Library selection and durable memberships. MainActivity/manual DI creates it alongside the existing models. SavedCollectionScreens dialogs route Play to the same LocalPlaybackViewModel/engine queue; no second player or collection-specific service. Queue launch closes the dialog only on actual accepted launch. Membership edits do not change an active queue, play intent or source bytes. History remains separate. Native/platform implementations, schema/preferences/backup/permissions/dependencies are unchanged. [Actual validation](test-evidence/phase-03-15-collections/report.md).
+
+
+Collection Search focus: the Dialog keeps an explicit non-editor focus target on its existing heading. IME Search requests that target rather than clearing whole-window focus; modern large-font/recreated windows had persistently retained the editor even after native-window readiness and25s observation. This changes only collection UI focus, not the engine, queue, schema or stored media. The original focus-false assertion and diagnostic traces remain in Android tests. [Causal limits and evidence](test-evidence/phase-03-15-collections/ci95/modern-focus-diagnosis.json).
+
+
+Collection request identity: each open/close/query/page request has a process-local monotonic revision. StateFlow otherwise conflates a return to the last delivered window while UI has already entered Loading, leaving no new repository read. The revision is not persisted and changes no media/membership schema. JVM cases cover idempotent reopen and standard-dispatcher conflated close/reopen/search round trips. Native CI96 causation remains separate until its observed-state diagnostics establish it.
+
+
+CI97 diagnostic clarification: its filter failure was Ready data with empty field/query, distinct from the deterministic request-conflation Loading bug. Android tests now establish native editable input focus before SetText and retain actual text/model/focus assertions. CI98 verifies both corrections; the final report preserves each diagnosis and its causal limits.
+
+
+## Phase03.16 — actual-play local history
+
+PlaybackEngine calls one app-scoped PlaybackHistoryRecorder from Media3 onEvents with actual isPlaying plus selected audio/video tracks and a native item-transition token. No UI-open/progress heartbeat recording. A FIFO serializes records/metadata edits/preference writes; each record checks durable history_recording before storage, so failed reads do not enable recording by default. The recorder has no player control API and cannot stop playback on a history-storage error.
+
+PlaybackHistoryRepository supplies bounded newest-first pages, stable current-item resolution and latest/clear/remove writes. RoomLibraryRepository groups existing v1 events for reads, reuses latest identity/consolidates that media ID only on actual playback, and preserves older timestamps against delayed events. No schema migration/destructive fallback. PlaybackHistoryViewModel owns saved open/query/page, immediate explicit Retry, pending/errors/confirmation; dialog Search has a non-editor focus target and keeps its editor mounted while typing. UI replay enters the same canonical queue. MainActivity/manual DI owns only UI models; app scope owns recorder/player across background/PiP/recreation. History data is durable; the active session queue remains separately ephemeral after process termination.
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

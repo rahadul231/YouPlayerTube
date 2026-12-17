@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.PlaybackHistoryTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T19:38:08.119Z" hostname="runnervmdxvd2" time="0.046">
+  <properties/>
+  <testcase name="disabledRecordingKeepsHistoryAndEnablingAppliesToNextActualResume" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.008"/>
+  <testcase name="preferenceReadFailureFailsClosedAndStorageErrorsDoNotKillFutureRecording" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.004"/>
+  <testcase name="individualRemovalIsOrderedAfterEarlierWritesWithoutDiscardingOtherItems" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.003"/>
+  <testcase name="recordsActualPlayEdgesNotOpeningProgressOrUnsupportedReferences" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.002"/>
+  <testcase name="staleSearchIsCancelledAndReadErrorsNeverBecomeEmptySuccess" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.012"/>
+  <testcase name="browsePastHundredSearchRestoreAndReopenKeepLatestOrdering" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.009"/>
+  <testcase name="queuedWriteFinishesBeforeClearAndSteadyPlaybackDoesNotRecreateClearedEntry" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.003"/>
+  <testcase name="historyEditsHaveConfirmationAndSurfaceFailuresWithoutFalseSuccess" classname="com.youplayertube.app.PlaybackHistoryTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

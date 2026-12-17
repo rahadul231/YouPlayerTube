@@ -1,6 +1,6 @@
 # Phase03.15 proposal — app-local Favorites and Watch Later
 
-**PLANNED, not implemented or approved for application coding.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
+**Owner approved implementation after PR19 integration verification. IMPLEMENTED / TESTED in automation on PR22; Samsung v18 unverified.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
 
 ## Requirements and first complete workflow
 
@@ -46,3 +46,18 @@ No substantial dependency, SDK/toolchain, package, permission, signing, backup o
 Acceptance: both local collections support add/remove, honest counts and complete search/paged browsing; memberships survive restart/update; selected items really play through the existing queue; all original files/Library/preferences/playlists survive collection edits; unavailable records/recovery/errors remain visible; automated reports and separately reported Samsung checks meet their stated scope. These are intended app features. Production signing/App Signing, privacy/Data safety, branding/licences/official-policy access, AAB/release testing and Play Console gates remain independent publication work.
 
 Suggested Samsung check after a future implementation: update in place; add the same item twice to both collections; browse/search and play; restart and verify memberships; remove from one collection and confirm the other/Library/file remain; try disposable missing/relink; verify queue/fullscreen/PiP/background and large-font/TalkBack controls. These are **future unrun checks**, not covered by current v17 acceptance.
+
+
+## Owner implementation approval — 2026-12-17
+
+Owner explicitly approved Favorites/Watch Later implementation after merging19 at58011d7. Unchanged head and202documentation-only paths verified; merge commit4725cb6a77964a3021f0c8da6fc66f55d2267a63 preserves213991a+58011d7 parents and exact candidate tree. Main CI91 is running; feature code is held until its required gates pass. New branch codex/local-collections starts at that actual main. Existing key/package/data preserved, history separate, no Play publication. [Progress](progress.md).
+
+
+## Implementation checkpoint
+
+MainCI91 has completed successfully before feature coding. The collection workflow is now IMPLEMENTED on codex/local-collections;112JVM tests have executed successfully and all11new Android SQLite/UI cases compile. Native focus, full regressions, upgrade/restart and owner-signature/payload delivery verification remain pending. See [actual report](test-evidence/phase-03-15-collections/report.md); these are not yet runtime/device passes. The original coding-approval and RUNNING statements above are historical checkpoints, superseded within this scope.
+
+
+## Final verification
+
+Phase03.15 Favorites/Watch Later is IMPLEMENTED / TESTED in automation on unmerged PR22. Exact app/test/workflow source **fee0b1cc41b80efe3ff4a9671dba88d02100e2ed** passes CI98 attempt1: **114JVM;11focused Android cases EACH API28/36/37;92full Android cases EACH API28/36/37**,0failures/errors/skips. Five separate retained-data checkpoints and two actual restart outcomes pass perplatform; CI lint0errors/26warnings and artwork regeneration pass. Cloud114JVM/build/lint0errors19warnings also pass; guarded final assembly reuses unchanged tasks, not a new test execution. Existing-key owner **v18 /0.0.19-phase03.15** APK matches delivered17certificate and all392tested CI98payloads. Exact filename/source/checksum and retained92–97failures/unrun gates are in the [final report](test-evidence/phase-03-15-collections/report.md). App dialog focus and request-conflation defects are corrected; distinct native editor text-entry synchronization is corrected with original assertions/budgets preserved. No schema/permission/dependency/backup/platform/player change; all66requirements/artwork preserved. **Samsung v18 is UNVERIFIED**; prior owner17acceptance and encrypted-key backup/restoration remain separate. History remains separate; no PR merge, branch deletion or Play publication.

@@ -10,7 +10,7 @@ on:
         description: 'Emulator target (use one API for an affected-platform verification)'
         type: choice
         default: all
-        options: [all, '28', '36', '37.0', modern, '28-and-36', build-only, pip-focused, playlist-focused]
+        options: [all, '28', '36', '37.0', modern, '28-and-36', build-only, pip-focused, playlist-focused, collections-focused, history-focused]
 
 permissions:
   contents: read
@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   build-debug:
-    needs: [pip-focused, playlist-focused]
-    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || inputs.api != 'pip-focused' && inputs.api != 'playlist-focused') }}
+    needs: [pip-focused, playlist-focused, collections-focused, history-focused]
+    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused') }}
     # Pinned: ubuntu-latest is migrating from 24.04 to 26.04 (Oct 19 - Nov 19, 2026).
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -158,8 +158,8 @@ jobs:
           if-no-files-found: warn
 
   android-device-tests:
-    needs: [pip-focused, playlist-focused]
-    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || (inputs.api != 'build-only' && inputs.api != 'pip-focused' && inputs.api != 'playlist-focused')) }}
+    needs: [pip-focused, playlist-focused, collections-focused, history-focused]
+    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || (inputs.api != 'build-only' && inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -177,46 +177,46 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
-      - name: Build app, device tests and delivered v16 upgrade baseline
+      - name: Build app, device tests and delivered v18 upgrade baseline
         run: |
-          git worktree add ../phase0314-v16 dec055c6af0b8191e0ff9a0e32c536932467ae3f
-          # Only tests/diagnostics change; baseline production sources stay at owner v16.
-          cp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0314-v16/app/src/androidTest/java/com/youplayertube/app/
-          cp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0314-v16/app/src/androidTest/java/com/youplayertube/app/
-          cp app/src/androidTest/AndroidManifest.xml ../phase0314-v16/app/src/androidTest/AndroidManifest.xml
+          git worktree add ../phase0316-v18 c2062cdece2844c350e0ff9ad0d7cce7f3956b54
+          # Only tests/diagnostics change; baseline production sources stay at owner v18.
+          cp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0316-v18/app/src/androidTest/java/com/youplayertube/app/
+          cp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0316-v18/app/src/androidTest/java/com/youplayertube/app/
+          cp app/src/androidTest/AndroidManifest.xml ../phase0316-v18/app/src/androidTest/AndroidManifest.xml
           # Keep resolver failures and their transport cause, not only UnknownPluginException.
           # pipefail preserves the required baseline build gate when tee saves diagnostics.
           set -euo pipefail
-          (cd ../phase0314-v16 && sh ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest) 2>&1 | tee baseline-dependency-resolution.txt
+          (cd ../phase0316-v18 && sh ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest) 2>&1 | tee baseline-dependency-resolution.txt
           sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Probe public Compose metadata after a failure
         if: failure()
         run: python scripts/diagnose-compose-resolution.py | tee compose-repository-probe.json
       - name: Start Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
-      - name: Record v16 same-emulator lifecycle controls (diagnostic only)
+      - name: Record v18 same-emulator lifecycle controls (diagnostic only)
         if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
         run: |
-          adb install -r ../phase0314-v16/app/build/outputs/apk/debug/app-debug.apk
-          adb install -r -t ../phase0314-v16/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb install -r ../phase0316-v18/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../phase0316-v18/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           for attempt in 1 2 3; do
             adb logcat -c
-            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "control-v16-$attempt.txt"
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "control-v17-$attempt.txt"
             # Diagnostic baseline failures stay failed and are never current-version passes.
-            python scripts/instrumentation-report.py "control-v16-$attempt.txt" "control-v16-$attempt.xml" || true
+            python scripts/instrumentation-report.py "control-v17-$attempt.txt" "control-v17-$attempt.xml" || true
             python - "$attempt" <<'PYCONTROL'
           import pathlib,sys,xml.etree.ElementTree as E
-          n=sys.argv[1];r=E.parse(f'control-v16-{n}.xml').getroot()
+          n=sys.argv[1];r=E.parse(f'control-v17-{n}.xml').getroot()
           assert int(r.get('tests',0))==1 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
-          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path(f'control-v16-{n}.txt').read_text(), 'Control aborted/unrun'
-          print(f'V16 CONTROL ONLY: executed1, failures={r.get("failures")}; not a current-version gate')
+          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path(f'control-v17-{n}.txt').read_text(), 'Control aborted/unrun'
+          print(f'V18 CONTROL ONLY: executed1, failures={r.get("failures")}; not a current-version gate')
           PYCONTROL
-            adb logcat -d > "control-v16-$attempt-logcat.txt"
+            adb logcat -d > "control-v17-$attempt-logcat.txt"
           done
       - name: Verify signed upgrade from baseline without uninstall
         run: |
-          adb install -r ../phase0314-v16/app/build/outputs/apk/debug/app-debug.apk
-          adb install -r -t ../phase0314-v16/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb install -r ../phase0316-v18/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../phase0316-v18/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#prepare com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee baseline-prepare.txt
           grep -q 'OK (1 test)' baseline-prepare.txt
           adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -227,14 +227,14 @@ jobs:
         run: |
           adb logcat -c
           bash scripts/run-device-tests.sh
-      - name: Repeat affected v17 lifecycle case with original assertions
+      - name: Repeat affected v19 lifecycle case with original assertions
         if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
         run: |
           for attempt in 1 2 3; do
             adb logcat -c
-            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "current-v17-$attempt.txt"
-            python scripts/instrumentation-report.py "current-v17-$attempt.txt" "current-v17-$attempt.xml"
-            adb logcat -d > "current-v17-$attempt-logcat.txt"
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "current-v19-$attempt.txt"
+            python scripts/instrumentation-report.py "current-v19-$attempt.txt" "current-v19-$attempt.xml"
+            adb logcat -d > "current-v19-$attempt-logcat.txt"
           done
       - name: Verify database and preferences through package replacement
         run: |
@@ -247,7 +247,7 @@ jobs:
       - name: Verify actual process-death and fresh-launch navigation
         run: |
           python scripts/restoration-test.py
-          # Read the retained v1 playlist/Library/preferences again after actual
+          # Read retained v1 collections/playlist/Library/preferences again after actual
           # process death and force-stop, not merely reopening a Room connection.
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee restart-verify.txt
           grep -q 'OK (1 test)' restart-verify.txt
@@ -264,6 +264,10 @@ jobs:
           done
           for orientation in 1 0; do
             adb exec-out run-as com.youplayertube.app cat "files/library-a11y-$orientation.png" > "player-screenshots/library-a11y-$orientation.png" || true
+          done
+          for orientation in 1 0; do
+            adb exec-out run-as com.youplayertube.app cat "files/collection-a11y-$orientation.png" > "player-screenshots/collection-a11y-$orientation.png" || true
+            adb exec-out run-as com.youplayertube.app cat "files/history-a11y-$orientation.png" > "player-screenshots/history-a11y-$orientation.png" || true
           done
           mkdir -p launcher-renders
           adb shell run-as com.youplayertube.app ls files | grep "^launcher-.*png$" | while read -r name; do
@@ -287,8 +291,8 @@ jobs:
             launcher-renders/
             device-tests.txt
             talkback-availability.txt
-            control-v16-*
-            current-v17-*
+            control-v17-*
+            current-v19-*
             baseline-dependency-resolution.txt
             compose-repository-probe.json
             baseline-prepare.txt
@@ -379,4 +383,104 @@ jobs:
             playlist-focused*.txt
             TEST-playlist-focused.xml
             emulator.log
+          if-no-files-found: warn
+
+  # Verify new collections SQLite/UI behaviour before expanding to all regressions.
+  collections-focused:
+    if: (github.event_name == 'workflow_dispatch' && inputs.api == 'collections-focused') || (github.event_name == 'pull_request' && github.head_ref == 'codex/local-collections')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36, '37.0']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: wrapper
+      - name: Build matching APK pair
+        run: sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Start focused Android emulator
+        run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Execute new real SQLite and collections UI cases
+        run: |
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c
+          set -o pipefail
+          timeout 360 adb shell am instrument -r -w -e timeout_msec 90000 -e class com.youplayertube.app.SavedCollectionDatabaseTest,com.youplayertube.app.SavedCollectionUiTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee collections-focused.txt
+          python scripts/instrumentation-report.py collections-focused.txt TEST-collections-focused.xml
+      - name: Preserve evidence
+        if: always()
+        run: |
+          timeout 15 adb logcat -d > collections-focused-logcat.txt || true
+          git rev-parse HEAD > collections-focused-source.txt
+          mkdir -p collection-screenshots
+          for orientation in 1 0; do
+            adb exec-out run-as com.youplayertube.app cat "files/collection-a11y-$orientation.png" > "collection-screenshots/$orientation.png" || true
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: collections-focused-${{ matrix.api }}-reports
+          path: |
+            collections-focused*.txt
+            TEST-collections-focused.xml
+            emulator.log
+            collection-screenshots/
+          if-no-files-found: warn
+
+  # New history checks must pass before the complete existing regressions.
+  history-focused:
+    if: (github.event_name == 'workflow_dispatch' && inputs.api == 'history-focused') || (github.event_name == 'pull_request' && github.head_ref == 'codex/playback-history')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36, '37.0']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: wrapper
+      - name: Build matching APK pair
+        run: sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Start focused Android emulator
+        run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Execute new real SQLite, history UI and native playback cases
+        run: |
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c
+          set -o pipefail
+          timeout 360 adb shell am instrument -r -w -e timeout_msec 90000 -e class com.youplayertube.app.PlaybackHistoryDatabaseTest,com.youplayertube.app.PlaybackHistoryUiTest,com.youplayertube.app.PlaybackHistoryEngineTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee history-focused.txt
+          python scripts/instrumentation-report.py history-focused.txt TEST-history-focused.xml
+      - name: Preserve evidence
+        if: always()
+        run: |
+          timeout 15 adb logcat -d > history-focused-logcat.txt || true
+          git rev-parse HEAD > history-focused-source.txt
+          mkdir -p history-screenshots
+          for orientation in 1 0; do
+            adb exec-out run-as com.youplayertube.app cat "files/history-a11y-$orientation.png" > "history-screenshots/$orientation.png" || true
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: history-focused-${{ matrix.api }}-reports
+          path: |
+            history-focused*.txt
+            TEST-history-focused.xml
+            emulator.log
+            history-screenshots/
           if-no-files-found: warn

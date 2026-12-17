@@ -1,0 +1,146 @@
+[
+  {
+    "id": 17155412233,
+    "name": "history-focused-37.0-reports",
+    "digest": "sha256:3936b9b839b420b08b9f28b53fc7ca2741aa0dba9863e5405bd44ae9f39eb5ce",
+    "counts": {
+      "tests": 12,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "archive_inventory": [
+      {
+        "path": "history-focused-logcat.txt",
+        "sha256": "8ddadc576fe76ef600b8ab926dafbecdb9be1243413328495bc80fcca940ef6f",
+        "size": 9607159
+      },
+      {
+        "path": "TEST-history-focused.xml",
+        "sha256": "6ceedecdd393e244079200e8ff5ac35836c766f574a0a63febb9e8d9b18c30ed",
+        "size": 104911
+      },
+      {
+        "path": "emulator.log",
+        "sha256": "c2070a6a77dde9cffe3612c4852c2f5fe7db1b1b18ca0a611d01449ecbd07ecf",
+        "size": 13794
+      },
+      {
+        "path": "history-focused-source.txt",
+        "sha256": "5e658b9191863c94536f08810b4be795f4b4a62a2ec0938479771b86e1b18434",
+        "size": 41
+      },
+      {
+        "path": "history-focused.txt",
+        "sha256": "013d14af2cb5f31e128937cec0a4c80a5fd78241812d10bedea8cd50e37091a2",
+        "size": 20452
+      },
+      {
+        "path": "history-screenshots/0.png",
+        "sha256": "4a6d47898818252341f75a67805be430a93fa4aa087f191c96b5b792513c7148",
+        "size": 57
+      },
+      {
+        "path": "history-screenshots/1.png",
+        "sha256": "82b3a8b59ffaabcf5d9185b7be209c9de6f49ef2326f53078b61a7f4d076e8be",
+        "size": 57
+      }
+    ]
+  },
+  {
+    "id": 17152743788,
+    "name": "history-focused-36-reports",
+    "digest": "sha256:5106347fce054abac928eb1e7b0c376979fb9f9f6967bc7c9cd25792c511d2da",
+    "counts": {
+      "tests": 12,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "archive_inventory": [
+      {
+        "path": "emulator.log",
+        "sha256": "d80672ffcb6b301a6ceef77b0e4d72ddae3baab905f8aa5c812a625f74d8b6a0",
+        "size": 14255
+      },
+      {
+        "path": "TEST-history-focused.xml",
+        "sha256": "6c04ef53161d39d1c98dc930f7307fe52f066830d45325db8e0a457fb7caeb28",
+        "size": 104931
+      },
+      {
+        "path": "history-focused-logcat.txt",
+        "sha256": "696c64e53cdaa3e72647920f92edcaca8b93b7e31a25f4b818d81d3bec59a143",
+        "size": 10453806
+      },
+      {
+        "path": "history-focused-source.txt",
+        "sha256": "5e658b9191863c94536f08810b4be795f4b4a62a2ec0938479771b86e1b18434",
+        "size": 41
+      },
+      {
+        "path": "history-focused.txt",
+        "sha256": "eb3a65f84d49ea2b4328b55990da7b79ff2c664ff8971d68d50bc2e026707fa3",
+        "size": 20456
+      },
+      {
+        "path": "history-screenshots/0.png",
+        "sha256": "4a6d47898818252341f75a67805be430a93fa4aa087f191c96b5b792513c7148",
+        "size": 57
+      },
+      {
+        "path": "history-screenshots/1.png",
+        "sha256": "82b3a8b59ffaabcf5d9185b7be209c9de6f49ef2326f53078b61a7f4d076e8be",
+        "size": 57
+      }
+    ]
+  },
+  {
+    "id": 17152634572,
+    "name": "history-focused-28-reports",
+    "digest": "sha256:d900e75d38e7932e0b056ea6f308b27f421451e4be1299a5cbff9088dac2d0fe",
+    "counts": {
+      "tests": 12,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "archive_inventory": [
+      {
+        "path": "TEST-history-focused.xml",
+        "sha256": "b17af8439d2cfa18ff0da27950b5344534d15fcd30c71cb46f006441d61283fc",
+        "size": 104931
+      },
+      {
+        "path": "emulator.log",
+        "sha256": "37593b95b549d164f6f7e5536104272baf36f3ad073bbd54a61b2186f516f5d5",
+        "size": 13973
+      },
+      {
+        "path": "history-focused-logcat.txt",
+        "sha256": "1872d4cabd74926243d564efe25658477cce9bf47ef6037110941e41b730d849",
+        "size": 2297857
+      },
+      {
+        "path": "history-focused-source.txt",
+        "sha256": "5e658b9191863c94536f08810b4be795f4b4a62a2ec0938479771b86e1b18434",
+        "size": 41
+      },
+      {
+        "path": "history-focused.txt",
+        "sha256": "68f666ee919aeef4721ceb81952ce81549166683bc425944f292a898f2ae4c24",
+        "size": 20456
+      },
+      {
+        "path": "history-screenshots/0.png",
+        "sha256": "4a6d47898818252341f75a67805be430a93fa4aa087f191c96b5b792513c7148",
+        "size": 57
+      },
+      {
+        "path": "history-screenshots/1.png",
+        "sha256": "82b3a8b59ffaabcf5d9185b7be209c9de6f49ef2326f53078b61a7f4d076e8be",
+        "size": 57
+      }
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+12-17 19:34:09.783  2309  3685 I System.out: HISTORY_EDITOR class=android.view.View editable=false focused=false description=null hint=null
+12-17 19:34:16.941  2309  3685 I System.out: HISTORY_EDITOR class=android.widget.EditText editable=true focused=true description=null hint=null
+12-17 19:34:32.714  2309  4081 I System.out: HISTORY_EDITOR class=android.view.View editable=false focused=false description=null hint=null

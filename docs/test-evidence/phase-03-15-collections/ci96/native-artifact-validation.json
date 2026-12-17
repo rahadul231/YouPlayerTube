@@ -1,0 +1,611 @@
+[
+  {
+    "name": "android-api-37.0-reports",
+    "id": 17126285657,
+    "digest": "sha256:1f4c8b4af88a867b0062f5990dec6f465b85e105061ca03510efdc2a6740f697",
+    "counts": {
+      "tests": 92,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inventory": [
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "size": 101441,
+        "sha256": "9146f62a142edcd9c855a7642697403df86ba6be3b655696103b5321e5aa104c"
+      },
+      {
+        "path": "baseline-prepare.txt",
+        "size": 76,
+        "sha256": "e98f921847bf0356e99ad86a009f9b6c5f54dc367f4593cef40eaa37fbbbfd8e"
+      },
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "size": 333220,
+        "sha256": "6717c3c897dc3eae2476ce44bb565d3e00253e96c9d2f65156c10d9de9eb951c"
+      },
+      {
+        "path": "baseline-verify.txt",
+        "size": 76,
+        "sha256": "ba7d7fdd911577589635234d8e4ef633d1132d29e3e8bd17e04bfb16dc61d2f4"
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "size": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "path": "emulator.log",
+        "size": 17685,
+        "sha256": "ecb78d42683099d372d4def077abd708498806088389d880c527d5b3b8e9fa73"
+      },
+      {
+        "path": "device-tests.txt",
+        "size": 88568,
+        "sha256": "d970ba2abfe89996190bd0a67b5a59fcb7ae0c84b9701f8c607c4c1a7cf2fc51"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "size": 20227,
+        "sha256": "9c34336f39c9ac582e125eab1395e75036b7169b03566191a8ab57944bd444a5"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "size": 1259,
+        "sha256": "0275ce6e659ccba7f7e4056b596b6158c4e316e40aaa6caf62b2bb5e59333af1"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "size": 2344,
+        "sha256": "317efb708187fa716c7809da80dfdeab32d7004d1e74ace980dca589d3dcafee"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "size": 6601,
+        "sha256": "c6023768a5e146a5d6a327220c70b640f5ef1449e992b78580d313f4841cad15"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "size": 19374,
+        "sha256": "332031faf66b0a9d99a8b581fae9950cd6a27d79dee1db8168c9a2a28bfe7b32"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "size": 1113,
+        "sha256": "35aeaa77e4c343b66451a0a6867c980449c7d40008a28f959ddd1244fa762453"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "size": 2156,
+        "sha256": "a751d3682aeb16671b4ab4ccffe1f5592216fddab7a446388480ff57c283b4eb"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "size": 6211,
+        "sha256": "cd4443019fa552c840fd3d38e018346388263d65d7552c4a0ac9bf5268584e52"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "size": 18445,
+        "sha256": "cff6cca798b1f9c32606478e996a37fec4e2eeaeedeb7d35051f3f43bd53af5c"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "size": 1058,
+        "sha256": "08cfd1ae2f1aa9eda3473aaee72645f47c74c618cc273c4c41467617bdb98928"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "size": 2013,
+        "sha256": "c4b60af7eae425bc38926cee2eda375380deb58f1a9343509aaa862e07a0c586"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "size": 5803,
+        "sha256": "aa9db79e38c8b0eac80f98e8905d03958596337b722f8c17e5b82059e5c9db7a"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "size": 19650,
+        "sha256": "84a73b3896072efc4173b0501cd11369d0cb3b3142089740a80474bf5a09f570"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "size": 1198,
+        "sha256": "62b68f11e396f1b9e83b58cf829c39fbf7eb1355893679e5f9a21a25310a83c8"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "size": 2213,
+        "sha256": "6289ff99e281982c193c05c2c3580a0a7da73886c11aea078e122cf423b629de"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "size": 6343,
+        "sha256": "2433c0d36060e6a787021fb621b2deede9e1ae1023a3ca97c8b0419dd0ed9585"
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "size": 72846,
+        "sha256": "bc480038e79ef27fd36319944ff31ed0620395891710a5a544885ed4a2f0d76f"
+      },
+      {
+        "path": "launcher-renders/launcher-themed-concept.png",
+        "size": 18935,
+        "sha256": "9294faeefa01303ba99dce625192686275317c7c339c7cd9025fc7e91cc7f124"
+      },
+      {
+        "path": "logcat.txt",
+        "size": 25084018,
+        "sha256": "03f376a7b816f986acd7d37e5ab4e70bc51ce9e7360d2e2c0a3ac2d44e8792dd"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-0.png",
+        "size": 27115,
+        "sha256": "7559496cabde6064c4dff910cb7ca381aa03a05b2aa0e46a6c16ae429c21bd0c"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-1.png",
+        "size": 40624,
+        "sha256": "534bc2e222d9fe690608c4353cf5868aa6f1a89d3b5eaacf8e737cfc4a2afe11"
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "size": 31899,
+        "sha256": "9eb165f00acc3640254e09c4b9ac3c6ad396231d6c6349f04748f5c91c0572cc"
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "size": 41309,
+        "sha256": "4270dbb7c55c2942315b1f85be01f4fb89192395b544abaac81cf52156c757be"
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "size": 166320,
+        "sha256": "4c497c0c1c00c51d3a4a0dff1c83f268db6c1313aec0faf162417608d8cea07d"
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "size": 168664,
+        "sha256": "0a7788c260bf123083364d0b91a52fd40cebe4094cb8f876918ce53497a1bc6f"
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "size": 18098,
+        "sha256": "fc7f799a4a010754f874fdf6ff12c3d30ac112d5a4e9c5b28282585d2101f0f7"
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "size": 27088,
+        "sha256": "a41c0f94910d01774f11e0c5906f4a0ac9a32c9d079a508b56136017dc4eb82f"
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "size": 27350,
+        "sha256": "a4183a28f68827e7f6150e3c39203271dbb6a89fb12f02e2c34b92e2e95eed84"
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "size": 24550,
+        "sha256": "90f97807814c2f7ba35bc16484a78e76573f99613f74cfa8e76fcfdeb876bb0a"
+      },
+      {
+        "path": "talkback-availability.txt",
+        "size": 93,
+        "sha256": "b83b2fe0bde1d56859286f8db728e812dd031727665f37ac22a9231a2a7fe466"
+      }
+    ]
+  },
+  {
+    "name": "android-api-28-reports",
+    "id": 17124767330,
+    "digest": "sha256:8077887ae0c4c491148863accf2a56c2f2cd02680b6882de9b180ad832594ad7",
+    "counts": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inventory": [
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "size": 12779,
+        "sha256": "cd187aa8773dde26b18224bc3575df725f995629f44596586983919d407b3def"
+      },
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "size": 332923,
+        "sha256": "5ad871637afa5a6fb03d9f621cb494096699b840e93ecc00283b077c4cda0a20"
+      },
+      {
+        "path": "baseline-prepare.txt",
+        "size": 76,
+        "sha256": "8ace31608199b4f56560080f571017398c1e339282d7b31c583b8874cd3ec03d"
+      },
+      {
+        "path": "baseline-verify.txt",
+        "size": 76,
+        "sha256": "779a3eaec196e9356a0d66cad6c5b313e2c2bdc67c53190db6930a970d111462"
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "size": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "path": "device-tests.txt",
+        "size": 87016,
+        "sha256": "c5602e5f56a0cda182abd23742c583795dd5552cf9a3480c62b2de8cb68a4ca0"
+      },
+      {
+        "path": "emulator.log",
+        "size": 41868,
+        "sha256": "9eb0e82cc5544aabc27ddf54144405ca57bab66391f6b3f5d1670ccb881741fa"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "size": 16904,
+        "sha256": "9be327162f7c8407b13a3f40498e587d065a5bef6d770bb7300cd4052088429c"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "size": 1008,
+        "sha256": "6bcb3a23a5463b37634edb80468204348a86161b33d7c399022e604618a2cdf7"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "size": 1888,
+        "sha256": "d3f9b5d30466eb2ddbf6d0783a33b1122ccdf29e9d1875cc7a7e5cd16c3bf52d"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "size": 5675,
+        "sha256": "8dca706fb26f18ff4eb4565b7b07004879bcd59737d377c885d4361b93b7448e"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "size": 16537,
+        "sha256": "520ecc262f7bca934e0dff091906d8d83e17b622ea7e476dad851e961f8374c2"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "size": 961,
+        "sha256": "cdaec6453247ab5879902d1f6b3c6087e329df2403ed1cbb1c96e33e531969d1"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "size": 1811,
+        "sha256": "55c2ccedca02d571a940b418ede36d0f5300ebb1aa088faf218b43b5e6798fd6"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "size": 5508,
+        "sha256": "035a4fedf631163d4d1b57cdce3211c7cf2ab1d3879afccf28e4496e35280fb7"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "size": 16405,
+        "sha256": "355728a7d8fa62068d7acbe7625bb2c3ba13ce2144ed2662f7ab94964a39434f"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "size": 940,
+        "sha256": "febf51acec80e3a6e82eea41c9d04195f8e72d8defc649b3b633659b5e60067c"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "size": 1790,
+        "sha256": "a1c73e63b7a644be74a63fd66da095d75eda056c1277e2691930615cb8bc4f08"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "size": 5437,
+        "sha256": "2cbb78759d8fb706a16c9dae1c5837e93480b1834b38d1d9ce12e44ae9acb266"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "size": 16726,
+        "sha256": "2b4821c56e85ba92bba4458a2a35e1f554079e7a977b602ccadb1068b95a9fe4"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "size": 993,
+        "sha256": "f82b10adfe047cfeaf5830c895518d18747e306d123648c6082928bdafd4b302"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "size": 1885,
+        "sha256": "22cf05e80bcbc695179c9e394895f44cc41fdaf6c0c7560f84f2194fa031895a"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "size": 5584,
+        "sha256": "d243421d3453b3fbeda71d66c1488c2b07f5b2021410f535b059777754b2f539"
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "size": 61324,
+        "sha256": "e0d9802b113d355e71f51efe8d6b9c9e9ce4ab054f19eb24e338233b8733895b"
+      },
+      {
+        "path": "logcat.txt",
+        "size": 3431194,
+        "sha256": "46109daa3e87f137ec31c2477c3e6e565fbb1ca88d3b211f49f7a301421bdc98"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-0.png",
+        "size": 27683,
+        "sha256": "f007ef7045fdc477b302b76c0621512bdcfc4674719a8e8afced252fee910d7c"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-1.png",
+        "size": 39196,
+        "sha256": "0eb0a66a850abbb6efd4e80e1541e27f9b4fb6e33b8c9433fadeb97f8a018c92"
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "size": 31782,
+        "sha256": "5ce1ad87ab4ce00d2dc5e03b08f27b1c714a2d23caac4aeb72c1312053ccae5f"
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "size": 41656,
+        "sha256": "98c47a029cf17176bece3e0da1d9d19d0bd971a52bb92f3cbe7f556036cde79a"
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "size": 73797,
+        "sha256": "7c13db50fc25dc4320d9977b6ce07c40d3ac46256d3f49ffeca25ecbf6d76bf8"
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "size": 74116,
+        "sha256": "dd28dfbcd55f14e5cf07ca376d5aa3d960077957a4928e0c1214525b0c7110fd"
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "size": 20826,
+        "sha256": "b420d417ba16e797e68e7c9341def1b17ebdfafc19abf528a4b70291eb74fa7d"
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "size": 15493,
+        "sha256": "4e186d82f25e228f1daeaa28cdb4d352aa454355c6362376c7a377412c8f0526"
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "size": 21095,
+        "sha256": "a0c5b40bcc592906a9c21fd071665df7a0da9efd2314639dbdaa2d5a0c708ff5"
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "size": 20022,
+        "sha256": "51b5e62698a0b6a0dddd5b5dcc72114537469322dcf664f30fd9a930291b25b9"
+      },
+      {
+        "path": "prepare.txt",
+        "size": 76,
+        "sha256": "cef6345f795b37d8acfdd582bb83d3b4bc5fc86f0efea48aa193d29c90db5dcf"
+      },
+      {
+        "path": "restart-verify.txt",
+        "size": 76,
+        "sha256": "e0454122152329dd5933bf6dbc908c3a403d8a3d6453615a5f8a5946c9c1f152"
+      },
+      {
+        "path": "restoration-window.xml",
+        "size": 15026,
+        "sha256": "d69dc5f06a373a375141c1bccf60109ddd62a9a99af03cac8dc604b20adcf561"
+      },
+      {
+        "path": "talkback-availability.txt",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "verify.txt",
+        "size": 76,
+        "sha256": "a2215018a5ce7b661998193b49153c4e6e575fd24b88bc8e7dd113729bebc2eb"
+      }
+    ]
+  },
+  {
+    "name": "android-api-36-reports",
+    "id": 17123414397,
+    "digest": "sha256:d29832f24da7a5c9b43c716f8a23d5c0002f131a513ae858f81993a550fbe27a",
+    "counts": {
+      "tests": 92,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inventory": [
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "size": 332665,
+        "sha256": "e36d7015019cbdf3500f2bd60510b8b9dca25cf151c783f5d03069fb6454f919"
+      },
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "size": 100843,
+        "sha256": "17734a226c1de88cfaf587778bbdc6937dd2a9f4a4783dd21b0229b26cbde15e"
+      },
+      {
+        "path": "baseline-prepare.txt",
+        "size": 76,
+        "sha256": "85516f39e13305f693685e85c6342ef05a79c3e341342e734d29199e44590a27"
+      },
+      {
+        "path": "baseline-verify.txt",
+        "size": 76,
+        "sha256": "08f6ebb0cdf647410d4fb5d73ac763e7a450933ebd5582258e3cfa9db29b19bc"
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "size": 2,
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      {
+        "path": "device-tests.txt",
+        "size": 87970,
+        "sha256": "7fe4b50397cf64f140e73884ee7639fbc0e9265bae4a60dd5d480182845fd94f"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "size": 20227,
+        "sha256": "4dce736be74b1b551ef71db0710580e361550a05fc426a2b9744ae6a4569e15e"
+      },
+      {
+        "path": "emulator.log",
+        "size": 21890,
+        "sha256": "95638f8a767147b6680084d4aa7e122f511e9e27f27a1c2730002bed0139ccc1"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "size": 1259,
+        "sha256": "1a2c7f781ef249519016f19b1ab0567c5454d9550cc85b39172ea18831f989fa"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "size": 2344,
+        "sha256": "5b714c0ac9e6f776eb6684b9afc70b4d92eb79745aa02e02b281beac3e4ece4f"
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "size": 6601,
+        "sha256": "c7751508364fd4d1e8ce61f4d02bb8d8daa4b82dda41565300f8952fe2a0dd8d"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "size": 19374,
+        "sha256": "775d3cb341fa27807380b9f8c55de6851a757cd1e97b49bebf8a0bc6eb3b71f7"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "size": 1113,
+        "sha256": "a73052ab56dbfb6f31f6c4dce865a1ee1cac9b308b2ce06b5ca49867c4a647ed"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "size": 2156,
+        "sha256": "a3351505c838f7c8b98c0fb20ed49283098eb6d6b4d60e2e05184d0186117d8e"
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "size": 6211,
+        "sha256": "97d335e740ab1ef4ad1c31b06becfb36bf1bab8d0b34cc796c66ab91800b1c84"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "size": 18445,
+        "sha256": "00e6e5500e944407c439f66ce19e4320c460a7748f3fe8bed5adba2b540ca3fa"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "size": 1058,
+        "sha256": "84538292f0a36757731d128e5dd06ba75776dc4e6b95cadb8e1182abe24bcdcc"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "size": 2013,
+        "sha256": "3e2e0d29a5ac4d32180f54399f880034efd70853ae27c597ce3596b211fdc8b1"
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "size": 5803,
+        "sha256": "b24ab11ceae35aa06e378b73acc3dff1395eaa418b5a0e11d2f95dd962cebf18"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "size": 19650,
+        "sha256": "6a3318b06e25506acdb4333f7d23df318e962d5a227bb264dfecc88b85d29a04"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "size": 1198,
+        "sha256": "ce79ab6fdb67a8e33ea2c1579aa2300ee7083a39dbb056bf7a22d3bf5543f1db"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "size": 2213,
+        "sha256": "a8c7db38e5bf486cca0cc34617f01a61d53404f0d865b6446d034b083a7a1fa0"
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "size": 6343,
+        "sha256": "81981500a4b64b4bda932a2b20b0d94705ccf0a48d491a856602dfe314e6a694"
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "size": 72846,
+        "sha256": "b739510023333c2528924c21b010417442ce04f7196e822ad9c3022997e8c5cc"
+      },
+      {
+        "path": "launcher-renders/launcher-themed-concept.png",
+        "size": 18935,
+        "sha256": "0cde01be6a2ddbf7651ba38d618473b0f136e5bb8a8d0504a1aea8b0912643d6"
+      },
+      {
+        "path": "logcat.txt",
+        "size": 20919999,
+        "sha256": "f333c7da250d7bc5f0220125ccbbafd77a44a175bdd3a60fc4ecef6ffbccd686"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-0.png",
+        "size": 24376,
+        "sha256": "1d2d73af0826727f98b22e95cfab24f714626c98a72a0a1fb14a0b9a16439229"
+      },
+      {
+        "path": "player-screenshots/collection-a11y-1.png",
+        "size": 39384,
+        "sha256": "8b0f53b06310610bffb836e47a02f3eccc5e9a902f9f5e29c39002765cf25750"
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "size": 29416,
+        "sha256": "2d62ab834b5ce04531f45aab4e2e0159a41fef6d69f53fbc7bf1e5e6c1c33ef3"
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "size": 40769,
+        "sha256": "fd95bb54c9c859251592633f27efa9b7e1830f6345d1074710507ff667791647"
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "size": 168900,
+        "sha256": "2f3071b2c209ee704869239800221118f094ebc5576093a43eca43e6dd7e589e"
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "size": 167620,
+        "sha256": "0e1e19a84e192c3668cbfd3d7f02330ecb4c14d2f70f39756a46b95d94a7ef66"
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "size": 25561,
+        "sha256": "905fa2e34656372b1254d81762c4f075f9092b7004013ac0d6855e02ce831f50"
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "size": 18090,
+        "sha256": "751ece233e36e651c55439fc82a3fe662edcf1b9b6784a8eb304dbda2dc82fbd"
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "size": 25824,
+        "sha256": "82dced78f23712fd057b6d273fdd3afc9ddbcf39ef03776288ff31bfdc5466ca"
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "size": 24479,
+        "sha256": "1aed49ecef8561b6babef3c493079c7d8d4501a17865db03a34004f5e9ef1abc"
+      },
+      {
+        "path": "talkback-availability.txt",
+        "size": 93,
+        "sha256": "b83b2fe0bde1d56859286f8db728e812dd031727665f37ac22a9231a2a7fe466"
+      }
+    ]
+  }
+]

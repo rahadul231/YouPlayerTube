@@ -1,0 +1,15 @@
+{
+  "status": "executed JVM success within overall failed Android-test-compile build",
+  "counts": {
+    "tests": 112,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_collection_cases": 9,
+  "baseline": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "VM_sha256": "9d1691c462f339e95b0d49f984a7f2918151071525ea526ad22ca7963f0f8c61",
+  "unit_source_sha256": "7e2f7423963f3cf7055f9f719fd11d54f88be476bc955bb42e0e97c0973b5b58",
+  "native_cases": "UNRUN; failed compilation separate",
+  "reuse": "Subsequent correction changes Android-test source only, not these JVM inputs."
+}

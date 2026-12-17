@@ -1,0 +1,15 @@
+{
+  "id": 17123255306,
+  "name": "collections-focused-reports",
+  "digest": "sha256:85b9f2ade9f099915047579cbe8fd60b06372737e62641e7f3f980be4cc44f15",
+  "run": 50065531825,
+  "head": "1678751704b16a84c33b78939c80cc769bfe38d6",
+  "counts": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "Real API28 SQLite/UI",
+  "focus_trace_lines": 26
+}

@@ -17,6 +17,7 @@ interface LibraryRepository {
 interface PreferencesRepository {
     val preferences: Flow<AppPreferences>
     suspend fun setBackgroundPlayback(enabled: Boolean)
+    suspend fun setHistoryRecording(enabled: Boolean)
     suspend fun setLibrarySort(sort: LibrarySort)
 }
 

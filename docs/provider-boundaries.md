@@ -72,3 +72,6 @@ Not verified in this phase: exact Media Integrity API implementation steps, Goog
 | `disallowed_useragent` for sign-in in disallowed embedded user agents | https://developers.google.com/youtube/data/guides/auth/installed-apps | Yes; Android-specific flow not fetched |
 | Per-method quota costs, `videoEmbeddable`, API-key restriction steps | Not reachable this session | **No** (Q11) |
 
+
+
+Phase03.16 history is app-local metadata for actual imported local playback only. It does not request or synchronize YouTube history, store YouTube streams, extract media, bypass DRM/ads or change provider playback/download boundaries. Legacy external references remain metadata and cannot be replayed by the local history queue.

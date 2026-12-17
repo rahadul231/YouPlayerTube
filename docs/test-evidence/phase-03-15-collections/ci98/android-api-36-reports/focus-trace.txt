@@ -1,0 +1,26 @@
+12-17 14:49:55.004  3852  8505 I System.out: COLLECTION_WINDOW Favorites initiallyFocused=true elapsedMs=26
+12-17 14:49:56.345  3852  8505 I System.out: COLLECTION_IME Favorites initialFocused=false
+12-17 14:49:56.378  3852  8505 I System.out: COLLECTION_IME Favorites settledFocused=false elapsedMs=460
+12-17 14:49:58.949  3852  8505 I System.out: COLLECTION_WINDOW Watch Later initiallyFocused=true elapsedMs=22
+12-17 14:50:00.244  3852  8505 I System.out: COLLECTION_IME Watch Later initialFocused=false
+12-17 14:50:00.277  3852  8505 I System.out: COLLECTION_IME Watch Later settledFocused=false elapsedMs=427
+12-17 14:50:02.898  3852  8564 I System.out: COLLECTION_WINDOW Favorites initiallyFocused=true elapsedMs=21
+12-17 14:50:04.161  3852  8564 I System.out: COLLECTION_IME Favorites initialFocused=false
+12-17 14:50:04.207  3852  8564 I System.out: COLLECTION_IME Favorites settledFocused=false elapsedMs=519
+12-17 14:50:08.066  3852  8564 I System.out: COLLECTION_IME Favorites browse initialFocused=false
+12-17 14:50:08.094  3852  8564 I System.out: COLLECTION_IME Favorites browse settledFocused=false elapsedMs=500
+12-17 14:50:09.151  3852  8564 I System.out: COLLECTION_WINDOW Favorites initiallyFocused=true elapsedMs=24
+12-17 14:50:10.195  3852  8564 I System.out: COLLECTION_IME Favorites initialFocused=false
+12-17 14:50:10.227  3852  8564 I System.out: COLLECTION_IME Favorites settledFocused=false elapsedMs=481
+12-17 14:50:14.934  3852  8610 I System.out: COLLECTION_WINDOW Favorites initiallyFocused=true elapsedMs=23
+12-17 14:50:16.195  3852  8610 I System.out: COLLECTION_IME Favorites initialFocused=false
+12-17 14:50:16.244  3852  8610 I System.out: COLLECTION_IME Favorites settledFocused=false elapsedMs=514
+12-17 14:50:23.119  3852  8610 I System.out: COLLECTION_WINDOW Watch Later initiallyFocused=true elapsedMs=24
+12-17 14:50:23.851  3852  8610 I System.out: COLLECTION_IME Watch Later initialFocused=false
+12-17 14:50:23.899  3852  8610 I System.out: COLLECTION_IME Watch Later settledFocused=false elapsedMs=264
+12-17 14:50:26.454  3852  8709 I System.out: COLLECTION_WINDOW Watch Later initiallyFocused=true elapsedMs=43
+12-17 14:50:27.739  3852  8709 I System.out: COLLECTION_IME Watch Later initialFocused=false
+12-17 14:50:27.761  3852  8709 I System.out: COLLECTION_IME Watch Later settledFocused=false elapsedMs=495
+12-17 14:50:33.686  3852  8709 I System.out: COLLECTION_WINDOW Watch Later initiallyFocused=true elapsedMs=25
+12-17 14:50:34.811  3852  8709 I System.out: COLLECTION_IME Watch Later initialFocused=false
+12-17 14:50:34.844  3852  8709 I System.out: COLLECTION_IME Watch Later settledFocused=false elapsedMs=481

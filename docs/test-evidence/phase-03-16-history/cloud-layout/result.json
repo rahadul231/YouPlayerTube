@@ -1,0 +1,13 @@
+{
+  "build": "SUCCESS3m30s;79tasks18executed61up-to-date",
+  "lint": {
+    "errors": 0,
+    "warnings": 19
+  },
+  "native": "12cases compiled and APK pair assembled; executionUNRUN",
+  "changes": "Keep editor mounted while typing at200% fonts; real persistable grant in successful relink fixture",
+  "input_sha256": {
+    "app/src/main/java/com/youplayertube/app/ui/PlaybackHistoryScreen.kt": "20bbd9538f9fd9d1ffe68f0722490eb4a7628b17af657b66fec7a60b01573af9",
+    "app/src/androidTest/java/com/youplayertube/app/PlaybackHistoryUiTest.kt": "9922a3f1e50edd18300a106d81ff85b2fdba9a148fb78ae1542fa329944d6bc5"
+  }
+}

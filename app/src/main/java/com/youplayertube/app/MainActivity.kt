@@ -23,6 +23,8 @@ class MainActivity : ComponentActivity() {
     private var wasInPip = false
     private lateinit var model: AppViewModel
     private lateinit var playlists: PlaylistViewModel
+    private lateinit var collections: SavedCollectionViewModel
+    private lateinit var history: PlaybackHistoryViewModel
     private lateinit var session: LocalPlaybackViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,11 +36,17 @@ class MainActivity : ComponentActivity() {
         playlists=ViewModelProvider(this,viewModelFactory { initializer {
             PlaylistViewModel(createSavedStateHandle(),container.playlists)
         } })[PlaylistViewModel::class.java]
+        collections=ViewModelProvider(this,viewModelFactory { initializer {
+            SavedCollectionViewModel(createSavedStateHandle(),container.collections,container.preferences)
+        } })[SavedCollectionViewModel::class.java]
+        history=ViewModelProvider(this,viewModelFactory {initializer {
+            PlaybackHistoryViewModel(createSavedStateHandle(),container.history,container.historyRecorder)
+        }})[PlaybackHistoryViewModel::class.java]
         pip = LocalVideoPipController(this,container.playback)
         restoreActive()
         fullscreenOrientation=FullscreenOrientationController(this,container.playback,savedInstanceState)
         lifecycleScope.launch {model.state.collect{fullscreenOrientation.setFullscreen(it.fullscreen&&it.playing!=null)}}
-        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip,playlists) }
+        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip,playlists,collections,history) }
     }
     private fun restoreActive() { container.playback.record?.let { model.attachPlayback(it,container.playback.player.currentPosition) } }
     override fun onStart() { super.onStart(); container.playback.markForeground(true); if (::model.isInitialized) restoreActive(); if(::fullscreenOrientation.isInitialized)fullscreenOrientation.setVisible(true) }

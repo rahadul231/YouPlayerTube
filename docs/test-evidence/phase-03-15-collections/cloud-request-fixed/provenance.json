@@ -1,0 +1,16 @@
+{
+  "source": "09a9465625dc05e023a8c4f1795c964ff3fb5500",
+  "counts": {
+    "tests": 114,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 19
+  },
+  "build": "SUCCESS4m,86tasks17executed69up-to-date",
+  "native_runtime": "UNRUN locally: noKVM",
+  "signing": "Existing-key fail-closed guard; no key generated/replaced/uploaded"
+}

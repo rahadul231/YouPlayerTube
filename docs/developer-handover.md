@@ -1,6 +1,6 @@
 # Developer handover
 
-Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
+Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR19/20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
 [PR16](https://github.com/rahadul231/YouPlayerTube/pull/16) merged at4818aefeb049b38924abb76d9e69276048d6cee8, preserving all3–15 heads and retaining resolver diagnostics. [Approved merge/main CI record](test-evidence/pr16-main-merge/report.md), [earlier resolver evidence/limits](test-evidence/api28-dependency-resolution/report.md). The merge does not install an APK, change signing or touch owner data.
 
@@ -15,7 +15,7 @@ git status --short --branch
 git rev-parse HEAD
 ```
 
-`main` integration baseline is **213991af4160142a41e4be160638e11a73ffda01**, version17, after approved PR20/dec055c6 and21/184efc9 merge commits. CI89 was verified before the second merge; read [current receipts and actual CI90 status](test-evidence/pr20-pr21-main-merge/report.md). [PR17/18 historical receipts](test-evidence/pr17-pr18-main-merge/report.md) and all earlier history/branches remain preserved. Do not reapply old PR patches or reset saved work. Record checked-out SHA, dirty status and commands. Develop in separate branches/PRs from actual current main. Reconciled documentation PR19 is still open; further merges need explicit approval.
+`main` integration baseline is **4725cb6a77964a3021f0c8da6fc66f55d2267a63**, version17, after approved PR20/dec055c6,21/184efc9 and documentation19/58011d7 merge commits. CI89 was verified before the second merge; read [current receipts and actual CI90 status](test-evidence/pr20-pr21-main-merge/report.md). [PR17/18 historical receipts](test-evidence/pr17-pr18-main-merge/report.md) and all earlier history/branches remain preserved. Do not reapply old PR patches or reset saved work. Record checked-out SHA, dirty status and commands. Develop in separate branches/PRs from actual current main. MainCI91 then passed103JVM/81Android perAPI28/36/37 with all update/restart gates. [Actual current feature/baseline evidence](test-evidence/phase-03-15-collections/report.md). Phase03.15/PR22 is code18 and has passed CI98 and remains unmerged pending owner review; further merges need explicit approval.
 
 ## Prerequisites and pins
 
@@ -83,3 +83,11 @@ For each change:
 Current priorities are in the [release plan](release-readiness-plan.md): preserve verified local playback, finish device recovery/accessibility/interruption checks, then separately approve remaining functional milestones and production release gates. Session queue persistence, collection workflows, search/pagination, sleep/repeat/shuffle, most settings, authorized downloads and YouTube integration are not silently supplied by this documentation. About-screen milestone copy can lag APK metadata; verify identity from package metadata, not that string.
 
 [Handover verification](test-evidence/developer-handover/report.md) records what was actually tried. A successful provisioned Linux clone check does not prove an unprovisioned OS setup, Windows build or independent developer walkthrough.
+
+
+## Phase03.16 handover
+
+PR23/codex/playback-history depends on all of still-unmerged PR22/c2062cd; do not reapply patches or merge either without approval. Version19/name0.0.20-phase03.16. Reuse existing Roomv1/history table and the shared engine. Recording is application scoped, actual-playing/selected-track gated, serialized with metadata edits, and privacy-controlled by DataStore history_recording (defaultON, OFF retains rows). New UI code must not introduce a second recorder/player. Explicit Retry bypasses typing debounce; search must remain mounted/focused at200% fonts. [Architecture](architecture.md), [current evidence](test-evidence/phase-03-16-history/report.md), [scope](phase-03-16-playback-history.md).
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

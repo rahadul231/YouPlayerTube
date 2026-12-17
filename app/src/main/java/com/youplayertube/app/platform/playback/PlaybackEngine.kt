@@ -14,7 +14,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
 /** One application-scoped decoder and native Media3 playlist, independent of Activity/surfaces. */
-class PlaybackEngine(context: Context, preferences: PreferencesRepository, private val library: LibraryRepository) {
+class PlaybackEngine(context: Context, preferences: PreferencesRepository, private val library: LibraryRepository, private val history: PlaybackHistoryRecorder) {
     private val context = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val handler = Handler(Looper.getMainLooper())
@@ -26,6 +26,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     private var loadJob: Job? = null
     private var loadSequence = 0L
     private var generation = 0L
+    private var historyTransition = 0L
     private var pendingFailure: Pair<String,Long>? = null
     private var direction = 1
     private var stopEpoch = 0
@@ -59,6 +60,7 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
     }
     private val listener = object : Player.Listener {
         override fun onMediaItemTransition(item: MediaItem?, reason: Int) {
+            historyTransition++
             if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) direction = 1
             item?.mediaId?.takeIf { failures.containsKey(it) }?.let { scheduleSkip(it) }
         }
@@ -69,7 +71,13 @@ class PlaybackEngine(context: Context, preferences: PreferencesRepository, priva
                 scheduleSkip(id)
             }
         }
-        override fun onEvents(player: Player, events: Player.Events) { publish() }
+        override fun onEvents(player: Player, events: Player.Events) {
+            // Native actual-playing state covers all entry points and the service;
+            // view binding, opening paused items and progress ticks do not record.
+            val actual=player.isPlaying&&(player.currentTracks.isTypeSelected(C.TRACK_TYPE_AUDIO)||player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO))
+            history.onPlayback(record,actual,historyTransition,player.currentPosition)
+            publish()
+        }
     }
     init {
         updateVideoVisibility()

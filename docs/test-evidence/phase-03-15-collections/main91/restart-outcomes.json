@@ -1,0 +1,50 @@
+{
+  "run": 49993033394,
+  "head": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "attempt": 1,
+  "conclusion": "success",
+  "outcomes": [
+    {
+      "job": 154101009687,
+      "lines": [
+        "2026-12-17T06:37:24.4538992Z OK (1 test)",
+        "2026-12-17T06:37:29.7688682Z OK (1 test)",
+        "2026-12-17T06:43:01.2632971Z OK (81 tests)",
+        "2026-12-17T06:43:01.3191831Z Executed 81 Android tests; all passed",
+        "2026-12-17T06:43:02.5822545Z OK (1 test)",
+        "2026-12-17T06:43:03.5081962Z OK (1 test)",
+        "2026-12-17T06:43:18.6037260Z PASS: saved task restored Library after real background process termination",
+        "2026-12-17T06:43:18.6038079Z PASS: fresh launch after force-stop starts at Home",
+        "2026-12-17T06:43:19.3492050Z OK (1 test)"
+      ]
+    },
+    {
+      "job": 154101009698,
+      "lines": [
+        "2026-12-17T06:37:44.5935382Z OK (1 test)",
+        "2026-12-17T06:37:52.0727147Z OK (1 test)",
+        "2026-12-17T06:43:29.2319335Z OK (81 tests)",
+        "2026-12-17T06:43:29.2882690Z Executed 81 Android tests; all passed",
+        "2026-12-17T06:43:30.6819502Z OK (1 test)",
+        "2026-12-17T06:43:31.6915959Z OK (1 test)",
+        "2026-12-17T06:43:46.9578266Z PASS: saved task restored Library after real background process termination",
+        "2026-12-17T06:43:46.9579115Z PASS: fresh launch after force-stop starts at Home",
+        "2026-12-17T06:43:47.7652287Z OK (1 test)"
+      ]
+    },
+    {
+      "job": 154101009797,
+      "lines": [
+        "2026-12-17T06:37:51.7535369Z OK (1 test)",
+        "2026-12-17T06:38:00.7833193Z OK (1 test)",
+        "2026-12-17T06:43:54.1877232Z OK (81 tests)",
+        "2026-12-17T06:43:54.4332444Z Executed 81 Android tests; all passed",
+        "2026-12-17T06:43:57.1107137Z OK (1 test)",
+        "2026-12-17T06:43:59.7106029Z OK (1 test)",
+        "2026-12-17T06:44:16.2117806Z PASS: saved task restored Library after real background process termination",
+        "2026-12-17T06:44:16.2119977Z PASS: fresh launch after force-stop starts at Home",
+        "2026-12-17T06:44:17.9139460Z OK (1 test)"
+      ]
+    }
+  ]
+}

@@ -236,7 +236,7 @@ class QueuePlaybackTest {
         val slow=object:LibraryRepository by container.library {
             override suspend fun find(id:String):MediaRecord? { started.complete(Unit);gate.await();return container.library.find(id) }
         }
-        val isolated=main{com.youplayertube.app.platform.playback.PlaybackEngine(context,container.preferences,slow)}
+        val isolated=main{com.youplayertube.app.platform.playback.PlaybackEngine(context,container.preferences,slow,container.historyRecorder)}
         try {
             main{isolated.markForeground(true);isolated.startLibraryQueue(listOf(b.id,a.id))}
             waitFor("lookup was not pending"){started.isCompleted}

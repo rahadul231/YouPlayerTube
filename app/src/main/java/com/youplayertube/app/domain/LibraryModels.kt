@@ -35,7 +35,8 @@ data class MediaRecord(
 }
 data class LibrarySnapshot(val videos: Int = 0, val music: Int = 0, val playlists: Int = 0,
     val favorites: Int = 0, val watchLater: Int = 0, val history: Int = 0)
-data class LibraryData(val summary: LibrarySnapshot, val items: List<MediaRecord>, val totalMatches: Int = items.size)
+data class LibraryData(val summary: LibrarySnapshot, val items: List<MediaRecord>, val totalMatches: Int = items.size,
+    val memberships: Map<String, CollectionMembership> = emptyMap())
 sealed interface LoadState<out T> {
     data object Loading : LoadState<Nothing>
     data class Ready<T>(val value: T) : LoadState<T>
@@ -45,7 +46,7 @@ sealed interface WriteResult {
     data object Saved : WriteResult
     data class Failed(val message: String) : WriteResult
 }
-data class AppPreferences(val librarySort: LibrarySort = LibrarySort.DATE, val backgroundPlayback: Boolean = false)
+data class AppPreferences(val librarySort: LibrarySort = LibrarySort.DATE, val backgroundPlayback: Boolean = false, val historyRecording: Boolean = true)
 
 data class Playlist(val id: String, val name: String, val createdAt: Long) {
     init { require(id.isNotBlank() && id.length <= 128); require(name.isNotBlank() && name.length <= 200); require(createdAt >= 0) }
