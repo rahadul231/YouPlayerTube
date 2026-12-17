@@ -63,3 +63,8 @@ Source99e78f124f9eac87994c7ab15e7686f875456365 explicitly focuses the existing c
 ## CI96 completion — focus corrected, new filter-state failure
 
 CI96 at99e78f1 passes112JVM,11focused API28,92API28 and all five retained-data/two restart checkpoints there. API36/37 each92executed/91pass/1failure,0errors/skips: collection filter not applied after25s, at different Watch Later opens. The original focus-false assertion passes in both modern traces. Later modern replacement/restart gates areUNRUN. [Raw counts/diagnosis](ci96/diagnosis.json), [artifact validation](ci96/native-artifact-validation.json). Existing-key code18candidate identity and392tested payloads match, but it remains withheld. New diagnostic preserves the filter assertion/time budget and records exact model/field state; new collections focus gate expands to28/36/37 before broad regressions. No new application change at this diagnostic checkpoint.
+
+
+## Deterministic request-state reproduction
+
+A targeted JVM test against99e78f1 executes1andFAILS: reopening the ready collection resets Loading without a read because an equal StateFlow window is suppressed. A process-local revision on every open/close/window change fixes request identity, including conflated close/reopen and query round trips. All11collection JVM cases execute andPASS after correction; raw before/after XML/builds preserved in [reproduction evidence](window-request-reproduction/diagnosis.json). No storage/playback/signing change. This proves a ViewModel defect independently; exact attribution of CI96 native filter failure awaits observed-state diagnostics. CI97 expands focused native checks across28/36/37 and remains on diagnostic-only source0e3075b while broad checks run.

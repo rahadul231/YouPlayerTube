@@ -116,6 +116,28 @@ class SavedCollectionTest {
         repo.rows.value=repo.rows.value+external;repo.members.value=repo.members.value+(SavedCollectionKind.FAVORITES to setOf("yt"));runCurrent()
         var launched=false;m.play(listOf("yt")){launched=true};assertFalse(launched);assertTrue(m.state.value.message!!.contains("cannot play locally"))
     }
+    @Test fun reopeningTheAlreadyReadyCollectionDoesNotRemainLoading()=runTest {
+        val repo=Port(2);val m=model(repo);m.open(SavedCollectionKind.FAVORITES);runCurrent()
+        assertEquals(2,page(m).totalItems)
+        m.open(SavedCollectionKind.FAVORITES);runCurrent()
+        assertTrue("Idempotent open must retain or refresh ready data",m.state.value.data is LoadState.Ready)
+        m.close();m.open(SavedCollectionKind.FAVORITES);runCurrent()
+        assertTrue("Conflated close/reopen must complete loading",m.state.value.data is LoadState.Ready)
+    }
+    @Test fun conflatedCloseReopenAndSearchRoundTripCannotLeaveLoadingWithoutANewRead()=runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val repo=Port(2);val m=model(repo);m.open(SavedCollectionKind.FAVORITES);runCurrent()
+        assertEquals(2,page(m).totalItems)
+        // No scheduler turn between these actions: the null window is conflated.
+        m.close();m.open(SavedCollectionKind.FAVORITES);runCurrent()
+        assertEquals(2,page(m).totalItems)
+        m.search("Item 001");advanceTimeBy(251);runCurrent()
+        assertEquals("c1",page(m).items.single().id)
+        // Returning to the last delivered query must not suppress the new read.
+        m.search("absent");m.search("Item 001");advanceTimeBy(251);runCurrent()
+        assertEquals("c1",page(m).items.single().id)
+        assertEquals("Item 001",m.state.value.search)
+    }
     @Test fun reopeningAfterFailedObservationRestartsReadsForTheNewCategory()=runTest {
         val repo=Port(3);repo.readFailure=true;val m=model(repo);m.open(SavedCollectionKind.FAVORITES);runCurrent()
         assertTrue(m.state.value.data is LoadState.Failed)

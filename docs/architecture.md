@@ -72,3 +72,6 @@ SavedCollectionRepository exposes bounded reactive reads, explicit local members
 
 
 Collection Search focus: the Dialog keeps an explicit non-editor focus target on its existing heading. IME Search requests that target rather than clearing whole-window focus; modern large-font/recreated windows had persistently retained the editor even after native-window readiness and25s observation. This changes only collection UI focus, not the engine, queue, schema or stored media. The original focus-false assertion and diagnostic traces remain in Android tests. [Causal limits and evidence](test-evidence/phase-03-15-collections/ci95/modern-focus-diagnosis.json).
+
+
+Collection request identity: each open/close/query/page request has a process-local monotonic revision. StateFlow otherwise conflates a return to the last delivered window while UI has already entered Loading, leaving no new repository read. The revision is not persisted and changes no media/membership schema. JVM cases cover idempotent reopen and standard-dispatcher conflated close/reopen/search round trips. Native CI96 causation remains separate until its observed-state diagnostics establish it.

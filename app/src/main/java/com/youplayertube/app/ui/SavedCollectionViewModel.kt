@@ -13,11 +13,12 @@ data class SavedCollectionUiState(
     val search: String = "", val page: Int = 0, val sort: LibrarySort = LibrarySort.DATE,
     val selection: List<String> = emptyList(), val busy: Boolean = false, val message: String? = null,
 )
-private data class CollectionWindow(val kind: SavedCollectionKind?, val search: String = "", val page: Int = 0, val debounce: Boolean = false)
+private data class CollectionWindow(val kind: SavedCollectionKind?, val search: String = "", val page: Int = 0, val debounce: Boolean = false, val revision: Long = 0)
 
 class SavedCollectionViewModel(private val saved: SavedStateHandle, private val repository: SavedCollectionRepository,
     private val preferences: PreferencesRepository) : ViewModel() {
     private val initialKind = SavedCollectionKind.entries.firstOrNull { it.name == saved.get<Any>("collectionKind") }
+    private var windowRevision = 0L
     private val window = MutableStateFlow(restoredWindow(initialKind))
     private val mutable = MutableStateFlow(SavedCollectionUiState(initialKind,
         search=window.value.search,page=window.value.page,selection=restoredSelection(initialKind)))
@@ -37,7 +38,9 @@ class SavedCollectionViewModel(private val saved: SavedStateHandle, private val 
     }
     fun open(kind: SavedCollectionKind) {
         saved["collectionKind"] = kind.name
-        val next = restoredWindow(kind)
+        // StateFlow conflates equal values: reopening a ready window (or a rapid
+        // close/reopen before collection) must still trigger its new loading read.
+        val next = restoredWindow(kind).copy(revision=++windowRevision)
         mutable.update { it.copy(kind=kind,search=next.search,page=next.page,selection=restoredSelection(kind),data=LoadState.Loading,message=null) }
         window.value = next
         // A read failure completes the observation. Reopening another collection
@@ -46,12 +49,12 @@ class SavedCollectionViewModel(private val saved: SavedStateHandle, private val 
     }
     fun close() {
         saved["collectionKind"] = null
-        window.value = CollectionWindow(null)
+        window.value = CollectionWindow(null,revision=++windowRevision)
         mutable.update { it.copy(kind=null) }
     }
     private fun changeWindow(search: String = window.value.search, page: Int = window.value.page, debounce: Boolean = false) {
         val kind = window.value.kind ?: return
-        val next = CollectionWindow(kind,search.take(200),page.coerceIn(0,Int.MAX_VALUE/LibraryQuery.PAGE_SIZE),debounce)
+        val next = CollectionWindow(kind,search.take(200),page.coerceIn(0,Int.MAX_VALUE/LibraryQuery.PAGE_SIZE),debounce,++windowRevision)
         saved["collection.$kind.search"] = next.search
         saved["collection.$kind.page"] = next.page
         mutable.update { it.copy(search=next.search,page=next.page,data=LoadState.Loading) }
