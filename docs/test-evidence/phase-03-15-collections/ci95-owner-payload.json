@@ -1,0 +1,12 @@
+{
+  "CI95_source": "1678751704b16a84c33b78939c80cc769bfe38d6",
+  "CI95_artifact_id": 17121479351,
+  "archive_digest": "sha256:80a73a76a8a13f0306bc82584ee2d5e7697ff32e14bc066f631f06f0c790e286",
+  "owner_original_source": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
+  "owner_SHA256": "2c2b70ed02da35333ec48ef72870dcc5688941431fe49ceb77d298f5ea09f18c",
+  "payload_entries": 392,
+  "owner_payload_entries": 392,
+  "differences": [],
+  "identical_application_payload": true,
+  "application_sources_since_owner_build": "unchanged; later commits modify tests/docs only"
+}

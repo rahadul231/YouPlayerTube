@@ -1,6 +1,7 @@
 package com.youplayertube.app.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -11,7 +12,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
@@ -60,13 +62,15 @@ fun SavedCollectionBrowser(state: SavedCollectionUiState, model: SavedCollection
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {library.refreshAccess()}
     Dialog(onDismissRequest=model::close,properties=DialogProperties(usePlatformDefaultWidth=false)) {
-        // A Dialog owns a separate focus tree from the Activity behind it.
-        val focus=LocalFocusManager.current
+        // Keep a non-editor focus target in this Dialog. Clearing window focus
+        // alone can leave/re-focus its editor after modern large-font recreation.
+        val searchDone=remember { FocusRequester() }
         MaterialTheme(colorScheme=AccessiblePalette.colors) {
             Surface(Modifier.fillMaxSize().safeDrawingPadding(),color=AccessiblePalette.background) {
                 Column(Modifier.fillMaxSize().padding(8.dp)) {
                     Row(Modifier.fillMaxWidth().heightIn(min=48.dp),verticalAlignment=Alignment.CenterVertically) {
-                        Text(kind.label,style=MaterialTheme.typography.titleLarge,modifier=Modifier.weight(1f).semantics {heading()})
+                        Text(kind.label,style=MaterialTheme.typography.titleLarge,modifier=Modifier.weight(1f)
+                            .focusRequester(searchDone).focusable().semantics {heading()})
                         IconButton(onClick=model::close,modifier=Modifier.size(48.dp).semantics {contentDescription="Close ${kind.label}"}) {Text("×")}
                     }
                     LazyColumn(Modifier.fillMaxSize().testTag("collection-list"),state=list,contentPadding=PaddingValues(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -78,7 +82,7 @@ fun SavedCollectionBrowser(state: SavedCollectionUiState, model: SavedCollection
                                 OutlinedTextField(value=state.search,onValueChange=model::search,label={Text("Search ${kind.label}")},singleLine=true,
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("collection-search-input")
                                         .semantics {contentDescription="Search ${kind.label} filenames and titles"},
-                                    keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={focus.clearFocus()}),
+                                    keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={searchDone.requestFocus()}),
                                     colors=OutlinedTextFieldDefaults.colors(focusedLabelColor=AccessiblePalette.actionText,focusedBorderColor=AccessiblePalette.actionText,cursorColor=AccessiblePalette.actionText))
                                 if(state.search.isNotEmpty()) CollectionAction("Clear collection search") {model.search("")}
                             }

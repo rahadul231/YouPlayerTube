@@ -487,3 +487,6 @@ Phase03.15 CI93 completion: focused11/11,112JVM and92API28 cases plus5retention/
 
 
 CI94 FAILED before native execution due to a missing semantics extension in the diagnostic reader. Replaced with typed public property indexing; local Android-test compilation SUCCESS. Zero94native tests executed; broad gates UNRUN. Same original focus-false assertion,25s state budget, native-window readiness and focus timing probes retained. No application change; final revalidation pending.
+
+
+CI95 completes with focus11/11,112JVM and92API28+retention/restart PASS; API36/37 each92executed/91pass/1failure,0errors/skips, later replacement/restart UNRUN. Trace confirms native Watch Later dialog is focused but its editor remains focused for full25s after Search in second200%landscape dialog; synchronization alone did not resolve it. Treat this as observable application focus behavior, not a passing-retry fix. Scope correction: transfer Search focus to existing non-editor heading, keeping stable dialog focus. Assertion/budget/readiness probes unchanged. No storage/player/key change; prior candidate withheld and revised owner APK pending. [Evidence](test-evidence/phase-03-15-collections/ci95/modern-focus-diagnosis.json).
