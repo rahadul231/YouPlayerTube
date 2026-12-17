@@ -26,12 +26,16 @@ class UpgradePersistenceTest {
                 context.contentResolver.call(control,"grant",name,null)
                 assertTrue(importer.import("content://com.youplayertube.app.test.recovery/$name") is ImportResult.Imported)
             }
-            // These DAO APIs also exist in the delivered v16 baseline. Seed an
-            // actual old-schema playlist before APK replacement, not only after it.
+            // These APIs exist in delivered v17. Seed collections in the old app
+            // before install-r; only using new APIs after upgrade would miss data loss.
             db.library().savePlaylist(PlaylistEntity("upgrade-playlist","Retained playlist",42))
             db.library().clearEntries("upgrade-playlist")
             db.library().addEntries(listOf(PlaylistEntryEntity("upgrade-playlist",localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")),0),
                 PlaylistEntryEntity("upgrade-playlist","upgrade-fixture",2)))
+            db.library().favorite(FavoriteEntity("upgrade-fixture",43))
+            db.library().favorite(FavoriteEntity(localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-a.wav")),44))
+            db.library().watchLater(WatchLaterEntity("upgrade-fixture",45))
+            db.library().watchLater(WatchLaterEntity(localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")),46))
         } finally { db.close() }
         val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
         val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
@@ -49,6 +53,13 @@ class UpgradePersistenceTest {
             }
             assertEquals(listOf(localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")),"upgrade-fixture"),db.library().entries("upgrade-playlist").map{it.mediaId})
             assertEquals(listOf(0,2),db.library().entries("upgrade-playlist").map{it.position})
+            for((table,expected) in listOf("favorites" to mapOf("upgrade-fixture" to 43L,localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-a.wav")) to 44L),
+                "watch_later" to mapOf("upgrade-fixture" to 45L,localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")) to 46L))) {
+                db.openHelper.readableDatabase.query("SELECT mediaId,addedAt FROM $table").use {cursor->
+                    val actual=mutableMapOf<String,Long>();while(cursor.moveToNext())actual[cursor.getString(0)]=cursor.getLong(1)
+                    expected.forEach {(id,time)->assertEquals(time,actual[id])}
+                }
+            }
             for (name in listOf("upgrade-a.wav","upgrade-b.mp4","upgrade-c.flac")) {
                 val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/$name")
                 assertEquals(name,db.library().find(localMediaId(LocalUri(uri.toString())))!!.title)

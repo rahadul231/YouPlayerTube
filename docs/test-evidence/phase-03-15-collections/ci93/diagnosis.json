@@ -1,0 +1,13 @@
+{
+  "run": 49999087966,
+  "source": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
+  "overall": "FAILED",
+  "build": "PASS;112JVM/0failures/errors/skips",
+  "focus28": "PASS 11/11",
+  "API28": "PASS92/92 plus retention/restart",
+  "API36_and_37": "Each92executed/91pass/1failure/0errors/skips; replacement/restart unrun",
+  "exact_failure": "assertIsNotFocused immediately after IME Search in second Watch Later dialog at200%font/landscape following recreation; all other91cases pass on each platform",
+  "cause_status": "Window/focus transition synchronization suspected; not yet established. Preserve focus-false assertion and instrument initial/settled focus after waiting for native focused dialog. No app change or blind retry.",
+  "test_correction": "Wait for actual native dialog input window before editing; wait for observed field focus=false within existing25s budget, keep original assertion, log transition timings. Required matrix reruns because shared test helper changes on every platform.",
+  "production_inputs": "identical to ebc5e28; owner APK/source unchanged so far"
+}

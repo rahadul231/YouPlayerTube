@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.SavedPlaylistTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-17T14:22:27.893Z" hostname="runnervmdxvd2" time="0.016">
+  <properties/>
+  <testcase name="createValidationNeverWritesBadNameAndSuccessfulCreateTrims" classname="com.youplayertube.app.SavedPlaylistTest" time="0.005"/>
+  <testcase name="lateSuccessfulAddDoesNotDismissANewerTargetSelection" classname="com.youplayertube.app.SavedPlaylistTest" time="0.002"/>
+  <testcase name="adjacentMovesPreserveMembershipAndRejectStaleOrEdgeRequests" classname="com.youplayertube.app.SavedPlaylistTest" time="0.001"/>
+  <testcase name="capacityFailureNeverTruncatesAndLegacyReadOrderRemainsUntouched" classname="com.youplayertube.app.SavedPlaylistTest" time="0.002"/>
+  <testcase name="namesTrimWithoutChangingIdentityAndRejectEmptyOrOversizedInput" classname="com.youplayertube.app.SavedPlaylistTest" time="0.001"/>
+  <testcase name="duplicateAppendIsIdempotentAndPreservesIntentionalOrder" classname="com.youplayertube.app.SavedPlaylistTest" time="0.0"/>
+  <testcase name="failedWritesKeepPendingSelectionAndSuppressConcurrentDuplicateRequests" classname="com.youplayertube.app.SavedPlaylistTest" time="0.001"/>
+  <testcase name="databaseReadErrorsStayFailuresRatherThanEmptySuccesses" classname="com.youplayertube.app.SavedPlaylistTest" time="0.001"/>
+  <testcase name="pendingTargetAndDetailIdentityRestoreWithoutInventingPlaylistData" classname="com.youplayertube.app.SavedPlaylistTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

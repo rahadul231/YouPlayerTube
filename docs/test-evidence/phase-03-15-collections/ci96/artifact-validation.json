@@ -1,0 +1,2354 @@
+[
+  {
+    "id": 17124237510,
+    "name": "verification-reports",
+    "digest": "sha256:77c2cd6b5258e98f4ea949e43eaf05733dcb8258c896dc95c1f80bdfe2215acc",
+    "downloaded_sha256": "sha256:77c2cd6b5258e98f4ea949e43eaf05733dcb8258c896dc95c1f80bdfe2215acc",
+    "results": [
+      {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+        "sha256": "d5f34610bd17f40a0d917211dfce7278af1d0688f8bbf7b1c38483ba5adb42ae",
+        "size": 2482
+      },
+      {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+        "sha256": "467547e4a31aab6dbef22bb5045bb8461c3662c80a2bd055c3df831eec4ac9da",
+        "size": 587
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+        "sha256": "2b705f08dc9b5d096e274cd8c3563d884483ee80d650203e624da596bc4fccff",
+        "size": 1172
+      },
+      {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+        "sha256": "1257d1dff13c1226104442b15a15a4e2a606e909d33b5e7e9dcba400c07b4625",
+        "size": 1290
+      },
+      {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+        "sha256": "1333c12be29be071c8d37df447cf417215371fcd1bd19841ea230682661b5aee",
+        "size": 1888
+      },
+      {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+        "sha256": "10bb6643eb316e62402cf5b894620789bfa78ee11f5c9dbbf6609d18a38b18c0",
+        "size": 1582
+      },
+      {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+        "sha256": "63fcd8579b2705f5649e89633d718d670dfa10ab800bc56d7cd9aaa0f5453e9e",
+        "size": 1024
+      },
+      {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+        "sha256": "dfdbe98bdd4d19ed785685ec7f6f6688a9bfdd16428972ab53f225b303f249ab",
+        "size": 1471
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+        "sha256": "b86a8d9add2db593b8a0c447102f6c5bd20287a0132931af5f82a9e8861d6352",
+        "size": 1098
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+        "sha256": "42f78d69d61e0a6789164990d5f5199c3bb024a2c4100de6c6d860314ce8d407",
+        "size": 1290
+      },
+      {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+        "sha256": "a3ce767bb8f047405839b11e5b010faeb3b956709613fe13ea995d6791043aa4",
+        "size": 615
+      },
+      {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedCollectionTest.xml",
+        "sha256": "3d766cfbd0debbc70f1b59154ac55c94b05a3e393030578bbd9ca1283d056245",
+        "size": 1704
+      },
+      {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedPlaylistTest.xml",
+        "sha256": "4765a36f1ac000f6a7a1367be4e83109054fd15ee04bdf479455f8cbbaf795ff",
+        "size": 1643
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+        "sha256": "17a1a1962e9fa4aa710f4b1d8b23bc0fa9e49e63bbbb24005da98a9dbfc0ab68",
+        "size": 1174
+      },
+      {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+        "sha256": "5671fb1fb17fa3ff18050250f7c6e8cba4bc6a34b5d86622562eaf91745b27d7",
+        "size": 1030
+      }
+    ],
+    "retained_paths": [
+      "reports/lint-results-debug.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedCollectionTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedPlaylistTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml"
+    ],
+    "original_archive_inventory": [
+      {
+        "path": "reports/lint-results-debug.html",
+        "sha256": "665e41c20096557d1bcafa17cdbd4f9bc38eafe15930c6c4621bbbed1207136e",
+        "size": 161446
+      },
+      {
+        "path": "reports/branding/original-symbol-masks.png",
+        "sha256": "bfe9a3d8cb602c1dd5d32744cdaa34e8c6a47515c16153d88dc22f897f0c6bb5",
+        "size": 56440
+      },
+      {
+        "path": "reports/lint-results-debug.sarif",
+        "sha256": "7a9e52403752cf772e4511243a0ef584a6ba5616e59e940b4d8a33b290a70797",
+        "size": 91990
+      },
+      {
+        "path": "reports/lint-results-debug.txt",
+        "sha256": "94793ad95c0af7a6d1302075ec4aa348094ceea2c36d85e32f3ad4543d9addc2",
+        "size": 13388
+      },
+      {
+        "path": "reports/lint-results-debug.xml",
+        "sha256": "d66323a71f7e295b7da6c1251824d19f225ed0e23cb670395fadc06875e4312b",
+        "size": 24992,
+        "lint": {
+          "errors": 0,
+          "warnings": 26
+        }
+      },
+      {
+        "path": "reports/signing/review.txt",
+        "sha256": "4e57de8f8ff20561e122ea620c2814764af5c8429373579f2ac10b23aa05ddfa",
+        "size": 307
+      },
+      {
+        "path": "reports/signing/result.txt",
+        "sha256": "da242ac84c4c3f04b7ee61cf6ec7b4a4811eb963960859a5f53d7501c54c08a5",
+        "size": 110
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.AccessiblePaletteTest/index.html",
+        "sha256": "3de8ebd86df3652ba11da28659bd91853b892e3eb49d78d4c5b65ed8f0c45559",
+        "size": 2819
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.AppViewModelTest/index.html",
+        "sha256": "a021d11173e6c3ff944bba32fdc91cea7a9c4116359e053d20e7a8630f897893",
+        "size": 6890
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.DisplayedVideoShapeTest/index.html",
+        "sha256": "6f0460275c73e8ec30340a9a23c061e689dafaeee705789612a0ea7474ed2076",
+        "size": 4005
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryBrowseViewModelTest/index.html",
+        "sha256": "b17ce9271c087fc404d963f3cd2b3b54934d6a22ec3e5e66b72960debf37bd1a",
+        "size": 4207
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryRecoveryTest/index.html",
+        "sha256": "472eef25651bacfae5620690acd010878c54768407374cfd92551e81c7fd397b",
+        "size": 4904
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LocalMediaImportTest/index.html",
+        "sha256": "efa9d3afee8164e6db2e287baf92afde3125c9d229c5167e7d595bb2317a84d4",
+        "size": 5530
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.MediaMappingTest/index.html",
+        "sha256": "62436c1b965533fe2ec7f6cd13482436a1587f97b675424286c1f5c2be7b1606",
+        "size": 3781
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.MultipleImportTest/index.html",
+        "sha256": "9013b69c195d5eac6ba404eef0e91b277f5d5d9692c90c38c52c2559dd6f80e2",
+        "size": 4684
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.NavigationTest/index.html",
+        "sha256": "27077ac3d6d03dffdff4e093fd278aa9a2e729c8c8ad8ef525aa5d093f62d1d0",
+        "size": 3974
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.PlaybackQueueTest/index.html",
+        "sha256": "15655cf142bc3f6493b6fa771dc2aa8ea2f146c02cfb35d6ee08c63ed6309a48",
+        "size": 4319
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.PreferencesPersistenceTest/index.html",
+        "sha256": "2d582cba8bff0d66401f1106db55cea622066ca594f645cf7d97531a33e13b8b",
+        "size": 2860
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.SavedPlaylistTest/index.html",
+        "sha256": "761b16b86a3a364e85bb9a40723f54363b9ca1c79a23b8b7ca4d17c20fb8af2f",
+        "size": 5059
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.SavedCollectionTest/index.html",
+        "sha256": "4b9db1faf9540d0bd1cf41c9abe34dfc24896bcfc44556af9548c911a4d28171",
+        "size": 5151
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.SourceBoundaryTest/index.html",
+        "sha256": "11d153f6b7c1c91fc4d8a8f75cdb5f06029ab05816d73baf18566e7357e7c847",
+        "size": 4074
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.VideoPictureInPictureTest/index.html",
+        "sha256": "6b5c5d8c954ac440db9ad05f21146072bf176c96dcc3e008bc0abd4a3d0b7e68",
+        "size": 3693
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/css/base-style.css",
+        "sha256": "57e77adec7c2caa9fea27fe15eb69f426edb930cc59ec48158457d7d07dbe4b5",
+        "size": 2819
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/css/style.css",
+        "sha256": "caee7b8535e0ae835c5fa62c7d97d3d79621792a7e626ecf7cab6077db85f9d7",
+        "size": 2166
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/index.html",
+        "sha256": "58717c34447ebed589ce80e56641dd645ec94f31ec0bac28035c0bbc4cbc719c",
+        "size": 6805
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/js/report.js",
+        "sha256": "1bbaf1762dcdd4f5b1f8f7ad9b398d24e53fdf12f9ddcd4c4c785458ecf4badd",
+        "size": 9362
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+        "sha256": "d5f34610bd17f40a0d917211dfce7278af1d0688f8bbf7b1c38483ba5adb42ae",
+        "size": 2482
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+        "sha256": "467547e4a31aab6dbef22bb5045bb8461c3662c80a2bd055c3df831eec4ac9da",
+        "size": 587
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+        "sha256": "2b705f08dc9b5d096e274cd8c3563d884483ee80d650203e624da596bc4fccff",
+        "size": 1172
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+        "sha256": "1257d1dff13c1226104442b15a15a4e2a606e909d33b5e7e9dcba400c07b4625",
+        "size": 1290
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+        "sha256": "1333c12be29be071c8d37df447cf417215371fcd1bd19841ea230682661b5aee",
+        "size": 1888
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+        "sha256": "10bb6643eb316e62402cf5b894620789bfa78ee11f5c9dbbf6609d18a38b18c0",
+        "size": 1582
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+        "sha256": "63fcd8579b2705f5649e89633d718d670dfa10ab800bc56d7cd9aaa0f5453e9e",
+        "size": 1024
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+        "sha256": "dfdbe98bdd4d19ed785685ec7f6f6688a9bfdd16428972ab53f225b303f249ab",
+        "size": 1471
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+        "sha256": "b86a8d9add2db593b8a0c447102f6c5bd20287a0132931af5f82a9e8861d6352",
+        "size": 1098
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+        "sha256": "42f78d69d61e0a6789164990d5f5199c3bb024a2c4100de6c6d860314ce8d407",
+        "size": 1290
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+        "sha256": "a3ce767bb8f047405839b11e5b010faeb3b956709613fe13ea995d6791043aa4",
+        "size": 615
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedCollectionTest.xml",
+        "sha256": "3d766cfbd0debbc70f1b59154ac55c94b05a3e393030578bbd9ca1283d056245",
+        "size": 1704
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedPlaylistTest.xml",
+        "sha256": "4765a36f1ac000f6a7a1367be4e83109054fd15ee04bdf479455f8cbbaf795ff",
+        "size": 1643
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+        "sha256": "17a1a1962e9fa4aa710f4b1d8b23bc0fa9e49e63bbbb24005da98a9dbfc0ab68",
+        "size": 1174
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+        "sha256": "5671fb1fb17fa3ff18050250f7c6e8cba4bc6a34b5d86622562eaf91745b27d7",
+        "size": 1030
+      },
+      {
+        "path": "test-results/testDebugUnitTest/binary/output-events.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "test-results/testDebugUnitTest/binary/results-generic.bin",
+        "sha256": "5b91e25e9f65d8626fb5cd6b28fe4c37aadd86bfed4fb545094943c71e807e84",
+        "size": 15087
+      }
+    ]
+  },
+  {
+    "id": 17123984149,
+    "name": "app-debug.apk",
+    "digest": "sha256:df5bd49b833ce9a45ecedb29a3db7f0044116f70b75878a233dd27e2686b635f",
+    "downloaded_sha256": "sha256:df5bd49b833ce9a45ecedb29a3db7f0044116f70b75878a233dd27e2686b635f",
+    "results": [],
+    "retained_paths": [],
+    "original_archive_inventory": [
+      {
+        "path": "META-INF/com/android/build/gradle/app-metadata.properties",
+        "sha256": "92f4c30c9759bb3d1dcd5fc0d2a63bda145328d2821d10da833afcc6e9e3de8b",
+        "size": 56
+      },
+      {
+        "path": "classes.dex",
+        "sha256": "2533ac6ba0e10c1683fa52e43a699d6682a0fb74ab9ce1afd7e82f4924ef8581",
+        "size": 18983388
+      },
+      {
+        "path": "classes10.dex",
+        "sha256": "cc597b3f89b6a9fb984ee29885d154b1be817bff580093b6ffeb3e8dd4b4ceeb",
+        "size": 119604
+      },
+      {
+        "path": "classes11.dex",
+        "sha256": "6372b9c4f1adef4f8512e91cdf2019cdd2677b9b1c665fafc4433a4d27c1c32a",
+        "size": 11656844
+      },
+      {
+        "path": "classes12.dex",
+        "sha256": "30b1c277d757120a3d3fa72703afccb460e97b41ea4d85688f1c032aa1595c86",
+        "size": 7404224
+      },
+      {
+        "path": "classes2.dex",
+        "sha256": "2384b19229e2c5dbf158a7f1e8d77df7007fe44ab40e0764bf57276a31a9d426",
+        "size": 84592
+      },
+      {
+        "path": "classes3.dex",
+        "sha256": "e3978f4abd896290b694258c028866ce1bb62573262215a5310209bdba48a010",
+        "size": 144832
+      },
+      {
+        "path": "classes4.dex",
+        "sha256": "39c280f423e4881bdcd37b406f3c392b9b9808bfbb0454b527dec5cbc53477ad",
+        "size": 130372
+      },
+      {
+        "path": "classes5.dex",
+        "sha256": "b6cd6761beda551b80bc0093143521c8079fde44f173735f16222ec9bfb084b3",
+        "size": 764624
+      },
+      {
+        "path": "classes6.dex",
+        "sha256": "ee516777d45dd500df01e82477e7cebc9da0df1b633f9f9b852782fe3bf809a3",
+        "size": 6028
+      },
+      {
+        "path": "classes7.dex",
+        "sha256": "340aef7f4c3bc118a57666e13e08938837006f3cdc424ce82dbe95910ff5ec27",
+        "size": 73516
+      },
+      {
+        "path": "classes8.dex",
+        "sha256": "66ce41ff4d8538b3aa1c108e7630f56084b39bff22be1f951c477c4a5e023ad0",
+        "size": 96188
+      },
+      {
+        "path": "classes9.dex",
+        "sha256": "c503189f0f6e51ae47d29a3c3d8a3b99ccd584ae1603a2ea9b894ece3507d471",
+        "size": 30192
+      },
+      {
+        "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+        "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+        "size": 10096
+      },
+      {
+        "path": "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "sha256": "11bd2537cc881528f7a249a74e42b87ff779ef99617b7cb93146ae9c1866a2d6",
+        "size": 10376
+      },
+      {
+        "path": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+        "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+        "size": 7252
+      },
+      {
+        "path": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+        "sha256": "59a012cc84a626d52786eb91d12c94fc0be3088dc3bf3ca3ef2b1f4c63e7ef46",
+        "size": 5864
+      },
+      {
+        "path": "lib/x86/libandroidx.graphics.path.so",
+        "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af",
+        "size": 9284
+      },
+      {
+        "path": "lib/x86/libdatastore_shared_counter.so",
+        "sha256": "0c89f3452dc26e63d5cb0ca583857ff05a8c00584f89c3fe3ced94461f14e87e",
+        "size": 6424
+      },
+      {
+        "path": "lib/x86_64/libandroidx.graphics.path.so",
+        "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+        "size": 10760
+      },
+      {
+        "path": "lib/x86_64/libdatastore_shared_counter.so",
+        "sha256": "e52c438933dd5b7347199cedd14d4c2fb552d300e190282405d5f022dc4d73d9",
+        "size": 7424
+      },
+      {
+        "path": "AndroidManifest.xml",
+        "sha256": "2c602d6fcc1d170fc606ce4785e6f851a82efb0b866c775a025eab74e1683f24",
+        "size": 7624
+      },
+      {
+        "path": "res/color/vector_tint_color.xml",
+        "sha256": "4bbb4ef3e0e3db260a05d794047a1765e420d699ee5673e90b57ff682a2fe34e",
+        "size": 340
+      },
+      {
+        "path": "res/color/vector_tint_theme_color.xml",
+        "sha256": "cf34dc5bdb4a6d1568143e115ac4e34448383ac772862ef0fdbb7fe8936c6dd3",
+        "size": 340
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_edit_mode_logo.xml",
+        "sha256": "f34536aa1860bbe0800a75973fae76dde9c40abedceeadf93c49281ff9b64cc1",
+        "size": 4112
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_audiotrack.xml",
+        "sha256": "b7e056780bc3ac66057329e69f36e07d668beb38f08fb82e400f1785f9ec0de2",
+        "size": 1120
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_check.xml",
+        "sha256": "6a89f842c1feafe94ee70284126b5fd6e145c19f25fde48d615debad93d5563f",
+        "size": 700
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_chevron_left.xml",
+        "sha256": "23a3a9f5d4d0bb03744f9bafb5fee36af5e082129e092630ecf6dff18272a7ed",
+        "size": 596
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_chevron_right.xml",
+        "sha256": "f770aa4cb4ff2dca77cb320ce05edba687c05e6a6b03ba792a5e13ac79ebdf7d",
+        "size": 596
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_default_album_image.xml",
+        "sha256": "c0a53f107ef1f1a972abd13a5442ce17a5450fcef9c68d11690a67b84f1658dc",
+        "size": 844
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_forward.xml",
+        "sha256": "8a67f57ecf703fd387544f310cac3bf8ad46629314700d1f857f11db9b32e802",
+        "size": 880
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_fullscreen_enter.xml",
+        "sha256": "4e067c2bd505bef2285b2757978cb5455b175563eca3f412f933b6629c62bb17",
+        "size": 644
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_fullscreen_exit.xml",
+        "sha256": "1cc006e4cf0b7d5c89eb0b891c4aedd00256e58445929941a5ac27fe5b41d4b6",
+        "size": 644
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_pause_circle_filled.xml",
+        "sha256": "ae7427001b3cae8b624e8949f4b534af1003b0fdc99436b3fdc1fa1853d56cce",
+        "size": 656
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_play_circle_filled.xml",
+        "sha256": "67576f63ebcf2fee14b88dc670b3c4045cf731cc903cbc72b7a47952ae5aa66f",
+        "size": 640
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_rewind.xml",
+        "sha256": "42c62877c14cd605863445963c2ea9a358906f3a6cba6836aa006f7a459d7726",
+        "size": 880
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_settings.xml",
+        "sha256": "3452dbf10ecc8a36a80988c5025c8054f2148c118294a0af6d5a1f3b17c58c14",
+        "size": 1420
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_skip_next.xml",
+        "sha256": "a4ea6bd6979a312ddd7d1169d3d9262a7c79d026472bcd151199963849c969e8",
+        "size": 584
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_skip_previous.xml",
+        "sha256": "d9e33de07cff25a6238d51a362e619965030e7f7cae480afe443746a9745ac93",
+        "size": 584
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_speed.xml",
+        "sha256": "9da40c349110e8a6dd7fcf09d20cc38ee80836dde956758f007c4ff2b000a714",
+        "size": 1148
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_subtitle_off.xml",
+        "sha256": "677a067ef02d9f175d4cb04c5297e01f9834d2871141b323cf3e2ea15c74e659",
+        "size": 1212
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_ic_subtitle_on.xml",
+        "sha256": "e8f3cc4950ecd58c659635389de18aa3867a065ff856521b92a1afd14ad18b6d",
+        "size": 960
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_fastforward.xml",
+        "sha256": "cf4f2f497281d2c0e77460f2a8e6d27e3fb76c77a3f95364dcb0d3b985f3200a",
+        "size": 588
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_fullscreen_enter.xml",
+        "sha256": "937293c77813100f551c25be7551812d849694e5e2fa29a10120a7bf47b08c68",
+        "size": 684
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_fullscreen_exit.xml",
+        "sha256": "a198de681000201c7f5172c9bb3057d21b82998c3d0e4c06c15981873285ff91",
+        "size": 684
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_next.xml",
+        "sha256": "dbf99489af828e0c0f5ee5c96b605c13dff058ce7f9b0218262cc8abf315aff5",
+        "size": 584
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_pause.xml",
+        "sha256": "cb0112b472438e3b16d83ec8988f79c0f67eb9b37d3d5a4199c1cb9b9c5a3be8",
+        "size": 588
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_play.xml",
+        "sha256": "1a91887e7ade76f6c615c5caea0775198ad917cb030fac0607b8a70b7f02c1a6",
+        "size": 564
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_previous.xml",
+        "sha256": "d0c1e6efee8a8ddef7b3d943e95befafd52f17e9291e56c004c7554640aa84af",
+        "size": 584
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_repeat_all.xml",
+        "sha256": "92654531f8d8a2d229a9a47840c3ae99a68d4b50a889d8d6e92aca7bd98a6db1",
+        "size": 620
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_repeat_off.xml",
+        "sha256": "b1907924d2142edc6e063accead461f30154d3f4fb5cea6cf86dea0847744bef",
+        "size": 620
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_repeat_one.xml",
+        "sha256": "87d40a674ee2c743842834a737c89ead21e6cdfdb9d40a836329012e4104602d",
+        "size": 656
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_rewind.xml",
+        "sha256": "a9e02be9232e4836dd6166dc657f11df8dbb73bd1c9fc1f9b78d4b49d815fdb8",
+        "size": 600
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_shuffle_off.xml",
+        "sha256": "70fd954dfb4247e22e44db303b75963925777d8b2edf55868b37d1b698c60d98",
+        "size": 724
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_shuffle_on.xml",
+        "sha256": "a2bf39390ef00af1bce89d8096211078b4b551c21d79b34583b123575db53c25",
+        "size": 724
+      },
+      {
+        "path": "res/drawable-anydpi-v21/exo_icon_stop.xml",
+        "sha256": "01f4e5a6b5a7b6183c3fdc36d065104fe34dc5b1275553e77bbbf209fecf81ac",
+        "size": 660
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_edit_mode_logo.png",
+        "sha256": "cec4e1f0fdef99f8e8a4e71a1ab962b406f5ea525d223a0bffb44067165b478e",
+        "size": 458
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_audiotrack.png",
+        "sha256": "82e12eb83109e1616a8838152e2e38b9d248767d66bdd60738061efb304851b7",
+        "size": 390
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_check.png",
+        "sha256": "6a473918da8fe6e22f1eae0fe4e593ba738463639563aaf009aad5c6176e5b77",
+        "size": 174
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_chevron_left.png",
+        "sha256": "661be87a5ba13cd5d60ef9b6c31a59d39d8bb8a75413af820a2888e42b42e431",
+        "size": 140
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_chevron_right.png",
+        "sha256": "640f0e376135cf0ce8de61295e345dcb4e9fa58ea9dc710160b5ee05f9d6cebf",
+        "size": 138
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_default_album_image.png",
+        "sha256": "4faa6aa3d3ef0ad70a5156dd8581ee772292714d0dbc2d80cd726f109f8d6f19",
+        "size": 1362
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_forward.png",
+        "sha256": "fc87e49a59d8d79f127b2ea02468a77b0a5ebd8b386edf88f7fc03544c29bae6",
+        "size": 290
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "e6fbaeadcb331445b446b18b910fb5488f0c3d35a65dd4fe2495a10a417cbeba",
+        "size": 139
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "2a2d66dc0a55947527434d036011ed5f4ede1da9cc0ef02eeb41f57fd7359fee",
+        "size": 125
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "0be36d0b8f4d2d06464c8407cddce5a9a9e47ff17e8d171f028e4eb8d766b49f",
+        "size": 362
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "d519779d4b7efc5e910c5a4c97fcfac946fac6f35dae95bcd679c782bd98e00a",
+        "size": 391
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_rewind.png",
+        "sha256": "95009a92516f125143d115a2ef7fe012acde87a775a8115f6e815878153210a6",
+        "size": 289
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_settings.png",
+        "sha256": "b6fb74dc0a5e45ff2c2882f01b3f314fff9b708c20efe8c4c90e8951c61effe3",
+        "size": 309
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_skip_next.png",
+        "sha256": "bff11ca1c9117005c7e18b130ed9bc9e54f9668584b6148ebbf2b7c2779bd988",
+        "size": 225
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_skip_previous.png",
+        "sha256": "8ee5948e77a1bab2a21b90e025f76ebec3996123f1056c616a5e74cad240ab37",
+        "size": 230
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_speed.png",
+        "sha256": "6c8b0a751fedb87e037866e1e6ead2255de0464e7aec214bb2f0b132be73765b",
+        "size": 386
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "aad5a71685362b1abd71a96cd0422c5ed7ec34ba7339050d4242a96f3c5c58d3",
+        "size": 224
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "8fcc7f00e244a5ad09db42f19b69faa5841f72ee6a0f43ce77aa8e6d14a54409",
+        "size": 221
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_circular_play.png",
+        "sha256": "b8f72870960706c64e11d70ac8c8eb5481d9a65235c7d7babcc0f0f448b4eaca",
+        "size": 995
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_fastforward.png",
+        "sha256": "dd6399b11d5363698f819466b9b29dfd829992ecaf2004e454e5dfc594166889",
+        "size": 283
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_fullscreen_enter.png",
+        "sha256": "08e96bb2201939b8fc86da6501ad51d469420aa9650aa7b9af89e8b8c4f7bcf0",
+        "size": 107
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_fullscreen_exit.png",
+        "sha256": "c323e761a355ff118be5c0acf88f0c118b13cfe4f3972c09dee8d08b5d7db340",
+        "size": 105
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_next.png",
+        "sha256": "7626f61df4f0d2e0d6cc76848563a181e3550e92157f7e506519aed669c20a02",
+        "size": 264
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_pause.png",
+        "sha256": "158672fbac7706849ed6d07bfed214c71c9bd2fb234e2835b1c396d24dd9398a",
+        "size": 90
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_play.png",
+        "sha256": "52e4df6817904e8beccf60c07af9ef3c98511205633f1ac3225c3ac8c1e6aeab",
+        "size": 233
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_previous.png",
+        "sha256": "a5c0c4f2627a0e78cb0fcf2669b77981f2fc37ca0c802c5cab2172f0f1eaca50",
+        "size": 255
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_repeat_all.png",
+        "sha256": "d498ca07b1b949f3667d1e2d20582014604ade13ae702ac6d654dd8e7d1c804d",
+        "size": 203
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_repeat_off.png",
+        "sha256": "2974f272232e2ed914f2109c953532038257b0677958348e85251fbdd84782f9",
+        "size": 223
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_repeat_one.png",
+        "sha256": "fa6e2026ac1b283d4df5d7ff841417108c87d1be9befd86d05e1e7c5cb855213",
+        "size": 223
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_rewind.png",
+        "sha256": "87a456fcace171a99d20d827d2d8fa81416475a18c9a58d30c41d11ed67b721f",
+        "size": 332
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_shuffle_off.png",
+        "sha256": "ebb0d56032f799aa558ac2e04f9e3dd5f62f8e43578966516ec09101cfd8e45f",
+        "size": 265
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_shuffle_on.png",
+        "sha256": "e06a1e1e7e95e6bcef5620a8a5aa2b6bc8b5082f51c23bc1a71a2121d3c6063c",
+        "size": 268
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_stop.png",
+        "sha256": "c3c75a3a94a9b694a2f9f13ca77b8a638220edbf81f2be53c09c4ea0c518728a",
+        "size": 90
+      },
+      {
+        "path": "res/drawable-hdpi-v4/exo_icon_vr.png",
+        "sha256": "86b98d5052ca09473b54a454eb0ed2738e0e431724e20ec6e8883de847518286",
+        "size": 291
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notification_bg_low_normal.9.png",
+        "sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094",
+        "size": 212
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notification_bg_low_pressed.9.png",
+        "sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b",
+        "size": 225
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notification_bg_normal.9.png",
+        "sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593",
+        "size": 212
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png",
+        "sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66",
+        "size": 225
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notification_oversize_large_icon_bg.png",
+        "sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41",
+        "size": 909
+      },
+      {
+        "path": "res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png",
+        "sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676",
+        "size": 107
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_edit_mode_logo.png",
+        "sha256": "4fdf374bc579fdff835309745fcc9fe2af87f832723655ee2c33202179653ba0",
+        "size": 265
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_audiotrack.png",
+        "sha256": "34c980e2aa67dcd42f4a8763b1e86c5cfdf20d3606658129e8114f39d5ee315f",
+        "size": 229
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_check.png",
+        "sha256": "7223d746d3937f6e29001a21ea05dcd7dd5f730511a0eb5cc579234b5427f2da",
+        "size": 133
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_chevron_left.png",
+        "sha256": "e74eb18f2c1957b83ff2d8bccefa4ac7786fba11bd8579ae34395136a210b77f",
+        "size": 109
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_chevron_right.png",
+        "sha256": "783eee8f877d4336fc6d0c0d612f4449015c7f391a338c5de7114518ba31fc5a",
+        "size": 110
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_default_album_image.png",
+        "sha256": "3370a8dae608693a638f4907970337ccda319408e9b194d6237fc2e3ae9714e3",
+        "size": 675
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_forward.png",
+        "sha256": "5588ffc0c0aea49eb4fe0d1909aadc39d673b5518c0b43a9caeea4782bd1fa6c",
+        "size": 187
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "bf6ef0f08c9a7e185f5f6ef3f75d062a82292fc3f0cea63749ee95239d61e047",
+        "size": 135
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "b58f4649de8bae414a7b1b819c3a28ba04bd086c4d7dff2b0d8ceb27bca96c0a",
+        "size": 130
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "ef7a81f73e59812b2ec5254a6cc6d94f02b3ffece334a02593ddcb8e43a0fcb4",
+        "size": 220
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "1a0874552ef1215430176355f2db5cadd96e7ad2950e86f0d4cb6b2b402df529",
+        "size": 247
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_rewind.png",
+        "sha256": "1cb035df884767f381bd4ca19eab52bd4e1abd9e5dc78dd3d2801341eb8cca57",
+        "size": 189
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_settings.png",
+        "sha256": "1e7e50422dea556b263865a4161fd2f5f2d156d2a59c56e3075873a3bd5ee8c5",
+        "size": 193
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_skip_next.png",
+        "sha256": "e58fd9135d4d586e33c8a98553c4a7846453221c78c0fe85d8ee103f6c5265b1",
+        "size": 164
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_skip_previous.png",
+        "sha256": "7acd5e9dacb248e448b4dc163b00b7a7856612e03109fe8ba6be8850967fcb7a",
+        "size": 173
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_speed.png",
+        "sha256": "5714bf3d7a19c8bb608882ac6e24e7f77316128a6d57c9d70ddfb476ba6dd0be",
+        "size": 233
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "4c80b9313ebe8927b8c2111f94b4016d3a5dbb994db00893e2ec4263f413bc8e",
+        "size": 174
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "990d05cad83fe88aa122357740a06c95a5d22cadc6a9002e901cbce9f544f8ab",
+        "size": 161
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_circular_play.png",
+        "sha256": "035a0fb2ebb43c10068d61546b44c2b590b8f0924b375c9a7dd3bc9d9ada4927",
+        "size": 457
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_fastforward.png",
+        "sha256": "3bb93ccd29534d11945f44f7d8102d54573322cfea9b132b27deb5b2ac9466ce",
+        "size": 173
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_fullscreen_enter.png",
+        "sha256": "3b9bc9995c5f8421940b2572caa814023b349f681b76697a3c944b88aecd9c3c",
+        "size": 139
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_fullscreen_exit.png",
+        "sha256": "4578ae8c9e9472c97c0edcdb02b062a3e8717b3c58a76bd11c77ab408b6bf956",
+        "size": 146
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_next.png",
+        "sha256": "816dffefaa5e5fa18327db5c7856ad2220150ea85185463977ebb4a255537833",
+        "size": 152
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_pause.png",
+        "sha256": "af5233f498f505cafff2a05425737209dec892ae7057d9c3d88506de15e93fc7",
+        "size": 88
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_play.png",
+        "sha256": "3e9cf50286f92b06fb3cbea4af1cadd14ac152a3302bf7e44ff674f70240eda4",
+        "size": 167
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_previous.png",
+        "sha256": "bd8c3ba58c864d5b6a3e799d215d5589b40575cbeef73c41fd7856b71186603c",
+        "size": 161
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_repeat_all.png",
+        "sha256": "97da735e777ed47155c24e272966bef05d9b2ee7866a4e27ddbffab36aceaf1c",
+        "size": 142
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_repeat_off.png",
+        "sha256": "39d6ef683355f7e176dbdd12581510addcfe1dbd20a8c7729b4f92ddd8092a9b",
+        "size": 166
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_repeat_one.png",
+        "sha256": "c73b3469df710cec5318359ab62683f846708b74812f7cfb84def8b030f53941",
+        "size": 160
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_rewind.png",
+        "sha256": "8a6b907d4dd1f6959d1a08270aa314b30ffe3a5255e1005066b8cf110cd26eee",
+        "size": 186
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_shuffle_off.png",
+        "sha256": "46970dc913767f377971e7949a0e87f8dd1a2724f765f0eb2bf9988637062881",
+        "size": 182
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_shuffle_on.png",
+        "sha256": "c2c8e9c0c6fc7c8f0eafe4ffbd7092bf7e12dda8d0b417037426a3d44d65fbd1",
+        "size": 187
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_stop.png",
+        "sha256": "cb96de13eaa0b38ad84622b9bf10de3e0d08cabf7556f83702a31df7c7c1e294",
+        "size": 88
+      },
+      {
+        "path": "res/drawable-ldpi-v4/exo_icon_vr.png",
+        "sha256": "5e657d3c6f66583e6bb01ba33dc7f6d645c2139b405166749469df660f6ba69c",
+        "size": 170
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_edit_mode_logo.png",
+        "sha256": "d7cce2dd3468b436d2d48d0333377daf116ab5fe32e931f72730c683ae3c040f",
+        "size": 368
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_audiotrack.png",
+        "sha256": "b6971f0bf87249ea453bedfdc1afcaf92f30b4f4995db5eb4f0c55ddfb422254",
+        "size": 206
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_check.png",
+        "sha256": "7586e016e7d70c6d79bacf43dc4476098474a14fa7735c5aac7fd28469bc1de5",
+        "size": 141
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_chevron_left.png",
+        "sha256": "bc72da04aa288ee1f1b804848bd89fd1d7b6e4cf4bc3315a37576f818ced8067",
+        "size": 113
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_chevron_right.png",
+        "sha256": "2b5b4baf78e29c26371201abf753001f91e6e88060f19b1db0d0424de903440a",
+        "size": 112
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_default_album_image.png",
+        "sha256": "8809ca9cefdd16c7e60bb9b93ae0297f90ca6a8b4d529702f26e0343febf6c45",
+        "size": 855
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_forward.png",
+        "sha256": "bb180b2c5fe8e02b28417e6bb19270d29d67ee3701ce01c64d8a8a71a4c3b188",
+        "size": 228
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "fe1294d738160453704593f5f9be1449ab3e71f1539982b2eb08d8b5734b60a6",
+        "size": 98
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "121163c23a8e26ff570911801f2fcfc48f042d4a30bf47ab5315f4661172db78",
+        "size": 96
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "045e53923164949c74aff3f93fea2a94ab9c145cce73d63db41430ebf9695d51",
+        "size": 282
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "6b56948e3d285cdf62c86445a37e36c7668eaa4e8aef48cd62303d34bf51e23d",
+        "size": 294
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_rewind.png",
+        "sha256": "48ac7ef3ea0634a452ce25f7e1319f7c4ad3e055b2f87940bf7948cc222f6bef",
+        "size": 226
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_settings.png",
+        "sha256": "5a3a758c8d989775184d3cae384796c8eeb44479d8656392f4de5b09708da76c",
+        "size": 218
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_skip_next.png",
+        "sha256": "350f0902eb9a334bebc642fcd16a6d414e85e6bde7e2fd8d653a8bed39b1086e",
+        "size": 186
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_skip_previous.png",
+        "sha256": "33e658cb85de8bf634bef29d0984d29c5d09191c144bdfaa96629076bcbfe6cd",
+        "size": 188
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_speed.png",
+        "sha256": "fceb07850bdaa7c93cb9776a55224b24471483cc78708caf705742adcccf92f7",
+        "size": 269
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "561dec0510349e7a48e80d7b58f1bb0a4e0eaeca3189f6da0af4f3ae2ab23a42",
+        "size": 157
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "5fd40c6de9d824ab04093fd79ed03cfca63ca6e156b91e5a2986b2b299e645dc",
+        "size": 145
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_circular_play.png",
+        "sha256": "8f92699de32f5f781ffcb3238911bd93be6ebd45570ddd7abfa7655d3c2fb51f",
+        "size": 672
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_fastforward.png",
+        "sha256": "a0df8d3b4003b0de54c424e67e3f4c58c4b10a55b3857e472fbca277e93658c8",
+        "size": 217
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_fullscreen_enter.png",
+        "sha256": "060725c86c5a869565a2219f10384c07f8cfd5cc41640d772de97b66453e24ce",
+        "size": 101
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_fullscreen_exit.png",
+        "sha256": "36e6c0847eaa72ebb182e4aa6698ad561d45f32a91d9740432d2bdf8113bf570",
+        "size": 101
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_next.png",
+        "sha256": "7d88944e8062c9f04b4a1c0cba6a57115dfb6f0ac74d9e9710c55f220c4812d0",
+        "size": 209
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_pause.png",
+        "sha256": "aa82a88aae367b8d84ba9d0fdd9bfd124b9ad2d445549eb72e88529dddac6500",
+        "size": 140
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_play.png",
+        "sha256": "456d2f4faa7cf25035f2223ff7dda1e2b2876b9ffaab56c871bf94b31338f996",
+        "size": 200
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_previous.png",
+        "sha256": "2ec8d396d7185b702d6f787e568d55e67fbbefb09538b8ffa05341ded8957bbf",
+        "size": 180
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_repeat_all.png",
+        "sha256": "27bbcb597e8b5fd424fa90222d50b6f78d2ec14d08681591d9c9e0c00c0cd1a3",
+        "size": 210
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_repeat_off.png",
+        "sha256": "a7b23a82d794c08f108ecf3c627bde8b6ecda41c772d078fe9fe386d31a2fd90",
+        "size": 227
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_repeat_one.png",
+        "sha256": "f5e7ebd42942247ce2e4122e9d1e3f2c95f22853812215d89d7725fb2c8c0165",
+        "size": 232
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_rewind.png",
+        "sha256": "6d4e1b09125d412076d5bb8bb1a5900ba41250252f27963d7083a2416322ee3b",
+        "size": 217
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_shuffle_off.png",
+        "sha256": "b3f53f8d207b20d9aafd5cfc8914fd16c5ad125afb8c175d5c242e3903eb7897",
+        "size": 228
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_shuffle_on.png",
+        "sha256": "4b5ade79ba9a38334784a61e997bc3ebaf87a71f47a07cdc5b963e1c62005e4c",
+        "size": 230
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_stop.png",
+        "sha256": "e36b0b8ad799dae89888a6c73e162d5bf17e1a82481c5593e7b1975b0532b6a4",
+        "size": 97
+      },
+      {
+        "path": "res/drawable-mdpi-v4/exo_icon_vr.png",
+        "sha256": "8ca9277e1962c804d463895a0ccc8b3f7154ac85fc4b8e9fc04658ec9cbd9b9e",
+        "size": 207
+      },
+      {
+        "path": "res/drawable-mdpi-v4/notification_bg_low_normal.9.png",
+        "sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7",
+        "size": 215
+      },
+      {
+        "path": "res/drawable-mdpi-v4/notification_bg_low_pressed.9.png",
+        "sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844",
+        "size": 223
+      },
+      {
+        "path": "res/drawable-mdpi-v4/notification_bg_normal.9.png",
+        "sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc",
+        "size": 215
+      },
+      {
+        "path": "res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png",
+        "sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b",
+        "size": 223
+      },
+      {
+        "path": "res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png",
+        "sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e",
+        "size": 98
+      },
+      {
+        "path": "res/drawable-nodpi-v4/ic_launcher_foreground.png",
+        "sha256": "f57e01b3f08b77efbef96e3732768e19fddb1c287e854c54e971eecb7b52f75a",
+        "size": 34973
+      },
+      {
+        "path": "res/drawable-nodpi-v4/ic_launcher_monochrome.png",
+        "sha256": "920e3f0fc8a5c1c0f65a89f8d223b8641a391c3733444b8f70ced78cf7c663df",
+        "size": 3566
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_edit_mode_logo.png",
+        "sha256": "57b26a821946f7983091ab8f002175ea6d4bd2b0595b79a4c8559f05cdad1f0a",
+        "size": 658
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_audiotrack.png",
+        "sha256": "8d5e1dfb710388352d62fab45148504720afc6b2103c5824bc87b90af448376e",
+        "size": 346
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_check.png",
+        "sha256": "a873554e53ae63be8fbdf1307e5399b94900ea2c0bc2a2b700a9cc20527e459c",
+        "size": 192
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_chevron_left.png",
+        "sha256": "13fa7b6d9d022778c4daa7bd23577f9a5f1421a61e5186fc6a65f38688afecf3",
+        "size": 153
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_chevron_right.png",
+        "sha256": "04ddff12d22edc8056ac75779f14b9141b5d5427d6dc73db98f1485f0874f858",
+        "size": 153
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_default_album_image.png",
+        "sha256": "b9c5d74438d2bd3ff85726d7dfd3dec4754e0c92e3cb270f7b973b0f462a4f13",
+        "size": 1892
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_forward.png",
+        "sha256": "5e65cdb57a86f9dcb8c42029e1fbacda4caeaf5c2d42c1ab9d182a87c4992880",
+        "size": 361
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "060725c86c5a869565a2219f10384c07f8cfd5cc41640d772de97b66453e24ce",
+        "size": 101
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "36e6c0847eaa72ebb182e4aa6698ad561d45f32a91d9740432d2bdf8113bf570",
+        "size": 101
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "71009db2deacd24f0990e332240006aeab8d27b99e19b172ceec3390ee19c458",
+        "size": 478
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "3cf29e7a92b25bbf79b0e4af2761309b8f98ef967e3ee6a8219cc88164511b8c",
+        "size": 509
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_rewind.png",
+        "sha256": "211a336a3acb74fe63840aa4a5ee4f5e4cbefdeaf700e3fde266ebee52b39ed8",
+        "size": 360
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_settings.png",
+        "sha256": "e5b763ba24b3e9566ecbccd90d78ebf60d5fa4084c12780cd7824a151e6298e3",
+        "size": 386
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_skip_next.png",
+        "sha256": "61e6063a16ff51f9888e8958912e10baef214ca9a2708c7139564d9dbb1511ff",
+        "size": 265
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_skip_previous.png",
+        "sha256": "715f188a3243ba0f6b2638f2ce7b69a00af06e64c9509cc95fa3ca7eda4e33cd",
+        "size": 273
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_speed.png",
+        "sha256": "9e177ba7bd8c97181c1f3c6197397a7c88d473d610eaa078ed780de4a8db52ca",
+        "size": 501
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "33d85283df238ab6e969efb1f8127819c8dd24828198863e1df29a5e435269cf",
+        "size": 214
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "cbdf9de06f32dc5d443091ff6ffd2aae5b67e77aac904499666f5d4821eacbfa",
+        "size": 202
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_circular_play.png",
+        "sha256": "804c5a64a4bc8e6c3b7693bb29f2dfd20807919b04e65a03f46aa8baa62ced25",
+        "size": 1322
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_fastforward.png",
+        "sha256": "a5c7d5634e92a5fb63bf36d5f90e2b27f060c7ecd37d3e5f81acea0a4f4449b2",
+        "size": 386
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_fullscreen_enter.png",
+        "sha256": "c201d538b8ceb02e5a01712247d35ca532c3234304cf952e62cdd2848457572d",
+        "size": 109
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_fullscreen_exit.png",
+        "sha256": "bcdcd52d56fa7f248b4d2a867d22b18656c3a75dfc0c7a72fd423128451c080d",
+        "size": 106
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_next.png",
+        "sha256": "d4a12afb754d61b3a95fa242fbb2bd31696ab8d8b6a694b7ce1901b25760c7f5",
+        "size": 269
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_pause.png",
+        "sha256": "cb6ad001ba879e3a7db7158fc4273ec4fa8de6705432b2bbb007bcbeeb563d11",
+        "size": 164
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_play.png",
+        "sha256": "4c1377c03a352a18769fdb1695bbbeda5348c76740ed093da7bd4854f9607443",
+        "size": 270
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_previous.png",
+        "sha256": "9a6071533254af545b37965b5e922ac4afffd9a5295614163f3f94bcda97c9b9",
+        "size": 328
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_repeat_all.png",
+        "sha256": "06648e14b1826079273b34866a305f43e52bdbd9123ca06ab79fc75aa5e4c275",
+        "size": 288
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_repeat_off.png",
+        "sha256": "d58af871904f307930136276f672f93fb2642cdcd70b1e9a89a433090caea7af",
+        "size": 322
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_repeat_one.png",
+        "sha256": "7421e7b1a19d91d1c5d7c22bb9011d2d331636db3709373a287a1628c3f7f51d",
+        "size": 331
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_rewind.png",
+        "sha256": "fc5ffc7a5718a08e25785c1900e8ff6a0e25d43ca1b523c6ea7ab838a21cb261",
+        "size": 391
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_shuffle_off.png",
+        "sha256": "38ed8f29810584687e7f7611eac467bff7e2a14c034b119c13d0881ca82949f1",
+        "size": 342
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_shuffle_on.png",
+        "sha256": "f653f64de935b06f498ec6bffdee32585ccdd081c26e4062e00a1ba3d3e7eb8e",
+        "size": 342
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_stop.png",
+        "sha256": "0e3b79e7f6c572b759cd16e92fe75a1d774d0ef9749ae956abc38b55329e31f8",
+        "size": 91
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/exo_icon_vr.png",
+        "sha256": "c3aa9130cf52bd20885f7d20cb080771fd7f454c871886f458f1d02dd3b32ee8",
+        "size": 375
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/notification_bg_low_normal.9.png",
+        "sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d",
+        "size": 221
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png",
+        "sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd",
+        "size": 252
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/notification_bg_normal.9.png",
+        "sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0",
+        "size": 221
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png",
+        "sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b",
+        "size": 247
+      },
+      {
+        "path": "res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png",
+        "sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973",
+        "size": 138
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_edit_mode_logo.png",
+        "sha256": "67340f6cb415f06d3673c41b028e39fd5b7d2d8212a8817f23ea057e57ec6a4d",
+        "size": 998
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_audiotrack.png",
+        "sha256": "d9319849145b81bdbe0c8467da8c33cc9968f72e64ca6a0c27930eeefefbdb2e",
+        "size": 513
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_check.png",
+        "sha256": "1827f9310edf8b944a8bceb93b9e75fd22d2904285b800ed75f48b2866ce2490",
+        "size": 236
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_chevron_left.png",
+        "sha256": "a95ac27405e4b0d34914cbc811a74c30e46c80b10d433b243557bac71bf08903",
+        "size": 191
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_chevron_right.png",
+        "sha256": "5ba8a2312fb6eb4018651649ed8dfe674e89bd359096ace82638abc2a0b658c6",
+        "size": 191
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_default_album_image.png",
+        "sha256": "1924108704e48963aea84ba82eafae8ea7cad5494138381782d161a7fd179f84",
+        "size": 3131
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_forward.png",
+        "sha256": "acae5b09b09680f7c304bd69c016fb9c4378a8d80a6e74e8994cdedbe7f161a9",
+        "size": 526
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "964e7d6ccd1140310f5541acfc8f57af7e77e991c592a099eb65b7eddeaa94c3",
+        "size": 107
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "0383e75b641d374c2eabc76bbd2535e0b0ae307fa166ace7c925ca86f7bf4a4a",
+        "size": 105
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "fd2b9a82ee37a7d30b63b4585cf86cb516b849b62069a6b2758a2645d616c1af",
+        "size": 648
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "f3f11402c4af9fc19f0293fd0d49a853327beff647b6709c28ab1498614453f3",
+        "size": 712
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_rewind.png",
+        "sha256": "49bce56554cded6f998cdfe35a3e781afb21e6c02a41a2977b88ee3bfbd20514",
+        "size": 527
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_settings.png",
+        "sha256": "f26a3a4bb02dd69e1975cdf4ea9fd75abe3adec41e275fc180d5e26856dee6b4",
+        "size": 574
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_skip_next.png",
+        "sha256": "2c5ddf5c9fda5f6ffe624e43ab2fa724db2dd224c15cb68fea786558bb4b352f",
+        "size": 336
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_skip_previous.png",
+        "sha256": "84ee194948de17003eba3dd739327d580c3546a1c3d638f600cba025dc45b106",
+        "size": 345
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_speed.png",
+        "sha256": "b83028916ef90356b19a07bd1a936a42dcbba8e450d7282f4401132e484df2b9",
+        "size": 727
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "c62b615f2cecb59846fcf3fbd8aeff61caca1f2e0788963366fdb656ce9f3b05",
+        "size": 281
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "d6f18371f13c7496e8311c52aaccafc87e18afd7b734a49c7ac87b65683d02ae",
+        "size": 265
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_circular_play.png",
+        "sha256": "eea87a962b45eff12a286371ed7f60b6e8b142d3a6b8cfd484b20683e08462fc",
+        "size": 2020
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_fastforward.png",
+        "sha256": "33986362c6d7eec4cf6f94a972397595e73b0ab096c7dd411525b78418fc506f",
+        "size": 575
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_fullscreen_enter.png",
+        "sha256": "4a0fbf30f378526f6d6f173223c39df9ad8930168fc102cc38facea2efc85510",
+        "size": 123
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_fullscreen_exit.png",
+        "sha256": "c6960a93295fdc86181817f10ad2b34c547d77a66ff48b0932399a41925e9937",
+        "size": 123
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_next.png",
+        "sha256": "d90e992018fa0bc5bfe6075889b5618fe0eb8c7609bd96c0ed51d667d26c5425",
+        "size": 385
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_pause.png",
+        "sha256": "9fafcd809251df20fe7c7131e352ca482f2c3bc7e7b79c9e1ca06fde72116574",
+        "size": 111
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_play.png",
+        "sha256": "ed555b25c9d460e889ceab734787d1d4b1464efc5f33bbd8c08696b1909b06fd",
+        "size": 378
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_previous.png",
+        "sha256": "130ccff499f51f277394cc8c5a6e9fbb47642463a0e397dc4ed311e8d4b57498",
+        "size": 458
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_repeat_all.png",
+        "sha256": "0afa5d5b1a018125da8b3a3ebe05a5f9a9f0573a824cf620463a7ca8aa608607",
+        "size": 266
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_repeat_off.png",
+        "sha256": "9c8efe05feab6ab5c1c057cb00b9b04e8d654ad2229fb5a7dcdd3f7c57fa32ab",
+        "size": 309
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_repeat_one.png",
+        "sha256": "f96c36013399e4c25b87c1db213bb7df225f4fbe0458981c9be24b8bf71b1167",
+        "size": 309
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_rewind.png",
+        "sha256": "0f6878047b81dd9452156f19e56b51ae837f73d28d66f495bfde1dccca58bdc7",
+        "size": 561
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_shuffle_off.png",
+        "sha256": "681874018630ba4956b42b33ce0ea39ca0a3712f428077062c0229234c25735c",
+        "size": 438
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_shuffle_on.png",
+        "sha256": "c5fedfb81f882882ce2ae11a3c23d3ca05e9fb49de6434359a720a6892015825",
+        "size": 436
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_stop.png",
+        "sha256": "581f1d038f2a1aea88ffedc808ba712bcbab9148a4cb8b04f878d7c4a5059834",
+        "size": 95
+      },
+      {
+        "path": "res/drawable-xxhdpi-v4/exo_icon_vr.png",
+        "sha256": "12c3e20d46259bb2808367cdf3b0a45c8117ece54d7e97bb7b29c92220b8379d",
+        "size": 602
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_edit_mode_logo.png",
+        "sha256": "2b9fe01e57556ffbb8e2eec60265e0b077c7b39cd1904c8a7520e77e2d2635fd",
+        "size": 1397
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_audiotrack.png",
+        "sha256": "faf4e0a026b75b92e3435a97bbefc4a5d910800105ecc70c301ed6b1546e8a26",
+        "size": 650
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_check.png",
+        "sha256": "06d386c39ff71489c00124148fa7519b60e9f915ade1f976aad41b02b3be13e7",
+        "size": 277
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_chevron_left.png",
+        "sha256": "0663e6145c63d3dd6cf273a711b301032946caa81fbe45e671740d1afd15f647",
+        "size": 238
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_chevron_right.png",
+        "sha256": "22c427f78ca03024501e94e8fa91928db4c7808230830e49f3cc78722daef71a",
+        "size": 237
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_default_album_image.png",
+        "sha256": "9eb194554e669ed3d8dba2ef73fa7e917be2de7a92feedb88e2936d366895089",
+        "size": 4781
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_forward.png",
+        "sha256": "d7aef4f3e63754ca839ccef5f0f16464b8f07ccd6e98524997cd2c2a7301d02f",
+        "size": 670
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_fullscreen_enter.png",
+        "sha256": "c201d538b8ceb02e5a01712247d35ca532c3234304cf952e62cdd2848457572d",
+        "size": 109
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_fullscreen_exit.png",
+        "sha256": "bcdcd52d56fa7f248b4d2a867d22b18656c3a75dfc0c7a72fd423128451c080d",
+        "size": 106
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_pause_circle_filled.png",
+        "sha256": "68e4fc56d92bb7d8a41364e154827fac8095223f68b349ceb877a7514996225c",
+        "size": 1081
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_play_circle_filled.png",
+        "sha256": "dc7b251b04974a718f9bb95ffefe97a880368e5d2d4cf7f9f8113d7e7666376c",
+        "size": 1152
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_rewind.png",
+        "sha256": "d80ae3ac8f9ab8dbbdb88d54a90b6c788d9725a651f9c96d93e50307c09f9231",
+        "size": 673
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_settings.png",
+        "sha256": "9d83220d5f507a5ddca70daf9a09cd1eac84a36062303add62ed8f60860a8ac2",
+        "size": 752
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_skip_next.png",
+        "sha256": "28b791b354fe5097bc3f13e1e41f16ac1e1a546b74b54286c28c1d1225d22474",
+        "size": 428
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_skip_previous.png",
+        "sha256": "b5217179ba9aba86005f0979347adb6d3f0bc0a49a95b32bfeada79799b0bea5",
+        "size": 433
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_speed.png",
+        "sha256": "2f208cad0bd4e19834664548ca9785edccac8ee843a439d6423912876dde1bc2",
+        "size": 955
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_subtitle_off.png",
+        "sha256": "78c824c03ec15624b5f58a6437475151749f6046c936883943cadffae4942985",
+        "size": 316
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_ic_subtitle_on.png",
+        "sha256": "65726f08e1d6dd6ea534390e47dba6d99b1067abc6d40790e45468fea74d7b38",
+        "size": 305
+      },
+      {
+        "path": "res/drawable-xxxhdpi-v4/exo_icon_circular_play.png",
+        "sha256": "38ad79c3744379b41a7cc06b034147cc48ae77b34e323f2e4d5c14ba9fc4bc55",
+        "size": 2683
+      },
+      {
+        "path": "res/drawable/exo_rounded_rectangle.xml",
+        "sha256": "3265280adf1c5abfea36957b9e35873e2fd26ab502c34a457f9b450cd96ab6e1",
+        "size": 484
+      },
+      {
+        "path": "res/drawable/ic_call_answer.xml",
+        "sha256": "161406bf79846bcd45f13f7f9ac46bf835db983d086c43a754f15b8a574cf831",
+        "size": 1356
+      },
+      {
+        "path": "res/drawable/ic_call_answer_low.xml",
+        "sha256": "8f9acacabaf2dfb4bb53dab7ce7bec9c1451ce0a0219ffaa41760ea82da3d2d6",
+        "size": 1320
+      },
+      {
+        "path": "res/drawable/ic_call_answer_video.xml",
+        "sha256": "e5d8029b22d3bcd3496b387bd4c775fe3ca0de342981ebf95b54a1f7ec09c462",
+        "size": 772
+      },
+      {
+        "path": "res/drawable/ic_call_answer_video_low.xml",
+        "sha256": "4a959580080ebb1d822a2459a4234d2abf0dd0b65d9c28bda8c258dafc888c51",
+        "size": 736
+      },
+      {
+        "path": "res/drawable/ic_call_decline.xml",
+        "sha256": "9869baa89df07463c9905927155f79b63b38f70933b475de6d01aa14d22bc6df",
+        "size": 1528
+      },
+      {
+        "path": "res/drawable/ic_call_decline_low.xml",
+        "sha256": "c8321364802409baf4d76e2a84e303871585bdc95b0395040c5ecea0e2051105",
+        "size": 1492
+      },
+      {
+        "path": "res/drawable/notification_action_background.xml",
+        "sha256": "dd61ee14a4e03bd9104fa40a72d0742fc926ab0d843bc6ff7886e2f0bc4dea69",
+        "size": 1180
+      },
+      {
+        "path": "res/drawable/notification_bg.xml",
+        "sha256": "d567f2aff8c84591143ccde3a3b47188d2ac6499cdae08d2e452b7dfbc6bdb49",
+        "size": 532
+      },
+      {
+        "path": "res/drawable/notification_bg_low.xml",
+        "sha256": "99875b9f23b6d837e10a77fb399f437a451da2b0c79b26c754b3001ee14d3e8b",
+        "size": 532
+      },
+      {
+        "path": "res/drawable/notification_icon_background.xml",
+        "sha256": "2d3679850a3ae7d6cee1db5b99544585c64824336b8b965baddf50e1fd50a4f7",
+        "size": 372
+      },
+      {
+        "path": "res/drawable/notification_tile_bg.xml",
+        "sha256": "e98301ccaf238497404ed77e39bea71188aa15b6afb7c465d1d5cb2533368428",
+        "size": 304
+      },
+      {
+        "path": "res/font/roboto_medium_numbers.ttf",
+        "sha256": "acbf6c59d8c5765ffa9af2a839249e2800e0b107aad4045cf5c070765fa29322",
+        "size": 3316
+      },
+      {
+        "path": "res/layout-v23/exo_player_control_ffwd_button.xml",
+        "sha256": "8f9ed87f3832cd41d43166eb18868eb8bb8832618f835f86b1a19f9ae5e8bfb3",
+        "size": 408
+      },
+      {
+        "path": "res/layout-v23/exo_player_control_rewind_button.xml",
+        "sha256": "74b4559be62ac6b041dacb704025bb3af8de92cb7ff423da43efa612a86af427",
+        "size": 408
+      },
+      {
+        "path": "res/layout/custom_dialog.xml",
+        "sha256": "0f1d6f678256af095d14d60a4e95def4b051735b96cf9763975a17003069dd22",
+        "size": 612
+      },
+      {
+        "path": "res/layout/exo_legacy_player_control_view.xml",
+        "sha256": "3b64db48db9ad63532acbc276d0074c552355a060e99145924a623fe38447aff",
+        "size": 2628
+      },
+      {
+        "path": "res/layout/exo_list_divider.xml",
+        "sha256": "4d24ba93dd87def7070081cd893d86993bc1cf382fce056bf4438fb68302e3e0",
+        "size": 356
+      },
+      {
+        "path": "res/layout/exo_player_control_view.xml",
+        "sha256": "3ea0e8bff15adf3361911b72715a99c8bf661ed0792aeacd1bb56ef3a55f8b9d",
+        "size": 4056
+      },
+      {
+        "path": "res/layout/exo_player_view.xml",
+        "sha256": "11374c802530ca2d109521361e884fc2431cc8014cc4652777b83070cd1dbabc",
+        "size": 2308
+      },
+      {
+        "path": "res/layout/exo_styled_settings_list.xml",
+        "sha256": "d3503438f0b98e78d1388b114091752fdeba28eda85cac1a2cfc93a1bb75d5d4",
+        "size": 468
+      },
+      {
+        "path": "res/layout/exo_styled_settings_list_item.xml",
+        "sha256": "86afd5346d7b9ec0bf2c3aed4553598f3691fab0b831246067afef028b15b641",
+        "size": 1584
+      },
+      {
+        "path": "res/layout/exo_styled_sub_settings_list_item.xml",
+        "sha256": "9e67c522dcba6696e8852984d514d1ef1c72964670bb2e92536097b6aca672c2",
+        "size": 1280
+      },
+      {
+        "path": "res/layout/exo_track_selection_dialog.xml",
+        "sha256": "4cde791bfaec316e6fcdb6f876005cfb6eb602cb7fa47e4b5b2254a3eac42c8f",
+        "size": 496
+      },
+      {
+        "path": "res/layout/ime_base_split_test_activity.xml",
+        "sha256": "37ff040591f96786bfaf9d3d937fedf2f2f97e218c06beb3e7fe8a2442a181a8",
+        "size": 364
+      },
+      {
+        "path": "res/layout/ime_secondary_split_test_activity.xml",
+        "sha256": "0b513955c671a7260e6d00e4e6f695fc964a7cf0d71fa7a55e91ada5b37751d9",
+        "size": 876
+      },
+      {
+        "path": "res/layout/notification_action.xml",
+        "sha256": "70f7d21f245dd64ef9e68d4e327464098d1bef4c0e4ca17dfec85346a001dc15",
+        "size": 1052
+      },
+      {
+        "path": "res/layout/notification_action_tombstone.xml",
+        "sha256": "a7a3fcd672a6bbbfced3e385af563949b5805ed9e4fa8d916be5f9a3a8b444d6",
+        "size": 1228
+      },
+      {
+        "path": "res/layout/notification_template_custom_big.xml",
+        "sha256": "1e5a43048a3bee90691d3cc168cbf9edc1bc5f78c3ea594997bb43da80c63c58",
+        "size": 2456
+      },
+      {
+        "path": "res/layout/notification_template_icon_group.xml",
+        "sha256": "21a300ddbc3f6e7cd87c552572a8eb2d868f982f7886e8f89f52dfbf721e41b3",
+        "size": 988
+      },
+      {
+        "path": "res/layout/notification_template_part_chronometer.xml",
+        "sha256": "a5d5f14f3c1f3ba1cbb27c0ae6dbd695d99d681fdb4ffc05ce832e075dbe16c8",
+        "size": 440
+      },
+      {
+        "path": "res/layout/notification_template_part_time.xml",
+        "sha256": "fb03f13d279f287634345db3b407f9f469de705cb768615efe7fc1fb871c7f52",
+        "size": 440
+      },
+      {
+        "path": "res/mipmap-anydpi-v26/ic_launcher.xml",
+        "sha256": "e5a56bdcc2e46b5ee0c74170fea33e6ff720046d35133a4d041f3748ecc0ae59",
+        "size": 448
+      },
+      {
+        "path": "res/mipmap-anydpi-v26/ic_launcher_round.xml",
+        "sha256": "e5a56bdcc2e46b5ee0c74170fea33e6ff720046d35133a4d041f3748ecc0ae59",
+        "size": 448
+      },
+      {
+        "path": "res/mipmap-anydpi-v33/ic_launcher.xml",
+        "sha256": "a4d5b48e08812416d8b32597687f84a92ad8bee325ce57268ce605bc2f5eedaa",
+        "size": 548
+      },
+      {
+        "path": "res/mipmap-anydpi-v33/ic_launcher_round.xml",
+        "sha256": "a4d5b48e08812416d8b32597687f84a92ad8bee325ce57268ce605bc2f5eedaa",
+        "size": 548
+      },
+      {
+        "path": "res/mipmap-hdpi-v4/ic_launcher.png",
+        "sha256": "33775260fe748b13aee77471ca6d7413d0b90727b7816bcedc6836e671a528ca",
+        "size": 3199
+      },
+      {
+        "path": "res/mipmap-hdpi-v4/ic_launcher_round.png",
+        "sha256": "cf96453216b8fff0c6588c02ff0d7a20b500fbcee112603c6870e09bb2c1d19b",
+        "size": 3408
+      },
+      {
+        "path": "res/mipmap-mdpi-v4/ic_launcher.png",
+        "sha256": "0a4ebc7d42efe5d7edbd8aa23ac282937604669d7120a99592a69d3b3445c2f3",
+        "size": 1629
+      },
+      {
+        "path": "res/mipmap-mdpi-v4/ic_launcher_round.png",
+        "sha256": "55002a269b15cd356721daf3e673b4c9917cb29dc7513110f2cd6ee69743aef6",
+        "size": 1775
+      },
+      {
+        "path": "res/mipmap-xhdpi-v4/ic_launcher.png",
+        "sha256": "d69071b55dcba750247451fc3be02c06ca1c699a6e1ee4a917af6bd8f9558ea4",
+        "size": 5394
+      },
+      {
+        "path": "res/mipmap-xhdpi-v4/ic_launcher_round.png",
+        "sha256": "36a36c15f443b7c9fadb5b75382376fa08d74b6dd1b192e10daacbc37f4ce246",
+        "size": 5707
+      },
+      {
+        "path": "res/mipmap-xxhdpi-v4/ic_launcher.png",
+        "sha256": "50b39417cf8a8ede0bb42ce3592fea165547345b75646446dcfe342933717c81",
+        "size": 10384
+      },
+      {
+        "path": "res/mipmap-xxhdpi-v4/ic_launcher_round.png",
+        "sha256": "b9494d9b747912e438d830cf01ac71c10455b1fc527d7e6d87b92548c2dda586",
+        "size": 10945
+      },
+      {
+        "path": "res/mipmap-xxxhdpi-v4/ic_launcher.png",
+        "sha256": "dc55024b34cece0b833d9534fd666061ad53426b6f365b829acfde0b68d8d00d",
+        "size": 16421
+      },
+      {
+        "path": "res/mipmap-xxxhdpi-v4/ic_launcher_round.png",
+        "sha256": "673e39a391f90c69d8e910458add07928e7cf69f3f23c2719d3998071185093c",
+        "size": 17358
+      },
+      {
+        "path": "resources.arsc",
+        "sha256": "3600d59cfc728c0a33c5fba9ff5176ab36ad649d2b216496ccfdf6bf8b3ef1cc",
+        "size": 767656
+      },
+      {
+        "path": "DebugProbesKt.bin",
+        "sha256": "4d13bd92f86a0b1415062b8ed57655c0738ccfbdf0786c1d730d988b27fd4400",
+        "size": 1728
+      },
+      {
+        "path": "META-INF/androidx.activity_activity-compose.version",
+        "sha256": "b4a9545a385e9701482be56a0efee678d467d9c586ec476f2c5986cfaa24e96c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.activity_activity-ktx.version",
+        "sha256": "b4a9545a385e9701482be56a0efee678d467d9c586ec476f2c5986cfaa24e96c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.activity_activity.version",
+        "sha256": "b4a9545a385e9701482be56a0efee678d467d9c586ec476f2c5986cfaa24e96c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.annotation_annotation-experimental.version",
+        "sha256": "acb57a7135b2d7d6e665f67f056e21353023b93835f54def1ae523bf76f1bfb3",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.arch.core_core-runtime.version",
+        "sha256": "1b7c606370188534dac5561fba2b2988093829697fce9e6e8832e9291d24ed00",
+        "size": 67
+      },
+      {
+        "path": "META-INF/androidx.autofill_autofill.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.compose.animation_animation-core.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.animation_animation.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.foundation_foundation-layout.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.foundation_foundation.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.material3_material3.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.compose.material_material-ripple.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.runtime_runtime-annotation.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.runtime_runtime-retain.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.runtime_runtime-saveable.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.runtime_runtime.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-geometry.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-graphics.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-test-manifest.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-text.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-unit.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui-util.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.compose.ui_ui.version",
+        "sha256": "d723798f2436b46872ee9a012632d6f5602ab9297be05780a79ba29733f8a532",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.core_core-ktx.version",
+        "sha256": "04d659518a1793d5396007fcabdc9211a8c1db8406bf4e0fa8069171fdb06518",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.core_core-viewtree.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.core_core.version",
+        "sha256": "04d659518a1793d5396007fcabdc9211a8c1db8406bf4e0fa8069171fdb06518",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.customview_customview-poolingcontainer.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.customview_customview.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.datastore_datastore-core.version",
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.datastore_datastore-preferences-core.version",
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.datastore_datastore-preferences.version",
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.datastore_datastore.version",
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.emoji2_emoji2.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.exifinterface_exifinterface.version",
+        "sha256": "f4eaae07c72dd003028a4583ee93e5146e4fb2e5ba80566d3e79d73edd39ee36",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.graphics_graphics-path.version",
+        "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.interpolator_interpolator.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-process.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-runtime-compose.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-compose.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+        "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c",
+        "size": 7
+      },
+      {
+        "path": "META-INF/androidx.navigationevent_navigationevent-compose.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.navigationevent_navigationevent.version",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.profileinstaller_profileinstaller.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.recyclerview_recyclerview.version",
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.room_room-runtime.version",
+        "sha256": "df1848d4e64f7bf7bd7152564493394949f7115de17ff677725d3eac8e2329b5",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.savedstate_savedstate-compose.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.savedstate_savedstate-ktx.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.savedstate_savedstate.version",
+        "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.sqlite_sqlite-framework.version",
+        "sha256": "8fde0552368c64879b3f23c72df5308bcee45ab7c4226ad2d18efd12d1f2e960",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.sqlite_sqlite.version",
+        "sha256": "8fde0552368c64879b3f23c72df5308bcee45ab7c4226ad2d18efd12d1f2e960",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.startup_startup-runtime.version",
+        "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.tracing_tracing.version",
+        "sha256": "fe840f52fb5578d3f77eb497115eb02c6036601c3a53e60df7995c7276baa77a",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+        "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.window_window-core.version",
+        "sha256": "acb57a7135b2d7d6e665f67f056e21353023b93835f54def1ae523bf76f1bfb3",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx.window_window.version",
+        "sha256": "acb57a7135b2d7d6e665f67f056e21353023b93835f54def1ae523bf76f1bfb3",
+        "size": 6
+      },
+      {
+        "path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/collection/collection-ktx/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/collection/collection/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/datastore/datastore-core-okio/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt",
+        "sha256": "a01b712fbb30f80b86851468b6fa58e80eab68f69f325e88bbc7ddf47cf1b063",
+        "size": 1434
+      },
+      {
+        "path": "META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/androidx/room/room-common/LICENSE.txt",
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "size": 10175
+      },
+      {
+        "path": "META-INF/kotlinx_coroutines_android.version",
+        "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd",
+        "size": 5
+      },
+      {
+        "path": "META-INF/kotlinx_coroutines_core.version",
+        "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd",
+        "size": 5
+      },
+      {
+        "path": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+        "sha256": "3129b8edf6db07de6f8ff47695e2177c8bba4eed2962d3085c719e5acbb58a33",
+        "size": 54
+      },
+      {
+        "path": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+        "sha256": "a1ea77ea8f93f419256b6e66f29713f950d8d6e90442b608d880a48003b5eb72",
+        "size": 52
+      },
+      {
+        "path": "kotlin/annotation/annotation.kotlin_builtins",
+        "sha256": "ae9ec2e633ab0777b8ec1e7c15218382ceac8c5ead2cdedde7cc9ea31457ce85",
+        "size": 1022
+      },
+      {
+        "path": "kotlin/collections/collections.kotlin_builtins",
+        "sha256": "ce49200a7ebbdc82ec217d2f717e90ce752534e02ec8b737518a744850bc8e3e",
+        "size": 8625
+      },
+      {
+        "path": "kotlin/concurrent/atomics/atomics.kotlin_builtins",
+        "sha256": "dd63195c7714bd3755d938dce9600132ff508a2838674fdf19108275c8dc9077",
+        "size": 2882
+      },
+      {
+        "path": "kotlin/coroutines/coroutines.kotlin_builtins",
+        "sha256": "f947b45a78233ddbe229290e0c240c946910649cf6ce1c5fd003f834f6f90369",
+        "size": 139
+      },
+      {
+        "path": "kotlin/internal/internal.kotlin_builtins",
+        "sha256": "6e29094940ebfc967e34d9ccf24521a52ffef3c4b6b47566b19960a04131557e",
+        "size": 596
+      },
+      {
+        "path": "kotlin/kotlin.kotlin_builtins",
+        "sha256": "8f37cbb253a76650c4e313f98f70d081d2ae66d05174abf6a5824cbf7926616b",
+        "size": 30920
+      },
+      {
+        "path": "kotlin/ranges/ranges.kotlin_builtins",
+        "sha256": "629c166aa811101d3954f76c58b7ce3648647a1b3529d2351a799fcb43347a34",
+        "size": 4353
+      },
+      {
+        "path": "kotlin/reflect/reflect.kotlin_builtins",
+        "sha256": "eeb5c2f4756a5d80414002948483b375378cb0bd5c2fc54a1d1d2e2ad3c038f6",
+        "size": 4859
+      }
+    ]
+  }
+]

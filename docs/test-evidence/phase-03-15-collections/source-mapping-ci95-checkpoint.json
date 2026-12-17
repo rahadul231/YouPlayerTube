@@ -1,0 +1,27 @@
+{
+  "baseline": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "CI95_source": "1678751704b16a84c33b78939c80cc769bfe38d6",
+  "application_source_commit": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
+  "later_changes": "test diagnostics/readiness and documentation only",
+  "all_protected_paths_identical": [
+    "docs/requirements.md",
+    "app/schemas",
+    "app/src/main/AndroidManifest.xml",
+    "gradle",
+    "settings.gradle.kts",
+    "build.gradle.kts",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    "artwork",
+    "app/src/main/res",
+    "app/src/main/java/com/youplayertube/app/platform",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlaybackViewModel.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/Entities.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
+    "app/src/main/java/com/youplayertube/app/data/preferences"
+  ],
+  "runtime_gate": "Full CI95 still in progress; no final pass yet",
+  "owner_payload_all392_entries_matches_CI95": true
+}

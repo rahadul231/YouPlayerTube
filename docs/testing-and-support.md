@@ -28,7 +28,7 @@ Choose the actual relevant class; examine raw output plus failures/errors/skips/
 
 ## GitHub Actions and retaining evidence
 
-`Android debug build` runs on PRs/main and manual dispatch. Dispatch input `api`: `all`, `28`, `36`, `37.0`, `modern` (36/37), `28-and-36`, `build-only`, `pip-focused`, or `playlist-focused`. For example, after pushing your approved development branch:
+`Android debug build` runs on PRs/main and manual dispatch. Dispatch input `api`: `all`, `28`, `36`, `37.0`, `modern` (36/37), `28-and-36`, `build-only`, `pip-focused`, `playlist-focused`, or `collections-focused`. For example, after pushing your approved development branch:
 
 ```sh
 gh workflow run android.yml --ref YOUR_DEVELOPMENT_BRANCH -f api=build-only
@@ -100,3 +100,11 @@ The following diagnosis is the retained CI82 checkpoint. Subsequent Phase03.13 b
 The exact source9ff8406 matches reviewed6e838e6 and earlier tested3c360333 executable/test/workflow inputs. In CI82 attempt1, the software codec `c2.android.avc.decoder` reports a SurfaceView BufferQueue abandoned, output queueBuffer13 and MediaCodec0x80000000 during PiP entry,817ms before the test requests Activity.finish. The later Released-state flush failure is cleanup, not the first fault. `closingPipWithBackgroundOffPausesAndReturnsSameItem` correctly fails because reopening still has a real player error; do not loosen its position/item/readiness assertions or classify it as a false timeout. [Failure timeline, raw XML and attempt mapping](test-evidence/pr17-pr18-main-merge/ci82-attempt1-api37/diagnosis.json).
 
 One unchanged-source API37 job rerun probes repeatability. Read its actual outcome in the latest report; it cannot erase the first failure or establish a permanent app/Media3/emulator fix. Pure emulator versus application/platform surface hand-off root cause remains open. Future approved investigation should trace SurfaceHolder/PlayerView attach/release and Media3 output switches through real PiP transitions, with the same assertions on repeated isolated runs and affected physical devices. Do not change production decoder behavior, dependencies or tests simply to obtain green CI.
+
+
+## Phase03.15 collections verification
+
+PR22 has a branch-specific API28/36/37 SQLite/UI focus matrix before the required full API28/36/37 build/lint/artwork/runtime/update/restart matrix. Manual `api=collections-focused` executes only that three-platform focus matrix; broad skipped jobs are unrun. Tests cover membership/file preservation, idempotence/first-added dates, >100 complete browsing/search/sorts, disk reopen/cascade/relink/error preservation, real shared-queue playback and200% layouts. Upgrade fixtures use old-v17 DAO APIs to seed both collections before install-r, then verify membership/timestamps alongside playlists/Library/grants/preferences after update/replacement/actual restart. [Actual counts/failures/unrun cases](test-evidence/phase-03-15-collections/report.md). No new Samsung v18 or spoken TalkBack result is inferred.
+
+
+Phase03.15 CI98 atfee0b1c passes114JVM,11focused and92fullAndroid cases perAPI28/36/37 plus all upgrade/restart gates. CI lint0errors/26warnings. Native input-focus readiness, original text/query/focus assertions and fixed StateFlow request identity are described with raw before/after evidence in the feature report. The final docs-only commit reuses exact-source results without claiming another execution.

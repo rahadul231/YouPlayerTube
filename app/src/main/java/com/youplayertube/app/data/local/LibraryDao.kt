@@ -36,6 +36,20 @@ abstract class LibraryDao {
     @Query("DELETE FROM playlist_entries WHERE playlistId=:id") abstract suspend fun clearEntries(id: String)
     @Upsert abstract suspend fun favorite(entity: FavoriteEntity)
     @Upsert abstract suspend fun watchLater(entity: WatchLaterEntity)
+    // IGNORE retains the first addedAt on repeated adds; a toggle must not rewrite
+    // the Library row or reorder an existing membership as a side effect.
+    @Insert(onConflict = OnConflictStrategy.IGNORE) abstract suspend fun addFavorite(entity: FavoriteEntity): Long
+    @Insert(onConflict = OnConflictStrategy.IGNORE) abstract suspend fun addWatchLater(entity: WatchLaterEntity): Long
+    @Query("DELETE FROM favorites WHERE mediaId=:id") abstract suspend fun removeFavorite(id: String)
+    @Query("DELETE FROM watch_later WHERE mediaId=:id") abstract suspend fun removeWatchLater(id: String)
+    @Query("SELECT m.id AS mediaId, EXISTS(SELECT 1 FROM favorites f WHERE f.mediaId=m.id) AS favorite, EXISTS(SELECT 1 FROM watch_later w WHERE w.mediaId=m.id) AS watchLater FROM media_items m WHERE m.id IN (:ids)")
+    abstract suspend fun membershipRows(ids: List<String>): List<CollectionMembershipRow>
+    @Query("SELECT m.* FROM media_items m WHERE m.id IN (SELECT mediaId FROM favorites WHERE :collection='FAVORITES' UNION ALL SELECT mediaId FROM watch_later WHERE :collection='WATCH_LATER') AND instr(lower(m.title),lower(:text))>0 ORDER BY CASE WHEN :sort='NAME' THEN lower(m.title) END ASC, CASE WHEN :sort='TYPE' THEN m.kind END ASC, CASE WHEN :sort='DATE' THEN m.createdAt END DESC, m.id ASC LIMIT :limit OFFSET :offset")
+    abstract suspend fun collectionPage(collection: String, text: String, sort: String, limit: Int, offset: Int): List<MediaEntity>
+    @Query("SELECT count(*) FROM media_items m WHERE m.id IN (SELECT mediaId FROM favorites WHERE :collection='FAVORITES' UNION ALL SELECT mediaId FROM watch_later WHERE :collection='WATCH_LATER') AND instr(lower(m.title),lower(:text))>0")
+    abstract suspend fun collectionCount(collection: String, text: String): Int
+    @Query("SELECT m.* FROM media_items m WHERE m.id IN (:ids) AND m.id IN (SELECT mediaId FROM favorites WHERE :collection='FAVORITES' UNION ALL SELECT mediaId FROM watch_later WHERE :collection='WATCH_LATER')")
+    abstract suspend fun collectionMembers(collection: String, ids: List<String>): List<MediaEntity>
     @Insert abstract suspend fun history(entity: HistoryEntity)
     @Query("DELETE FROM history_entries") abstract suspend fun clearHistory()
     @Query("SELECT count(*) FROM history_entries") abstract suspend fun historyCount(): Int
@@ -52,3 +66,4 @@ abstract class LibraryDao {
 data class SummaryRow(val videos: Int, val music: Int, val playlists: Int, val favorites: Int, val watchLater: Int, val history: Int)
 
 data class PlaylistSummaryRow(val id: String, val name: String, val createdAt: Long, val itemCount: Int)
+data class CollectionMembershipRow(val mediaId: String, val favorite: Boolean, val watchLater: Boolean)

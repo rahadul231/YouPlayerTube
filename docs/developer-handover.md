@@ -1,6 +1,6 @@
 # Developer handover
 
-Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
+Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR19/20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
 [PR16](https://github.com/rahadul231/YouPlayerTube/pull/16) merged at4818aefeb049b38924abb76d9e69276048d6cee8, preserving all3–15 heads and retaining resolver diagnostics. [Approved merge/main CI record](test-evidence/pr16-main-merge/report.md), [earlier resolver evidence/limits](test-evidence/api28-dependency-resolution/report.md). The merge does not install an APK, change signing or touch owner data.
 
@@ -15,7 +15,7 @@ git status --short --branch
 git rev-parse HEAD
 ```
 
-`main` integration baseline is **213991af4160142a41e4be160638e11a73ffda01**, version17, after approved PR20/dec055c6 and21/184efc9 merge commits. CI89 was verified before the second merge; read [current receipts and actual CI90 status](test-evidence/pr20-pr21-main-merge/report.md). [PR17/18 historical receipts](test-evidence/pr17-pr18-main-merge/report.md) and all earlier history/branches remain preserved. Do not reapply old PR patches or reset saved work. Record checked-out SHA, dirty status and commands. Develop in separate branches/PRs from actual current main. Reconciled documentation PR19 is still open; further merges need explicit approval.
+`main` integration baseline is **4725cb6a77964a3021f0c8da6fc66f55d2267a63**, version17, after approved PR20/dec055c6,21/184efc9 and documentation19/58011d7 merge commits. CI89 was verified before the second merge; read [current receipts and actual CI90 status](test-evidence/pr20-pr21-main-merge/report.md). [PR17/18 historical receipts](test-evidence/pr17-pr18-main-merge/report.md) and all earlier history/branches remain preserved. Do not reapply old PR patches or reset saved work. Record checked-out SHA, dirty status and commands. Develop in separate branches/PRs from actual current main. MainCI91 then passed103JVM/81Android perAPI28/36/37 with all update/restart gates. [Actual current feature/baseline evidence](test-evidence/phase-03-15-collections/report.md). Phase03.15/PR22 is code18 and has passed CI98 and remains unmerged pending owner review; further merges need explicit approval.
 
 ## Prerequisites and pins
 

@@ -1,0 +1,7 @@
+{
+  "status": "FAILED Android test compilation",
+  "cause": "SavedCollectionUiTest.kt fluent text-action receiver mismatch; inspect preserved compiler output",
+  "native_test_execution": "UNRUN",
+  "JVM_current_execution": "not asserted until XML/source inspected",
+  "app_code_compilation": "compiled successfully; failure is test source"
+}

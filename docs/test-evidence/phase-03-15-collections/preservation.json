@@ -1,0 +1,26 @@
+{
+  "baseline": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "protected_paths_identical": [
+    "docs/requirements.md",
+    "app/schemas",
+    "app/src/main/AndroidManifest.xml",
+    "gradle",
+    "settings.gradle.kts",
+    "build.gradle.kts",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    "artwork",
+    "app/src/main/res",
+    "app/src/main/java/com/youplayertube/app/platform",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlaybackViewModel.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/Entities.kt",
+    "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
+    "app/src/main/java/com/youplayertube/app/data/preferences"
+  ],
+  "schema_v1_unchanged": true,
+  "no_new_dependencies_or_permissions": true,
+  "owner_private_key_operation": "Existing guarded signing only; no generation, replacement or upload",
+  "original_requirements_and_artwork_preserved": true
+}

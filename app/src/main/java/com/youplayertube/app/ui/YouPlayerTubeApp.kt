@@ -32,17 +32,18 @@ private val colors = AccessiblePalette.colors
 
 @Composable
 fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictureInPicture: Boolean = false,
-    pipMessage: String? = null, onPip: () -> Unit = {}, playlists: PlaylistViewModel) {
+    pipMessage: String? = null, onPip: () -> Unit = {}, playlists: PlaylistViewModel, collections: SavedCollectionViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val playbackState by session.state.collectAsStateWithLifecycle()
     val queue by session.queue.collectAsStateWithLifecycle()
     var queueVisible by rememberSaveable { mutableStateOf(false) }
     var playlistsVisible by rememberSaveable { mutableStateOf(false) }
     val playlistState by playlists.state.collectAsStateWithLifecycle()
+    val collectionState by collections.state.collectAsStateWithLifecycle()
     LaunchedEffect(queue.launchToken) {
         val token = queue.launchToken
         val current = session.record
-        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) { queueVisible = false; playlistsVisible=false }
+        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) { queueVisible = false; playlistsVisible=false; collections.close() }
     }
     LaunchedEffect(playbackState.currentRecord?.id, state.autoplay) {
         // A queued transition updates metadata/saved task state, never opens another player.
@@ -60,6 +61,9 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     if (playlistsVisible && !pictureInPicture) PlaylistBrowser(playlistState,playlists,state,model,locate,
         onClose = { playlistsVisible=false }, onPlay = { ids -> session.startQueue(ids) }, queueMessage=queue.message)
     if (playlistState.pendingIds.isNotEmpty() && !pictureInPicture) PlaylistTargetPicker(playlistState,playlists)
+    if (collectionState.kind!=null && !pictureInPicture) key(collectionState.kind) {
+        SavedCollectionBrowser(collectionState,collections,state,model,locate,queue) {ids -> session.startQueue(ids)}
+    }
 
     val view = LocalView.current
     val appVersion = remember(view.context) {
@@ -111,7 +115,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             Box(Modifier.fillMaxSize().padding(padding)) {
                 if (state.navigation.selected == MainTab.LIBRARY) LibraryScreen(state, model, importFile, locate, queue, { session.startQueue(state.queueSelection) }, { queueVisible = true }, {
                     session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
-                }, { playlistsVisible=true }, playlists::chooseTarget)
+                }, { playlistsVisible=true }, playlists::chooseTarget,collectionState,collections::open,collections::setMembership)
                 else Column(Modifier.widthIn(max = 720.dp).fillMaxSize()
                     .align(androidx.compose.ui.Alignment.TopCenter)
                     .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),

@@ -1,0 +1,12 @@
+{
+  "run": 50065531825,
+  "source": "1678751704b16a84c33b78939c80cc769bfe38d6",
+  "overall": "FAILED",
+  "build_focus_API28": "PASS;112JVM,11focus,92API28 plus retention/restart",
+  "modern": "API36/37 each92executed,91passed,1failure,0errors/skips; later replacement/restart UNRUN",
+  "evidence": "Native focused Watch Later window confirmed (25/28ms readiness checks), IME initialFocused=true and never reaches false during existing25s on second200%landscape dialog. Other search contexts settle false.",
+  "classification": "Observable persistent application focus behavior; readiness/synchronization correction alone insufficient. Exact internal OS/Compose re-focus mechanism not traced. No codec/media/data failure.",
+  "application_correction": "Explicitly focus existing collection heading on IME Search, retaining non-editor window focus rather than clearing whole window. Original field-focus-false assertion, native readiness, timings and all budgets remain.",
+  "data_key_platform_changes": "none; source edit limited to collection UI focus target",
+  "delivery": "Old candidate withheld; new same-key version18 APK required after verification"
+}

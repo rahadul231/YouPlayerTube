@@ -6,7 +6,7 @@ import com.youplayertube.app.domain.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 
-class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository, SavedPlaylistRepository {
+class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) : LibraryRepository, CollectionRepository, SavedPlaylistRepository, SavedCollectionRepository {
     override suspend fun find(id: String): MediaRecord? = database().library().find(id)?.toDomain()
     override suspend fun findLocal(source: LocalUri): MediaRecord? = database().library().findBySource("LOCAL:${source.uri}")?.toDomain()
     override suspend fun relinkLocal(expected: LocalUri, replacement: MediaRecord): RelinkResult = try {
@@ -43,7 +43,8 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
                 val matches = dao.countMatching(query.text)
                 val items = rows.map { it.toDomain() }
                 LoadState.Ready(LibraryData(LibrarySnapshot(counts.videos, counts.music, counts.playlists,
-                    counts.favorites, counts.watchLater, counts.history), items, matches)) as LoadState<LibraryData>
+                    counts.favorites, counts.watchLater, counts.history), items, matches,
+                    dao.membershipRows(items.map { it.id }).associate { it.mediaId to CollectionMembership(it.favorite,it.watchLater) })) as LoadState<LibraryData>
             }
         })
     }.onStart { emit(LoadState.Loading) }.catch { cause ->
@@ -148,10 +149,52 @@ class RoomLibraryRepository(private val database: () -> YouPlayerTubeDatabase) :
         database().library().history(HistoryEntity(event.id, event.mediaId, event.watchedAt, event.positionMs))
     }
     override suspend fun clearHistory() = write { database().library().clearHistory() }
+    override fun observeCollection(kind: SavedCollectionKind, query: LibraryQuery): Flow<LoadState<SavedCollectionPage>> = flow {
+        val db = database(); val dao = db.library()
+        // Room invalidates this observer on membership/media changes even when
+        // counts are unchanged. Read each bounded page and counts atomically.
+        emitAll(dao.observeSummary().map {
+            db.withTransaction {
+                LoadState.Ready(SavedCollectionPage(
+                    dao.collectionPage(kind.name,query.text,query.sort.name,query.limit,query.offset).map { it.toDomain() },
+                    dao.collectionCount(kind.name,query.text),dao.collectionCount(kind.name,""))) as LoadState<SavedCollectionPage>
+            }
+        })
+    }.onStart { emit(LoadState.Loading) }.catch { cause ->
+        if (cause is CancellationException) throw cause
+        emit(LoadState.Failed("${kind.label} could not be loaded. Stored data has not been reset. Retry."))
+    }
+    override suspend fun setLocalMembership(kind: SavedCollectionKind, mediaId: String, present: Boolean, addedAt: Long) = write {
+        val db = database(); val dao = db.library()
+        db.withTransaction {
+            if (present) {
+                val item = dao.find(mediaId)?.toDomain()
+                if (item == null) throw CollectionProblem("This Library entry was removed. Refresh Library and choose another item.")
+                if (!SavedCollectionRules.playable(item)) throw CollectionProblem("Only imported audio/video can be added here. Existing external references are kept.")
+                require(addedAt >= 0)
+                when (kind) {
+                    SavedCollectionKind.FAVORITES -> dao.addFavorite(FavoriteEntity(mediaId,addedAt))
+                    SavedCollectionKind.WATCH_LATER -> dao.addWatchLater(WatchLaterEntity(mediaId,addedAt))
+                }
+            } else when (kind) {
+                SavedCollectionKind.FAVORITES -> dao.removeFavorite(mediaId)
+                SavedCollectionKind.WATCH_LATER -> dao.removeWatchLater(mediaId)
+            }
+        }
+    }
+    override suspend fun resolveMembers(kind: SavedCollectionKind, mediaIds: List<String>): List<MediaRecord> {
+        require(mediaIds.size <= LocalPlaybackQueue.MAX_ITEMS)
+        if (mediaIds.isEmpty()) return emptyList()
+        val db = database()
+        return db.withTransaction {
+            val rows = db.library().collectionMembers(kind.name,mediaIds).associateBy { it.id }
+            mediaIds.distinct().mapNotNull { rows[it]?.toDomain() }
+        }
+    }
     private suspend fun write(block: suspend () -> Unit): WriteResult = try {
         block(); WriteResult.Saved
     } catch (cause: Exception) {
         if (cause is CancellationException) throw cause
-        WriteResult.Failed(if (cause is PlaylistProblem) requireNotNull(cause.message) else "The change could not be saved. Stored media files were not deleted.")
+        WriteResult.Failed(if (cause is PlaylistProblem || cause is CollectionProblem) requireNotNull(cause.message) else "The change could not be saved. Stored media files were not deleted.")
     }
 }
