@@ -26,4 +26,4 @@ Use existing owner key with fail-closed verifier, version17>16, package unchange
 4. Play a two/three-item playlist: Previous/Next/natural completion, fullscreen/rotation/PiP, background and notification controls. Edits to the saved definition must not change an already playing snapshot; Play again loads the edited order.
 5. With a disposable file made unavailable, verify missing/access guidance and Locate, retained definition and bounded queue skip. Removing its Library entry should also remove that membership with no deletion of the original file. Try large fonts/TalkBack; report these checks explicitly.
 
-All v17 physical checks remain UNVERIFIED until reported. No key change, backup-policy change, merge or publication.
+The owner now reports all listed v17 playlist, persistence, playback, file-preservation, large-font and TalkBack checks passed. [Exact owner-reported record and limits](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md); CI88 automated results remain separate. No key change, backup-policy change, merge or publication.

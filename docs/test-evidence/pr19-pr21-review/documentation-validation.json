@@ -1,0 +1,24 @@
+{
+  "changed_paths": [
+    "README.md",
+    "docs/phase-03-14-saved-playlists.md",
+    "docs/pr19-pr21-merge-plan.md",
+    "docs/progress.md",
+    "docs/release-readiness-matrix.md",
+    "docs/signing.md",
+    "docs/test-evidence/phase-03-14-playlists/report.md",
+    "docs/test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md",
+    "docs/test-evidence/pr19-pr21-review/github-snapshot.json",
+    "docs/test-evidence/pr19-pr21-review/merge-review.json",
+    "docs/test-evidence/pr19-pr21-review/report.md",
+    "docs/test-evidence/pr19-pr21-review/source-and-test-review.json"
+  ],
+  "non_document_changes": [],
+  "all_changed_markdown_relative_links_checked": 134,
+  "broken_links": [],
+  "diff_whitespace_check": "PASS",
+  "requirements_identical_vs_main": true,
+  "runtime_tests_this_documentation_change": "NOT RUN; original CI85/88 results reused for identical inputs",
+  "new_apk": "Not needed; no application change",
+  "main_or_pr_merges_performed": false
+}

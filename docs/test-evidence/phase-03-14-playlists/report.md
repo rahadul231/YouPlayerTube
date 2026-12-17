@@ -47,3 +47,8 @@ Delivery is the exact signed file/checksum through Codex chat, without a GitHub 
 Owner-confirmed v16 results are [separately recorded](samsung-v16-acceptance.md) and also appended to PR20's description without changing its head. All **v17 Samsung playlist/regression checks remain UNVERIFIED** until reported. Automated semantics/200% layout checks do not establish real TalkBack spoken output, calls or headphone disconnection. Earlier unreported recovery/interruption checks remain unverified.
 
 [Short Samsung checklist and scope](../../phase-03-14-saved-playlists.md): update/retained Library/preferences; create/rename/add duplicates/reorder/remove; restart saved order; Play Previous/Next/completion/fullscreen/rotation/PiP/background; delete while keeping Library/files/current queue; disposable missing/relink and large-font/TalkBack checks. PR21 is ready for owner review and remains unmerged/cumulative on PR20; PR19 stays independent. No further feature is started.
+
+
+## Later Samsung v17 acceptance — 2026-12-17
+
+The owner now reports all listed playlist, persistence, playback, file-preservation, large-font and TalkBack checks passed on Samsung. [Exact owner-reported scope and limits](samsung-v17-acceptance.md). This supersedes the pending v17 checklist statements above; automated CI88 counts/source/signing receipts are unchanged. It does not establish calls/headphones, switch access, app-wide accessibility certification, every codec/device or future feature acceptance. The documentation-only sign-off and [PR19–21 integration proposal](../../pr19-pr21-merge-plan.md) reuse valid unchanged-code results; no merge, new APK or runtime execution is implied.
