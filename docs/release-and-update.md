@@ -4,7 +4,7 @@ This app is a test/review build, not Play-ready. Read [signing and backups](sign
 
 ## Identify the build
 
-Current review package: `com.youplayertube.app`, code14/name`0.0.15-phase03.11`, schema1. App/resource source `047e2b90d544b60e359c816e94e8332438f026f0`; test/workflow source `9b31488b00020fa77a52c9886bfb58a217de0c08`; later handover changes are documentation/comments only. A future functional APK needs a versionCode greater than the owner's installed version, not a guessed value from an old About-screen string.
+Current package: `com.youplayertube.app`, schema1. Integrated main4725cb6 is owner-accepted code17; Phase03.15 review branch/PR22 is **code18/name0.0.19-phase03.15** with Favorites/Watch Later. [Exact source/build/test/signature/delivery status](test-evidence/phase-03-15-collections/report.md) is authoritative. Earlier milestone source/version tuples remain historical. A future update requires a code higher than the then-installed build, not an obsolete About-screen string.
 
 1. Inspect Git status/full SHA and dependencies; do not package unrecorded functional changes or claim `main` when building a review branch. Record exact toolchain and commands.
 2. Bump `versionCode`/`versionName` for a new functional update and review the owner verifier's expected version. Never change the expected public signer to make a mismatch pass. Keep namespace/applicationId and existing key. A docs/comment-only PR needs no update APK/version bump.
@@ -17,7 +17,7 @@ sh ./gradlew --no-daemon -I /workspace/work/apk-review/require-existing-key.init
 python scripts/verify-owner-apk.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The script verifies public certificate/package and the **currently pinned code14**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
+The script verifies public certificate/package and the **currently pinned code18**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
 
 6. Record APK SHA-256 separately from certificate SHA-256, plus filename, source SHA, version metadata, test report and known limitations. Use `apksigner verify --print-certs` and SDK `aapt dump badging` when independently inspecting artifacts. Inspect real Library/settings/player as needed to catch stale downloads; About copy alone is insufficient. Compare the final downloaded bytes to the published APK checksum.
 7. Deliver a clearly labelled test artifact with an exact filename and link. When uploading is authorized, attach APK/checksum/report only; never a keystore, signing properties, passwords, real app data or private media. If an upload endpoint is blocked, report that honestly and provide an allowed direct artifact rather than inventing a GitHub release URL. Expiring Actions links require sign-in/retention awareness and a signer check.

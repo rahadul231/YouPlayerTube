@@ -55,11 +55,13 @@ class SavedCollectionUiTest {
     }
     private fun open(scenario:ActivityScenario<MainActivity>,kind:SavedCollectionKind,query:String="Collection UI") {
         description("Open ${kind.label}")
-        compose.onNodeWithTag("collection-search-input").performTextReplacement(query)
+        val search=scrollTo(hasTestTag("collection-search-input"))
+        search.performTextReplacement(query)
         waitFor("collection filter not applied") {
             var ready=false;scenario.onActivity {val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ready=s.kind==kind&&s.search==query&&s.data is LoadState.Ready};ready
         }
-        compose.onNodeWithTag("collection-search-input").performImeAction()
+        search.performImeAction()
+        search.assertIsNotFocused()
     }
     private fun hash(uri:String)=context.contentResolver.openInputStream(android.net.Uri.parse(uri))!!.use {
         java.security.MessageDigest.getInstance("SHA-256").digest(it.readBytes()).toList()
@@ -90,8 +92,8 @@ class SavedCollectionUiTest {
             val player=main{engine.player};click("Play selected collection queue (2)")
             waitFor("collection video not playing"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
             assertSame(player,main{engine.player});assertEquals(listOf(ids[0],ids[1]),main{engine.queue.value.items.map{it.id}})
-            compose.onNodeWithText("Next").performClick();waitFor("collection Next"){main{engine.currentId==ids[1]&&engine.player.isPlaying}}
-            compose.onNodeWithText("Previous").performClick();waitFor("collection Previous"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.duration>1000}}
+            compose.onNodeWithContentDescription("Next").assertIsDisplayed().assertIsEnabled().performClick();waitFor("collection Next"){main{engine.currentId==ids[1]&&engine.player.isPlaying}}
+            compose.onNodeWithContentDescription("Previous").assertIsDisplayed().assertIsEnabled().performClick();waitFor("collection Previous"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.duration>1000}}
             main{engine.seekTo(engine.player.duration-200)};waitFor("collection automatic advance"){main{engine.currentId==ids[1]&&engine.player.isPlaying}}
             runBlocking {assertEquals(WriteResult.Saved,repo.setLocalMembership(SavedCollectionKind.FAVORITES,ids[0],false,0))}
             assertEquals(listOf(ids[0],ids[1]),main{engine.queue.value.items.map{it.id}});assertSame(player,main{engine.player})
@@ -100,7 +102,7 @@ class SavedCollectionUiTest {
             waitFor("collection player/queue lost on recreation"){main{engine.currentId==ids[0]&&!engine.player.playWhenReady&&engine.player.playbackState==Player.STATE_READY}}
             assertSame(player,main{engine.player});assertTrue(main{kotlin.math.abs(player.currentPosition-5000)<300});assertEquals(2,main{engine.queue.value.items.size})
             scenario.onActivity{ViewModelProvider(it)[AppViewModel::class.java].toggleFullscreen()}
-            compose.onNodeWithText("Close player").performClick();startLibrary(scenario)
+            compose.onNodeWithContentDescription("Close player").assertIsDisplayed().performClick();startLibrary(scenario)
             open(scenario,SavedCollectionKind.WATCH_LATER);click("Play ${names[0]}")
             waitFor("Watch Later video not playing"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
             assertEquals(listOf(ids[0]),page(SavedCollectionKind.WATCH_LATER).items.map{it.id});assertSame(player,main{engine.player})
@@ -122,7 +124,7 @@ class SavedCollectionUiTest {
             for(record in listOf(missing,runBlocking{library.find(ids[0])}!!))description("Select ${record.title} in Watch Later for queue")
             click("Play selected collection queue (2)");waitFor("missing collection file not skipped"){main{engine.currentId==ids[0]&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
             assertTrue(main{engine.queue.value.failures.containsKey(missing.id)});assertEquals(2,page(SavedCollectionKind.WATCH_LATER).items.size)
-            compose.onNodeWithText("Close player").performClick();startLibrary(scenario);open(scenario,SavedCollectionKind.WATCH_LATER)
+            compose.onNodeWithContentDescription("Close player").assertIsDisplayed().performClick();startLibrary(scenario);open(scenario,SavedCollectionKind.WATCH_LATER)
             runBlocking{library.removeMetadata(missing.id)}
             waitFor("removed Library membership stayed visible"){page(SavedCollectionKind.WATCH_LATER).items.map{it.id}==listOf(ids[0])}
             waitFor("UI retained a removed collection member"){compose.onAllNodesWithText(missing.title).fetchSemanticsNodes().isEmpty()}
@@ -140,6 +142,7 @@ class SavedCollectionUiTest {
             val search=scrollTo(hasTestTag("collection-search-input"))
             search.performTextReplacement("Collection browse 120")
             search.performImeAction()
+            search.assertIsNotFocused()
             scrollTo(hasText(browse[120].title));scrollTo(hasText("Sort by type") and hasClickAction()).performClick()
             waitFor("search/sort lost selection"){
                 var ok=false;scenario.onActivity{val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ok=s.selection==listOf(browse[0].id,browse[120].id)&&s.data is LoadState.Ready};ok
@@ -148,7 +151,7 @@ class SavedCollectionUiTest {
             scenario.onActivity{val s=ViewModelProvider(it)[AppViewModel::class.java].state.value;assertEquals("Collection browse",s.librarySearch);assertEquals(0,s.libraryPage);assertEquals(LibrarySort.TYPE,s.sort)}
             open(scenario,SavedCollectionKind.FAVORITES,"Collection browse 120");click("Play selected collection queue (2)")
             waitFor("first selected collection video"){main{engine.currentId==browse[0].id&&engine.player.isPlaying}}
-            compose.onNodeWithText("Next").performClick();waitFor("item beyond first100 did not play"){main{engine.currentId==browse[120].id&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
+            compose.onNodeWithContentDescription("Next").assertIsDisplayed().assertIsEnabled().performClick();waitFor("item beyond first100 did not play"){main{engine.currentId==browse[120].id&&engine.player.isPlaying&&engine.player.videoSize.width>0}}
             assertEquals(listOf(browse[0].id,browse[120].id),main{engine.queue.value.items.map{it.id}})
         }
     }

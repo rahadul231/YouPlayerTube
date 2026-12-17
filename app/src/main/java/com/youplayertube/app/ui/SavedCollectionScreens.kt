@@ -49,7 +49,6 @@ fun SavedCollectionBrowser(state: SavedCollectionUiState, model: SavedCollection
     queue: PlaybackQueueState, onPlay: (List<String>) -> Unit) {
     val kind=state.kind ?: return
     val list=rememberLazyListState()
-    val focus=LocalFocusManager.current
     var shownPage by rememberSaveable { mutableIntStateOf(state.page) }
     var shownSearch by rememberSaveable { mutableStateOf(state.search) }
     var shownSort by rememberSaveable { mutableStateOf(state.sort) }
@@ -61,6 +60,8 @@ fun SavedCollectionBrowser(state: SavedCollectionUiState, model: SavedCollection
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {library.refreshAccess()}
     Dialog(onDismissRequest=model::close,properties=DialogProperties(usePlatformDefaultWidth=false)) {
+        // A Dialog owns a separate focus tree from the Activity behind it.
+        val focus=LocalFocusManager.current
         MaterialTheme(colorScheme=AccessiblePalette.colors) {
             Surface(Modifier.fillMaxSize().safeDrawingPadding(),color=AccessiblePalette.background) {
                 Column(Modifier.fillMaxSize().padding(8.dp)) {

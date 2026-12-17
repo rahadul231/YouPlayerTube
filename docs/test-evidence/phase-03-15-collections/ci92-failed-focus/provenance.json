@@ -1,0 +1,20 @@
+{
+  "id": 17090451773,
+  "name": "collections-focused-reports",
+  "digest": "sha256:b2e421dd55a00abafe71d93ff6988c74ec31d4c2c82628b235eb38d3cdbc3f31",
+  "run": 49997816660,
+  "head": "88718fea4a91eace7b025d2d220fca0338f4ba11",
+  "tests": 11,
+  "passed": 8,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "failed_cases": [
+    "browseAndSearchPastHundredActuallyPlaysHiddenSelectionAndKeepsLibraryWindow",
+    "libraryActionsAndBothCollectionsPlayThroughSameOrderedQueueWithoutAutoRemoval",
+    "missingAccessAndFailedRelinkStayVisibleQueueSkipsAndLibraryCascadeRefreshes"
+  ],
+  "cause": "Three tests query Text for icon-only Next/Close player; production exposes these as contentDescription. Correct selectors retain UI clicks and all native queue assertions.",
+  "broad_build_and_API28_36_37_gates": "SKIPPED/UNRUN after failed focus, not passes",
+  "additional_review_correction": "Move LocalFocusManager capture inside Dialog and assert Search clears actual dialog focus. No decoder/time-limit/assertion suppression."
+}

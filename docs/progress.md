@@ -478,3 +478,6 @@ TESTED SCOPE: initial Cloud assembly+111JVM/0failures/errors/skips and lint0erro
 
 
 Phase03.15 compile checkpoint: corrected Android-test receiver call compiles successfully;112JVM execution is retained/reused for identical app/unit inputs. New7SQLite+4UI cases compile but remain runtime UNRUN; full new-feature platform/upgrade/restart checks alsoUNRUN pending Actions. Original compile failure/log remains preserved. Draft PR will gate on focused Android9 execution before broad existing regressions; no tests/assertions/time limits disabled or current failing result labelled passed.
+
+
+Phase03.15 focused CI92 at88718fe FAILED:11executed,8pass/3fail,0errors/skips. All7SQLite and200%font UI passed;3UI tests used Text selectors for existing icon-only Next/Close controls. Full build/Android regressions were SKIPPED/UNRUN by the required focus gate. Raw failure XML/transcript/artifact digest retained. Corrected to actual accessibility-label selectors with visible/enabled UI assertions; native playback/position/queue checks unchanged. Additional reviewed UI correction captures the Dialog's own focus manager; stronger Search-action focus-cleared assertion added. No assertion/time-limit removal, blind retry, key/data operation or intermediate APK delivery. Revised runtime checks pending.
