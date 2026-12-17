@@ -4,5 +4,5 @@
   "mechanism": "open resets UI to Loading but equal MutableStateFlow request is suppressed; conflated close/reopen and round-trip search can also suppress work",
   "correction": "Monotonic in-memory request revision on open/close/change; no schema/preferences or playback change",
   "regressions": "Idempotent ready reopen; standard-dispatcher conflated close/reopen and rapid query round trip",
-  "native_CI96_causation": "Needs diagnostic state evidence; not asserted from JVM reproduction alone"
+  "native_CI96_causation": "CI97 captures native filter failure as Ready with empty model/field text, not Loading. The deterministic ViewModel bug is real but separate; do not attribute native input handoff failure to it."
 }

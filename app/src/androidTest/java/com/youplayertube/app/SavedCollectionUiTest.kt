@@ -64,7 +64,7 @@ class SavedCollectionUiTest {
         val nativeInitially=nativeSearchWindowFocused(kind)
         waitFor("native ${kind.label} window did not receive focus") {nativeSearchWindowFocused(kind)}
         println("COLLECTION_WINDOW ${kind.label} initiallyFocused=$nativeInitially elapsedMs=${android.os.SystemClock.elapsedRealtime()-nativeStart}")
-        search.performTextReplacement(query)
+        enterSearchText(search,kind,query)
         var observed:SavedCollectionUiState?=null
         try {
             waitFor("collection filter not applied") {
@@ -79,7 +79,15 @@ class SavedCollectionUiTest {
         println("COLLECTION_FILTER expectedKind=$kind expectedQuery=$query observed=$observed")
         imeSearch(search,kind.label)
     }
-    private fun nativeSearchWindowFocused(kind:SavedCollectionKind):Boolean {
+    private fun enterSearchText(search:SemanticsNodeInteraction,kind:SavedCollectionKind,query:String) {
+        // SetText can race native editor/input-connection handoff after a prior
+        // dialog. A real tap and observed native editor focus precede replacement.
+        search.performClick().assertIsFocused()
+        waitFor("native ${kind.label} editor did not receive input focus") {nativeSearchWindowFocused(kind,true)}
+        search.performTextReplacement(query)
+        search.assertTextContains(query)
+    }
+    private fun nativeSearchWindowFocused(kind:SavedCollectionKind,requireEditor:Boolean=false):Boolean {
         fun containsSearch(node:android.view.accessibility.AccessibilityNodeInfo):Boolean {
             if(node.text?.contains("Search ${kind.label}")==true || node.contentDescription?.contains("Search ${kind.label}")==true)return true
             for(i in 0 until node.childCount) {
@@ -89,7 +97,12 @@ class SavedCollectionUiTest {
             return false
         }
         val root=instrument.uiAutomation.rootInActiveWindow ?: return false
-        try {val window=root.window ?: return false;try{return window.isFocused&&containsSearch(root)}finally{window.recycle()}}
+        try {val window=root.window ?: return false;try {
+            if(!window.isFocused||!containsSearch(root))return false
+            if(!requireEditor)return true
+            val editor=root.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT) ?: return false
+            try{return editor.isEditable&&editor.isFocused}finally{editor.recycle()}
+        }finally{window.recycle()}}
         finally{root.recycle()}
     }
     private fun imeSearch(search:SemanticsNodeInteraction,label:String) {
@@ -181,7 +194,7 @@ class SavedCollectionUiTest {
             for(expected in 1..2){description("Next collection page top");waitFor("collection page did not load"){var ready=false;scenario.onActivity{val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ready=s.page==expected&&s.data is LoadState.Ready};ready}}
             description("Select ${browse[120].title} in Favorites for queue")
             val search=scrollTo(hasTestTag("collection-search-input"))
-            search.performTextReplacement("Collection browse 120")
+            enterSearchText(search,SavedCollectionKind.FAVORITES,"Collection browse 120")
             imeSearch(search,"Favorites browse")
             scrollTo(hasText(browse[120].title));scrollTo(hasText("Sort by type") and hasClickAction()).performClick()
             waitFor("search/sort lost selection"){
