@@ -32,7 +32,7 @@ private val colors = AccessiblePalette.colors
 
 @Composable
 fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictureInPicture: Boolean = false,
-    pipMessage: String? = null, onPip: () -> Unit = {}, playlists: PlaylistViewModel, collections: SavedCollectionViewModel) {
+    pipMessage: String? = null, onPip: () -> Unit = {}, playlists: PlaylistViewModel, collections: SavedCollectionViewModel, history: PlaybackHistoryViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val playbackState by session.state.collectAsStateWithLifecycle()
     val queue by session.queue.collectAsStateWithLifecycle()
@@ -40,10 +40,11 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     var playlistsVisible by rememberSaveable { mutableStateOf(false) }
     val playlistState by playlists.state.collectAsStateWithLifecycle()
     val collectionState by collections.state.collectAsStateWithLifecycle()
+    val historyState by history.state.collectAsStateWithLifecycle()
     LaunchedEffect(queue.launchToken) {
         val token = queue.launchToken
         val current = session.record
-        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) { queueVisible = false; playlistsVisible=false; collections.close() }
+        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) { queueVisible = false; playlistsVisible=false; collections.close(); history.close() }
     }
     LaunchedEffect(playbackState.currentRecord?.id, state.autoplay) {
         // A queued transition updates metadata/saved task state, never opens another player.
@@ -64,6 +65,8 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     if (collectionState.kind!=null && !pictureInPicture) key(collectionState.kind) {
         SavedCollectionBrowser(collectionState,collections,state,model,locate,queue) {ids -> session.startQueue(ids)}
     }
+
+    if(historyState.open&&!pictureInPicture) PlaybackHistoryBrowser(historyState,history,state,model,locate,queue) {ids->session.startQueue(ids)}
 
     val view = LocalView.current
     val appVersion = remember(view.context) {
@@ -115,7 +118,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             Box(Modifier.fillMaxSize().padding(padding)) {
                 if (state.navigation.selected == MainTab.LIBRARY) LibraryScreen(state, model, importFile, locate, queue, { session.startQueue(state.queueSelection) }, { queueVisible = true }, {
                     session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
-                }, { playlistsVisible=true }, playlists::chooseTarget,collectionState,collections::open,collections::setMembership)
+                }, { playlistsVisible=true }, playlists::chooseTarget,collectionState,collections::open,collections::setMembership,history::open,historyState.recordingWarning)
                 else Column(Modifier.widthIn(max = 720.dp).fillMaxSize()
                     .align(androidx.compose.ui.Alignment.TopCenter)
                     .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -137,6 +140,13 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                                     modifier = Modifier.semantics { contentDescription = "Enable background playback" })
                             }
                             Text("Imported local media only. When enabled, playback continues with Home/screen lock and Android media controls. Device notification settings may affect visibility.")
+                            HistoryRecordingSetting(state,historyState,history)
+                            if(!state.historyPreferencesReady) {
+                                Text("History setting is unavailable until preferences load.")
+                                OutlinedButton(onClick=model::retry,modifier=Modifier.heightIn(min=48.dp)){Text("Retry settings")}
+                            }
+                            OutlinedButton(onClick=history::open,modifier=Modifier.heightIn(min=48.dp)){Text("View or clear playback history")}
+                            historyState.message?.let {Text(it,Modifier.semantics {liveRegion=LiveRegionMode.Polite})}
                             state.preferenceWriteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                             Button(onClick = { session.close(); model.closePlayer() }, enabled = session.currentId != null) { Text("Stop playback") }
                             session.record?.let { item ->
@@ -144,7 +154,8 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                             }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
                                     InfoCard(section, if (section == "About") "YouPlayerTube · $appVersion. Personal test build. Independent app; not affiliated with YouTube or Google."
-                                    else "Settings controls are planned for a later milestone.")
+                                    else if(section=="Privacy & Security") "Playback history stays on this device. Use Record playback history to opt out and View or clear playback history to remove it. No YouTube provider history or synchronization is enabled."
+                                    else "Additional settings controls are planned for a later milestone.")
                             }
                         }
                     }

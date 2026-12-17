@@ -129,7 +129,7 @@ class SavedCollectionUiTest {
             }
         }
         cleanupIds+=ids
-        assertEquals(18,context.packageManager.getPackageInfo(context.packageName,0).versionCode)
+        assertEquals(19,context.packageManager.getPackageInfo(context.packageName,0).versionCode)
     }
     @After fun cleanup(){try{main{engine.close()};runBlocking{cleanupIds.forEach{library.removeMetadata(it)};container.preferences.setLibrarySort(previousPrefs.librarySort);container.preferences.setBackgroundPlayback(previousPrefs.backgroundPlayback)}}finally{val info=instrument.uiAutomation.serviceInfo;info.flags=automationFlags;instrument.uiAutomation.serviceInfo=info}}
     @Test fun libraryActionsAndBothCollectionsPlayThroughSameOrderedQueueWithoutAutoRemoval(){

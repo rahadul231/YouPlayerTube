@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 @Composable
 fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
     queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit, onPlaylists: () -> Unit, onAddPlaylist: (List<String>) -> Unit,
-    collections: SavedCollectionUiState, onCollection: (SavedCollectionKind) -> Unit, onMembership: (SavedCollectionKind, MediaRecord, Boolean) -> Unit) {
+    collections: SavedCollectionUiState, onCollection: (SavedCollectionKind) -> Unit, onMembership: (SavedCollectionKind, MediaRecord, Boolean) -> Unit, onHistory: () -> Unit, historyWarning: String?) {
     val listState = rememberLazyListState()
     val focus = LocalFocusManager.current
     var shownPage by rememberSaveable { mutableIntStateOf(state.libraryPage) }
@@ -95,6 +95,8 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                 SavedCollectionKind.entries.forEach { kind ->
                     Button(onClick={onCollection(kind)},modifier=Modifier.heightIn(min=48.dp).semantics {contentDescription="Open ${kind.label}"}) {Text(kind.label)}
                 }
+                Button(onClick=onHistory,modifier=Modifier.heightIn(min=48.dp).semantics {contentDescription="Open playback history"}) {Text("History")}
+                historyWarning?.let {Text(it,Modifier.semantics {liveRegion=LiveRegionMode.Polite})}
                 collections.message?.let {Text(it,Modifier.semantics {liveRegion=LiveRegionMode.Polite})}
                 OutlinedButton(onClick = { onAddPlaylist(state.queueSelection) }, enabled = state.queueSelection.isNotEmpty(),
                     modifier = Modifier.heightIn(min = 48.dp), colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Add selected to playlist") }

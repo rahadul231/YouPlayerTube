@@ -15,6 +15,9 @@ class AppContainer(context: Context) {
     val library: LibraryRepository = roomRepository
     val playlists: SavedPlaylistRepository = roomRepository
     val collections: SavedCollectionRepository = roomRepository
+    val history: PlaybackHistoryRepository = roomRepository
+    private val historyScope=kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob()+kotlinx.coroutines.Dispatchers.Main.immediate)
+    val historyRecorder by lazy {PlaybackHistoryRecorder(history,preferences,historyScope)}
     private val documentAccess = com.youplayertube.app.platform.AndroidDocumentAccess(appContext)
     // Import and recovery must share this lock: rollback must not revoke a grant
     // concurrently adopted by a relink/remove/import through another use case.
@@ -25,6 +28,6 @@ class AppContainer(context: Context) {
             playback.invalidateLibraryItem(id)
         }
     })
-    val playback by lazy { com.youplayertube.app.platform.playback.PlaybackEngine(appContext, preferences, library) }
+    val playback by lazy { com.youplayertube.app.platform.playback.PlaybackEngine(appContext, preferences, library, historyRecorder) }
     val preferences: PreferencesRepository = DataStorePreferencesRepository(appContext.preferences)
 }

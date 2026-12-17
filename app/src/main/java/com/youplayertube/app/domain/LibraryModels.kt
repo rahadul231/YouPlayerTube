@@ -46,7 +46,7 @@ sealed interface WriteResult {
     data object Saved : WriteResult
     data class Failed(val message: String) : WriteResult
 }
-data class AppPreferences(val librarySort: LibrarySort = LibrarySort.DATE, val backgroundPlayback: Boolean = false)
+data class AppPreferences(val librarySort: LibrarySort = LibrarySort.DATE, val backgroundPlayback: Boolean = false, val historyRecording: Boolean = true)
 
 data class Playlist(val id: String, val name: String, val createdAt: Long) {
     init { require(id.isNotBlank() && id.length <= 128); require(name.isNotBlank() && name.length <= 200); require(createdAt >= 0) }

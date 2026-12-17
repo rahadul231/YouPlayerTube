@@ -16,6 +16,8 @@ data class AppUiState(
     val librarySearch: String = "",
     val libraryPage: Int = 0,
     val backgroundPlayback: Boolean = false,
+    val historyRecording: Boolean = true,
+    val historyPreferencesReady: Boolean = false,
     val importing: Boolean = false,
     val importProgress: ImportProgress? = null,
     val importResults: List<DocumentImportOutcome> = emptyList(),
@@ -229,7 +231,7 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
                 preferences.preferences.distinctUntilChanged().collectLatest { prefs ->
                     if (lastSort != null && lastSort != prefs.librarySort) changeWindow(page = 0)
                     lastSort = prefs.librarySort
-                    mutableState.update { it.copy(sort = prefs.librarySort, backgroundPlayback = prefs.backgroundPlayback) }
+                    mutableState.update { it.copy(sort = prefs.librarySort, backgroundPlayback = prefs.backgroundPlayback, historyRecording = prefs.historyRecording, historyPreferencesReady = true) }
                     window.collectLatest { requested ->
                         mutableState.update { it.copy(library = LoadState.Loading) }
                         if (requested.debounce && requested.search != appliedSearch) delay(250)
@@ -260,7 +262,7 @@ class AppViewModel(private val savedState: SavedStateHandle, private val reposit
                 }
             } catch (cause: Exception) {
                 if (cause is CancellationException) throw cause
-                mutableState.update { it.copy(library = LoadState.Failed("Preferences could not be loaded. Stored data has not been reset.")) }
+                mutableState.update { it.copy(historyPreferencesReady=false,library = LoadState.Failed("Preferences could not be loaded. Stored data has not been reset.")) }
             }
         }
     }
