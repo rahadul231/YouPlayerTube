@@ -1,0 +1,154 @@
+[
+  {
+    "name": "codex/api28-dependency-resolution",
+    "commit": {
+      "sha": "8714f930ab0713d2bbedd8c1498f958865f85496",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/8714f930ab0713d2bbedd8c1498f958865f85496"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/developer-handover",
+    "commit": {
+      "sha": "e20116a8131940c0d58fa9ccfdde61f31bce5b8e",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/e20116a8131940c0d58fa9ccfdde61f31bce5b8e"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/fullscreen-video-orientation",
+    "commit": {
+      "sha": "4f0b9ca6c7688f74e237440962d01c6160fdf549",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/4f0b9ca6c7688f74e237440962d01c6160fdf549"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/launcher-branding-proposal",
+    "commit": {
+      "sha": "49394119de4a7ad036874b5ed8421d640f9c707f",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/49394119de4a7ad036874b5ed8421d640f9c707f"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/library-recovery-accessibility",
+    "commit": {
+      "sha": "6802357daef1a0e1919239ab6e80d112bd1767bb",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/6802357daef1a0e1919239ab6e80d112bd1767bb"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/local-background-playback",
+    "commit": {
+      "sha": "28857d004c177a3999b4c34ad90ecef6c3f8e1c8",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/28857d004c177a3999b4c34ad90ecef6c3f8e1c8"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/local-playback-queue",
+    "commit": {
+      "sha": "823851b623990ce99683e8f115e43b130918f7ee",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/823851b623990ce99683e8f115e43b130918f7ee"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/local-video-pip",
+    "commit": {
+      "sha": "6faad65b4958398a2e6818f5d98dba7e0955339a",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/6faad65b4958398a2e6818f5d98dba7e0955339a"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/multiple-file-import",
+    "commit": {
+      "sha": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/07ac776b3a106d957a609ae0a8d1d0071d5114a6"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/overlay-media-formats",
+    "commit": {
+      "sha": "d8250fa3c465b8cd16e146d66cb9849e5748ca3e",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/d8250fa3c465b8cd16e146d66cb9849e5748ca3e"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/phase-03-1-foundation",
+    "commit": {
+      "sha": "1d1273e9f917ce09101191354ff885b8ec68d082",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/1d1273e9f917ce09101191354ff885b8ec68d082"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/phase-03-2-persistence",
+    "commit": {
+      "sha": "de3e1eed2b8af4d81b451dd8500808bff3b28ec1",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/de3e1eed2b8af4d81b451dd8500808bff3b28ec1"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/phase-03-2-plan",
+    "commit": {
+      "sha": "b251484ed747164de54a991e3440796262f8e45c",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/b251484ed747164de54a991e3440796262f8e45c"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/phase-03-3-local-playback",
+    "commit": {
+      "sha": "03d088bc479732b977a20133ac7241438430017e",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/03d088bc479732b977a20133ac7241438430017e"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/player-fullscreen",
+    "commit": {
+      "sha": "7b1165410d417be6c471b3455d388f2ffa255b43",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/7b1165410d417be6c471b3455d388f2ffa255b43"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/postmerge-verification",
+    "commit": {
+      "sha": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/936e604fcfd56b4267ec1e29dbec15771e63aa04"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/release-readiness-audit",
+    "commit": {
+      "sha": "28dd2879e094919c6bc93060b7a6bafe5285da5f",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/28dd2879e094919c6bc93060b7a6bafe5285da5f"
+    },
+    "protected": false
+  },
+  {
+    "name": "codex/ypt019-library-search",
+    "commit": {
+      "sha": "6e838e65c3cff16f6f502e95bc878f03c3f74b8d",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/6e838e65c3cff16f6f502e95bc878f03c3f74b8d"
+    },
+    "protected": false
+  },
+  {
+    "name": "main",
+    "commit": {
+      "sha": "4818aefeb049b38924abb76d9e69276048d6cee8",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/commits/4818aefeb049b38924abb76d9e69276048d6cee8"
+    },
+    "protected": false
+  }
+]

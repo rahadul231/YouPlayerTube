@@ -1,4 +1,6 @@
-# PR19–21 integration proposal — approval required
+# PR19–21 integration plan — approved20/21, separate19 review
+
+**Later execution update:** owner approved20/dec055c6 then21/184efc9 using Create a merge commit.20 merged05cc91f; mainCI89 passed before21 merged213991a. CI90 also completed SUCCESS on attempt1, with all applicable build/runtime/update/restart gates verified. [Execution record](test-evidence/pr20-pr21-main-merge/report.md) supersedes the original pending-approval statements below. PR19 remains open and its reconciled head requires separate approval; no publication.
 
 Review baseline: main `9ff8406b9eee696147659e6232e92a05aed45285` (versionCode15), 2026-12-17. **No merge is authorized or performed by this review.** Preserve every branch and commit; use GitHub **Create a merge commit**, never squash/rebase. [Inspection evidence](test-evidence/pr19-pr21-review/report.md), [Samsung v17 acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md).
 

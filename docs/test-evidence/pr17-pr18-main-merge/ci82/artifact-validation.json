@@ -1,0 +1,217 @@
+{
+  "run_id": 49709058387,
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "validation": "Downloaded/hash-verified existing reports; no additional app tests executed by this validator",
+  "artifacts": [
+    {
+      "id": 16957983853,
+      "name": "verification-reports",
+      "digest": "sha256:2b2fa7dc83739a0882bc6f5466adfb04989198d21becbb556a8c6c7b1de72bf8",
+      "results": [
+        {
+          "path": "jvm/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "e89b067d6ecbf196177fd331a7ead0ed79a2ad45dc6021e90e96d2cb30a4cf67"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.AppViewModelTest.xml",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "16340f9daacb3315e701b644a762a17077c89c3236ef0a0560b3355c3476942f"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1c782e539c27164465f60e3c667fe385fa194a0b8c2aeb3790067fa08d407739"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "bc967ed6363f98f7855ac700a47903c17d05970d5a5a6db2d9bddd20d3bbe491"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "a743a1aa333301a660bd4507afbc4d47efcd5fd19c2fc50f8817314b750d01c2"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "6f99e6057351208e84b084569594f2dfe14ca39a45436bff362ad9040d692a7c"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.MediaMappingTest.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cdc08bbef0b13a6980591a2d88cccd8c8c71ddd612112d6c17852583158a71ad"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.MultipleImportTest.xml",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "591facde2acfa7178a2bb28336e28e188ee6f0df63f6fb512bcdfac4c97cce68"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.NavigationTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "69cdfb69cab07613aebae860884fe107b1dcf1d23fad9ef7b1daa08550a38b03"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d4402b72f6321e8467e8625b2d1f37834c697f245c0cff43a8847ff9ae2faeda"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "fb289ae7a04466286e95c8e19c9e764beb9df3448adf6a3d6f57efe1b38af056"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "bcd7bebbf15eacbd3cb9605af63c3e643119f32d6bb6b7f1a30f61701d28eab2"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "fb752b03aad891ab310116a37922bae753e2394311bd64c63b7e476dbb72024f"
+        }
+      ],
+      "totals": {
+        "tests": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint_severity_counts": {
+        "Warning": 26
+      },
+      "source_attempt": 1
+    },
+    {
+      "id": 16958473504,
+      "name": "android-api-28-reports",
+      "digest": "sha256:aef8ffd6a8d80943a38dbc048422218d99e1c720055504edeb4beb46a5cca048",
+      "results": [
+        {
+          "path": "android-api-28/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false,
+      "source_attempt": 1
+    },
+    {
+      "id": 16959770427,
+      "name": "android-api-36-reports",
+      "digest": "sha256:c54a6053fe9761469ac084fab2d28a5fcde19fcb2822563124dc150253998167",
+      "results": [
+        {
+          "path": "android-api-36/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false,
+      "source_attempt": 1
+    },
+    {
+      "id": 16970682065,
+      "name": "android-api-37.0-reports",
+      "digest": "sha256:8c7b2fc2a489b60432f50f53f19217725abfa614e6cf83376071e48355b2ab8b",
+      "results": [
+        {
+          "path": "android-api-37.0/TEST-device.xml",
+          "tests": 69,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eb00dc79052499817498fa9dd6c009918e634698df9ec17b6bb7599a5926fe9d"
+        }
+      ],
+      "totals": {
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false,
+      "source_attempt": 2
+    }
+  ],
+  "overall_run_status": "SUCCESS on attempt2; build/API28/API36 reused from attempt1; fresh API37 leg passes on attempt2",
+  "original_failure": "Attempt1 API37:69 executed,1 real PiP surface/decoder failure,0errors/skips; later replacement/restart unrun. Preserved separately, not counted passing."
+}

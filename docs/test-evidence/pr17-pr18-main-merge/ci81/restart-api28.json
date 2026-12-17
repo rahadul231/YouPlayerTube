@@ -1,0 +1,22 @@
+{
+  "source_commit": "40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "run_id": 49707300498,
+  "api": 28,
+  "full_suite_tests": 64,
+  "upgrade_checkpoints": 4,
+  "restart_outcomes": [
+    "PASS: saved task restored Library after real background process termination",
+    "PASS: fresh launch after force-stop starts at Home"
+  ],
+  "summary": [
+    "OK (1 test)",
+    "OK (1 test)",
+    "OK (64 tests)",
+    "INSTRUMENTATION_CODE: -1",
+    "Executed 64 Android tests; all passed",
+    "OK (1 test)",
+    "OK (1 test)",
+    "PASS: saved task restored Library after real background process termination",
+    "PASS: fresh launch after force-stop starts at Home"
+  ]
+}

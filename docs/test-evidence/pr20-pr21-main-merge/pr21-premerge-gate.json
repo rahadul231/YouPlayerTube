@@ -1,0 +1,22 @@
+{
+  "approved_pr21_head": "184efc994acfc4603f687987c7dee75af1bf94dc",
+  "observed_pr21_head": "184efc994acfc4603f687987c7dee75af1bf94dc",
+  "main_before_second_merge": "05cc91faf3872858a7c3a4ce954594d81a1a97a0",
+  "required_first_run": {
+    "id": 49986287587,
+    "number": 89,
+    "head": "05cc91faf3872858a7c3a4ce954594d81a1a97a0",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "raw_xml_verified": {
+    "JVM": 94,
+    "each_API_28_36_37": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "separate_checkpoints_per_platform": 4,
+  "restart_outcomes_per_platform": 2
+}

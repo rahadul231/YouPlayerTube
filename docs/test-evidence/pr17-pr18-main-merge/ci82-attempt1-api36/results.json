@@ -1,0 +1,13 @@
+{
+  "api": 36,
+  "run_id": 49709058387,
+  "attempt": 1,
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "artifact_sha256": "c54a6053fe9761469ac084fab2d28a5fcde19fcb2822563124dc150253998167",
+  "tests": 69,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failed_cases": [],
+  "replacement_and_restart": "PASSED, see transcripts/job log"
+}

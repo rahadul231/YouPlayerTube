@@ -1,0 +1,32 @@
+12-16 03:28:43.701   642  2199 I MediaFocusControl: abandonAudioFocus() from uid/pid 10234/4029 clientId=android.media.AudioManager@a32ed55androidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@bd236a callingPack=com.youplayertube.app
+12-16 03:28:44.454  4029  6642 D SurfaceUtils: connecting to surface 0x7d04ddac2ac0, reason connectToSurface
+12-16 03:28:44.456  4029  6642 I MediaCodec: [c2.android.avc.decoder] setting surface generation to 4125879
+12-16 03:28:44.456  4029  6642 D SurfaceUtils: disconnecting from surface 0x7d04ddac2ac0, reason connectToSurface(reconnect)
+12-16 03:28:44.456  4029  6642 D SurfaceUtils: connecting to surface 0x7d04ddac2ab0, reason connectToSurface(reconnect-with-listener)
+12-16 03:28:44.459  4029  6643 D CCodecConfig: no c2 equivalents for native-window-generation
+12-16 03:28:44.490  4029  6643 D Codec2Client: setOutputSurface -- generation=4125879 consumer usage=0x900
+12-16 03:28:44.547  4029  6642 D SurfaceUtils: connecting to surface 0x7d04ddaa9ba0, reason connectToSurface
+12-16 03:28:44.547  4029  6642 I MediaCodec: [c2.android.avc.decoder] setting surface generation to 4125880
+12-16 03:28:44.547  4029  6642 D SurfaceUtils: disconnecting from surface 0x7d04ddaa9ba0, reason connectToSurface(reconnect)
+12-16 03:28:44.547  4029  6642 D SurfaceUtils: connecting to surface 0x7d04ddaa9b90, reason connectToSurface(reconnect-with-listener)
+12-16 03:28:44.548  4029  6642 D Codec2Client: setOutputSurface -- generation=4125880 consumer usage=0x900
+12-16 03:28:44.549  4029  6642 D SurfaceUtils: disconnecting from surface 0x7d04ddac2ac0, reason disconnectFromSurface
+12-16 03:28:46.023  4029  4039 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) dequeueBuffer: BufferQueue has been abandoned
+12-16 03:28:46.023  4029  4039 E LegacyGraphicsTracker: BQ in inconsistent status. dequeueBuffer() error -19
+12-16 03:28:46.023  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) queueBuffer: BufferQueue has been abandoned
+12-16 03:28:46.023  4029  6642 E LegacyGraphicsTracker: render: failed to queueBuffer() err = -19
+12-16 03:28:46.023  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.023  4029  6642 I CCodecBufferChannel: [c2.android.avc.decoder#418] queueBuffer failed: 13
+12-16 03:28:46.024  4029  6642 I MediaCodec: rendring output error 13
+12-16 03:28:46.025  4029  6642 D SurfaceUtils: disconnecting from surface 0x7d04ddaa9ba0, reason disconnectFromSurface
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.026  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.027  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.027  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.027  4029  6642 E BufferQueueProducer: [2d28c3b SurfaceView[com.youplayertube.app/com.youplayertube.app.MainActivity]#98(BLAST Consumer)98](id:fbd00000090,api:3,p:4029,c:4029) cancelBuffer: BufferQueue has been abandoned
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.VideoFrameReleaseHelper$Api30.setSurfaceFrameRate(VideoFrameReleaseHelper.java:436)
+12-16 03:28:46.041   642  2075 I MediaFocusControl: abandonAudioFocus() from uid/pid 10234/4029 clientId=android.media.AudioManager@a32ed55androidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@bd236a callingPack=com.youplayertube.app

@@ -1,0 +1,203 @@
+{
+  "run_id": 49707300498,
+  "source_commit": "40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "validation": "Downloaded/hash-verified existing reports; no additional app tests executed by this validator",
+  "artifacts": [
+    {
+      "id": 16959015012,
+      "name": "android-api-28-reports",
+      "digest": "sha256:ab8c0e434381edff49ed2e65276eab75f57855feaf692d1c71466ee2a4fd8dc0",
+      "results": [
+        {
+          "path": "android-api-28/TEST-device.xml",
+          "tests": 64,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "09cbb84b5587cf2e1352b63d0a297be767542557c8b01013fb6b92f006b0ee4e"
+        }
+      ],
+      "totals": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false
+    },
+    {
+      "id": 16958951280,
+      "name": "android-api-36-reports",
+      "digest": "sha256:f10bb85795ec7c5f8844c40e784e75bfa90fc81c1000d12b4ffe44c4fa0b46bc",
+      "results": [
+        {
+          "path": "android-api-36/TEST-device.xml",
+          "tests": 64,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "09cbb84b5587cf2e1352b63d0a297be767542557c8b01013fb6b92f006b0ee4e"
+        }
+      ],
+      "totals": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false
+    },
+    {
+      "id": 16958575878,
+      "name": "verification-reports",
+      "digest": "sha256:3f864510d052672b220027dd394cb15cb14e80a4dd98b74df3f8e233f5188a7c",
+      "results": [
+        {
+          "path": "jvm/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f847a35b4620ce83f37468d9bf40e8eb1f6245dd893edc475e8143c02f4be0a2"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.AppViewModelTest.xml",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "a3ec22270382d53d7b1183b5b50f7ec55995965a050b7c633d0775699ea7cd24"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "0d0b20d68862de2864007cafb0353e26c78f7337a1ceccf846fe3c28c70aad37"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "a807a7afae4eb50fb07c4270aa5dfe1abe2c2ced37741b7085d66e568975c905"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "adea1576eca0e8efbc42acb1fcd5b0e5f1e191e09665b1e45a919fc2c38bab42"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.MediaMappingTest.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "a6de41644754affd45ee59e90a91bfb68a7447aac768b9e0a916b2b2e279b292"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.MultipleImportTest.xml",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "251c03cb91527cbb5e70be1c62d5a52dd7077452a9bc57f62f1c957c02515380"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.NavigationTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "27753161801264feeba14f9f81d89cecfd9bb1e51382ed3427e1623bc18f1f66"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "381c1dc76b5bef1a67872a2916cf722ee72ab5684dbb0774196051f323a1461e"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "333d205e40e3ff3c6d408e4225f7c4583a79e731dc27f875ba4e89cde0d9cd1e"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "79fdaad51d0327d138c9a94fbd3838371d93614a798c0a6612b4ad150c9533d0"
+        },
+        {
+          "path": "jvm/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "af8f8bf109c5dcae2c8612aa9b9cb65d6c4b79b2c30fdcf6f6c8897d5cbdd8bb"
+        }
+      ],
+      "totals": {
+        "tests": 88,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint_severity_counts": {
+        "Warning": 26
+      }
+    },
+    {
+      "id": 16958234430,
+      "name": "android-api-37.0-reports",
+      "digest": "sha256:e3997920df36228bf32ae1d9cb5386c986c2af7058c2498ea003ee23f48d7e0b",
+      "results": [
+        {
+          "path": "android-api-37.0/TEST-device.xml",
+          "tests": 64,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "09cbb84b5587cf2e1352b63d0a297be767542557c8b01013fb6b92f006b0ee4e"
+        }
+      ],
+      "totals": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checkpoint_transcripts": {
+        "baseline-prepare.txt": "OK (1 test)",
+        "baseline-verify.txt": "OK (1 test)",
+        "prepare.txt": "OK (1 test)",
+        "verify.txt": "OK (1 test)"
+      },
+      "restart_json_available": false
+    }
+  ]
+}

@@ -1,0 +1,990 @@
+[
+  {
+    "id": 17085397532,
+    "name": "verification-reports",
+    "digest": "sha256:8d8862c7052f214b791bff6c9d091d1a788e7ca9de60e340473d3c6e91018ec2",
+    "downloaded_sha256": "sha256:8d8862c7052f214b791bff6c9d091d1a788e7ca9de60e340473d3c6e91018ec2",
+    "results": [
+      {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+        "sha256": "5ce350601bde1802006698c641a214873869b29aefb4e360d0b2acea5914da10",
+        "size": 590
+      },
+      {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+        "sha256": "072247560fb09b9467ab376f760ff04f70857b1aa5507b3229f011d6311dc39f",
+        "size": 2483
+      },
+      {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+        "sha256": "2c8b4b22ab8770940629447526bd923c4c1132a76bd36317d7ea437299badd47",
+        "size": 1293
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+        "sha256": "b5bd3ca22239bca55038057025ab88fd489c450cc41d07d288255e377f93aa1d",
+        "size": 1174
+      },
+      {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+        "sha256": "9c4905d48f0792996f76ec6e32a4a9eb20a39bf9fe5dac255ee61bab86b2e5bb",
+        "size": 1582
+      },
+      {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+        "sha256": "3dd19f1f2e66de21cc9059fca3380e981e2eedbf40b2741872110a2b1cad157a",
+        "size": 1886
+      },
+      {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+        "sha256": "ce86883d31e4c29b188ec0fdcbca8c66de1e13e635a7b781bd7385b19b06f47e",
+        "size": 1024
+      },
+      {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+        "sha256": "837301633a91b083804b7bde1742daca4d92c58cce65f637f8e0f78b882093cb",
+        "size": 1473
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+        "sha256": "2fbc8d3bc3912a3ff9340006da9fb81d27b5025c81919413b091c4239de8bbd6",
+        "size": 1102
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+        "sha256": "5864f022d1d60fc9ff924a25da87f30c8fd7cd041ba725a0f8680c26a3171b34",
+        "size": 1290
+      },
+      {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+        "sha256": "98ff343a6cca4881d8a6245612149861e2ca37c1fb7ba273c8b770447f824734",
+        "size": 617
+      },
+      {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+        "sha256": "48c3cfdffe3c8461962c1dd6c53d8aa8edd9079b327b502f0116613f5f37ed52",
+        "size": 1178
+      },
+      {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+        "sha256": "58fefa8dcb659f3c97c87411512442c973f180d8c3b3c201a97e6a57aa73c44e",
+        "size": 1032
+      }
+    ],
+    "retained_paths": [
+      "reports/lint-results-debug.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+      "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml"
+    ],
+    "original_archive_inventory": [
+      {
+        "path": "reports/branding/original-symbol-masks.png",
+        "sha256": "bfe9a3d8cb602c1dd5d32744cdaa34e8c6a47515c16153d88dc22f897f0c6bb5",
+        "size": 56440
+      },
+      {
+        "path": "reports/lint-results-debug.sarif",
+        "sha256": "60a2e03ff3ed2f5ef755da2d17c71e3d3760775ba6bf9d92069ee92952591a64",
+        "size": 88669
+      },
+      {
+        "path": "reports/lint-results-debug.html",
+        "sha256": "a3b5781bc7397a03d36494f9dec2aea4f94e326a8d42518792856c5c30060848",
+        "size": 160276
+      },
+      {
+        "path": "reports/lint-results-debug.txt",
+        "sha256": "084a5419db441fc38e2b9b88f93ca9e0461552044a1af35794b64264351fb954",
+        "size": 13137
+      },
+      {
+        "path": "reports/signing/result.txt",
+        "sha256": "da242ac84c4c3f04b7ee61cf6ec7b4a4811eb963960859a5f53d7501c54c08a5",
+        "size": 110
+      },
+      {
+        "path": "reports/signing/review.txt",
+        "sha256": "6746a7d46642b546aa553981186359f749b968a61dcb49306a322fa322cbf9e7",
+        "size": 307
+      },
+      {
+        "path": "reports/lint-results-debug.xml",
+        "sha256": "40d328916dbd51cbe2db904d23292bd8c399ef269b7220cdd277974cf2a0e054",
+        "size": 24000,
+        "lint": {
+          "errors": 0,
+          "warnings": 25
+        }
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.AccessiblePaletteTest/index.html",
+        "sha256": "5741d70b3e30ff8e395b4e5165fbc37a29f3d849615378acc9e22a97bfb03135",
+        "size": 2819
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.AppViewModelTest/index.html",
+        "sha256": "9f73ec3cf3f8845c32e580d55002c3c784dc8abcdd01ad95c674863377cfb0a7",
+        "size": 6886
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.DisplayedVideoShapeTest/index.html",
+        "sha256": "6b942e7f3a03c7038bdbc62adaa8f66ac20642b46a3c41f04613aa7d1da012df",
+        "size": 4005
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryBrowseViewModelTest/index.html",
+        "sha256": "0957a53d0a0287260d051efdf7a4f9b52d7665db609f036f73c409b6663c4a6e",
+        "size": 4207
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryRecoveryTest/index.html",
+        "sha256": "d8a6623989fb2fffd507de12792a9a3d9f61623e894d82045b244d82da1116d3",
+        "size": 4899
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.LocalMediaImportTest/index.html",
+        "sha256": "cc27af0caa9de3adb9e1eb1f6ff23d9c4db7669c67ae11c26261e2068ee552bb",
+        "size": 5522
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.MediaMappingTest/index.html",
+        "sha256": "fc8743dcfb28f840b026a247ae0995032aea90516d58f8d8a7154f76238a3c6a",
+        "size": 3777
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.MultipleImportTest/index.html",
+        "sha256": "028ef46c64c680bbac858027463302dab918206765c77d6399e2ba3d3a959adc",
+        "size": 4683
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.NavigationTest/index.html",
+        "sha256": "86ac784e29d5d910ab05a7f03658179b03ec71d948096170b9f3202418fbf492",
+        "size": 3978
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.PlaybackQueueTest/index.html",
+        "sha256": "17c3aa5e2ac32454f233cd474167196d4b27fe1fac2b33bf60d33b9d7d7bbe1a",
+        "size": 4315
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.PreferencesPersistenceTest/index.html",
+        "sha256": "4f755f25c03bb38f272d7fbfd15bcb302f6eaaa51946850924200ad4aff08251",
+        "size": 2858
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.SourceBoundaryTest/index.html",
+        "sha256": "991ac2f9e8681286478b2bfa8216a4f585c3ce30fb6908cfbf44eb23bad5e320",
+        "size": 4078
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/com.youplayertube.app.VideoPictureInPictureTest/index.html",
+        "sha256": "2411e2c8ff0d018f3d7a7138cdb0155abc5c6626ad537b4107226f8a1e891266",
+        "size": 3693
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/css/base-style.css",
+        "sha256": "57e77adec7c2caa9fea27fe15eb69f426edb930cc59ec48158457d7d07dbe4b5",
+        "size": 2819
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/css/style.css",
+        "sha256": "caee7b8535e0ae835c5fa62c7d97d3d79621792a7e626ecf7cab6077db85f9d7",
+        "size": 2166
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/index.html",
+        "sha256": "0dc7d792af28bd6a5b9d8b43e5bb96dcd0e997caa4372183fead9d112e77cbc5",
+        "size": 6185
+      },
+      {
+        "path": "reports/tests/testDebugUnitTest/js/report.js",
+        "sha256": "1bbaf1762dcdd4f5b1f8f7ad9b398d24e53fdf12f9ddcd4c4c785458ecf4badd",
+        "size": 9362
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+        "sha256": "5ce350601bde1802006698c641a214873869b29aefb4e360d0b2acea5914da10",
+        "size": 590
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+        "sha256": "072247560fb09b9467ab376f760ff04f70857b1aa5507b3229f011d6311dc39f",
+        "size": 2483
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+        "sha256": "2c8b4b22ab8770940629447526bd923c4c1132a76bd36317d7ea437299badd47",
+        "size": 1293
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+        "sha256": "b5bd3ca22239bca55038057025ab88fd489c450cc41d07d288255e377f93aa1d",
+        "size": 1174
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+        "sha256": "9c4905d48f0792996f76ec6e32a4a9eb20a39bf9fe5dac255ee61bab86b2e5bb",
+        "size": 1582
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+        "sha256": "3dd19f1f2e66de21cc9059fca3380e981e2eedbf40b2741872110a2b1cad157a",
+        "size": 1886
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+        "sha256": "ce86883d31e4c29b188ec0fdcbca8c66de1e13e635a7b781bd7385b19b06f47e",
+        "size": 1024
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+        "sha256": "837301633a91b083804b7bde1742daca4d92c58cce65f637f8e0f78b882093cb",
+        "size": 1473
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+        "sha256": "2fbc8d3bc3912a3ff9340006da9fb81d27b5025c81919413b091c4239de8bbd6",
+        "size": 1102
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+        "sha256": "5864f022d1d60fc9ff924a25da87f30c8fd7cd041ba725a0f8680c26a3171b34",
+        "size": 1290
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+        "sha256": "98ff343a6cca4881d8a6245612149861e2ca37c1fb7ba273c8b770447f824734",
+        "size": 617
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+        "sha256": "48c3cfdffe3c8461962c1dd6c53d8aa8edd9079b327b502f0116613f5f37ed52",
+        "size": 1178
+      },
+      {
+        "path": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+        "sha256": "58fefa8dcb659f3c97c87411512442c973f180d8c3b3c201a97e6a57aa73c44e",
+        "size": 1032
+      },
+      {
+        "path": "test-results/testDebugUnitTest/binary/output-events.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "test-results/testDebugUnitTest/binary/results-generic.bin",
+        "sha256": "a6074ddf1558af869ec52546e7ec7d281a3df6648e0ed38330fb3e6724e50e51",
+        "size": 12471
+      }
+    ]
+  },
+  {
+    "id": 17085692729,
+    "name": "android-api-28-reports",
+    "digest": "sha256:1f12bb21e75e5fa9c8b863bf6377eecbaf6a73412b85187e078eec4f5872491e",
+    "downloaded_sha256": "sha256:1f12bb21e75e5fa9c8b863bf6377eecbaf6a73412b85187e078eec4f5872491e",
+    "results": [
+      {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      }
+    ],
+    "retained_paths": [
+      "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "device-tests.txt",
+      "prepare.txt",
+      "verify.txt"
+    ],
+    "original_archive_inventory": [
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "sha256": "45136099f4269c2ec8b352b53684b540e4324e19576a733a18757d95cc7bbfce",
+        "size": 314583
+      },
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      },
+      {
+        "path": "baseline-prepare.txt",
+        "sha256": "fc0f42a307e794e9f6dd6a476acadd478207346e67323c6c99ef9bba5de7cf87",
+        "size": 76
+      },
+      {
+        "path": "baseline-verify.txt",
+        "sha256": "17eacf4ec8c7d922e703c26794bd29a74453b663f22b70646d829be81702b8ed",
+        "size": 76
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "size": 1
+      },
+      {
+        "path": "device-tests.txt",
+        "sha256": "70b6131d5161d2d76420d80a9836d5d6b7557502f7e9c75c6b74e723c4714752",
+        "size": 72231
+      },
+      {
+        "path": "emulator.log",
+        "sha256": "3a9b4646f54190372ff6c34966a5397de9eb803c4ce6f5933a2caffa9a30ce76",
+        "size": 41446
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "sha256": "9be327162f7c8407b13a3f40498e587d065a5bef6d770bb7300cd4052088429c",
+        "size": 16904
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "sha256": "6bcb3a23a5463b37634edb80468204348a86161b33d7c399022e604618a2cdf7",
+        "size": 1008
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "sha256": "8dca706fb26f18ff4eb4565b7b07004879bcd59737d377c885d4361b93b7448e",
+        "size": 5675
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "sha256": "520ecc262f7bca934e0dff091906d8d83e17b622ea7e476dad851e961f8374c2",
+        "size": 16537
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "sha256": "d3f9b5d30466eb2ddbf6d0783a33b1122ccdf29e9d1875cc7a7e5cd16c3bf52d",
+        "size": 1888
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "sha256": "cdaec6453247ab5879902d1f6b3c6087e329df2403ed1cbb1c96e33e531969d1",
+        "size": 961
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "sha256": "55c2ccedca02d571a940b418ede36d0f5300ebb1aa088faf218b43b5e6798fd6",
+        "size": 1811
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "sha256": "035a4fedf631163d4d1b57cdce3211c7cf2ab1d3879afccf28e4496e35280fb7",
+        "size": 5508
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "sha256": "355728a7d8fa62068d7acbe7625bb2c3ba13ce2144ed2662f7ab94964a39434f",
+        "size": 16405
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "sha256": "febf51acec80e3a6e82eea41c9d04195f8e72d8defc649b3b633659b5e60067c",
+        "size": 940
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "sha256": "2cbb78759d8fb706a16c9dae1c5837e93480b1834b38d1d9ce12e44ae9acb266",
+        "size": 5437
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "sha256": "a1c73e63b7a644be74a63fd66da095d75eda056c1277e2691930615cb8bc4f08",
+        "size": 1790
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "sha256": "2b4821c56e85ba92bba4458a2a35e1f554079e7a977b602ccadb1068b95a9fe4",
+        "size": 16726
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "sha256": "f82b10adfe047cfeaf5830c895518d18747e306d123648c6082928bdafd4b302",
+        "size": 993
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "sha256": "d243421d3453b3fbeda71d66c1488c2b07f5b2021410f535b059777754b2f539",
+        "size": 5584
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "sha256": "22cf05e80bcbc695179c9e394895f44cc41fdaf6c0c7560f84f2194fa031895a",
+        "size": 1885
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "sha256": "e0d9802b113d355e71f51efe8d6b9c9e9ce4ab054f19eb24e338233b8733895b",
+        "size": 61324
+      },
+      {
+        "path": "logcat.txt",
+        "sha256": "780515e6a3aa152cde0846d135d82f13367a2506c628fe56fb03a94c446fe6f0",
+        "size": 3415342
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "sha256": "aed873c33fd54f7ad8709c38575384bad6c64cf40c49df68a985de5c2acf94a5",
+        "size": 31598
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "sha256": "b86f053a554fde8ac7d7b68f2ad9f1b5420f33e36639bede82b387a089a6ca98",
+        "size": 40501
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "sha256": "adcd3a319e38a7ab5e06c5cf90d8186fe2b262134bd9d78a5582fac0df80a526",
+        "size": 73949
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "sha256": "253752c7af06445504015027722711b235ab2d24c33ed4958b4843827e2fb0da",
+        "size": 74035
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "sha256": "96d79944393ed6eac73a4ff8a2ee1d21f0ef57d8ded1d0504caafa90691e1ff9",
+        "size": 20776
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "sha256": "a686a903fd8e977704c455fa02d9f96b3f2f6797e888dcce4ce92896dd8db677",
+        "size": 15458
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "sha256": "c7817d6935d7fac8f97ff83cc2abeea0765a19a4616de2381ce919d9eb56ba70",
+        "size": 20784
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "sha256": "4e3a40937f2ff4411a024ce74f02dad1b7f54f6cb16b870e87b0698e822b8d44",
+        "size": 20027
+      },
+      {
+        "path": "prepare.txt",
+        "sha256": "34608e37955d98e9efa9d2ca24a6c4d997af56b8092cbeb0dbf56358f7955c0b",
+        "size": 76
+      },
+      {
+        "path": "restoration-window.xml",
+        "sha256": "d69dc5f06a373a375141c1bccf60109ddd62a9a99af03cac8dc604b20adcf561",
+        "size": 15026
+      },
+      {
+        "path": "verify.txt",
+        "sha256": "152ba188dec9cfda1c068359daa4572573c6827a0cd9bb0813b844288f5c2a7d",
+        "size": 76
+      },
+      {
+        "path": "talkback-availability.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    ]
+  },
+  {
+    "id": 17085452317,
+    "name": "android-api-36-reports",
+    "digest": "sha256:06d28b1d69f637cc36b5dc1bd9ba38a4302b3a18ab1ee51cd12d7296cc1c0528",
+    "downloaded_sha256": "sha256:06d28b1d69f637cc36b5dc1bd9ba38a4302b3a18ab1ee51cd12d7296cc1c0528",
+    "results": [
+      {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      }
+    ],
+    "retained_paths": [
+      "baseline-prepare.txt",
+      "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+      "baseline-verify.txt",
+      "device-tests.txt",
+      "prepare.txt",
+      "verify.txt"
+    ],
+    "original_archive_inventory": [
+      {
+        "path": "baseline-prepare.txt",
+        "sha256": "45a2aa27a05426fa719feea1fc09d51636d538035fa84c764b3c92b3b20451cc",
+        "size": 76
+      },
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "sha256": "a286bd8d9f81b028942613247e94516715ab823c64d434aac1937807cc442413",
+        "size": 314285
+      },
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      },
+      {
+        "path": "baseline-verify.txt",
+        "sha256": "7e08e2ae778287c502085cf54c2a509dddb3f4939e98658e0681df00cde2656d",
+        "size": 76
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "size": 2
+      },
+      {
+        "path": "device-tests.txt",
+        "sha256": "6fd9c98d0f76a12e6bb009539d3d12592f69bb086c458ab0a2a5fc400acb15e3",
+        "size": 70343
+      },
+      {
+        "path": "emulator.log",
+        "sha256": "230143da04796759d58439ef730fd5ea362274c8eb4b44f8a68846831be71df1",
+        "size": 20579
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "sha256": "4dce736be74b1b551ef71db0710580e361550a05fc426a2b9744ae6a4569e15e",
+        "size": 20227
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "sha256": "5b714c0ac9e6f776eb6684b9afc70b4d92eb79745aa02e02b281beac3e4ece4f",
+        "size": 2344
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "sha256": "1a2c7f781ef249519016f19b1ab0567c5454d9550cc85b39172ea18831f989fa",
+        "size": 1259
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "sha256": "c7751508364fd4d1e8ce61f4d02bb8d8daa4b82dda41565300f8952fe2a0dd8d",
+        "size": 6601
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "sha256": "775d3cb341fa27807380b9f8c55de6851a757cd1e97b49bebf8a0bc6eb3b71f7",
+        "size": 19374
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "sha256": "a3351505c838f7c8b98c0fb20ed49283098eb6d6b4d60e2e05184d0186117d8e",
+        "size": 2156
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "sha256": "a73052ab56dbfb6f31f6c4dce865a1ee1cac9b308b2ce06b5ca49867c4a647ed",
+        "size": 1113
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "sha256": "97d335e740ab1ef4ad1c31b06becfb36bf1bab8d0b34cc796c66ab91800b1c84",
+        "size": 6211
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "sha256": "00e6e5500e944407c439f66ce19e4320c460a7748f3fe8bed5adba2b540ca3fa",
+        "size": 18445
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "sha256": "84538292f0a36757731d128e5dd06ba75776dc4e6b95cadb8e1182abe24bcdcc",
+        "size": 1058
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "sha256": "3e2e0d29a5ac4d32180f54399f880034efd70853ae27c597ce3596b211fdc8b1",
+        "size": 2013
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "sha256": "b24ab11ceae35aa06e378b73acc3dff1395eaa418b5a0e11d2f95dd962cebf18",
+        "size": 5803
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "sha256": "6a3318b06e25506acdb4333f7d23df318e962d5a227bb264dfecc88b85d29a04",
+        "size": 19650
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "sha256": "ce79ab6fdb67a8e33ea2c1579aa2300ee7083a39dbb056bf7a22d3bf5543f1db",
+        "size": 1198
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "sha256": "a8c7db38e5bf486cca0cc34617f01a61d53404f0d865b6446d034b083a7a1fa0",
+        "size": 2213
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "sha256": "81981500a4b64b4bda932a2b20b0d94705ccf0a48d491a856602dfe314e6a694",
+        "size": 6343
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "sha256": "b739510023333c2528924c21b010417442ce04f7196e822ad9c3022997e8c5cc",
+        "size": 72846
+      },
+      {
+        "path": "launcher-renders/launcher-themed-concept.png",
+        "sha256": "0cde01be6a2ddbf7651ba38d618473b0f136e5bb8a8d0504a1aea8b0912643d6",
+        "size": 18935
+      },
+      {
+        "path": "logcat.txt",
+        "sha256": "78c6f1c8e021b5992fec444eadf3758fc3803b444e15fb2442395de38f35e29f",
+        "size": 20761370
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "sha256": "42d43f0bb1e7fdbf377fb12ee0c2185744f559e3d51c031e5922e70636548794",
+        "size": 29008
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "sha256": "8f3a637ea607b3ee6efbb7f0a726cc846cf06c22f29d9b77876659c8235cb46c",
+        "size": 39123
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "sha256": "51709df6baf6edf845beff36d7b1b796351a3030b50425f3042f7042d018d450",
+        "size": 167878
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "sha256": "82dba506bd121ab5d554ca382e425a7ba9aa572cd3e62138a36e3bc67e874e1a",
+        "size": 167545
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "sha256": "926ea16f19119d60dfc2ba3b4c63caa5b52d7d118e33703b5c4724bd30d03b8c",
+        "size": 25170
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "sha256": "2a041b4e4907a120d10d8df8fc4e2683c8f95884049ecbe7b0488c57426cbeb5",
+        "size": 18094
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "sha256": "eee3b32c082914ca70954b5383ca65ecb0fd37aeb4ae7c1ec1398c9505c8bf9e",
+        "size": 25506
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "sha256": "8758b1e053228f736c689179525339ad5dc9a3f76296352079dddc9f62f472b8",
+        "size": 24473
+      },
+      {
+        "path": "prepare.txt",
+        "sha256": "eca0d02eb8bdc4322cd6db4c54d671692414a18476229c5a8f9022301c6f2d03",
+        "size": 75
+      },
+      {
+        "path": "restoration-window.xml",
+        "sha256": "e91848e843f063d2888a672c5b3b4d184366a6c0e5a09a939c5b316e72361066",
+        "size": 16196
+      },
+      {
+        "path": "talkback-availability.txt",
+        "sha256": "b83b2fe0bde1d56859286f8db728e812dd031727665f37ac22a9231a2a7fe466",
+        "size": 93
+      },
+      {
+        "path": "verify.txt",
+        "sha256": "f4140c1ef529d54d8ad9eb663a83a6650b88cf4d63e26822c778f791c1b49dc1",
+        "size": 76
+      }
+    ]
+  },
+  {
+    "id": 17085067794,
+    "name": "android-api-37.0-reports",
+    "digest": "sha256:66810a2fb17bde661e2cb3dfc21b1c2b64408f90ca5d17304ed4c1923e658b8f",
+    "downloaded_sha256": "sha256:66810a2fb17bde661e2cb3dfc21b1c2b64408f90ca5d17304ed4c1923e658b8f",
+    "results": [
+      {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      }
+    ],
+    "retained_paths": [
+      "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "device-tests.txt",
+      "prepare.txt",
+      "verify.txt"
+    ],
+    "original_archive_inventory": [
+      {
+        "path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+        "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae",
+        "size": 9700
+      },
+      {
+        "path": "baseline-dependency-resolution.txt",
+        "sha256": "cad4abf131bc3822a6a9850d214e6b60f7e8102fa89552c5b3e893b2b54b5b85",
+        "size": 313925
+      },
+      {
+        "path": "baseline-prepare.txt",
+        "sha256": "d02b4d457b107c8bafaf5b1724bb9a84202f60e77286c1abbad1a07b2e82c9b9",
+        "size": 74
+      },
+      {
+        "path": "baseline-verify.txt",
+        "sha256": "9ecd64b830664be483cbcf8ec61b731819aa44e359c9e1c073edd0ae997bc803",
+        "size": 76
+      },
+      {
+        "path": "codec-hardware-property.txt",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "size": 1
+      },
+      {
+        "path": "device-tests.txt",
+        "sha256": "51a2b4591b8938993f568cddc516791caaba3190884e5ce8dbddbfb1abe72255",
+        "size": 70053
+      },
+      {
+        "path": "emulator.log",
+        "sha256": "70c35a48598ef494ad16619cecc724771ea4e06ccb328ecd99aa1e19d010407b",
+        "size": 15713
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-192px.png",
+        "sha256": "9c34336f39c9ac582e125eab1395e75036b7169b03566191a8ab57944bd444a5",
+        "size": 20227
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-32px.png",
+        "sha256": "0275ce6e659ccba7f7e4056b596b6158c4e316e40aaa6caf62b2bb5e59333af1",
+        "size": 1259
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-48px.png",
+        "sha256": "317efb708187fa716c7809da80dfdeab32d7004d1e74ace980dca589d3dcafee",
+        "size": 2344
+      },
+      {
+        "path": "launcher-renders/launcher-mask0-96px.png",
+        "sha256": "c6023768a5e146a5d6a327220c70b640f5ef1449e992b78580d313f4841cad15",
+        "size": 6601
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-192px.png",
+        "sha256": "332031faf66b0a9d99a8b581fae9950cd6a27d79dee1db8168c9a2a28bfe7b32",
+        "size": 19374
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-32px.png",
+        "sha256": "35aeaa77e4c343b66451a0a6867c980449c7d40008a28f959ddd1244fa762453",
+        "size": 1113
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-48px.png",
+        "sha256": "a751d3682aeb16671b4ab4ccffe1f5592216fddab7a446388480ff57c283b4eb",
+        "size": 2156
+      },
+      {
+        "path": "launcher-renders/launcher-mask1-96px.png",
+        "sha256": "cd4443019fa552c840fd3d38e018346388263d65d7552c4a0ac9bf5268584e52",
+        "size": 6211
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-192px.png",
+        "sha256": "cff6cca798b1f9c32606478e996a37fec4e2eeaeedeb7d35051f3f43bd53af5c",
+        "size": 18445
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-32px.png",
+        "sha256": "08cfd1ae2f1aa9eda3473aaee72645f47c74c618cc273c4c41467617bdb98928",
+        "size": 1058
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-48px.png",
+        "sha256": "c4b60af7eae425bc38926cee2eda375380deb58f1a9343509aaa862e07a0c586",
+        "size": 2013
+      },
+      {
+        "path": "launcher-renders/launcher-mask2-96px.png",
+        "sha256": "aa9db79e38c8b0eac80f98e8905d03958596337b722f8c17e5b82059e5c9db7a",
+        "size": 5803
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-192px.png",
+        "sha256": "84a73b3896072efc4173b0501cd11369d0cb3b3142089740a80474bf5a09f570",
+        "size": 19650
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-32px.png",
+        "sha256": "62b68f11e396f1b9e83b58cf829c39fbf7eb1355893679e5f9a21a25310a83c8",
+        "size": 1198
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-48px.png",
+        "sha256": "6289ff99e281982c193c05c2c3580a0a7da73886c11aea078e122cf423b629de",
+        "size": 2213
+      },
+      {
+        "path": "launcher-renders/launcher-mask3-96px.png",
+        "sha256": "2433c0d36060e6a787021fb621b2deede9e1ae1023a3ca97c8b0419dd0ed9585",
+        "size": 6343
+      },
+      {
+        "path": "launcher-renders/launcher-native-system-mask.png",
+        "sha256": "bc480038e79ef27fd36319944ff31ed0620395891710a5a544885ed4a2f0d76f",
+        "size": 72846
+      },
+      {
+        "path": "logcat.txt",
+        "sha256": "3f82cbea379ad66e060c31e8b49a336f5e63fa46f33d070e694f4e701697375c",
+        "size": 24155266
+      },
+      {
+        "path": "player-screenshots/library-a11y-0.png",
+        "sha256": "7d410db74b849358af699a5bba52f83cb1678284b144272ec3680b8f3513ae56",
+        "size": 31924
+      },
+      {
+        "path": "launcher-renders/launcher-themed-concept.png",
+        "sha256": "9294faeefa01303ba99dce625192686275317c7c339c7cd9025fc7e91cc7f124",
+        "size": 18935
+      },
+      {
+        "path": "player-screenshots/library-a11y-1.png",
+        "sha256": "067f677f7e6f66a43c6460be97da65767d0e83de69aeb2ea6e1c02182e20dce7",
+        "size": 40210
+      },
+      {
+        "path": "player-screenshots/pip-playing.png",
+        "sha256": "80fd26d951f5f3eac380d3a50aef7eed6495ef626199778fa3e5f1c57b1f4094",
+        "size": 166214
+      },
+      {
+        "path": "player-screenshots/pip-portrait-paused.png",
+        "sha256": "b9e1b68465b2fadf13295fc3291acc6313ffdea4658e1036fc6a51d42ec4a6a8",
+        "size": 168582
+      },
+      {
+        "path": "player-screenshots/portrait-enter.png",
+        "sha256": "3f0c598f0f9e1ed166a6f24f3a6365799651cda2e06a713f4cc6e362e7a2df7f",
+        "size": 26462
+      },
+      {
+        "path": "player-screenshots/portrait-exit.png",
+        "sha256": "f1fa9d132d90793af0d007b2035b04540e405322fdb6251650df745cafdbe909",
+        "size": 18101
+      },
+      {
+        "path": "player-screenshots/wide-enter.png",
+        "sha256": "4812b61d8d6f462d9f1dbbc6d8b028e7cbe918532ce192191d13589f0c0675ca",
+        "size": 26710
+      },
+      {
+        "path": "player-screenshots/wide-exit.png",
+        "sha256": "4b71948722805d5c6933362e446cbd2c3925c862eb811d0ffd5afcfe1a40b8d9",
+        "size": 24489
+      },
+      {
+        "path": "prepare.txt",
+        "sha256": "25435edfe1caf8e8be1dc1bea1cddf0a80459b93c2307b6245d37f19060654cb",
+        "size": 76
+      },
+      {
+        "path": "restoration-window.xml",
+        "sha256": "153a0fb8afa9d9be37b6312605e611e803868deba79512b5362bf1b5f52cb164",
+        "size": 16196
+      },
+      {
+        "path": "talkback-availability.txt",
+        "sha256": "b83b2fe0bde1d56859286f8db728e812dd031727665f37ac22a9231a2a7fe466",
+        "size": 93
+      },
+      {
+        "path": "verify.txt",
+        "sha256": "01058971917baeac31a62c8f31921b3af7e095683cee93174d2ffdfc934eda0f",
+        "size": 76
+      }
+    ]
+  }
+]

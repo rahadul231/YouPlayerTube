@@ -1,0 +1,16 @@
+[
+  {
+    "file": "logcat.txt",
+    "bytes": 22252793,
+    "sha256": "3a14b3d785ab6f0c149178816b3ef41948510d1b85167004a5f983b8000c0e09",
+    "artifact_id": 16958159854,
+    "source": "Original Actions82 attempt1 artifact; full raw original and moved copy remain in Cloud cache"
+  },
+  {
+    "file": "emulator.log",
+    "bytes": 16275,
+    "sha256": "6f7124c3f94ece5abb6ca215cc98ae6787c6696f1c098e01dc401a6325a4ddc2",
+    "artifact_id": 16958159854,
+    "source": "Original Actions82 attempt1 artifact; full raw original and moved copy remain in Cloud cache"
+  }
+]

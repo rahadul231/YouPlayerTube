@@ -1,0 +1,40 @@
+{
+  "sha": "40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "node_id": "C_kwDOVmNx_doAKDQwYWQzYWI0ZjI5YWM5NzZkOGE3YWQ4ZWQyNzBjYTFlZmQ2YTRmNjE",
+  "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/git/commits/40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "html_url": "https://github.com/rahadul231/YouPlayerTube/commit/40ad3ab4f29ac976d8a7ad8ed270ca1efd6a4f61",
+  "author": {
+    "name": "MD RAHADUL ISLAM",
+    "email": "riyadrahadulislam3@gmail.com",
+    "date": "2026-12-16T03:07:20Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-16T03:07:20Z"
+  },
+  "tree": {
+    "sha": "5825a7e9fd8cbedea75cdbdb0151b94f4049aacc",
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/git/trees/5825a7e9fd8cbedea75cdbdb0151b94f4049aacc"
+  },
+  "message": "Merge pull request #17 from rahadul231/codex/postmerge-verification\n\nOwner-approved merge of reviewed documentation head 936e604fcfd56b4267ec1e29dbec15771e63aa04. Preserve cumulative history and branches; verify main CI before merging PR18.",
+  "parents": [
+    {
+      "sha": "4818aefeb049b38924abb76d9e69276048d6cee8",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/git/commits/4818aefeb049b38924abb76d9e69276048d6cee8",
+      "html_url": "https://github.com/rahadul231/YouPlayerTube/commit/4818aefeb049b38924abb76d9e69276048d6cee8"
+    },
+    {
+      "sha": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+      "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/git/commits/936e604fcfd56b4267ec1e29dbec15771e63aa04",
+      "html_url": "https://github.com/rahadul231/YouPlayerTube/commit/936e604fcfd56b4267ec1e29dbec15771e63aa04"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrIgBoCRC1aQ7uu5UhlAAAa7wQALFTYkWQaRGQgBd2vXNl18zH\nxdO+7qw9KKimicmET59vVFzAmNFOjZFpZrXiBALwvw6sqpYD7K0sit15+xpDRkfx\n9wb4FiyWh7WVj3RYGUt9h0yGP8JSZRGfwdk7l3lp7BPamjpwzGUr5F+QB7PzbBIG\ncHBAdvVBIrYo+FIzz0rrx6SqPCcOZRpw/AOjfHJdr898L9b0OXPIbf2KKVPeckPb\nQ5GgHN8+0viMH0btBmNGBHN8oMSbUYB2ETTrFhF7zRaV5Ddphgjfg0NttcuploDF\nJG0tTlfl/c4rhZebsg3l2f/Fm8eoEpqpTW0zg5Y/ynZdIveKwVbgIMaw4FrBgMZk\ny0YGgKjPKzsVFubXQPkS2zWGVeQXuR7cPdHuVnoueTt9gRv3JTk5ptlYuZZGpmCG\nulBTKRzQF0hWHVKMdpCKqFcf3miN1OEBZ6cb/Ei4ZQ8sGuAJU10VKmIZN0St4UUr\nWQsKlaTEIdXIeUKSJF+1HnOCDeWsqMuWyqnJgfNtV4KgsDKvGRAG5qGeXz1UEViX\nXcVLc7keOm2NpbpGQVZk4p001ILG1Lt2nkOzmUIW9qx7S4+pLdYIC/iBnaROofZk\nYb2dmLww8yw+SnFwZ+YyQP2dQrCc6ri6OYXMRFPA+KDAVvA5RAH4Ud03O7LjdF6A\n3cD1/G/+GjcR8vat1prC\n=MC8W\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 5825a7e9fd8cbedea75cdbdb0151b94f4049aacc\nparent 4818aefeb049b38924abb76d9e69276048d6cee8\nparent 936e604fcfd56b4267ec1e29dbec15771e63aa04\nauthor MD RAHADUL ISLAM <riyadrahadulislam3@gmail.com> 1797390440 +0600\ncommitter GitHub <noreply@github.com> 1797390440 +0600\n\nMerge pull request #17 from rahadul231/codex/postmerge-verification\n\nOwner-approved merge of reviewed documentation head 936e604fcfd56b4267ec1e29dbec15771e63aa04. Preserve cumulative history and branches; verify main CI before merging PR18.",
+    "verified_at": "2026-12-16T03:07:20Z"
+  }
+}

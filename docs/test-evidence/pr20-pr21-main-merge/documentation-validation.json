@@ -1,0 +1,66 @@
+{
+  "compared_main": "213991af4160142a41e4be160638e11a73ffda01",
+  "original_PR19_head": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+  "documentation_only_vs_main": true,
+  "no_unresolved_conflicts": true,
+  "relative_links_checked": 211,
+  "broken_links": [],
+  "non_document_inputs_and_requirements_identical": true,
+  "all113_original19_evidence_files_unchanged": true,
+  "authored_markdown_whitespace_check": "PASS vs actual main",
+  "raw_transcript_whitespace": "Unscoped cached check against old19 flags inherited transcript blank/trailing lines. Raw evidence intentionally preserved; no blanket whitespace-clean claim.",
+  "original_CI_results_revalidated_not_new_executions": {
+    "ci89-verification-reports": {
+      "tests": 94,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci89-android-api-28-reports": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci89-android-api-36-reports": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci89-android-api-37.0-reports": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci90-verification-reports": {
+      "tests": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci90-android-api-28-reports": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci90-android-api-36-reports": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci90-android-api-37.0-reports": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "both_main_runs_passed_attempt1": true,
+  "PR19_app_tests": "UNRUN; docs-only inputs identical to main90",
+  "PR19_merge_into_main": "NOT PERFORMED; separate approval required",
+  "collections_code": "PLANNED only"
+}
