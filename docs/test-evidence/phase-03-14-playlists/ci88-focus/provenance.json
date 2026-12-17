@@ -1,0 +1,47 @@
+{
+  "run": 49867710752,
+  "head_commit": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "application_commit": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "kind": "focus",
+  "artifact_id": 17032317480,
+  "zip_sha256": "76ec6b162fd122d50c38dd142f551a780260a5ad9364adb806ce920b223eaef4",
+  "counts": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checkout_commit": "2abfc8b7899e62863317d89212f7eafb03237bec",
+  "files": [
+    {
+      "file": "TEST-playlist-focused.xml",
+      "bytes": 1562,
+      "sha256": "6aa494cb2a7af0bd0d99043d2c7926ba606023c237d9a1b054b2413e2690a5f0",
+      "retained_in_repo": true
+    },
+    {
+      "file": "emulator.log",
+      "bytes": 13705,
+      "sha256": "4f65d983e8c4a9de4cc842947cf45cbb959e962c5460d385e47cda6751d286b2",
+      "retained_in_repo": false
+    },
+    {
+      "file": "playlist-focused-logcat.txt",
+      "bytes": 1901747,
+      "sha256": "195770a4f825ab58a4f7855a770c021e806bc7830cfc43e6265f9db02ad15673",
+      "retained_in_repo": false
+    },
+    {
+      "file": "playlist-focused-source.txt",
+      "bytes": 41,
+      "sha256": "028388c4a24aee32eae3187f079dac566a174bd1d59561e9e3b6952d289073a7",
+      "retained_in_repo": true
+    },
+    {
+      "file": "playlist-focused.txt",
+      "bytes": 7357,
+      "sha256": "92cd5964d4e045907420176894d9641667bdf4a51ecdab68e62ab9f6ad1a412e",
+      "retained_in_repo": true
+    }
+  ]
+}

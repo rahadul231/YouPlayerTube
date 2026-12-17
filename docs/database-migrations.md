@@ -12,7 +12,7 @@ Current schema is Room **v1**, exported in `app/schemas/com.youplayertube.app.da
 | `favorites`, `watch_later` | Media FK and added timestamp; metadata only |
 | `history_entries` | Event identity/media FK/time/optional position; no native position on YouTube reference |
 
-Native session queues are not playlist tables and are not durable. Collection tables/contracts exist without complete editor screens or automatic history/favorite workflows. Do not advertise those as finished features.
+Native session queues are not playlist tables and are not durable. Saved local-media playlist create/rename/delete/membership/order editing is implemented in Phase03.14 using these existing v1 tables. No schema migration is needed. Favorites/watch-later/history workflows remain incomplete; active queue persistence is separate. See [playlist scope](phase-03-14-saved-playlists.md).
 
 `RoomLibraryRepository.save` checks ID/source ownership in a transaction before Upsert. Relink is an explicit compare-old-source update preserving the ID and creation time. Removing metadata cascades relevant metadata references, never deletes a media document. Local URI permissions and content remain outside the database. Preserve source keys, rights provenance and collection FKs through future changes; do not turn YouTube metadata into stream records.
 

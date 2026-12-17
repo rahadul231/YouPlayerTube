@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 @Composable
 fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
-    queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit) {
+    queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit, onPlaylists: () -> Unit, onAddPlaylist: (List<String>) -> Unit) {
     val listState = rememberLazyListState()
     val focus = LocalFocusManager.current
     var shownPage by rememberSaveable { mutableIntStateOf(state.libraryPage) }
@@ -90,6 +90,9 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                 OutlinedButton(onClick = onViewQueue, colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("View queue (${queue.items.size})") }
                 if (queue.currentId != null) Button(onClick = onReturnPlayer) { Text("Return to player") }
                 queue.message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                Button(onClick = onPlaylists, modifier = Modifier.heightIn(min = 48.dp)) { Text("Saved playlists") }
+                OutlinedButton(onClick = { onAddPlaylist(state.queueSelection) }, enabled = state.queueSelection.isNotEmpty(),
+                    modifier = Modifier.heightIn(min = 48.dp), colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Add selected to playlist") }
                 Text("Default library sort", style = MaterialTheme.typography.titleMedium)
                 LibrarySort.entries.forEach { sort ->
                     FilterChip(selected = state.sort == sort, onClick = { model.setSort(sort) }, label = { Text("Sort by ${sort.name.lowercase()}") })
@@ -123,6 +126,9 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                                         modifier = Modifier.sizeIn(minWidth = 48.dp,minHeight = 48.dp).semantics { contentDescription = "Select ${item.title} for queue" })
                                     Text(state.queueSelection.indexOf(item.id).takeIf { it >= 0 }?.let { "Selected · ${it+1}" } ?: "Select for queue")
                                 }
+                                OutlinedButton(onClick = { onAddPlaylist(listOf(item.id)) }, enabled = !state.importing,
+                                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Add ${item.title} to playlist" },
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Add to playlist") }
                                 Text(access.message, style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                                 Button(onClick = { model.play(item) }, enabled = !state.importing && access != FileAvailability.ACCESS_LOST && access != FileAvailability.MISSING) {

@@ -1,0 +1,31 @@
+# PR19–21 integration proposal — approval required
+
+Review baseline: main `9ff8406b9eee696147659e6232e92a05aed45285` (versionCode15), 2026-12-17. **No merge is authorized or performed by this review.** Preserve every branch and commit; use GitHub **Create a merge commit**, never squash/rebase. [Inspection evidence](test-evidence/pr19-pr21-review/report.md), [Samsung v17 acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md).
+
+## Reviewed scope and dependencies
+
+| PR | Reviewed head before this sign-off | What it adds to main | Dependency / verification |
+|---|---|---|---|
+| [19](https://github.com/rahadul231/YouPlayerTube/pull/19) | `85ccd766299180db2561ce9a88820a2cd9e9057d` | Documentation and retained CI81/82 integration receipts only;121 paths, no app/test/workflow changes | Independent of20/21; its current-status documentation describes code15, not17. CI82 attempt1's native API37 failure and attempt2 mapping remain historical evidence, not a new fix. |
+| [20](https://github.com/rahadul231/YouPlayerTube/pull/20) | `dec055c6af0b8191e0ff9a0e32c536932467ae3f` | Stable video-view/surface ownership during fullscreen/PiP, compact-window overlay correction, stronger synchronization/ownership tests and retained diagnosis; code16 | Based on current main. CI85 at `9e77cbc8ce765f992d3da7a50ffd2041b571fa84` applies to identical app/test/build/workflow inputs. Later commits are docs/evidence only. |
+| [21](https://github.com/rahadul231/YouPlayerTube/pull/21) | `71c318a7410f52c8457110258adcf35a863bf750` | Saved local playlist create/rename/delete, membership/deduplication/reorder/removal, persistent definitions and Play via existing queue, recovery feedback, About version, tests/evidence; code17 | Starts at the exact20 head, so **all five20 commits are ancestors**, with no prerequisite omitted. PiP fix/engine/tests remain unchanged. CI88 at `55b28408643f79a1aeea3ea01c0cdf20bdf145af` applies to identical app/test/build/workflow inputs. This sign-off adds documentation only; its exact resulting head is recorded in the PR body and approval request. |
+
+Owner-reported v16 and v17 acceptance are separate from automated results. Current PRs are open/non-draft; no submitted reviews or inline review threads were returned. This inspection is not approval by another human reviewer. Merge commits are enabled and automatic branch deletion is disabled. The empty rulesets response does not establish legacy branch-protection settings; retain the explicit gates below regardless.
+
+## Safest proposed order
+
+1. **Merge20 first**, guarded by its full reviewed head and the unchanged main baseline. It introduces the independently tested lifecycle correction before playlist UI. Confirm the merge's two parents, reachable20 history and expected tree; wait for that exact main push's complete build/JVM/lint/artwork/API28/36/37/update/restart checks. Investigate any failure before proceeding; no blind retry or skipped-as-passed gate.
+2. **Only after that main verification, merge21** at the exact documentation-sign-off head approved by the owner. Recheck no new commits, test-input equality to CI88 and the expected merged tree. This preserves the original20 history rather than duplicating or cherry-picking it. Verify the resulting main push across all applicable gates again, collect raw evidence and report the resulting main commit. A direct cumulative21 merge would also preserve20's history, but the two-stage order provides a separate verified checkpoint for the lifecycle fix.
+3. **Keep19 separate for reconciliation and another reviewed-head approval.** Do not merge its current head blindly. A virtual19→20 merge conflicts in `docs/release-readiness-matrix.md` and `docs/versions.md`;19→21 and20→21→19 conflict in those plus `README.md` and `docs/testing-and-support.md`. After verified integration, refresh19 while retaining its original commit and all CI81/82 receipts, preserve current code17/owner acceptance/current status, and explicitly retain the original failed/unrun CI82 outcomes. Review the exact conflict resolutions, validate documentation links and executable equality, then present its new head for approval before merging. Recheck main after any later approved documentation merge; do not treat a docs-only workflow skip as new runtime execution.
+
+These simulations use unreferenced Git objects only: no main/PR branch ref was moved and no actual merge was performed.20→21 is conflict-free and its final candidate tree equals the21 head. Individual GitHub “mergeable” statuses do not detect later cross-PR conflicts; see the retained [simulation](test-evidence/pr19-pr21-review/merge-review.json).
+
+## What remains preserved / outside this approval
+
+Final functional integration is the already owner-tested code17 app, not a new APK or signing line. Original58 plus8maintainability requirements, package, test key, v1 database/schema, preference keys, backup policy, original artwork, permissions and dependency pins remain. Playlist edits remove metadata only; original media and Library records remain. Existing import/search/queues/background/fullscreen/PiP behaviour stays in scope of retained regression checks. Neither merge operation installs/uninstalls an app or accesses phone data. No branch deletion, force push, private-key handling, release publication or Play action is authorized.
+
+All relevant current candidate gates pass; CI88's optional dedicated `pip-focused` job is intentionally skipped, while real PiP cases execute in every full Android suite. Historical CI82/83/86 failures and unrun checks remain documented, not erased by later successes. Exact intermittent historical codec-fault causation is still bounded; no universal Android/codec fix is claimed. Incoming calls/headphones and unreported device checks remain unverified.
+
+## After integration
+
+Only after approved integration and verified main, prepare the next **Favorites (YPT-022) and Watch Later (YPT-026)** plan from the saved requirements, including persistence, Library/source boundaries, queue reuse, accessibility and update tests. **Playback history (YPT-033) is a separate milestone.** No collections implementation or Google Play publication starts with this review. The historical requirements definitions and release requirements remain distinct from feature acceptance.

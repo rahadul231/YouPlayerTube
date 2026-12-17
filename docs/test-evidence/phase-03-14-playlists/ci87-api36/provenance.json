@@ -1,0 +1,251 @@
+{
+  "run": 49864291028,
+  "head_commit": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "application_commit": "9334e69272c808ae2b4822804b34200ec2860493",
+  "kind": "api36",
+  "artifact_id": 17030639561,
+  "zip_sha256": "cf05c85002bab0d3fc8cf0560548c66f402a38874d1e5e3124e16b9014517acc",
+  "counts": {
+    "tests": 81,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "separate_retention_checkpoints": 5,
+  "files": [
+    {
+      "file": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+      "bytes": 11127,
+      "sha256": "685f7a7481a44373a93b297022ea664ad544f8fe91e75b3132995d775cd622c6",
+      "retained_in_repo": true
+    },
+    {
+      "file": "baseline-dependency-resolution.txt",
+      "bytes": 315430,
+      "sha256": "ba8d91ca840d98cf7e0e0392a8b36d26b363bcb93ba359db6ecdb7dccfb77c74",
+      "retained_in_repo": false
+    },
+    {
+      "file": "baseline-prepare.txt",
+      "bytes": 76,
+      "sha256": "09ae5419ed510b2dd1cd3ab2cde094a71d54fea193a7b70f1e26ca92d2ef9155",
+      "retained_in_repo": true
+    },
+    {
+      "file": "baseline-verify.txt",
+      "bytes": 76,
+      "sha256": "c8354d8312ce103d9079e56144dce85d7aad6363ce3dd7e1865a57a6687ddbaa",
+      "retained_in_repo": true
+    },
+    {
+      "file": "codec-hardware-property.txt",
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "retained_in_repo": true
+    },
+    {
+      "file": "device-tests.txt",
+      "bytes": 77607,
+      "sha256": "12324fab39d4d5e38769b56eaf9920dcf96f049fc391c787abc804fcdb8b8d33",
+      "retained_in_repo": true
+    },
+    {
+      "file": "emulator.log",
+      "bytes": 21098,
+      "sha256": "4758e7c44e3d9b567b32fb9f7d94f88b3af8aac9c060a305e617140528d1197e",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask0-192px.png",
+      "bytes": 20227,
+      "sha256": "4dce736be74b1b551ef71db0710580e361550a05fc426a2b9744ae6a4569e15e",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask0-32px.png",
+      "bytes": 1259,
+      "sha256": "1a2c7f781ef249519016f19b1ab0567c5454d9550cc85b39172ea18831f989fa",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask0-48px.png",
+      "bytes": 2344,
+      "sha256": "5b714c0ac9e6f776eb6684b9afc70b4d92eb79745aa02e02b281beac3e4ece4f",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask0-96px.png",
+      "bytes": 6601,
+      "sha256": "c7751508364fd4d1e8ce61f4d02bb8d8daa4b82dda41565300f8952fe2a0dd8d",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask1-192px.png",
+      "bytes": 19374,
+      "sha256": "775d3cb341fa27807380b9f8c55de6851a757cd1e97b49bebf8a0bc6eb3b71f7",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask1-32px.png",
+      "bytes": 1113,
+      "sha256": "a73052ab56dbfb6f31f6c4dce865a1ee1cac9b308b2ce06b5ca49867c4a647ed",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask1-48px.png",
+      "bytes": 2156,
+      "sha256": "a3351505c838f7c8b98c0fb20ed49283098eb6d6b4d60e2e05184d0186117d8e",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask1-96px.png",
+      "bytes": 6211,
+      "sha256": "97d335e740ab1ef4ad1c31b06becfb36bf1bab8d0b34cc796c66ab91800b1c84",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask2-192px.png",
+      "bytes": 18445,
+      "sha256": "00e6e5500e944407c439f66ce19e4320c460a7748f3fe8bed5adba2b540ca3fa",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask2-32px.png",
+      "bytes": 1058,
+      "sha256": "84538292f0a36757731d128e5dd06ba75776dc4e6b95cadb8e1182abe24bcdcc",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask2-48px.png",
+      "bytes": 2013,
+      "sha256": "3e2e0d29a5ac4d32180f54399f880034efd70853ae27c597ce3596b211fdc8b1",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask2-96px.png",
+      "bytes": 5803,
+      "sha256": "b24ab11ceae35aa06e378b73acc3dff1395eaa418b5a0e11d2f95dd962cebf18",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask3-192px.png",
+      "bytes": 19650,
+      "sha256": "6a3318b06e25506acdb4333f7d23df318e962d5a227bb264dfecc88b85d29a04",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask3-32px.png",
+      "bytes": 1198,
+      "sha256": "ce79ab6fdb67a8e33ea2c1579aa2300ee7083a39dbb056bf7a22d3bf5543f1db",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask3-48px.png",
+      "bytes": 2213,
+      "sha256": "a8c7db38e5bf486cca0cc34617f01a61d53404f0d865b6446d034b083a7a1fa0",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-mask3-96px.png",
+      "bytes": 6343,
+      "sha256": "81981500a4b64b4bda932a2b20b0d94705ccf0a48d491a856602dfe314e6a694",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-native-system-mask.png",
+      "bytes": 72846,
+      "sha256": "b739510023333c2528924c21b010417442ce04f7196e822ad9c3022997e8c5cc",
+      "retained_in_repo": false
+    },
+    {
+      "file": "launcher-renders/launcher-themed-concept.png",
+      "bytes": 18935,
+      "sha256": "0cde01be6a2ddbf7651ba38d618473b0f136e5bb8a8d0504a1aea8b0912643d6",
+      "retained_in_repo": false
+    },
+    {
+      "file": "logcat.txt",
+      "bytes": 20653094,
+      "sha256": "261c8fd38f2d69b3e3fdf7199cae9ca3a70f1dfa0d7e80004409587f634f12df",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/library-a11y-0.png",
+      "bytes": 29514,
+      "sha256": "0dd89ba0916b1b4506dc03e27fb210ab721f6a65cf11ff23f6772a91462ebf55",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/library-a11y-1.png",
+      "bytes": 38701,
+      "sha256": "a729741de1dd240957bc058a359ac809ce793f4a8fc170e3ba6e8fbb724eea44",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/pip-playing.png",
+      "bytes": 169265,
+      "sha256": "a297fe72c94c45a9d2d8c344bb62d6fed71d20ab232cad92f6d8dd9417772af8",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/pip-portrait-paused.png",
+      "bytes": 167921,
+      "sha256": "da92b085531508b5abf506b25500f33617125efa89682de24a0b6e4cfb28660e",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/portrait-enter.png",
+      "bytes": 25691,
+      "sha256": "78f58647f5c23392a2435a1ec01fd174c11cd55970cace8121e5cf43af01c87a",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/portrait-exit.png",
+      "bytes": 18090,
+      "sha256": "3348da9b212a91e1dd67c8a0bf3640aaf1d6f5dae785e341156e0f5d93d3c092",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/wide-enter.png",
+      "bytes": 25950,
+      "sha256": "ecf1005595427a6c8b86da5dd1ffe872f318be31412b66a8d308d32433a5674a",
+      "retained_in_repo": false
+    },
+    {
+      "file": "player-screenshots/wide-exit.png",
+      "bytes": 24481,
+      "sha256": "9c752a4f4ce752a60b16066d4d95155df44287248c026654f75f38f0197f64a7",
+      "retained_in_repo": false
+    },
+    {
+      "file": "prepare.txt",
+      "bytes": 76,
+      "sha256": "7498c35d62e5ffad331e657d79b08cfd297353218c9663e7d7c8b8e8bc75ed15",
+      "retained_in_repo": true
+    },
+    {
+      "file": "restart-verify.txt",
+      "bytes": 76,
+      "sha256": "0eda676cd2943ac8f32161c74fb67a02c199945397f92cd99302825dd4b07023",
+      "retained_in_repo": true
+    },
+    {
+      "file": "restoration-window.xml",
+      "bytes": 16196,
+      "sha256": "e91848e843f063d2888a672c5b3b4d184366a6c0e5a09a939c5b316e72361066",
+      "retained_in_repo": true
+    },
+    {
+      "file": "talkback-availability.txt",
+      "bytes": 93,
+      "sha256": "b83b2fe0bde1d56859286f8db728e812dd031727665f37ac22a9231a2a7fe466",
+      "retained_in_repo": true
+    },
+    {
+      "file": "verify.txt",
+      "bytes": 76,
+      "sha256": "56429d61d25ddf2a00ac2d4434f218e96d40617887087c6474eae4d1c936153a",
+      "retained_in_repo": true
+    }
+  ]
+}

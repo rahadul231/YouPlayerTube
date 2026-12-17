@@ -1,0 +1,11 @@
+{
+  "ci_run": 49867710752,
+  "application_source": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "ci_artifact_id": 17033641513,
+  "ci_apk_sha256": "b7d7f49b8bee8406fbb88a435e785fa71b03398e71e3cceccf05179321311114",
+  "owner_apk_sha256": "a838d12aa12a36623c17e58399013a44059b61db41c3266331fc056f884c1466",
+  "equal_uncompressed_entries": 392,
+  "equal_dex_manifest_resource_entries": 301,
+  "differing_payload_entries": [],
+  "note": "Signed APK envelope/file sizes differ; all uncompressed payloads match. Owner certificate checked independently; CI debug signer is not substituted."
+}

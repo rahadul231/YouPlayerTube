@@ -32,15 +32,17 @@ private val colors = AccessiblePalette.colors
 
 @Composable
 fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictureInPicture: Boolean = false,
-    pipMessage: String? = null, onPip: () -> Unit = {}) {
+    pipMessage: String? = null, onPip: () -> Unit = {}, playlists: PlaylistViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val playbackState by session.state.collectAsStateWithLifecycle()
     val queue by session.queue.collectAsStateWithLifecycle()
     var queueVisible by rememberSaveable { mutableStateOf(false) }
+    var playlistsVisible by rememberSaveable { mutableStateOf(false) }
+    val playlistState by playlists.state.collectAsStateWithLifecycle()
     LaunchedEffect(queue.launchToken) {
         val token = queue.launchToken
         val current = session.record
-        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) queueVisible = false
+        if (token != null && current != null && model.acceptQueueLaunch(token,current,session.player.currentPosition)) { queueVisible = false; playlistsVisible=false }
     }
     LaunchedEffect(playbackState.currentRecord?.id, state.autoplay) {
         // A queued transition updates metadata/saved task state, never opens another player.
@@ -55,7 +57,14 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
     }
     val locate: (MediaRecord) -> Unit = { item -> model.beginRelink(item); picker.launch(arrayOf("*/*")) }
     val importFile = { importPicker.launch(arrayOf("*/*")) }
+    if (playlistsVisible && !pictureInPicture) PlaylistBrowser(playlistState,playlists,state,model,locate,
+        onClose = { playlistsVisible=false }, onPlay = { ids -> session.startQueue(ids) }, queueMessage=queue.message)
+    if (playlistState.pendingIds.isNotEmpty() && !pictureInPicture) PlaylistTargetPicker(playlistState,playlists)
+
     val view = LocalView.current
+    val appVersion = remember(view.context) {
+        runCatching { view.context.packageManager.getPackageInfo(view.context.packageName,0).versionName.orEmpty() }.getOrDefault("Version unavailable")
+    }
     val fullscreen = !pictureInPicture && state.playing != null && state.fullscreen
     DisposableEffect(view, fullscreen) {
         var context = view.context
@@ -102,7 +111,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
             Box(Modifier.fillMaxSize().padding(padding)) {
                 if (state.navigation.selected == MainTab.LIBRARY) LibraryScreen(state, model, importFile, locate, queue, { session.startQueue(state.queueSelection) }, { queueVisible = true }, {
                     session.record?.let { model.attachPlayback(it,session.player.currentPosition) }
-                })
+                }, { playlistsVisible=true }, playlists::chooseTarget)
                 else Column(Modifier.widthIn(max = 720.dp).fillMaxSize()
                     .align(androidx.compose.ui.Alignment.TopCenter)
                     .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -130,7 +139,7 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                                 Button(onClick = { model.attachPlayback(item,session.player.currentPosition) }) { Text("Return to player") }
                             }
                             listOf("Playback", "Downloads", "Appearance", "Data & Storage", "Notifications", "Privacy & Security", "About").forEach { section ->
-                                    InfoCard(section, if (section == "About") "YouPlayerTube · Phase 03.10 multiple-file import preview. Independent app; not affiliated with YouTube or Google."
+                                    InfoCard(section, if (section == "About") "YouPlayerTube · $appVersion. Personal test build. Independent app; not affiliated with YouTube or Google."
                                     else "Settings controls are planned for a later milestone.")
                             }
                         }
