@@ -51,3 +51,15 @@ CI94 fails compilation of the new diagnostic's missing semantics extension befor
 CI95 at1678751704b16a84c33b78939c80cc769bfe38d6 passes focused11/11 onAPI28 and build112JVM/0failures/errors/skips, lint0errors/26warnings. [Focus XML and trace](ci95-focus/provenance.json), [current build reports](ci95/artifact-validation.json). Full three-platform runtime/upgrade/restart gates are still running at this checkpoint, not counted passed.
 
 Existing owner v17 and prepared v18 actual APK certificates directly match. [Public-certificate continuity](owner-certificate-continuity.json). All392uncompressed application payload entries match current CI95, despite CI's different signature. [Payload receipt](ci95-owner-payload.json). These checks establish identity/source equivalence, not completed modern runtime verification. No intermediate candidate was delivered. [Short Samsung checklist](samsung-checklist.md) is future/unverified.
+
+
+## CI95 diagnosis and scoped application correction
+
+CI95 preserves112JVM,11focused and full92API28 plus retained-data/restart passes. API36/37 again complete92with91passes/1failure,0errors/skips; later replacement/restart thereUNRUN. Native window readiness was confirmed and the second large-font Watch Later field remained focused throughout the25s wait. This disproves a simple immediate-assertion-only explanation; exact internal OS/Compose re-focus mechanism is not traced. [Persistent-state evidence](ci95/modern-focus-diagnosis.json).
+
+Source99e78f124f9eac87994c7ab15e7686f875456365 explicitly focuses the existing collection heading after IME Search, retaining a stable non-editor target within the dialog. No storage/player/permission/dependency change; original assertion/time limits and native-readiness traces retained. CI96 focused11/11 passes; full new-source runtime/update/restart checks remain pending. Old owner candidates were withheld; revised same-key code18 builds/verifies but is not delivered before those gates.
+
+
+## CI96 completion — focus corrected, new filter-state failure
+
+CI96 at99e78f1 passes112JVM,11focused API28,92API28 and all five retained-data/two restart checkpoints there. API36/37 each92executed/91pass/1failure,0errors/skips: collection filter not applied after25s, at different Watch Later opens. The original focus-false assertion passes in both modern traces. Later modern replacement/restart gates areUNRUN. [Raw counts/diagnosis](ci96/diagnosis.json), [artifact validation](ci96/native-artifact-validation.json). Existing-key code18candidate identity and392tested payloads match, but it remains withheld. New diagnostic preserves the filter assertion/time budget and records exact model/field state; new collections focus gate expands to28/36/37 before broad regressions. No new application change at this diagnostic checkpoint.

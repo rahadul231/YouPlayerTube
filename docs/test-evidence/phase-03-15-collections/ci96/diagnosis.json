@@ -1,0 +1,10 @@
+{
+  "run": 50069153712,
+  "source": "99e78f124f9eac87994c7ab15e7686f875456365",
+  "overall": "FAILED",
+  "build_focus_API28": "PASS:112JVM,11focused,92API28 plus5retention/2restart",
+  "modern": "API36/37 each92 executed,91passed/1failed,0errors/skips; later replacement/restart UNRUN",
+  "previous_focus_defect": "Original focus-false assertion passes in both modern traces after heading focus correction",
+  "new_failure": "collection filter not applied after25s. API36 missing/relink case initial open; API37 queue case subsequent Watch Later open. Need observed model/query state to classify; no retry-only fix claimed.",
+  "delivery": "Candidate withheld"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 17123342892,
+  "name": "collections-focused-reports",
+  "digest": "sha256:6f47ba8a9d1f68eae508073b0c5056d100679e351cc995b75e20dd953b95e2e1",
+  "run": 50069153712,
+  "head": "99e78f124f9eac87994c7ab15e7686f875456365",
+  "counts": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

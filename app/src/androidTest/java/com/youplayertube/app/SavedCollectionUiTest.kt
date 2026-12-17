@@ -65,9 +65,18 @@ class SavedCollectionUiTest {
         waitFor("native ${kind.label} window did not receive focus") {nativeSearchWindowFocused(kind)}
         println("COLLECTION_WINDOW ${kind.label} initiallyFocused=$nativeInitially elapsedMs=${android.os.SystemClock.elapsedRealtime()-nativeStart}")
         search.performTextReplacement(query)
-        waitFor("collection filter not applied") {
-            var ready=false;scenario.onActivity {val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ready=s.kind==kind&&s.search==query&&s.data is LoadState.Ready};ready
+        var observed:SavedCollectionUiState?=null
+        try {
+            waitFor("collection filter not applied") {
+                scenario.onActivity {observed=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value}
+                observed?.let {it.kind==kind&&it.search==query&&it.data is LoadState.Ready}==true
+            }
+        } catch(cause:AssertionError) {
+            println("COLLECTION_FILTER expectedKind=$kind expectedQuery=$query observed=$observed")
+            println("COLLECTION_FIELD ${search.fetchSemanticsNode().config}")
+            throw cause
         }
+        println("COLLECTION_FILTER expectedKind=$kind expectedQuery=$query observed=$observed")
         imeSearch(search,kind.label)
     }
     private fun nativeSearchWindowFocused(kind:SavedCollectionKind):Boolean {

@@ -389,6 +389,10 @@ jobs:
     if: (github.event_name == 'workflow_dispatch' && inputs.api == 'collections-focused') || (github.event_name == 'pull_request' && github.head_ref == 'codex/local-collections')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36, '37.0']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -400,8 +404,8 @@ jobs:
           gradle-version: wrapper
       - name: Build matching APK pair
         run: sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
-      - name: Start Android9 emulator
-        run: bash scripts/start-ci-emulator.sh 28
+      - name: Start focused Android emulator
+        run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
       - name: Execute new real SQLite and collections UI cases
         run: |
           adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -422,7 +426,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: collections-focused-reports
+          name: collections-focused-${{ matrix.api }}-reports
           path: |
             collections-focused*.txt
             TEST-collections-focused.xml

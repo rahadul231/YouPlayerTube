@@ -1,0 +1,38 @@
+{
+  "run": 50065531825,
+  "overall": "FAILED",
+  "results": [
+    {
+      "artifact": "android-api-28-reports",
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "android-api-36-reports",
+      "tests": 92,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "android-api-37.0-reports",
+      "tests": 92,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "verification-reports",
+      "tests": 112,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "modern_later_retention_restart": "UNRUN after failed suite",
+  "API28": "All runtime/update/restart passed",
+  "application_fix_source": "99e78f124f9eac87994c7ab15e7686f875456365",
+  "next_run": "CI96 in progress; not yet passed"
+}
