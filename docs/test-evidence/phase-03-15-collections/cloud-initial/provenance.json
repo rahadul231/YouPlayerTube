@@ -1,0 +1,25 @@
+{
+  "baseline_commit": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "source_status": "uncommitted initial feature tree; hashes identify inputs before subsequent recovery fix/tests",
+  "inputs": {
+    "app/build.gradle.kts": "e45bae667a06d5590d4c4eefa792b64b52deb8fb3ada1c3b52bb6e267bdea726",
+    "app/src/main/java/com/youplayertube/app/AppContainer.kt": "9ee766700bbc0c3b423f0c21ae35e6245eaecd6c0bc3a413a5bf9557c826d7d8",
+    "app/src/main/java/com/youplayertube/app/MainActivity.kt": "fa9e31513c5790ebdc118b26a3224131d0dd2af9a9ce070dc23f31bec8aa22aa",
+    "app/src/main/java/com/youplayertube/app/data/RoomLibraryRepository.kt": "8f23ef559996e433ffcf115af90d13d4eab6e6d4366686fb502f871655839803",
+    "app/src/main/java/com/youplayertube/app/data/local/LibraryDao.kt": "fd67ac153cba7b847a72d17ed19f85c0d381a307f494fed716f61b41a0d1cc64",
+    "app/src/main/java/com/youplayertube/app/domain/LibraryModels.kt": "12ae19fe54c3d59568cde731c1d54cd3c98ff2bff1e7fbf940d9bb9e16437f0d",
+    "app/src/main/java/com/youplayertube/app/domain/SavedCollections.kt": "b1472bc30a9ddc0f6257191a649866b6b5440c8732d64309854fa87f84e2f4fe",
+    "app/src/main/java/com/youplayertube/app/ui/LibraryScreen.kt": "e7fdaebc1d4f40aa1c4e02b17e3a1d83b57595231bcdb42c8c333eafb472e740",
+    "app/src/main/java/com/youplayertube/app/ui/SavedCollectionScreens.kt": "48d8cce2aa944936edbaeac71875ea13a4331e93bc1f13474358a9e0cd13d52f",
+    "app/src/main/java/com/youplayertube/app/ui/SavedCollectionViewModel.kt": "592eea5218be8da30c075631e491224778ad6b2d472fde0aa5b622294b76832a",
+    "app/src/main/java/com/youplayertube/app/ui/YouPlayerTubeApp.kt": "885b6907ffc4e8a1aa6279407d04330a55831c33358774f3a6fc67a4d281c236",
+    "app/src/test/java/com/youplayertube/app/SavedCollectionTest.kt": "138364c663abbc4140c7448f90416f20724bbcd0d5be3f39f2b47400102db96d",
+    "scripts/verify-owner-apk.py": "3c478177e515e5fd0cbbb8c742ab05c11ec42af62b3ba6be9ae39d0da9535378"
+  },
+  "native_tests": "UNRUN; initial existing Android tests compiled only",
+  "commands": "assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug, existing-key init guard; in-process Kotlin",
+  "jvm_executed": 111,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

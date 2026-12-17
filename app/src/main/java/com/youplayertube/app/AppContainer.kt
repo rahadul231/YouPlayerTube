@@ -14,6 +14,7 @@ class AppContainer(context: Context) {
     private val roomRepository = RoomLibraryRepository { database }
     val library: LibraryRepository = roomRepository
     val playlists: SavedPlaylistRepository = roomRepository
+    val collections: SavedCollectionRepository = roomRepository
     private val documentAccess = com.youplayertube.app.platform.AndroidDocumentAccess(appContext)
     // Import and recovery must share this lock: rollback must not revoke a grant
     // concurrently adopted by a relink/remove/import through another use case.

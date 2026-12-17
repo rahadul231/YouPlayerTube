@@ -1,0 +1,35 @@
+# Phase03.15 — local Favorites and Watch Later
+
+Status: IMPLEMENTED; verification in progress. Owner approved the saved plan after PR19 integration. New branch `codex/local-collections` starts at main `4725cb6a77964a3021f0c8da6fc66f55d2267a63`. No implementation PR merge or Play publication is authorized.
+
+## Verified baseline integration
+
+PR19's approved head58011d7446f386e108a184cead98a502a0ce4bd8 was unchanged, with202documentation/evidence-only paths relative to213991a. Create a merge commit produced4725cb6 with parents213991a+58011d7 and identical candidate tree7d566263. [Merge receipt](pr19-merge-receipt.json). No branches were deleted.
+
+[Main CI91](https://github.com/rahadul231/YouPlayerTube/actions/runs/49993033394) at4725cb6 completes SUCCESS on attempt1:103JVM and81Android cases EACH onAPI28/36/37,0failures/errors/skips;5separate v16→v17/replacement/post-restart checkpoints and2actual restart outcomes perplatform. Lint0errors/26warnings and deterministic artwork regeneration pass. All four applicable jobs pass; optional branch-specific focus jobs skipped, not counted. [Hashed archives/raw XML/transcripts](main91/artifact-validation.json), [completed steps](main91/completed-gates.json), [restart outputs](main91/restart-outcomes.json). This is new postmerge verification, separate from CI90; no unchanged-code retry. Application coding began only after this gate completed.
+
+## Implemented workflow and boundaries
+
+Library now opens app-local Favorites and Watch Later, with add/remove actions showing actual membership. Collections use cancellable title/filename search,50-row pages across all memberships, existing name/date/type sorts and explicit ordered selection capped at the existing100-item playing queue. There is no100-item storage/browsing cap. A page/count/membership snapshot is read transactionally; per-Library-row membership reads are bounded to the visible page.
+
+Play one item or a selected collection subset through the same application engine/service/queue. Missing/unreadable files remain referenced with existing Locate/relink feedback and bounded engine failure skipping. Removed Library/membership IDs are revalidated before queue launch; stale selections are pruned. Collection-only removal touches only the association, preserving Library/original files/current queue and the other collection. Watch Later is not automatically removed by playing. Legacy provider references remain stored/visible with unsupported native actions disabled; new additions require imported local known audio/video. No YouTube native streams, downloads, sync or background/PiP workarounds.
+
+Reuse Roomv1 `favorites`/`watch_later`, primary keys and existing cascades. Duplicate additions retain the first addedAt; source/Library metadata are not rewritten. No schema/migration, dependency, SDK, permission, package, signing or backup-policy change. Version18/name0.0.19-phase03.15. MainActivity/manual DI adds one collection ViewModel; player/platform/import/recovery/preferences implementation stays unchanged. Dialog Back/Close returns to Library; query/page/selection state is task-restorable. Active queue/position persistence after process termination remains separate. Playback history is not recorded or implemented here.
+
+## Actual checks so far
+
+| Stage | Executed / compiled / unrun |
+|---|---|
+| [Initial Cloud build](cloud-initial/provenance.json) | Assembly/app and existing Android-test compilation,111JVM/0failures/errors/skips, lint0errors/19warnings. Includes8new collection JVM cases. Initial uncommitted inputs are hashed; not a final-source pass after later recovery fix/test additions. Native Android UNRUN. |
+| [Next Cloud build](cloud-feature-compile-failure/result.json) | Overall FAILED at new Android test compilation: a Unit-returning text action was incorrectly chained to an IME action. App compiled. No native test executed. Failure log retained; correction splits those actions without weakening assertions. |
+| [Final local JVM inputs](cloud-final-jvm/provenance.json) |112JVM executed,0failures/errors/skips, including9collection cases and a recovered-observer reopening check. Ran before the Android-test compile failure in that same build; not a global successful-build claim. Later correction changes Android tests only, so these unit inputs remain valid. |
+| New SQLite/UI runtime | Android test compilation now SUCCESS after the receiver correction.7real Room cases +4UI cases remain runtime UNRUN pending GitHub Actions; no compile-as-pass claim. [Compile log](android-test-compile.log). |
+| Full feature regressions / upgrade / restart | UNRUN for new code pending focused gate and fullAPI28/36/37 workflow. Existing main91 results are not relabelled as new feature validation. |
+
+Cloud has no KVM. Native runtime verification is in GitHub Actions. Workflow adds an Android9 collection focus gate, preserving all current suites/assertions/time limits before the full matrix. Baseline is actual v17/main4725cb6; test-only upgrade fixtures use APIs already present there to seed both memberships and first-added dates before replacement. Same-key isolated CI retention differs from owner update signing. No non-existent SQL migration will be counted.
+
+## Delivery and physical checks
+
+Owner APK is NOT YET VERIFIED/DELIVERED. Existing key availability is confirmed without reading/uploading credentials; fail-closed guard and public-certificate verifier remain required. Intended version18 is greater than owner-accepted17. Final delivery needs exact source, checksum, certificate and tested-payload comparison; CI's different debug signer must not be offered as an owner update. Do not uninstall/clear data.
+
+New v18 Samsung checks remain UNVERIFIED. [Owner-reported v17 acceptance](../phase-03-14-playlists/samsung-v17-acceptance.md) and earlier encrypted signing-backup/restore stay separate from automated results. Spoken TalkBack, calls/headphone disconnection, switch access, wider OEM/codecs/SDK26/27 and exact intermittent historical native-codec causation remain outside any new pass claim. All original58 plus8maintainability definitions/artwork/provider boundaries remain preserved. No Play publication, production-key change or new history milestone.

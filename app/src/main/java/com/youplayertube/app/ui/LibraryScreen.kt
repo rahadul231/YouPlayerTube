@@ -23,7 +23,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 
 @Composable
 fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit, locate: (MediaRecord) -> Unit,
-    queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit, onPlaylists: () -> Unit, onAddPlaylist: (List<String>) -> Unit) {
+    queue: PlaybackQueueState, onPlaySelection: () -> Unit, onViewQueue: () -> Unit, onReturnPlayer: () -> Unit, onPlaylists: () -> Unit, onAddPlaylist: (List<String>) -> Unit,
+    collections: SavedCollectionUiState, onCollection: (SavedCollectionKind) -> Unit, onMembership: (SavedCollectionKind, MediaRecord, Boolean) -> Unit) {
     val listState = rememberLazyListState()
     val focus = LocalFocusManager.current
     var shownPage by rememberSaveable { mutableIntStateOf(state.libraryPage) }
@@ -91,6 +92,10 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                 if (queue.currentId != null) Button(onClick = onReturnPlayer) { Text("Return to player") }
                 queue.message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                 Button(onClick = onPlaylists, modifier = Modifier.heightIn(min = 48.dp)) { Text("Saved playlists") }
+                SavedCollectionKind.entries.forEach { kind ->
+                    Button(onClick={onCollection(kind)},modifier=Modifier.heightIn(min=48.dp).semantics {contentDescription="Open ${kind.label}"}) {Text(kind.label)}
+                }
+                collections.message?.let {Text(it,Modifier.semantics {liveRegion=LiveRegionMode.Polite})}
                 OutlinedButton(onClick = { onAddPlaylist(state.queueSelection) }, enabled = state.queueSelection.isNotEmpty(),
                     modifier = Modifier.heightIn(min = 48.dp), colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Add selected to playlist") }
                 Text("Default library sort", style = MaterialTheme.typography.titleMedium)
@@ -129,6 +134,7 @@ fun LibraryScreen(state: AppUiState, model: AppViewModel, importFile: () -> Unit
                                 OutlinedButton(onClick = { onAddPlaylist(listOf(item.id)) }, enabled = !state.importing,
                                     modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Add ${item.title} to playlist" },
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = AccessiblePalette.actionText)) { Text("Add to playlist") }
+                                CollectionMembershipActions(item,data.memberships[item.id] ?: CollectionMembership(),collections.busy||state.importing,onMembership)
                                 Text(access.message, style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                                 Button(onClick = { model.play(item) }, enabled = !state.importing && access != FileAvailability.ACCESS_LOST && access != FileAvailability.MISSING) {

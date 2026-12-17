@@ -1,6 +1,6 @@
 # Phase03.15 proposal — app-local Favorites and Watch Later
 
-**PLANNED, not implemented or approved for application coding.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
+**Owner approved implementation after PR19 integration verification. Implementation/tests remain PLANNED until recorded in progress.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
 
 ## Requirements and first complete workflow
 
@@ -46,3 +46,8 @@ No substantial dependency, SDK/toolchain, package, permission, signing, backup o
 Acceptance: both local collections support add/remove, honest counts and complete search/paged browsing; memberships survive restart/update; selected items really play through the existing queue; all original files/Library/preferences/playlists survive collection edits; unavailable records/recovery/errors remain visible; automated reports and separately reported Samsung checks meet their stated scope. These are intended app features. Production signing/App Signing, privacy/Data safety, branding/licences/official-policy access, AAB/release testing and Play Console gates remain independent publication work.
 
 Suggested Samsung check after a future implementation: update in place; add the same item twice to both collections; browse/search and play; restart and verify memberships; remove from one collection and confirm the other/Library/file remain; try disposable missing/relink; verify queue/fullscreen/PiP/background and large-font/TalkBack controls. These are **future unrun checks**, not covered by current v17 acceptance.
+
+
+## Owner implementation approval — 2026-12-17
+
+Owner explicitly approved Favorites/Watch Later implementation after merging19 at58011d7. Unchanged head and202documentation-only paths verified; merge commit4725cb6a77964a3021f0c8da6fc66f55d2267a63 preserves213991a+58011d7 parents and exact candidate tree. Main CI91 is running; feature code is held until its required gates pass. New branch codex/local-collections starts at that actual main. Existing key/package/data preserved, history separate, no Play publication. [Progress](progress.md).
