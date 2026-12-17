@@ -1,0 +1,23 @@
+{
+  "source_commit": "fee0b1cc41b80efe3ff4a9671dba88d02100e2ed",
+  "filename": "YouPlayerTube-0.0.19-phase03.15-v18-fee0b1cc.apk",
+  "sha256": "704f1aae3290fddc97aa7ce25d221b01e5382bef96b830a6cc9e366fb87254fa",
+  "package": "com.youplayertube.app",
+  "version_code": 18,
+  "version_name": "0.0.19-phase03.15",
+  "previous_owner_version_code": 17,
+  "owner_public_certificate_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "previous_owner_certificate_matches": true,
+  "ci_run": 98,
+  "ci_run_id": 50077080625,
+  "ci_artifact": {
+    "id": 17127159058,
+    "digest": "sha256:25882703f8930766727438696353e5af5ccc3773a9e39a500a0f06332fcda746",
+    "name": "app-debug.apk"
+  },
+  "equal_application_payload_entries": 392,
+  "payload_equal": true,
+  "signing_envelope_excluded": true,
+  "private_key_or_password_included": false,
+  "phone_update_not_executed_by_codex": true
+}

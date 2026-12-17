@@ -75,3 +75,6 @@ Collection Search focus: the Dialog keeps an explicit non-editor focus target on
 
 
 Collection request identity: each open/close/query/page request has a process-local monotonic revision. StateFlow otherwise conflates a return to the last delivered window while UI has already entered Loading, leaving no new repository read. The revision is not persisted and changes no media/membership schema. JVM cases cover idempotent reopen and standard-dispatcher conflated close/reopen/search round trips. Native CI96 causation remains separate until its observed-state diagnostics establish it.
+
+
+CI97 diagnostic clarification: its filter failure was Ready data with empty field/query, distinct from the deterministic request-conflation Loading bug. Android tests now establish native editable input focus before SetText and retain actual text/model/focus assertions. CI98 verifies both corrections; the final report preserves each diagnosis and its causal limits.

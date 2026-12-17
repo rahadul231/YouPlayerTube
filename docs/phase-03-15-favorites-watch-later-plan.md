@@ -1,6 +1,6 @@
 # Phase03.15 proposal — app-local Favorites and Watch Later
 
-**Owner approved implementation after PR19 integration verification. Implementation/tests remain PLANNED until recorded in progress.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
+**Owner approved implementation after PR19 integration verification. IMPLEMENTED / TESTED in automation on PR22; Samsung v18 unverified.** Prepared after owner-approved PR20/21 integration and successful main CI89/90. Baseline: `213991af4160142a41e4be160638e11a73ffda01`, code17. [Actual main verification](test-evidence/pr20-pr21-main-merge/report.md). Documentation merge approval does not authorize this feature's implementation.
 
 ## Requirements and first complete workflow
 
@@ -56,3 +56,8 @@ Owner explicitly approved Favorites/Watch Later implementation after merging19 a
 ## Implementation checkpoint
 
 MainCI91 has completed successfully before feature coding. The collection workflow is now IMPLEMENTED on codex/local-collections;112JVM tests have executed successfully and all11new Android SQLite/UI cases compile. Native focus, full regressions, upgrade/restart and owner-signature/payload delivery verification remain pending. See [actual report](test-evidence/phase-03-15-collections/report.md); these are not yet runtime/device passes. The original coding-approval and RUNNING statements above are historical checkpoints, superseded within this scope.
+
+
+## Final verification
+
+Phase03.15 Favorites/Watch Later is IMPLEMENTED / TESTED in automation on unmerged PR22. Exact app/test/workflow source **fee0b1cc41b80efe3ff4a9671dba88d02100e2ed** passes CI98 attempt1: **114JVM;11focused Android cases EACH API28/36/37;92full Android cases EACH API28/36/37**,0failures/errors/skips. Five separate retained-data checkpoints and two actual restart outcomes pass perplatform; CI lint0errors/26warnings and artwork regeneration pass. Cloud114JVM/build/lint0errors19warnings also pass; guarded final assembly reuses unchanged tasks, not a new test execution. Existing-key owner **v18 /0.0.19-phase03.15** APK matches delivered17certificate and all392tested CI98payloads. Exact filename/source/checksum and retained92–97failures/unrun gates are in the [final report](test-evidence/phase-03-15-collections/report.md). App dialog focus and request-conflation defects are corrected; distinct native editor text-entry synchronization is corrected with original assertions/budgets preserved. No schema/permission/dependency/backup/platform/player change; all66requirements/artwork preserved. **Samsung v18 is UNVERIFIED**; prior owner17acceptance and encrypted-key backup/restoration remain separate. History remains separate; no PR merge, branch deletion or Play publication.

@@ -1,0 +1,35 @@
+[
+  {
+    "artifact": "android-api-28-reports",
+    "retention_checkpoints_passed": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ],
+    "focus_trace_recorded": true
+  },
+  {
+    "artifact": "android-api-36-reports",
+    "retention_checkpoints_passed": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ],
+    "focus_trace_recorded": true
+  },
+  {
+    "artifact": "android-api-37.0-reports",
+    "retention_checkpoints_passed": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ],
+    "focus_trace_recorded": true
+  }
+]

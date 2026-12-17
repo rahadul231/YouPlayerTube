@@ -1,9 +1,13 @@
 {
   "baseline": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
-  "CI95_source": "1678751704b16a84c33b78939c80cc769bfe38d6",
-  "application_source_commit": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
-  "later_changes": "test diagnostics/readiness and documentation only",
-  "all_protected_paths_identical": [
+  "application_test_workflow_source": "fee0b1cc41b80efe3ff4a9671dba88d02100e2ed",
+  "application_request_fix_commit": "09a9465625dc05e023a8c4f1795c964ff3fb5500",
+  "later_changes": "Native-test correction plus documentation; main app and unit inputs identical to09a9465",
+  "CI98_run": 50077080625,
+  "CI98_attempt": 1,
+  "CI98_conclusion": "success",
+  "final_documentation_commit": "Descendant changing documentation/evidence only; no new execution claimed",
+  "protected_paths_identical": [
     "docs/requirements.md",
     "app/schemas",
     "app/src/main/AndroidManifest.xml",
@@ -22,6 +26,12 @@
     "app/src/main/java/com/youplayertube/app/data/local/YouPlayerTubeDatabase.kt",
     "app/src/main/java/com/youplayertube/app/data/preferences"
   ],
-  "runtime_gate": "Full CI95 still in progress; no final pass yet",
-  "owner_payload_all392_entries_matches_CI95": true
+  "owner_payload_entries_equal": 392,
+  "owner_receipt": "ci98-owner-delivery.json",
+  "Samsung_v18": "UNVERIFIED",
+  "PR22": "Unmerged",
+  "private_key_or_password_included": false,
+  "CI_checkout": "c74f48c69e009a82398b74c791cb77fa082dccb5",
+  "CI_checkout_tree_equals_branch_tree": true,
+  "source_tree_equivalence_receipt": "ci98-focus/source-tree-equivalence.json"
 }
