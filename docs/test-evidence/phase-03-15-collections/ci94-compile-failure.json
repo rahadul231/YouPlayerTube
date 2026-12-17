@@ -1,0 +1,13 @@
+{
+  "run": 50064812132,
+  "head": "0c432ff3a99e85b79953618e46c2814dd37b25d6",
+  "outcome": "FAILED at Android test compilation; zero native cases executed",
+  "cause": "Focus diagnostic used getOrNull semantics extension without import. Replaced with public typed property indexing; original focus-false assertion unchanged.",
+  "gates": "Full build/platform jobs SKIPPED/UNRUN",
+  "compiler_lines": [
+    "2026-12-17T13:33:48.5187622Z e: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/SavedCollectionUiTest.kt:86:23 Cannot infer type for type parameter 'R'. Specify it explicitly.",
+    "2026-12-17T13:33:48.5188780Z e: file:///home/runner/work/YouPlayerTube/YouPlayerTube/app/src/androidTest/java/com/youplayertube/app/SavedCollectionUiTest.kt:86:70 Unresolved reference 'getOrNull'.",
+    "2026-12-17T13:33:48.6219236Z FAILURE: Build failed with an exception.",
+    "2026-12-17T13:33:48.6491940Z BUILD FAILED in 55s"
+  ]
+}

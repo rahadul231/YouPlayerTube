@@ -484,3 +484,6 @@ Phase03.15 focused CI92 at88718fe FAILED:11executed,8pass/3fail,0errors/skips. A
 
 
 Phase03.15 CI93 completion: focused11/11,112JVM and92API28 cases plus5retention/2restart outcomes PASS. API36/37 each complete92with1failure(91pass,0errors/skips): immediate Search-focus-false assertion in second large-font/landscape Watch Later dialog; later replacement/restart thereUNRUN. All other old/new playback/storage cases pass. Raw failed/positive artifacts retained. Shared UI test helper now waits for the actual native dialog window and observable focus-false state using existing25s budget, retaining the assertion and adding initial/settled timing traces. No production change; synchronization diagnosis remains provisional until traced modern execution. Existing valid results preserved, not relabelled.
+
+
+CI94 FAILED before native execution due to a missing semantics extension in the diagnostic reader. Replaced with typed public property indexing; local Android-test compilation SUCCESS. Zero94native tests executed; broad gates UNRUN. Same original focus-false assertion,25s state budget, native-window readiness and focus timing probes retained. No application change; final revalidation pending.

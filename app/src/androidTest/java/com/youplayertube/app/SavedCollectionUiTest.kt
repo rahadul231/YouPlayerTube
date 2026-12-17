@@ -60,7 +60,10 @@ class SavedCollectionUiTest {
         val search=scrollTo(hasTestTag("collection-search-input"))
         // Compose can expose the new dialog before Android transfers native input
         // focus from the dismissed window, especially after large-font recreation.
+        val nativeStart=android.os.SystemClock.elapsedRealtime()
+        val nativeInitially=nativeSearchWindowFocused(kind)
         waitFor("native ${kind.label} window did not receive focus") {nativeSearchWindowFocused(kind)}
+        println("COLLECTION_WINDOW ${kind.label} initiallyFocused=$nativeInitially elapsedMs=${android.os.SystemClock.elapsedRealtime()-nativeStart}")
         search.performTextReplacement(query)
         waitFor("collection filter not applied") {
             var ready=false;scenario.onActivity {val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ready=s.kind==kind&&s.search==query&&s.data is LoadState.Ready};ready
@@ -83,7 +86,7 @@ class SavedCollectionUiTest {
     private fun imeSearch(search:SemanticsNodeInteraction,label:String) {
         val start=android.os.SystemClock.elapsedRealtime()
         search.performImeAction()
-        fun focused()=runCatching{search.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused)}.getOrNull()
+        fun focused():Boolean?=runCatching{search.fetchSemanticsNode().config[SemanticsProperties.Focused]}.getOrNull()
         println("COLLECTION_IME $label initialFocused=${focused()}")
         waitFor("Search did not clear dialog field focus") {focused()==false}
         println("COLLECTION_IME $label settledFocused=${focused()} elapsedMs=${android.os.SystemClock.elapsedRealtime()-start}")
