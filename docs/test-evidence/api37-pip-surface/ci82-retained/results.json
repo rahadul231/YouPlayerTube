@@ -1,0 +1,19 @@
+{
+  "api": 37,
+  "run_id": 49709058387,
+  "attempt": 1,
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "artifact_sha256": "b12f3ad77ac04d55b0c86b288390ccc04c473832da822ded3a38c4a10065cbbb",
+  "tests": 69,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failed_cases": [
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "name": "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+      "message": "java.lang.AssertionError: PiP reopen: foreground=true, pip=false, id=pip-clip-wide.mp4, state=1, pwr=false, playing=false, size=androidx.media3.common.VideoSize@3f832e99, disabled=[], selected=true, supported=true, uiError=Unavailable or unsupported file. Library entry and original file are kept., failures={pip-clip-wide.mp4=Unavailable or unsupported file. Library entry and original file are kept.}, error=androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES"
+    }
+  ],
+  "replacement_and_restart": "UNRUN after suite failure"
+}

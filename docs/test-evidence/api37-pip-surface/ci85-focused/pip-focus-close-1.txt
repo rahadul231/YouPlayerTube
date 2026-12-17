@@ -1,0 +1,85 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.LocalVideoPipTest:
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=109054 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=112457 event=before-finish foreground=true pip=true state=3 position=2959 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=112508 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=2959 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=113093 event=after-destroy foreground=false pip=false state=1 position=2966 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=113100 event=before-reopen foreground=false pip=false state=1 position=2966 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=114055 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=2966 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=114787 event=reopened-ready foreground=true pip=false state=3 position=2966 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=115001 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=1 position=2966 intent=false
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOffPausesAndReturnsSameItem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOnContinuesWithNotification
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=116759 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=2 position=0 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=120652 event=before-finish foreground=true pip=true state=3 position=3286 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=120762 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=3328 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=121051 event=after-destroy foreground=false pip=false state=3 position=3684 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=121073 event=before-reopen foreground=false pip=false state=3 position=3710 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=122086 event=decoder-initialized:c2.android.avc.decoder foreground=true pip=false state=3 position=3854 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=123045 event=reopened-ready foreground=true pip=false state=3 position=5034 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_LIFECYCLE elapsed=123620 event=decoder-released:c2.android.avc.decoder foreground=false pip=false state=3 position=5423 intent=true
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.LocalVideoPipTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=closingPipWithBackgroundOnContinuesWithNotification
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 17.761
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1

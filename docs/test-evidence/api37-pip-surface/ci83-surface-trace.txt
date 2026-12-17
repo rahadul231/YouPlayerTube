@@ -1,0 +1,21 @@
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=53432 event=observing view=17124038 surfaceView=249962798 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=55078 event=changed:0x0 view=17124038 surfaceView=249962798 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=57008 event=pip-attached view=236757216 surfaceView=18383048 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: PiP entry replaced PlayerView inside the same Activity expected same:<androidx.media3.ui.PlayerView{1054ac6 V.E...... ........ 0,0-192,0}> was not:<androidx.media3.ui.PlayerView{e1ca0e0 V.E...... ........ 0,0-192,108}>
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60060 event=observing view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60206 event=changed:128x72 view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60501 event=destroyed view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60764 event=fullscreen:true view=70123267 surfaceView=118043260 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Fullscreen changed the live PlayerView owner expected same:<androidx.media3.ui.PlayerView{33a3952 V.E...... ........ 0,0-640,72}> was not:<androidx.media3.ui.PlayerView{42dff03 V.E...... ........ 0,0-640,320}>
+FAILURES!!!
+Tests run: 2,  Failures: 2
+INSTRUMENTATION_CODE: -1
+OK (2 tests)
+INSTRUMENTATION_CODE: -1
+Executed 2 Android tests; all passed
+OK (2 tests)
+INSTRUMENTATION_CODE: -1
+Executed 2 Android tests; all passed
+OK (2 tests)
+INSTRUMENTATION_CODE: -1
+Executed 2 Android tests; all passed

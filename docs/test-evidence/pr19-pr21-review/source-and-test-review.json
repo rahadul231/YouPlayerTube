@@ -1,0 +1,308 @@
+{
+  "20-tested-to-reviewed": {
+    "tested_source": "9e77cbc8ce765f992d3da7a50ffd2041b571fa84",
+    "reviewed_head": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+    "changed_paths": 152,
+    "non_document_changes": [],
+    "all_non_document_inputs_identical": true
+  },
+  "21-tested-to-reviewed": {
+    "tested_source": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+    "reviewed_head": "71c318a7410f52c8457110258adcf35a863bf750",
+    "changed_paths": 97,
+    "non_document_changes": [],
+    "all_non_document_inputs_identical": true
+  },
+  "requirements_identical_vs_main": true,
+  "pr19_non_document_changes": [],
+  "reviewed_20_commits_all_in_21": [
+    {
+      "sha": "e9d51279cda12bdfc7b68069a03595b3db996a8d",
+      "ancestor_of_21": true
+    },
+    {
+      "sha": "9b3823261649d5f97516f75fbf323321cb309536",
+      "ancestor_of_21": true
+    },
+    {
+      "sha": "9e77cbc8ce765f992d3da7a50ffd2041b571fa84",
+      "ancestor_of_21": true
+    },
+    {
+      "sha": "ac23e019a35afcf62582a879c156b29b8296a07f",
+      "ancestor_of_21": true
+    },
+    {
+      "sha": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+      "ancestor_of_21": true
+    }
+  ],
+  "test_counts": {
+    "ci85-jvm": {
+      "totals": {
+        "tests": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+          "sha256": "da18da5c7f404976927c65b408e74d3635be2fb2860091d52277d26be1a47fd6"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+          "sha256": "ca82b780cb0bb73b88f100c260762b1b8c45b38479cc0e2c1d71f1d8a4ebb2d1"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+          "sha256": "6083fac24f64eb1441822b01c331e4a38c966954c24fe3956552e43db2dab9ac"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+          "sha256": "2a490c1f6ab43cf856fb77da7a8bbca7bdeb765514901ec1d6d01cafb8bf24a4"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+          "sha256": "ee88674212883eae329f59989b7bd0351af1342856eb78b35e3e035a1b725212"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+          "sha256": "559a15b6597491f321959009c27ee53ec0db1d3b5e41d18c92ddf07f974d4f22"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+          "sha256": "f068ba49b73efe9f4a0df52469bde8764beb6902a4e1756b52333d8eef3c9984"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+          "sha256": "931279ade7ff0d18f286f65a88a4012f9f2458821df35381c8596d5dd5e45b33"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+          "sha256": "d3767989b6c1cbbd9d173c275627df7e62786ed8814a9c7dfb80b744d638b036"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+          "sha256": "b39401d37306e2aa369f07c0feed4c127198fb0288b42db0db7b5c573d91ccbd"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+          "sha256": "e108252afa5fd0f7cdd3d99cfdace5d3c4a0a77443b51b6b553906cc5dcf714a"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+          "sha256": "867f20549059f7aab195e6394b2af394a92ddfa510e50c4c16cf7b60bd8506f6"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+          "sha256": "5cd43822443e5df56cc1807de3e433b7373d36ecbe0067d8b6e5774e32fe21f3"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci85-focused": {
+      "totals": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-focused/pip-focus-close-1.xml",
+          "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-focused/pip-focus-close-2.xml",
+          "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-focused/pip-focus-close-3.xml",
+          "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-focused/pip-focus-ownership.xml",
+          "sha256": "1aa9b6b10940eab6d77a34c859fa05fd0af3fa865e59f55c74299f35a9ea2802"
+        },
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-focused/pip-focus-portrait-paused.xml",
+          "sha256": "cd4bafe44d23d7fbbe479ca3e51b285f1cd53732aa3ad93baae2638516f2950f"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci88-jvm": {
+      "totals": {
+        "tests": 103,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+          "sha256": "9a92d976ac6516fea81d95114c02f99464b7eb82802e2eb803a3fa87462f2577"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+          "sha256": "cc56f95f17490297635e2cf22aa905406f69c68a7469ca2184ec34abd0af60ad"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+          "sha256": "40d32f043f4fcb6d43d0f7a4912f43f3420910a3b36e4407f9d817f56724c8e0"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedPlaylistTest.xml",
+          "sha256": "a543786b61cd28a429e1427315e5a79ba181509e69b84c5d1e3abf30bf2f5ad6"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+          "sha256": "9beed63bb590a6df45a53a0967f56c88c2e780232db8add0cbb62dd381d6740b"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+          "sha256": "2edc547f0306a78e4d1915194b089bc91155e46773b04fff4d9d77da7bdbbd59"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+          "sha256": "43016b4eab7e6ac0796918a2481f441ba33143b5d70a50f8df800ab58f21e2f8"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+          "sha256": "f9a1c353ccfc8cc9af7b71d7316195dce50a857f0b3d91bd7804b8c030742618"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+          "sha256": "95716ec3431a2b4e4c30b641f889fb24574d0a8439ac93b9be25412fcdf35da0"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+          "sha256": "45c9b14be47a717544657ea161f21f93b7c2f384c7142cf382826106966642b1"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+          "sha256": "0a0dafe0f6224d34169d9c33c22335501b56c94bb6b600b2fd13eca3163ec5fb"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+          "sha256": "5b3a01080ae115b66b4e5d43142f49ad4a2dd8a8f94ec03f1c9a482cec58a690"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+          "sha256": "6aeb6c23647f1696659c8efcbd3f2768c17773863c733798963a9cc2f8b221cc"
+        },
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-build/test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+          "sha256": "b3712d56835916992526c0d4ee505f4d654806f367b47c1077cb4edfb1a07ff0"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci88-focused": {
+      "totals": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-focus/TEST-playlist-focused.xml",
+          "sha256": "6aa494cb2a7af0bd0d99043d2c7926ba606023c237d9a1b054b2413e2690a5f0"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci85-api28": {
+      "totals": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-api28/TEST-device.xml",
+          "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci85-api36": {
+      "totals": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-api36/TEST-device.xml",
+          "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci85-api37.0": {
+      "totals": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/api37-pip-surface/ci85-api37.0/TEST-device.xml",
+          "sha256": "9900f7588cf64166b37340d93c0683977c3d05fda73efb521237ec56dca29bae"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci88-api28": {
+      "totals": {
+        "tests": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-api28/TEST-device.xml",
+          "sha256": "685f7a7481a44373a93b297022ea664ad544f8fe91e75b3132995d775cd622c6"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci88-api36": {
+      "totals": {
+        "tests": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-api36/TEST-device.xml",
+          "sha256": "685f7a7481a44373a93b297022ea664ad544f8fe91e75b3132995d775cd622c6"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    },
+    "ci88-api37.0": {
+      "totals": {
+        "tests": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "retained_xml": [
+        {
+          "path": "docs/test-evidence/phase-03-14-playlists/ci88-api37.0/TEST-device.xml",
+          "sha256": "685f7a7481a44373a93b297022ea664ad544f8fe91e75b3132995d775cd622c6"
+        }
+      ],
+      "execution": "Reused original CI executions; XML reparsed for this review, not newly executed."
+    }
+  }
+}

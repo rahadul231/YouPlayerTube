@@ -1,0 +1,15 @@
+{
+  "main": "213991af4160142a41e4be160638e11a73ffda01",
+  "original_branch_count": 22,
+  "current_branch_count": 22,
+  "missing_branches": [],
+  "changed_refs": {
+    "refs/heads/main": {
+      "before": "9ff8406b9eee696147659e6232e92a05aed45285",
+      "after": "213991af4160142a41e4be160638e11a73ffda01"
+    }
+  },
+  "final_tree_equals_approved21": true,
+  "original_20_and_21_heads_ancestors_of_main": true,
+  "PR19_evidence_branch_not_merged": true
+}

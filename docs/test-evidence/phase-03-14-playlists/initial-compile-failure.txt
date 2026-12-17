@@ -1,0 +1,10 @@
+Historical failed compile, no Android runtime execution. Fixed by flow import and explicit Dp bounds.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:39:35 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:39:73 Unresolved reference 'filterIsInstance'.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:39:125 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:39:133 Unresolved reference 'value'.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:40:27 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:40:64 Unresolved reference 'filterIsInstance'.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:40:123 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///workspace/work/saved-playlists/app/src/androidTest/java/com/youplayertube/app/SavedPlaylistUiTest.kt:40:131 Unresolved reference 'value'.
+BUILD FAILED in 3m 39s

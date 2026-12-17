@@ -1,0 +1,194 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.PipSurfaceHandoffTest:
+INSTRUMENTATION_STATUS: test=pipEntryAndNativeExpansionKeepTheAttachedVideoView
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=53432 event=observing view=17124038 surfaceView=249962798 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=55078 event=changed:0x0 view=17124038 surfaceView=249962798 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=57008 event=pip-attached view=236757216 surfaceView=18383048 attached=true valid=true foreground=true pip=true state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: PiP entry replaced PlayerView inside the same Activity expected same:<androidx.media3.ui.PlayerView{1054ac6 V.E...... ........ 0,0-192,0}> was not:<androidx.media3.ui.PlayerView{e1ca0e0 V.E...... ........ 0,0-192,108}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.pipEntryAndNativeExpansionKeepTheAttachedVideoView$lambda$0$6(PipSurfaceHandoffTest.kt:127)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$FelOB5KiKLGg8hYgcxBsN-IGKQ8(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pipEntryAndNativeExpansionKeepTheAttachedVideoView(com.youplayertube.app.PipSurfaceHandoffTest):
+java.lang.AssertionError: PiP entry replaced PlayerView inside the same Activity expected same:<androidx.media3.ui.PlayerView{1054ac6 V.E...... ........ 0,0-192,0}> was not:<androidx.media3.ui.PlayerView{e1ca0e0 V.E...... ........ 0,0-192,108}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.pipEntryAndNativeExpansionKeepTheAttachedVideoView$lambda$0$6(PipSurfaceHandoffTest.kt:127)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$FelOB5KiKLGg8hYgcxBsN-IGKQ8(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: test=pipEntryAndNativeExpansionKeepTheAttachedVideoView
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60060 event=observing view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60206 event=changed:128x72 view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60501 event=destroyed view=54147410 surfaceView=57204190 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: stream=PIP_SURFACE elapsed=60764 event=fullscreen:true view=70123267 surfaceView=118043260 attached=true valid=true foreground=true pip=false state=3 position=5000 intent=false error=null
+
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.PipSurfaceHandoffTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Fullscreen changed the live PlayerView owner expected same:<androidx.media3.ui.PlayerView{33a3952 V.E...... ........ 0,0-640,72}> was not:<androidx.media3.ui.PlayerView{42dff03 V.E...... ........ 0,0-640,320}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent$lambda$0$6$1(PipSurfaceHandoffTest.kt:159)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$myBi_XVrdaDIjo_YuBZwVSmnbJ4(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent(com.youplayertube.app.PipSurfaceHandoffTest):
+java.lang.AssertionError: Fullscreen changed the live PlayerView owner expected same:<androidx.media3.ui.PlayerView{33a3952 V.E...... ........ 0,0-640,72}> was not:<androidx.media3.ui.PlayerView{42dff03 V.E...... ........ 0,0-640,320}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent$lambda$0$6$1(PipSurfaceHandoffTest.kt:159)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$myBi_XVrdaDIjo_YuBZwVSmnbJ4(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: test=fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 15.265
+There were 2 failures:
+1) pipEntryAndNativeExpansionKeepTheAttachedVideoView(com.youplayertube.app.PipSurfaceHandoffTest)
+java.lang.AssertionError: PiP entry replaced PlayerView inside the same Activity expected same:<androidx.media3.ui.PlayerView{1054ac6 V.E...... ........ 0,0-192,0}> was not:<androidx.media3.ui.PlayerView{e1ca0e0 V.E...... ........ 0,0-192,108}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.pipEntryAndNativeExpansionKeepTheAttachedVideoView$lambda$0$6(PipSurfaceHandoffTest.kt:127)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$FelOB5KiKLGg8hYgcxBsN-IGKQ8(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+2) fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent(com.youplayertube.app.PipSurfaceHandoffTest)
+java.lang.AssertionError: Fullscreen changed the live PlayerView owner expected same:<androidx.media3.ui.PlayerView{33a3952 V.E...... ........ 0,0-640,72}> was not:<androidx.media3.ui.PlayerView{42dff03 V.E...... ........ 0,0-640,320}>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at com.youplayertube.app.PipSurfaceHandoffTest.fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent$lambda$0$6$1(PipSurfaceHandoffTest.kt:159)
+	at com.youplayertube.app.PipSurfaceHandoffTest.$r8$lambda$myBi_XVrdaDIjo_YuBZwVSmnbJ4(PipSurfaceHandoffTest.kt:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.PipSurfaceHandoffTest.main$lambda$0(PipSurfaceHandoffTest.kt:36)
+	at com.youplayertube.app.PipSurfaceHandoffTest$$ExternalSyntheticLambda25.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

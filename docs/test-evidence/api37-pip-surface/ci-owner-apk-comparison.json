@@ -1,0 +1,15 @@
+{
+  "ci_run": 49800682255,
+  "application_source": "9b3823261649d5f97516f75fbf323321cb309536",
+  "ci_artifact_id": 17000667702,
+  "ci_apk_sha256": "827c50cabedfd1f22c27bd97e4c27d80154e0d61552cfd58d6268c768de3f444",
+  "owner_apk_sha256": "6680d050fdf94cd894ad14c2f8377b90649bedab35b5e4723fe44ade6462ce7b",
+  "entry_counts": {
+    "ci": 392,
+    "owner": 392
+  },
+  "differing_entries": [],
+  "code_manifest_resources_matches": 301,
+  "code_manifest_resources_total": 301,
+  "all_code_manifest_resources_equal": true
+}

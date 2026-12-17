@@ -1,6 +1,6 @@
 # PR17 / PR18 integration plan — approved and executed
 
-The owner subsequently approved both ordered merge commits. PR17 merged as40ad3ab; main CI81 passed before PR18 merged as9ff8406. [Execution receipts and final main verification](test-evidence/pr17-pr18-main-merge/report.md) supersede the pending-approval statements below. The original reviewed plan remains as history; its next collections proposal is still PLANNED and has not been implemented.
+The owner subsequently approved both ordered merge commits. PR17 merged as40ad3ab; main CI81 passed before PR18 merged as9ff8406. [Execution receipts and final main verification](test-evidence/pr17-pr18-main-merge/report.md) supersede the pending-approval statements below. The original reviewed plan remains as history; its collections proposal is historical: saved local playlists were subsequently implemented and owner-accepted in Phase03.14/v17. [Later evidence](test-evidence/phase-03-14-playlists/report.md).
 
 ## Reviewed baseline and scope
 

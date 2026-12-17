@@ -196,8 +196,13 @@ The owner supplied both original visual images and a downloadable logo ZIP, choo
 The old audit's missing-launcher/source observations are historical, superseded by these supplied assets. Custom branded splash, public name/association/rights review, current official Play/YouTube policy access, production signing/backups and Console gates remain separate. User choice of the original is not a claim of trademark clearance, Google approval or permission to implement restricted YouTube features. No key rotation, rename, purchase, merge or Play submission.
 
 
-## Post-merge native PiP risk — CI82
+## Historical post-merge native PiP risk — CI82
 
 Approved PR17/18 integration leaves main at9ff8406 and code15. CI81 passed before the second merge; CI82's actual outcomes and single affected-job repeat are in the [main verification report](test-evidence/pr17-pr18-main-merge/report.md). Preserve the original failed API37 attempt:69tests,1PiP failure,0errors/skips, subsequent replacement/restart gates unrun. A SurfaceView buffer queue is abandoned during PiP entry, before the test requests close, leading to a real software AVC codec failure and retained player error. This is not a dependency-resolution issue or proof that the imported fixture is unreadable. No permanent fix or exclusive emulator cause is established.
 
 Keep this as an open modern-Android playback/release-quality risk even if the controlled repeat passes. Broader repeated/physical PiP transitions and a reviewed surface-lifecycle diagnosis are required before claiming this path robust for publication. Do not hide the failure, disable assertions or reset Library data. No application change, new feature, production-key operation or Play action is started by this evidence update.
+
+
+### Later PiP evidence — scope update
+
+Phase03.13 subsequently reproduced an application view/surface ownership flaw in baseline83 and corrected its composition lifetime. CI84/85 passed focused ownership/close-reopen and full regressions; v16 and v17 have scoped owner-reported Samsung acceptance. [Causal evidence/limits](test-evidence/api37-pip-surface/report.md), [v17 acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md). This supersedes the historical request to begin that investigation, without erasing CI82's original failure/unrun checks or claiming a universal native-codec fix. Current main integration verification is recorded separately; official-policy, production signing, public branding/privacy/licences and Play Console gates remain independent. No Play publication or key change is authorized.

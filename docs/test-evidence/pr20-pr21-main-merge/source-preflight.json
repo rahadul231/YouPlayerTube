@@ -1,0 +1,32 @@
+{
+  "main": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "pr20": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+  "pr21": "184efc994acfc4603f687987c7dee75af1bf94dc",
+  "expected_pr20_merge_tree": "4ce0d46dcc29ecba59471771df727963994d05e2",
+  "ci85_and_ci88_inputs_match_reviewed_heads": true,
+  "all_20_history_in_21": true,
+  "remote_branches_before": {
+    "refs/heads/codex/api28-dependency-resolution": "8714f930ab0713d2bbedd8c1498f958865f85496",
+    "refs/heads/codex/api37-pip-surface-lifecycle": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+    "refs/heads/codex/developer-handover": "e20116a8131940c0d58fa9ccfdde61f31bce5b8e",
+    "refs/heads/codex/fullscreen-video-orientation": "4f0b9ca6c7688f74e237440962d01c6160fdf549",
+    "refs/heads/codex/launcher-branding-proposal": "49394119de4a7ad036874b5ed8421d640f9c707f",
+    "refs/heads/codex/library-recovery-accessibility": "6802357daef1a0e1919239ab6e80d112bd1767bb",
+    "refs/heads/codex/local-background-playback": "28857d004c177a3999b4c34ad90ecef6c3f8e1c8",
+    "refs/heads/codex/local-playback-queue": "823851b623990ce99683e8f115e43b130918f7ee",
+    "refs/heads/codex/local-video-pip": "6faad65b4958398a2e6818f5d98dba7e0955339a",
+    "refs/heads/codex/multiple-file-import": "07ac776b3a106d957a609ae0a8d1d0071d5114a6",
+    "refs/heads/codex/overlay-media-formats": "d8250fa3c465b8cd16e146d66cb9849e5748ca3e",
+    "refs/heads/codex/phase-03-1-foundation": "1d1273e9f917ce09101191354ff885b8ec68d082",
+    "refs/heads/codex/phase-03-2-persistence": "de3e1eed2b8af4d81b451dd8500808bff3b28ec1",
+    "refs/heads/codex/phase-03-2-plan": "b251484ed747164de54a991e3440796262f8e45c",
+    "refs/heads/codex/phase-03-3-local-playback": "03d088bc479732b977a20133ac7241438430017e",
+    "refs/heads/codex/player-fullscreen": "7b1165410d417be6c471b3455d388f2ffa255b43",
+    "refs/heads/codex/postmerge-verification": "936e604fcfd56b4267ec1e29dbec15771e63aa04",
+    "refs/heads/codex/pr17-pr18-main-verification": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+    "refs/heads/codex/release-readiness-audit": "28dd2879e094919c6bc93060b7a6bafe5285da5f",
+    "refs/heads/codex/saved-playlists": "184efc994acfc4603f687987c7dee75af1bf94dc",
+    "refs/heads/codex/ypt019-library-search": "6e838e65c3cff16f6f502e95bc878f03c3f74b8d",
+    "refs/heads/main": "9ff8406b9eee696147659e6232e92a05aed45285"
+  }
+}

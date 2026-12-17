@@ -1,0 +1,67 @@
+{
+  "run_id": 49798893748,
+  "run_number": 83,
+  "source_commit": "e9d51279cda12bdfc7b68069a03595b3db996a8d",
+  "production_equal_main": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "tests_executed": 8,
+  "unique_cases": 4,
+  "failures": 2,
+  "passed_executions": 6,
+  "errors": 0,
+  "skipped": 0,
+  "artifact_id": 17000550880,
+  "artifact_sha256": "8ec16dadfde37f77b2a34fada777ac97feffcd3797baf240747c0a6e39c44415",
+  "cases": [
+    {
+      "class": "com.youplayertube.app.PipSurfaceHandoffTest",
+      "stack": "java.lang.AssertionError: PiP entry replaced PlayerView inside the same Activity expected same:<androidx.media3.ui.PlayerView{1054ac6 V.E...... ........ 0,0-192,0}> was not:<androidx.media3.ui.PlayerView{e1ca0e0 V.E...... ........ 0,0-192,108}>",
+      "test": "pipEntryAndNativeExpansionKeepTheAttachedVideoView",
+      "code": -2
+    },
+    {
+      "class": "com.youplayertube.app.PipSurfaceHandoffTest",
+      "stack": "java.lang.AssertionError: Fullscreen changed the live PlayerView owner expected same:<androidx.media3.ui.PlayerView{33a3952 V.E...... ........ 0,0-640,72}> was not:<androidx.media3.ui.PlayerView{42dff03 V.E...... ........ 0,0-640,320}>",
+      "test": "fullscreenAndControlsKeepTheAttachedViewAndPlaybackIntent",
+      "code": -2
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+      "code": 0
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOnContinuesWithNotification",
+      "code": 0
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+      "code": 0
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOnContinuesWithNotification",
+      "code": 0
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOffPausesAndReturnsSameItem",
+      "code": 0
+    },
+    {
+      "class": "com.youplayertube.app.LocalVideoPipTest",
+      "test": "closingPipWithBackgroundOnContinuesWithNotification",
+      "code": 0
+    }
+  ],
+  "native_codec_error_reproduced": false,
+  "app_ownership_defect_reproduced": true,
+  "view_ids": {
+    "pip_before": 17124038,
+    "pip_after": 236757216,
+    "fullscreen_before": 54147410,
+    "fullscreen_after": 70123267
+  },
+  "zero_height_video_observed": true
+}

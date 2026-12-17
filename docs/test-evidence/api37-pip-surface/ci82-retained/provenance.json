@@ -1,0 +1,28 @@
+{
+  "source_commit": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "ci_run": 49709058387,
+  "attempt": 1,
+  "description": "Original CI82 retained diagnostic evidence copied from Cloud cache; no PR19 commit incorporated",
+  "files": [
+    {
+      "file": "results.json",
+      "sha256": "762247d10834e3c602ffdb631ccc495010335fe751f881dbe33e89102c91fd33"
+    },
+    {
+      "file": "diagnosis.json",
+      "sha256": "e13e9560170abd7ad1f88e33106134a6e996b136ac73c7260001e31bd8a38e42"
+    },
+    {
+      "file": "failure-timeline.txt",
+      "sha256": "45f784cd719d3df72e3b264794d32b57eebd170e3d0d2702fc345c49825522dc"
+    },
+    {
+      "file": "causal-codec-excerpt.txt",
+      "sha256": "0756d35abe36bda64b37b295ee9d53f36a4ab39dbd48e765bbf2eb40a44615e3"
+    },
+    {
+      "file": "surface-transition-excerpt.txt",
+      "sha256": "312de852e4c21a59d1f2ec8c03bba06b81322f59f9da6385bef4d3f8ca2717a8"
+    }
+  ]
+}

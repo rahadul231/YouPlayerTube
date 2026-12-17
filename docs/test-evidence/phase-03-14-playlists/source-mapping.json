@@ -1,0 +1,13 @@
+{
+  "main_baseline": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "pr20_prerequisite": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+  "excluded_pr19": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+  "initial_app_source": "9334e69272c808ae2b4822804b34200ec2860493",
+  "ci87_test_head": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "ci87_checkout": "282a0c64a872a1fca8c17eb745af08ae5c9574f1",
+  "ci87_tree": "d7ef8d57c36952412930d585b71f4ccca4c0d856",
+  "final_app_and_test_source": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "ci88_checkout": "2abfc8b7899e62863317d89212f7eafb03237bec",
+  "ci88_tree": "7c72542784e1c5e8ad8f641644a1d6560c8470b4",
+  "note": "Synthetic PR-merge checkout trees exactly equal the respective branch heads. Neither CI checkout merges to main. Later evidence-only commits reuse unchanged input results."
+}

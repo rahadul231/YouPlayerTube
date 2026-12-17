@@ -1,4 +1,20 @@
-## Approved PR17/18 main integration
+## Approved PR20/21 main integration — 2026-12-17
+
+Current main **213991af4160142a41e4be160638e11a73ffda01**, code17/name0.0.18-phase03.14. Original reviewed headsdec055c6 and184efc9 were unchanged. First merge05cc91f passed CI89 (94JVM/71Android perAPI28/36/37 plus4retention checkpoints+2restart outcomes each,0failures/errors/skips, lint0errors/25warnings) before21 merged. CI90 at213991a passes103JVM/81Android cases EACH onAPI28/36/37,0failures/errors/skips,5retention checkpoints+2actual restart outcomes each, lint0errors/26warnings and artwork regeneration. Both89/90 pass attempt1; original candidate evidence remains separate. [Actual receipts/results](test-evidence/pr20-pr21-main-merge/report.md). All history/branches preserved; package/key/schema/preferences/backup unchanged. No new APK/phone install/key operation or Play publication. PR19 remains open for separate revised-head approval.
+
+## Phase03.14 — saved local playlists, 2026-12-16
+
+VersionCode **17**, versionName **0.0.18-phase03.14**, source55b28408643f79a1aeea3ea01c0cdf20bdf145af, higher than owner-accepted16. Existing package/signer, Roomschema1, preference keys, backup policy, permissions, dependencies, SDK and toolchain pins remain unchanged; no SQL migration. Owner APK SHA256a838d12aa12a36623c17e58399013a44059b61db41c3266331fc056f884c1466; all392uncompressed payloads match tested CI88. No release/Play publication.
+
+CI88 passes103JVM, focused10,81Android cases perAPI28/36/37;0failures/errors/skips, lint0errors/25warnings. Each platform passes5retention checkpoints (v16→v17/replacement/post-restart) and2actual navigation-restart outcomes. Earlier failed86 and initial successful87 evidence/source mappings remain separate. [Complete report/limits/phone checks](test-evidence/phase-03-14-playlists/report.md). Samsung v16 and the listed v17 checks now have scoped [owner-reported acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md); this is separate from automated tests. Final report-only head reuses exact-input results without claiming another execution.
+
+## Phase03.13 — PiP surface-lifetime correction, 2026-12-16
+
+Version code **16**, version name **0.0.17-phase03.13**, higher than owner-accepted v15. Application build source **9b3823261649d5f97516f75fbf323321cb309536**. Test-only9e77cbc strengthens paused-PiP screenshot synchronization without changing production bytes. No SDK, toolchain, dependency, manifest/package, permission, Roomv1/schema, preference-key, backup-policy, signing configuration or artwork change.
+
+Owner APK assembled in Cloud with existing-key fail-closed guard and verified owner certificate/package/code; SHA256 `6680d050fdf94cd894ad14c2f8377b90649bedab35b5e4723fe44ade6462ce7b`. CI84 passes94JVM,71Android cases perAPI28/36/37, focused8/8 and update/restoration gates; lint0errors/26warnings. Strengthened CI85 passes focused9/9,94 JVM and71 Android cases perAPI28/36/37 plus all update/restoration gates;0 failures/errors/skips, lint0 errors/26 warnings. The final evidence-only commit reuses these exact-input results without a new execution. Exact source mapping, before/after failures, raw cases, screenshot evidence, update receipt and remaining codec/phone uncertainty: [investigation report](test-evidence/api37-pip-surface/report.md). No new production signer or Play release.
+
+## Historical approved PR17/18 integration — CI81/82 checkpoint
 
 Final main `9ff8406b9eee696147659e6232e92a05aed45285` incorporates reviewed17/936e604 and18/6e838e6 through two ordered merge commits. Main CI81 at40ad3ab passed88JVM/64Android per28/36/37 and all update/restart gates before18 merged. CI82 at9ff8406 passed94JVM and69Android per28/36 but attempt1 failed1of69API37 cases with an abandoned-surface/AVC error; follow-up37gates were unrun. One unchanged-source37 rerun passes69cases/all update-restart gates; latest82SUCCESS reuses the passing build/28/36 executions. Original failure and root-cause risk stayopen in the [actual results](test-evidence/pr17-pr18-main-merge/report.md). No result is inferred from the presence of an APK.
 

@@ -1,0 +1,33 @@
+{
+  "run": 49864291028,
+  "head": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "results": [
+    {
+      "api": "28",
+      "lines": [
+        "2026-12-16T18:05:33.0694331Z OK (81 tests)",
+        "2026-12-16T18:05:33.3360424Z Executed 81 Android tests; all passed",
+        "2026-12-16T18:05:53.8380419Z PASS: saved task restored Library after real background process termination",
+        "2026-12-16T18:05:53.8382760Z PASS: fresh launch after force-stop starts at Home"
+      ]
+    },
+    {
+      "api": "36",
+      "lines": [
+        "2026-12-16T18:05:43.6945747Z OK (81 tests)",
+        "2026-12-16T18:05:43.7434959Z Executed 81 Android tests; all passed",
+        "2026-12-16T18:06:02.6206409Z PASS: saved task restored Library after real background process termination",
+        "2026-12-16T18:06:02.6207603Z PASS: fresh launch after force-stop starts at Home"
+      ]
+    },
+    {
+      "api": "37.0",
+      "lines": [
+        "2026-12-16T18:05:46.6589990Z OK (81 tests)",
+        "2026-12-16T18:05:46.7402444Z Executed 81 Android tests; all passed",
+        "2026-12-16T18:06:05.3431985Z PASS: saved task restored Library after real background process termination",
+        "2026-12-16T18:06:05.3433670Z PASS: fresh launch after force-stop starts at Home"
+      ]
+    }
+  ]
+}

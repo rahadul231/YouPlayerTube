@@ -1,0 +1,132 @@
+{
+  "heads": {
+    "main": "9ff8406b9eee696147659e6232e92a05aed45285",
+    "19": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+    "20": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+    "21": "71c318a7410f52c8457110258adcf35a863bf750"
+  },
+  "ancestry": {
+    "19_in_20": false,
+    "19_in_21": false,
+    "20_in_21": true
+  },
+  "scope_counts": {
+    "19": {
+      "commits": 1,
+      "files": 121
+    },
+    "20": {
+      "commits": 5,
+      "files": 161
+    },
+    "21": {
+      "commits": 9,
+      "files": 329
+    }
+  },
+  "pip_fix_paths_unchanged_20_to21": {
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt": true,
+    "app/src/main/java/com/youplayertube/app/platform/playback": true,
+    "app/src/androidTest/java/com/youplayertube/app/LocalVideoPipTest.kt": true,
+    "app/src/androidTest/java/com/youplayertube/app/PipSurfaceHandoffTest.kt": true,
+    "scripts/run-pip-focused.sh": true
+  },
+  "simulations": [
+    {
+      "label": "main-plus19",
+      "left": "9ff8406b9eee696147659e6232e92a05aed45285",
+      "right": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+      "exit_code": 0,
+      "tree": "b068475227ae387d33a3e6dd9d32fd40cc49059f",
+      "conflict_messages": [],
+      "stderr": "",
+      "simulation_node": "144b4563ac3c16ab9c4d25fff4cd3d35386b710d"
+    },
+    {
+      "label": "19-then20",
+      "left": "144b4563ac3c16ab9c4d25fff4cd3d35386b710d",
+      "right": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+      "exit_code": 1,
+      "tree": "24216bddaf648862f21f39e355790b918a2e9f46",
+      "conflict_messages": [
+        "CONFLICT (content): Merge conflict in docs/release-readiness-matrix.md",
+        "CONFLICT (content): Merge conflict in docs/versions.md"
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "19-then21",
+      "left": "144b4563ac3c16ab9c4d25fff4cd3d35386b710d",
+      "right": "71c318a7410f52c8457110258adcf35a863bf750",
+      "exit_code": 1,
+      "tree": "2950f08832446a474103f58c11a5f757759476df",
+      "conflict_messages": [
+        "CONFLICT (content): Merge conflict in README.md",
+        "CONFLICT (content): Merge conflict in docs/release-readiness-matrix.md",
+        "CONFLICT (content): Merge conflict in docs/testing-and-support.md",
+        "CONFLICT (content): Merge conflict in docs/versions.md"
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "main-plus20",
+      "left": "9ff8406b9eee696147659e6232e92a05aed45285",
+      "right": "dec055c6af0b8191e0ff9a0e32c536932467ae3f",
+      "exit_code": 0,
+      "tree": "4ce0d46dcc29ecba59471771df727963994d05e2",
+      "conflict_messages": [],
+      "stderr": "",
+      "simulation_node": "da4f4dc12a4a54e9a3a7a1258223cbe1064e6a80"
+    },
+    {
+      "label": "20-then21",
+      "left": "da4f4dc12a4a54e9a3a7a1258223cbe1064e6a80",
+      "right": "71c318a7410f52c8457110258adcf35a863bf750",
+      "exit_code": 0,
+      "tree": "e143895e5ec11e2c6e79bcf9e90fe632a3a3a638",
+      "conflict_messages": [],
+      "stderr": "",
+      "simulation_node": "2e0112c59ec127eb7714953462ed86c06c6a0b34"
+    },
+    {
+      "label": "20-21-then19",
+      "left": "2e0112c59ec127eb7714953462ed86c06c6a0b34",
+      "right": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+      "exit_code": 1,
+      "tree": "fec2c02e34826f0dcc7d7df5250e6e754e03bfed",
+      "conflict_messages": [
+        "CONFLICT (content): Merge conflict in README.md",
+        "CONFLICT (content): Merge conflict in docs/release-readiness-matrix.md",
+        "CONFLICT (content): Merge conflict in docs/testing-and-support.md",
+        "CONFLICT (content): Merge conflict in docs/versions.md"
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "main-plus21",
+      "left": "9ff8406b9eee696147659e6232e92a05aed45285",
+      "right": "71c318a7410f52c8457110258adcf35a863bf750",
+      "exit_code": 0,
+      "tree": "e143895e5ec11e2c6e79bcf9e90fe632a3a3a638",
+      "conflict_messages": [],
+      "stderr": "",
+      "simulation_node": "ff96aac86bf0393b99e98ff65d80eb7b177c5935"
+    },
+    {
+      "label": "21-then19",
+      "left": "ff96aac86bf0393b99e98ff65d80eb7b177c5935",
+      "right": "85ccd766299180db2561ce9a88820a2cd9e9057d",
+      "exit_code": 1,
+      "tree": "d11070faa091b249b90a6bd565ed35188a902115",
+      "conflict_messages": [
+        "CONFLICT (content): Merge conflict in README.md",
+        "CONFLICT (content): Merge conflict in docs/release-readiness-matrix.md",
+        "CONFLICT (content): Merge conflict in docs/testing-and-support.md",
+        "CONFLICT (content): Merge conflict in docs/versions.md"
+      ],
+      "stderr": ""
+    }
+  ],
+  "no_branch_ref_changed": true,
+  "21_merge_tree_equals_head": true
+}

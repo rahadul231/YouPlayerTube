@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "app_and_test_verification": "PASSED, unchanged",
+  "hostname": "uploads.github.com",
+  "observed_policy": {
+    "mode": "restricted",
+    "state": "enforced",
+    "observations_current": true,
+    "custom_allowed_hosts": []
+  },
+  "actual_client_result": "curl HTTPS proxy CONNECT failed403; Envoy response, not GitHub authentication response",
+  "request_changes_result": "The published configuration does not allow this network access.",
+  "release_or_tag_exists": false,
+  "git_push_and_github_api": "working; branch/reports pushed",
+  "manual_next_step": "Owner/source configuration editor: allow uploads.github.com in this Cloud environment network settings, retaining restricted access. Verify policy is observed/enforced, then fresh connection/upload.",
+  "fallback": "Verified same-owner-signer v16 APK available through Codex chat file download; no key/password upload or CI-signed substitution."
+}

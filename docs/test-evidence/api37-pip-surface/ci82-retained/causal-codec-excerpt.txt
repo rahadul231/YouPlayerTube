@@ -1,0 +1,75 @@
+12-16 03:28:46.023  4029  6642 I CCodecBufferChannel: [c2.android.avc.decoder#418] queueBuffer failed: 13
+12-16 03:28:46.024  4029  6642 I MediaCodec: rendring output error 13
+12-16 03:28:46.025  4029  6643 D CCodecBufferChannel: [c2.android.avc.decoder#418] work failed to complete: 14
+12-16 03:28:46.025  4029  6642 E MediaCodec: Codec reported err 0x80000000/UNKNOWN_ERROR, actionCode 0, while in state 6/STARTED
+12-16 03:28:46.035  4029  4275 E MediaCodecVideoRenderer: Video codec error
+12-16 03:28:46.035  4029  4275 E MediaCodecVideoRenderer:   android.media.MediaCodec$CodecException: Error 0x80000000
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal: Playback error
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(1, null, video/mp4, video/avc, avc1.42C00B, 1553, und, [256, 144, 15.0, ColorInfo(Unset color space, Unset color range, Unset color transfer, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.BaseRenderer.createRendererException(BaseRenderer.java:545)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:926)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1314)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.render(RendererHolder.java:391)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1367)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:697)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: c2.android.avc.decoder
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2468)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:920)
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:       ... 9 more
+12-16 03:28:46.036  4029  4275 E ExoPlayerImplInternal:   Caused by: android.media.MediaCodec$CodecException: Error 0x80000000
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper: Failed to call Surface.setFrameRate
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:   java.lang.IllegalStateException: Surface has already been released.
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.view.Surface.checkNotReleasedLocked(Surface.java:876)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.view.Surface.setFrameRate(Surface.java:1350)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.view.Surface.setFrameRate(Surface.java:1394)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.VideoFrameReleaseHelper$Api30.setSurfaceFrameRate(VideoFrameReleaseHelper.java:436)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.VideoFrameReleaseHelper.clearSurfaceFrameRate(VideoFrameReleaseHelper.java:382)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.VideoFrameReleaseHelper.onStopped(VideoFrameReleaseHelper.java:232)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.VideoFrameReleaseControl.onStopped(VideoFrameReleaseControl.java:247)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.onStopped(MediaCodecVideoRenderer.java:1064)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.BaseRenderer.stop(BaseRenderer.java:236)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.RendererHolder.ensureStopped(RendererHolder.java:456)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.RendererHolder.disableRenderer(RendererHolder.java:672)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.RendererHolder.disable(RendererHolder.java:567)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderer(ExoPlayerImplInternal.java:2164)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderers(ExoPlayerImplInternal.java:2157)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(ExoPlayerImplInternal.java:1890)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.ExoPlayerImplInternal.stopInternal(ExoPlayerImplInternal.java:1847)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:876)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.os.Looper.loopOnce(Looper.java:296)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.os.Looper.loop(Looper.java:397)
+12-16 03:28:46.038  4029  4275 E VideoFrameReleaseHelper:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-16 03:28:46.038  4029  6642 E MediaCodec: flush() is valid only at Executing states; currently at Released state
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal: Disable failed.
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:   java.lang.IllegalStateException: flush() is valid only at Executing states; currently at Released state
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:   
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.media.MediaCodec.native_flush(Native Method)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.media.MediaCodec.flush(MediaCodec.java:2834)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter.flush(AsynchronousMediaCodecAdapter.java:272)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushCodec(MediaCodecRenderer.java:1033)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.flushOrReleaseCodec(MediaCodecRenderer.java:964)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onDisabled(MediaCodecRenderer.java:797)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.onDisabled(MediaCodecVideoRenderer.java:1081)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.BaseRenderer.disable(BaseRenderer.java:247)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disableRenderer(RendererHolder.java:673)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.RendererHolder.disable(RendererHolder.java:567)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderer(ExoPlayerImplInternal.java:2164)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.disableRenderers(ExoPlayerImplInternal.java:2157)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(ExoPlayerImplInternal.java:1890)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.stopInternal(ExoPlayerImplInternal.java:1847)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:876)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessageImpl(Handler.java:138)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:125)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:296)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:397)
+12-16 03:28:46.038  4029  4275 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:139)
+12-16 03:28:46.040  4029  6642 D CCodecBufferChannel: [c2.android.avc.decoder#418] MediaCodec discarded an unknown buffer
+12-16 03:28:46.040  4029  6642 D CCodecBufferChannel: [c2.android.avc.decoder#418] MediaCodec discarded an unknown buffer
+12-16 03:28:46.040  4029  6642 D CCodecBufferChannel: [c2.android.avc.decoder#418] MediaCodec discarded an unknown buffer

@@ -22,6 +22,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var fullscreenOrientation: FullscreenOrientationController
     private var wasInPip = false
     private lateinit var model: AppViewModel
+    private lateinit var playlists: PlaylistViewModel
     private lateinit var session: LocalPlaybackViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,11 +31,14 @@ class MainActivity : ComponentActivity() {
         model=ViewModelProvider(this,viewModelFactory { initializer {
             AppViewModel(createSavedStateHandle(),container.library,container.preferences,container.importer,container.libraryManager)
         } })[AppViewModel::class.java]
+        playlists=ViewModelProvider(this,viewModelFactory { initializer {
+            PlaylistViewModel(createSavedStateHandle(),container.playlists)
+        } })[PlaylistViewModel::class.java]
         pip = LocalVideoPipController(this,container.playback)
         restoreActive()
         fullscreenOrientation=FullscreenOrientationController(this,container.playback,savedInstanceState)
         lifecycleScope.launch {model.state.collect{fullscreenOrientation.setFullscreen(it.fullscreen&&it.playing!=null)}}
-        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip) }
+        setContent { YouPlayerTubeApp(model,session,pip.active,pip.message,::enterLocalVideoPip,playlists) }
     }
     private fun restoreActive() { container.playback.record?.let { model.attachPlayback(it,container.playback.player.currentPosition) } }
     override fun onStart() { super.onStart(); container.playback.markForeground(true); if (::model.isInitialized) restoreActive(); if(::fullscreenOrientation.isInitialized)fullscreenOrientation.setVisible(true) }

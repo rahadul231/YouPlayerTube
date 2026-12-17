@@ -11,7 +11,9 @@ private val Context.preferences by preferencesDataStore(name = "app_preferences"
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val database by lazy { YouPlayerTubeDatabase.open(appContext) }
-    val library: LibraryRepository = RoomLibraryRepository { database }
+    private val roomRepository = RoomLibraryRepository { database }
+    val library: LibraryRepository = roomRepository
+    val playlists: SavedPlaylistRepository = roomRepository
     private val documentAccess = com.youplayertube.app.platform.AndroidDocumentAccess(appContext)
     // Import and recovery must share this lock: rollback must not revoke a grant
     // concurrently adopted by a relink/remove/import through another use case.

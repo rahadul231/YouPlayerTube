@@ -1,0 +1,111 @@
+{
+  "run": 49800682255,
+  "run_number": 84,
+  "source_commit": "9b3823261649d5f97516f75fbf323321cb309536",
+  "counts": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifact_id": 16999289151,
+  "artifact_zip_sha256": "7b5921c0b95773353cce89e6551f54e0647bb78e55f1f04979dcf5ffb4ccdc95",
+  "files": [
+    {
+      "file": "codec-hardware-property.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1,
+      "retained_in_repository": true
+    },
+    {
+      "file": "emulator.log",
+      "sha256": "50d93ff5fb00e891f9c694689cfe976ba11fb2344a55c5c065ed198a21e4e3e9",
+      "bytes": 13905,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focus-close-1-logcat.txt",
+      "sha256": "d53833491799cf742b84c9ca2259a10a829c9aad513b539941b63f5bc41bb04e",
+      "bytes": 2432117,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focus-close-1.txt",
+      "sha256": "30cea6cba817cce288d90d8ac328385bf266b8c14e9a4ffb6c848fd87a9811a8",
+      "bytes": 4410,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-close-1.xml",
+      "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab",
+      "bytes": 380,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-close-2-logcat.txt",
+      "sha256": "d0c2d408095798e438f29aa10b26c501f9e4004bf5ace6c30bd175b545dc3885",
+      "bytes": 2409974,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focus-close-2.txt",
+      "sha256": "bff0862583093cfae3be60674f827eafd2b19686f8fc898fe7bc44f9ca7a1a5a",
+      "bytes": 4419,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-close-2.xml",
+      "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab",
+      "bytes": 380,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-close-3-logcat.txt",
+      "sha256": "1ac1d1de230b8de579626365ba8227927e1cebc92ba8894818a6cf75dadb1b84",
+      "bytes": 2958014,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focus-close-3.txt",
+      "sha256": "4688d6591c7eca24bbaa479c8beceec8f5d3caa041c3a5adb1ca07ad227516f3",
+      "bytes": 4426,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-close-3.xml",
+      "sha256": "198397244bc774d92b50a18557bb7e4eff9691d928c555142b6f4830c2b9d7ab",
+      "bytes": 380,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-ownership-logcat.txt",
+      "sha256": "e702645b7870ca0918806d3d3637eb8c1d16f0037801f0a3fb48610f6a63a331",
+      "bytes": 3483827,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focus-ownership.txt",
+      "sha256": "c4ab2a7f348e9d1d833660eff996c366f383b9c294ec6fe4afeb15cc75810f70",
+      "bytes": 6976,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focus-ownership.xml",
+      "sha256": "1aa9b6b10940eab6d77a34c859fa05fd0af3fa865e59f55c74299f35a9ea2802",
+      "bytes": 393,
+      "retained_in_repository": true
+    },
+    {
+      "file": "pip-focused-logcat.txt",
+      "sha256": "30810f29848481ca9387bff729825608437cf5ec22e0d3bbc498f1765c955a7f",
+      "bytes": 2958498,
+      "retained_in_repository": false
+    },
+    {
+      "file": "pip-focused-source.txt",
+      "sha256": "36df4f882f1287074138d4e309256ced20ecb6d113495aa6dc45a71d09783fd5",
+      "bytes": 41,
+      "retained_in_repository": true
+    }
+  ]
+}

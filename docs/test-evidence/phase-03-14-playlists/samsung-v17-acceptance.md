@@ -1,0 +1,9 @@
+# Samsung v17 acceptance — owner reported
+
+Recorded 2026-12-17. The owner states: “all listed playlist, persistence, playback, file-preservation, large-font, and TalkBack checks passed as owner-reported results.” Device: previously identified Samsung Galaxy J4+ SM-J415F, Android 9. This is physical/owner-reported acceptance, separate from CI88 automated results.
+
+The referenced [v17 checklist](../../phase-03-14-saved-playlists.md) covers an in-place update and retained Library/preferences; playlist create/rename, additions and duplicates, reorder/remove/delete; saved names/membership/order after restart; playing through the shared queue with Previous/Next/completion/fullscreen/rotation/PiP/background controls; preservation of Library entries, original files and the current queue during playlist edits/deletion; disposable missing-file/access/Locate and Library-membership recovery; large fonts and TalkBack. Record this as the owner's checklist acceptance, without inventing individual timings, spoken phrases or device logs.
+
+No independently inspected installed APK hash, certificate, screen recording or phone log was supplied in this confirmation. The delivered v17 APK/source/signature receipts remain in the [automated/delivery report](report.md). This supersedes prior pending v17 checklist statements only within the reported scope. It does not establish app-wide accessibility certification, switch access, incoming-call/headphone-disconnection handling, every codec/device, active playback restoration after process death, or future Favorites/Watch Later/history features. Those remain separate or unverified.
+
+The earlier encrypted signing-key backup and verified restoration remain separately [owner-reported](../phase-03-12-library-search/samsung-acceptance.md). No key, password, backup location, app data or private media is included or inspected here. No code, signing, storage or backup-policy change accompanies this record.

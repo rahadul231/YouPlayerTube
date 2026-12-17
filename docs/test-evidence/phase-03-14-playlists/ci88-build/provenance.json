@@ -1,0 +1,265 @@
+{
+  "run": 49867710752,
+  "head_commit": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "application_commit": "55b28408643f79a1aeea3ea01c0cdf20bdf145af",
+  "kind": "build",
+  "artifact_id": 17033781112,
+  "zip_sha256": "18e2bb1ef8f154dfb9f835183a3972cfb1ea51ebd28315934a9016aef4ecc27c",
+  "counts": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 25
+  },
+  "files": [
+    {
+      "file": "reports/branding/original-symbol-masks.png",
+      "bytes": 56440,
+      "sha256": "bfe9a3d8cb602c1dd5d32744cdaa34e8c6a47515c16153d88dc22f897f0c6bb5",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/lint-results-debug.html",
+      "bytes": 160276,
+      "sha256": "d5647f4975f5b30216a97247e7551b49212edf7c7401745214f38ec6b347cca7",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/lint-results-debug.sarif",
+      "bytes": 88669,
+      "sha256": "60a2e03ff3ed2f5ef755da2d17c71e3d3760775ba6bf9d92069ee92952591a64",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/lint-results-debug.txt",
+      "bytes": 13137,
+      "sha256": "084a5419db441fc38e2b9b88f93ca9e0461552044a1af35794b64264351fb954",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/lint-results-debug.xml",
+      "bytes": 24000,
+      "sha256": "40d328916dbd51cbe2db904d23292bd8c399ef269b7220cdd277974cf2a0e054",
+      "retained_in_repo": true
+    },
+    {
+      "file": "reports/signing/result.txt",
+      "bytes": 110,
+      "sha256": "da242ac84c4c3f04b7ee61cf6ec7b4a4811eb963960859a5f53d7501c54c08a5",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/signing/review.txt",
+      "bytes": 307,
+      "sha256": "d492743d2f692594c8aaef4056ac8dcb0d28006858812c3bdf65835861ae033f",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.AccessiblePaletteTest/index.html",
+      "bytes": 2819,
+      "sha256": "5684fafb4da88cfed072548be6236b6582d8a94bcc9bc0def5919c91ead0cba2",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.AppViewModelTest/index.html",
+      "bytes": 6886,
+      "sha256": "76119f060573243850d0ee3bc6183d7455b7c608347f4a1614881b83e5a63626",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.DisplayedVideoShapeTest/index.html",
+      "bytes": 4001,
+      "sha256": "69f8de7ae037d711ab1babc351b7856eeb9fe3739f4e84cfe36e443201362914",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryBrowseViewModelTest/index.html",
+      "bytes": 4207,
+      "sha256": "9694acfcd2d335de598953e4697caab037880754cc16050f3ddf647388415ada",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.LibraryRecoveryTest/index.html",
+      "bytes": 4903,
+      "sha256": "88f35055c7d4434f72c85856e95ffb1bbbe41787721054405a73ff41a1fe8e89",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.LocalMediaImportTest/index.html",
+      "bytes": 5522,
+      "sha256": "e6430835d2afb65cd8f5b38839d1a46a97992db1a253f8f2ff211391e34e1429",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.MediaMappingTest/index.html",
+      "bytes": 3781,
+      "sha256": "bcae56e0d8aff4d4eaeb9e4e76dd2bf2c89833fab847988d684d491cbe3b819b",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.MultipleImportTest/index.html",
+      "bytes": 4683,
+      "sha256": "78e7094a3be5ff84c21b112fc0b61b0a2bea9502a71aec213df948acc6821001",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.NavigationTest/index.html",
+      "bytes": 3978,
+      "sha256": "942489a0def4220660a6da51db95928fbb239e2cc776e0aa503eb1efbd8553c0",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.PlaybackQueueTest/index.html",
+      "bytes": 4311,
+      "sha256": "8a976f7f79789b2ac324d64eeed57b883118a97d8a76312067e59e92c3e4a01b",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.PreferencesPersistenceTest/index.html",
+      "bytes": 2858,
+      "sha256": "f0ba08490a47500c7d48a1c712fc1e6f565854ac0e16f8c853729b1b77e55311",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.SavedPlaylistTest/index.html",
+      "bytes": 5059,
+      "sha256": "1b00bf98cdb283ca337112c4321c188920357aeb4d2ab0c7f13fa42ae1161a49",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.SourceBoundaryTest/index.html",
+      "bytes": 4086,
+      "sha256": "c5335896e6049fc48cbe671939302aaa9b40cfa32ae4fe04ee15a8e8903f4d3c",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/com.youplayertube.app.VideoPictureInPictureTest/index.html",
+      "bytes": 3693,
+      "sha256": "d03e58fe8ddedc5ff187b4e40f3796553fcaa99dab3b90ffcc05f3bf4dc80a69",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/css/base-style.css",
+      "bytes": 2819,
+      "sha256": "57e77adec7c2caa9fea27fe15eb69f426edb930cc59ec48158457d7d07dbe4b5",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/css/style.css",
+      "bytes": 2166,
+      "sha256": "caee7b8535e0ae835c5fa62c7d97d3d79621792a7e626ecf7cab6077db85f9d7",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/index.html",
+      "bytes": 6492,
+      "sha256": "72f73477b89e58d16e7d225fb091680aac99377498d9ad1d4a900bc63f4cfb68",
+      "retained_in_repo": false
+    },
+    {
+      "file": "reports/tests/testDebugUnitTest/js/report.js",
+      "bytes": 9362,
+      "sha256": "1bbaf1762dcdd4f5b1f8f7ad9b398d24e53fdf12f9ddcd4c4c785458ecf4badd",
+      "retained_in_repo": false
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AccessiblePaletteTest.xml",
+      "bytes": 589,
+      "sha256": "cc56f95f17490297635e2cf22aa905406f69c68a7469ca2184ec34abd0af60ad",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.AppViewModelTest.xml",
+      "bytes": 2480,
+      "sha256": "95716ec3431a2b4e4c30b641f889fb24574d0a8439ac93b9be25412fcdf35da0",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.DisplayedVideoShapeTest.xml",
+      "bytes": 1171,
+      "sha256": "2edc547f0306a78e4d1915194b089bc91155e46773b04fff4d9d77da7bdbbd59",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryBrowseViewModelTest.xml",
+      "bytes": 1292,
+      "sha256": "9a92d976ac6516fea81d95114c02f99464b7eb82802e2eb803a3fa87462f2577",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LibraryRecoveryTest.xml",
+      "bytes": 1583,
+      "sha256": "f9a1c353ccfc8cc9af7b71d7316195dce50a857f0b3d91bd7804b8c030742618",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.LocalMediaImportTest.xml",
+      "bytes": 1885,
+      "sha256": "9beed63bb590a6df45a53a0967f56c88c2e780232db8add0cbb62dd381d6740b",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MediaMappingTest.xml",
+      "bytes": 1025,
+      "sha256": "6aeb6c23647f1696659c8efcbd3f2768c17773863c733798963a9cc2f8b221cc",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.MultipleImportTest.xml",
+      "bytes": 1472,
+      "sha256": "5b3a01080ae115b66b4e5d43142f49ad4a2dd8a8f94ec03f1c9a482cec58a690",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.NavigationTest.xml",
+      "bytes": 1101,
+      "sha256": "b3712d56835916992526c0d4ee505f4d654806f367b47c1077cb4edfb1a07ff0",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PlaybackQueueTest.xml",
+      "bytes": 1287,
+      "sha256": "40d32f043f4fcb6d43d0f7a4912f43f3420910a3b36e4407f9d817f56724c8e0",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.PreferencesPersistenceTest.xml",
+      "bytes": 616,
+      "sha256": "43016b4eab7e6ac0796918a2481f441ba33143b5d70a50f8df800ab58f21e2f8",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SavedPlaylistTest.xml",
+      "bytes": 1644,
+      "sha256": "a543786b61cd28a429e1427315e5a79ba181509e69b84c5d1e3abf30bf2f5ad6",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.SourceBoundaryTest.xml",
+      "bytes": 1181,
+      "sha256": "45c9b14be47a717544657ea161f21f93b7c2f384c7142cf382826106966642b1",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/TEST-com.youplayertube.app.VideoPictureInPictureTest.xml",
+      "bytes": 1031,
+      "sha256": "0a0dafe0f6224d34169d9c33c22335501b56c94bb6b600b2fd13eca3163ec5fb",
+      "retained_in_repo": true
+    },
+    {
+      "file": "test-results/testDebugUnitTest/binary/output-events.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_repo": false
+    },
+    {
+      "file": "test-results/testDebugUnitTest/binary/results-generic.bin",
+      "bytes": 13748,
+      "sha256": "590378f003ccdd38e20b3fc15f98763b83de7de8e87e02436f32f6af87628da4",
+      "retained_in_repo": false
+    }
+  ]
+}

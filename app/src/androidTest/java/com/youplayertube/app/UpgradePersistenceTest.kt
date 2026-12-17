@@ -26,6 +26,12 @@ class UpgradePersistenceTest {
                 context.contentResolver.call(control,"grant",name,null)
                 assertTrue(importer.import("content://com.youplayertube.app.test.recovery/$name") is ImportResult.Imported)
             }
+            // These DAO APIs also exist in the delivered v16 baseline. Seed an
+            // actual old-schema playlist before APK replacement, not only after it.
+            db.library().savePlaylist(PlaylistEntity("upgrade-playlist","Retained playlist",42))
+            db.library().clearEntries("upgrade-playlist")
+            db.library().addEntries(listOf(PlaylistEntryEntity("upgrade-playlist",localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")),0),
+                PlaylistEntryEntity("upgrade-playlist","upgrade-fixture",2)))
         } finally { db.close() }
         val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/upgrade.wav")
         val control=android.net.Uri.parse("content://com.youplayertube.app.test.recovery.control")
@@ -38,6 +44,11 @@ class UpgradePersistenceTest {
         val db=YouPlayerTubeDatabase.open(context)
         try {
             assertEquals("Upgrade fixture",db.library().find("upgrade-fixture")!!.title)
+            db.openHelper.readableDatabase.query("SELECT name,createdAt FROM playlists WHERE id='upgrade-playlist'").use { cursor ->
+                assertTrue(cursor.moveToFirst());assertEquals("Retained playlist",cursor.getString(0));assertEquals(42L,cursor.getLong(1))
+            }
+            assertEquals(listOf(localMediaId(LocalUri("content://com.youplayertube.app.test.recovery/upgrade-b.mp4")),"upgrade-fixture"),db.library().entries("upgrade-playlist").map{it.mediaId})
+            assertEquals(listOf(0,2),db.library().entries("upgrade-playlist").map{it.position})
             for (name in listOf("upgrade-a.wav","upgrade-b.mp4","upgrade-c.flac")) {
                 val uri=android.net.Uri.parse("content://com.youplayertube.app.test.recovery/$name")
                 assertEquals(name,db.library().find(localMediaId(LocalUri(uri.toString())))!!.title)

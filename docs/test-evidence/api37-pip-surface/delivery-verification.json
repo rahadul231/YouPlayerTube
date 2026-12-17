@@ -1,0 +1,36 @@
+{
+  "application_commit": "9b3823261649d5f97516f75fbf323321cb309536",
+  "baseline_main": "9ff8406b9eee696147659e6232e92a05aed45285",
+  "production_changes": [
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt",
+    "app/build.gradle.kts (version only)"
+  ],
+  "protected_unchanged": [
+    "app/src/main/AndroidManifest.xml",
+    "app/schemas",
+    "app/src/main/java/com/youplayertube/app/data",
+    "gradle/libs.versions.toml",
+    "gradle/wrapper",
+    "docs/requirements.md",
+    "artwork/launcher"
+  ],
+  "owner_apk": {
+    "filename": "YouPlayerTube-0.0.17-phase03.13-v16-9b382326.apk",
+    "version_code": 16,
+    "version_name": "0.0.17-phase03.13",
+    "package": "com.youplayertube.app",
+    "sha256": "6680d050fdf94cd894ad14c2f8377b90649bedab35b5e4723fe44ade6462ce7b",
+    "public_signer_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+    "build": "Cloud wrapper assembleDebug; existing-key fail-closed init guard; success 37 tasks/26 executed/11 up-to-date",
+    "note": "Compiler daemon failed, Gradle automatically used non-daemon fallback and assembly completed. This is not native-test execution. No private key or password included.",
+    "size_bytes": 16477536,
+    "direct_certificate_comparison": "Retained delivered v14 APK and current v16 APK verified by apksigner and have identical public signer SHA256; installed v15 is owner-reported, not phone-inspected.",
+    "full_cloud_build_log_sha256": "7a60db1d475c342b01dbad61e3f9409f830837903759d149fd9377a915978aa1",
+    "proposed_github_download_url": "https://github.com/rahadul231/YouPlayerTube/releases/download/phase-03.13-v16-pip-surface-test/YouPlayerTube-0.0.17-phase03.13-v16-9b382326.apk",
+    "github_upload_status": "BLOCKED: enforced published network policy denies uploads.github.com; no release/tag exists",
+    "chat_download_path": "/workspace/work/phase0313-delivery/YouPlayerTube-0.0.17-phase03.13-v16-9b382326.apk"
+  },
+  "verification_run": 49803811086,
+  "test_revision": "9e77cbc8ce765f992d3da7a50ffd2041b571fa84",
+  "ci_payload_comparison": "All392 uncompressed entries identical to tested CI84 APK; see separate receipt"
+}

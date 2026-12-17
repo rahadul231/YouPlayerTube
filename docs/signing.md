@@ -2,7 +2,7 @@
 
 ## Current procedure — 2026-12-12
 
-The owner independently started a fresh Cloud-signed installation on 2026-12-08. Its current update identity is the existing Cloud **test/debug** certificate, not Actions build#9. Package remains `com.youplayertube.app`; latest owner-reported installed code15 (see the scoped [Samsung acceptance](test-evidence/phase-03-12-library-search/samsung-acceptance.md)). Public SHA-256 certificate digest:
+The owner independently started a fresh Cloud-signed installation on 2026-12-08. Its current update identity is the existing Cloud **test/debug** certificate, not Actions build#9. Package remains `com.youplayertube.app`; latest owner-reported installed code17 (see the scoped [Samsung v17 acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md)). Public SHA-256 certificate digest:
 
 `1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2`
 

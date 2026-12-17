@@ -1,0 +1,42 @@
+{
+  "run": 49864291028,
+  "head": "7df1ba7ff51c2da502538f39d5181e508de86541",
+  "application_source": "9334e69272c808ae2b4822804b34200ec2860493",
+  "checkout": "282a0c64a872a1fca8c17eb745af08ae5c9574f1",
+  "artifact_id": 17031791286,
+  "artifact_zip_sha256": "ebc3190fd4f796411f68f2b9fda4c79696566f737ff5467623e4d693c8e29e79",
+  "counts": {
+    "name": "AndroidJUnitRunner",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "files": [
+    {
+      "file": "TEST-playlist-focused.xml",
+      "bytes": 1562,
+      "sha256": "6aa494cb2a7af0bd0d99043d2c7926ba606023c237d9a1b054b2413e2690a5f0"
+    },
+    {
+      "file": "emulator.log",
+      "bytes": 13662,
+      "sha256": "ca74e8c45125a7b798b57fdbdb4d4e4fe3dccf537ecb41f817795bc8560ac9d8"
+    },
+    {
+      "file": "playlist-focused-logcat.txt",
+      "bytes": 1894778,
+      "sha256": "248f603e4862ed84cad9c18b927746e520268496b559c77d529baa2df0eb8b97"
+    },
+    {
+      "file": "playlist-focused-source.txt",
+      "bytes": 41,
+      "sha256": "2eba3f990d7cb99eb9493941df7a3dbb50606cf486d5beffbd937d5714dc7496"
+    },
+    {
+      "file": "playlist-focused.txt",
+      "bytes": 7358,
+      "sha256": "4359a33071c0248554c283ea94728b0481361586b32b21d9ea55a65b82124253"
+    }
+  ]
+}
