@@ -108,3 +108,8 @@ PR22 has a branch-specific API28/36/37 SQLite/UI focus matrix before the require
 
 
 Phase03.15 CI98 atfee0b1c passes114JVM,11focused and92fullAndroid cases perAPI28/36/37 plus all upgrade/restart gates. CI lint0errors/26warnings. Native input-focus readiness, original text/query/focus assertions and fixed StateFlow request identity are described with raw before/after evidence in the feature report. The final docs-only commit reuses exact-source results without claiming another execution.
+
+
+## Phase03.16 playback-history checks
+
+New8JVM cases exercise actual-play edges, disabled/error settings, ordered pending writes versus clear/remove, pagination/search/task restore and recovery. New12Android cases (7real SQLite/preferences,4UI,1native background/PiP) gate fullAPI28/36/37 regressions. Native/UI paths include paused opening versus actual playback, Library/playlist/Favorites/Watch Later/queue completion, media notifications and PiP remote controls, metadata/file/grant preservation, >100 entries and actual replay, relink/cascade, schema1 disk reopen and200% fonts. No history-codec support expansion is claimed; existing media-format support still depends on container/codecs/device. Native execution is in Actions, not this Cloud without KVM. See [actual counts/failed/unrun evidence](test-evidence/phase-03-16-history/report.md).

@@ -38,8 +38,8 @@ class PlaybackHistoryUiTest {
     private fun history(id:String)=runBlocking{repo.historyItem(id)}
     private fun page()=runBlocking{repo.observeHistory(HistoryQuery()).filterIsInstance<LoadState.Ready<HistoryPage>>().first().value}
     private fun scroll(matcher:SemanticsMatcher):SemanticsNodeInteraction {
-        waitFor("history/Library loading") {listOf("Loading library…","Loading playback history…").all{compose.onAllNodesWithText(it).fetchSemanticsNodes().isEmpty()}}
-        val tag=listOf("history-list","playlist-list","collection-list","library-list").first{compose.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty()}
+        waitFor("history/Library loading") {listOf("Loading library…","Loading playback history…","Loading playlists…","Loading playlist…").all{compose.onAllNodesWithText(it).fetchSemanticsNodes().isEmpty()}}
+        val tag=listOf("history-list","playlist-target-list","saved-playlist-list","collection-list","library-list").first{compose.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithTag(tag).performScrollToNode(matcher)
         return compose.onNode(matcher and hasAnyAncestor(hasTestTag(tag))).performScrollTo().assertIsDisplayed()
     }
@@ -52,10 +52,26 @@ class PlaybackHistoryUiTest {
     private fun open(s:ActivityScenario<MainActivity>){describe("Open playback history");waitFor("history ready"){var ok=false;s.onActivity{ok=ViewModelProvider(it)[PlaybackHistoryViewModel::class.java].state.value.data is LoadState.Ready};ok}}
     private fun search(s:ActivityScenario<MainActivity>,text:String){
         val field=scroll(hasTestTag("history-search-input"));field.performClick().assertIsFocused()
+        val native=instrument.uiAutomation.rootInActiveWindow
+        if(native!=null)try {
+            val focused=native.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT)
+            if(focused!=null)try{println("HISTORY_EDITOR class=${focused.className} editable=${focused.isEditable} focused=${focused.isFocused} description=${focused.contentDescription} hint=${focused.hintText}")}finally{focused.recycle()}
+        }finally{native.recycle()}
         waitFor("native history editor focus"){
             val root=instrument.uiAutomation.rootInActiveWindow ?: return@waitFor false
             try{val input=root.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT) ?: return@waitFor false
-                try{input.isFocused&&input.isEditable&&input.contentDescription?.contains("Search playback history")==true}finally{input.recycle()}}finally{root.recycle()}
+                try {
+                    // A focused virtual editor may expose its label on a merged
+                    // ancestor. Associate its window with this dialog, not an
+                    // optional description on exactly that native child node.
+                    fun contains(node:android.view.accessibility.AccessibilityNodeInfo):Boolean {
+                        if(listOf(node.text,node.contentDescription,node.hintText).any{it?.contains("Search playback history")==true})return true
+                        for(i in 0 until node.childCount){val child=node.getChild(i) ?: continue;try{if(contains(child))return true}finally{child.recycle()}}
+                        return false
+                    }
+                    val window=root.window ?: return@waitFor false
+                    try{window.isFocused&&contains(root)&&input.isFocused&&input.isEditable}finally{window.recycle()}
+                }finally{input.recycle()}}finally{root.recycle()}
         }
         field.performTextReplacement(text);field.assertTextContains(text);field.performImeAction()
         waitFor("history query/focus completion"){var ok=false;s.onActivity{val v=ViewModelProvider(it)[PlaybackHistoryViewModel::class.java].state.value;ok=v.search==text&&v.data is LoadState.Ready};ok&&runCatching{field.assertIsNotFocused();true}.getOrDefault(false)}
@@ -73,7 +89,7 @@ class PlaybackHistoryUiTest {
         ActivityScenario.launch(MainActivity::class.java).use{s->
             s.onActivity{engine.open(a,0,false);ViewModelProvider(it)[AppViewModel::class.java].attachPlayback(a,0)}
             waitFor("paused file ready"){main{engine.player.playbackState==Player.STATE_READY&&!engine.player.isPlaying}}
-            assertNull(history(a.id));compose.onNodeWithText("Play").assertIsDisplayed().performClick()
+            assertNull(history(a.id));compose.onNodeWithContentDescription("Play").assertIsDisplayed().assertIsEnabled().performClick()
             waitFor("actual Library playback recorded"){main{engine.player.isPlaying}&&history(a.id)!=null};val first=history(a.id)!!.lastPlayedAt;val player=main{engine.player}
             closePlayer();library(s);open(s);describe("Replay ${a.title} from history")
             waitFor("history replay"){main{engine.currentId==a.id&&engine.player.isPlaying}&&(history(a.id)?.lastPlayedAt ?: 0)>first}

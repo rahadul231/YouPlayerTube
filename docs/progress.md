@@ -508,3 +508,6 @@ AUTHORIZED / PLANNED: [local playback history](phase-03-16-playback-history.md),
 
 
 Phase03.16 implementation checkpoint: shared-engine actual-play recording, latest-per-item Roomv1 history, bounded newest-first/search browsing, replay/remove/confirmed clear and persistent default-on opt-out are IMPLEMENTED. InitialCloud build executed122JVM with121pass/1retry-state failure; raw evidence preserved and lint incomplete. ExplicitRetry is corrected to issue an immediate non-debounced request; affected8JVM nowpass,build/app+testAPKassembly andlint0errors19warningspass. New12Android cases compile but remain runtimeUNRUN pending Actions. Large-font typing/relink-grant test corrections are being compiled. No APK delivery, PR22merge or Play publication.
+
+
+Phase03.16 nativeCI99 FAILED at6cf3356:12executed/7SQLite-preferencespass/5UI-nativefail perAPI28/36/37,0errors/skips. Full122JVM/104Android-perplatform/update/restart jobsSKIPPED/UNRUN. Supported test corrections address optional native editor label ownership, actual icon/list selectors and notification-based return after real Home/lock; original data/playback/query/focus/assertions andbudgets retained. Appcode unchanged. Raw failure evidence preserved. FinalsourceCloudassembly/lint0errors19warningspass; corrected focused runtime pending.

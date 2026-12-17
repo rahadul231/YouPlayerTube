@@ -1,6 +1,6 @@
 # Current application architecture
 
-Updated 2026-12-13. This describes the YPT-019 review branch, version15. Earlier milestone plans are history, not competing current ownership rules. See [handover](developer-handover.md) for the correct branch, [requirements](requirements.md) for scope and [progress](progress.md) for evidence.
+Current review architecture: Phase03.16 / version19 on codex/playback-history, based on all of unmerged PR22/c2062cd. Main remains4725cb6. [Actual status/evidence](test-evidence/phase-03-16-history/report.md); earlier sections retain their historical milestones.
 
 ## Modules and boundaries
 
@@ -78,3 +78,10 @@ Collection request identity: each open/close/query/page request has a process-lo
 
 
 CI97 diagnostic clarification: its filter failure was Ready data with empty field/query, distinct from the deterministic request-conflation Loading bug. Android tests now establish native editable input focus before SetText and retain actual text/model/focus assertions. CI98 verifies both corrections; the final report preserves each diagnosis and its causal limits.
+
+
+## Phase03.16 — actual-play local history
+
+PlaybackEngine calls one app-scoped PlaybackHistoryRecorder from Media3 onEvents with actual isPlaying plus selected audio/video tracks and a native item-transition token. No UI-open/progress heartbeat recording. A FIFO serializes records/metadata edits/preference writes; each record checks durable history_recording before storage, so failed reads do not enable recording by default. The recorder has no player control API and cannot stop playback on a history-storage error.
+
+PlaybackHistoryRepository supplies bounded newest-first pages, stable current-item resolution and latest/clear/remove writes. RoomLibraryRepository groups existing v1 events for reads, reuses latest identity/consolidates that media ID only on actual playback, and preserves older timestamps against delayed events. No schema migration/destructive fallback. PlaybackHistoryViewModel owns saved open/query/page, immediate explicit Retry, pending/errors/confirmation; dialog Search has a non-editor focus target and keeps its editor mounted while typing. UI replay enters the same canonical queue. MainActivity/manual DI owns only UI models; app scope owns recorder/player across background/PiP/recreation. History data is durable; the active session queue remains separately ephemeral after process termination.

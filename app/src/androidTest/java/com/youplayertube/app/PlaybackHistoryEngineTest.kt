@@ -37,6 +37,7 @@ class PlaybackHistoryEngineTest {
     @After fun cleanup(){shell("input keyevent 224");shell("wm dismiss-keyguard");main{engine.close()};runBlocking{for(m in listOf(audio,video))container.library.removeMetadata(m.id);container.preferences.setBackgroundPlayback(oldPrefs.backgroundPlayback);container.historyRecorder.setRecording(oldPrefs.historyRecording)}}
     @Test fun backgroundNotificationAndPipControlsUseActualPlaybackAndClearCannotStopOrResurrectIt(){
         ActivityScenario.launch(MainActivity::class.java).use{s->
+            lateinit var activity:MainActivity;s.onActivity{activity=it};val task=main{activity.taskId}
             waitFor("background enabled"){main{engine.backgroundEnabled}}
             main{engine.startLibraryQueue(listOf(audio.id,video.id))}
             waitFor("foreground audio history"){main{engine.currentId==audio.id&&engine.player.isPlaying}&&latest(audio.id)!=null}
@@ -50,9 +51,13 @@ class PlaybackHistoryEngineTest {
             controls.pause();waitFor("notification pause"){main{!original.isPlaying}}
             controls.play();waitFor("notification resume history"){main{original.isPlaying}&&(latest(audio.id)?.lastPlayedAt ?: 0)>first}
             controls.skipToNext();waitFor("background queue Next history"){main{engine.currentId==video.id&&original.isPlaying}&&latest(video.id)!=null}
-            shell("input keyevent 224");shell("wm dismiss-keyguard");s.moveToState(Lifecycle.State.RESUMED)
+            shell("input keyevent 224");shell("wm dismiss-keyguard")
+            // Home put the actual task behind the launcher. Exercise the app's
+            // real notification return path rather than forcing Scenario state.
+            requireNotNull(notification()!!.notification.contentIntent).send()
+            waitFor("notification did not restore the same Activity"){main{engine.foreground&&activity.lifecycle.currentState==Lifecycle.State.RESUMED}}
+            s.onActivity{assertSame(activity,it);assertEquals(task,it.taskId)}
             waitFor("video renderer ready"){main{original.isPlaying&&original.videoSize.width>0}}
-            lateinit var activity:MainActivity;s.onActivity{activity=it}
             main{assertTrue(activity.enterLocalVideoPip())};waitFor("native PiP"){main{activity.isInPictureInPictureMode&&engine.pictureInPicture&&original.isPlaying}}
             assertSame(original,main{engine.player});val beforePause=latest(video.id)!!.lastPlayedAt
             waitFor("PiP Pause action"){main{activity.pictureInPictureActions.any{it.title.toString()=="Pause"}}}

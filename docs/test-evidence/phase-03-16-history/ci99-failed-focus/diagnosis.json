@@ -1,0 +1,14 @@
+{
+  "run": 50136007648,
+  "source": "6cf3356824f78b2144a4f88a60c174b595ad1c82",
+  "overall": "FAILED",
+  "each_API": "12executed,7SQLite/preferencespassed,5UI/nativecasesfailed,0errors/skips",
+  "causes": [
+    "Editor test requires optional native focused-node contentDescription; Compose field focus already passes. Replace optional-node label assumption with correct dialog-window association while retaining focused/editable and text/query/focus checks.",
+    "Play control is an icon/contentDescription; Text selector targets hidden stock PlayerView Play control. Use actual accessible Play action.",
+    "Playlist helper uses nonexistent playlist-list tag and searches Library behind the modal; use actual saved-playlist-list and loading-state readiness.",
+    "ActivityScenario.moveToState(RESUMED) cannot bring the real Home/lock-backgrounded task forward; native background recording/notification/Next assertions reached before failure. Return via the existing notification contentIntent and assert same Activity/task/player."
+  ],
+  "unrun": "Full122JVM/build/lint and104Android perplatform/update/restart jobs skipped by focus gate; PiP part of failed native case not reached",
+  "application_changes_for_these_fixes": "None; test corrections retain original assertions/time limits, no retry-only pass claimed"
+}

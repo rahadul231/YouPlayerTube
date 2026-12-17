@@ -83,3 +83,8 @@ For each change:
 Current priorities are in the [release plan](release-readiness-plan.md): preserve verified local playback, finish device recovery/accessibility/interruption checks, then separately approve remaining functional milestones and production release gates. Session queue persistence, collection workflows, search/pagination, sleep/repeat/shuffle, most settings, authorized downloads and YouTube integration are not silently supplied by this documentation. About-screen milestone copy can lag APK metadata; verify identity from package metadata, not that string.
 
 [Handover verification](test-evidence/developer-handover/report.md) records what was actually tried. A successful provisioned Linux clone check does not prove an unprovisioned OS setup, Windows build or independent developer walkthrough.
+
+
+## Phase03.16 handover
+
+PR23/codex/playback-history depends on all of still-unmerged PR22/c2062cd; do not reapply patches or merge either without approval. Version19/name0.0.20-phase03.16. Reuse existing Roomv1/history table and the shared engine. Recording is application scoped, actual-playing/selected-track gated, serialized with metadata edits, and privacy-controlled by DataStore history_recording (defaultON, OFF retains rows). New UI code must not introduce a second recorder/player. Explicit Retry bypasses typing debounce; search must remain mounted/focused at200% fonts. [Architecture](architecture.md), [current evidence](test-evidence/phase-03-16-history/report.md), [scope](phase-03-16-playback-history.md).

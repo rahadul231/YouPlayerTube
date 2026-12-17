@@ -39,3 +39,6 @@ Rollback means a reviewed forward fix with a higher versionCode and compatible s
 
 
 Phase03.15 review artifact: `YouPlayerTube-0.0.19-phase03.15-v18-fee0b1cc.apk`, tested sourcefee0b1cc41b80efe3ff4a9671dba88d02100e2ed. Existing owner certificate matches17; all392payloads match CI98. [Receipt and exact checksum](test-evidence/phase-03-15-collections/ci98-owner-delivery.json). Choose Update; never substitute the differently signed CI APK or uninstall to resolve an unexpected mismatch. No production-key or backup-policy change.
+
+
+Phase03.16 targets an in-place owner v18→v19 test update, keeping the existing owner certificate, package, Roomv1, Library/collections/playlists/grants and backup policy. History is local-only and recording defaultsON when its new preference key is absent; OFF retains existing history, and subsequent actual play/resume after enabling can record. No production signing transition is authorized. APK identity/payload and actual update evidence must pass before delivery; [current report](test-evidence/phase-03-16-history/report.md).
