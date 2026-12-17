@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.SavedCollectionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-17T07:22:12.186Z" hostname="ip-10-0-140-139" time="0.079">
+  <properties/>
+  <testcase name="reopeningAfterFailedObservationRestartsReadsForTheNewCategory" classname="com.youplayertube.app.SavedCollectionTest" time="0.023"/>
+  <testcase name="removedMembershipAndLibraryRowsArePrunedBeforeQueueLaunch" classname="com.youplayertube.app.SavedCollectionTest" time="0.01"/>
+  <testcase name="categoryWindowsAreIndependentAndSortChangesResetPagesWithoutLosingSelection" classname="com.youplayertube.app.SavedCollectionTest" time="0.015"/>
+  <testcase name="failedAndConcurrentWritesKeepMembershipAndDoNotReportSuccess" classname="com.youplayertube.app.SavedCollectionTest" time="0.004"/>
+  <testcase name="selectionLimitDoesNotLimitStoredCollectionAndExternalSourcesCannotBeQueued" classname="com.youplayertube.app.SavedCollectionTest" time="0.006"/>
+  <testcase name="lateWriteCannotClearNewCategorySelectionOrCloseItsBrowser" classname="com.youplayertube.app.SavedCollectionTest" time="0.005"/>
+  <testcase name="boundedBrowsingSearchAndSavedTaskKeepSelectionsBeyondFirstHundred" classname="com.youplayertube.app.SavedCollectionTest" time="0.008"/>
+  <testcase name="rapidSearchCancelsObsoleteReadAndDoesNotShowOldResults" classname="com.youplayertube.app.SavedCollectionTest" time="0.004"/>
+  <testcase name="storageFailuresNeverBecomeEmptySuccessOrLaunchPlaybackAndRetryRecovers" classname="com.youplayertube.app.SavedCollectionTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

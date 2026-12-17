@@ -6,6 +6,7 @@ import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.Player
 import androidx.test.core.app.ActivityScenario
@@ -32,6 +33,7 @@ class SavedCollectionUiTest {
     private val ids=listOf("collection-ui-a","collection-ui-b","collection-ui-c")
     private val cleanupIds=mutableSetOf<String>()
     private lateinit var previousPrefs:AppPreferences
+    private var automationFlags=0
     private fun <T> main(block:()->T):T {val v=AtomicReference<T>();instrument.runOnMainSync{v.set(block())};return v.get()}
     private fun shell(command:String)=ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
     private fun waitFor(label:String,block:()->Boolean){try{compose.waitUntil(25000,block)}catch(cause:Throwable){throw AssertionError(label,cause)}}
@@ -56,17 +58,44 @@ class SavedCollectionUiTest {
     private fun open(scenario:ActivityScenario<MainActivity>,kind:SavedCollectionKind,query:String="Collection UI") {
         description("Open ${kind.label}")
         val search=scrollTo(hasTestTag("collection-search-input"))
+        // Compose can expose the new dialog before Android transfers native input
+        // focus from the dismissed window, especially after large-font recreation.
+        waitFor("native ${kind.label} window did not receive focus") {nativeSearchWindowFocused(kind)}
         search.performTextReplacement(query)
         waitFor("collection filter not applied") {
             var ready=false;scenario.onActivity {val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ready=s.kind==kind&&s.search==query&&s.data is LoadState.Ready};ready
         }
+        imeSearch(search,kind.label)
+    }
+    private fun nativeSearchWindowFocused(kind:SavedCollectionKind):Boolean {
+        fun containsSearch(node:android.view.accessibility.AccessibilityNodeInfo):Boolean {
+            if(node.text?.contains("Search ${kind.label}")==true || node.contentDescription?.contains("Search ${kind.label}")==true)return true
+            for(i in 0 until node.childCount) {
+                val child=node.getChild(i) ?: continue
+                try {if(containsSearch(child))return true} finally {child.recycle()}
+            }
+            return false
+        }
+        val root=instrument.uiAutomation.rootInActiveWindow ?: return false
+        try {val window=root.window ?: return false;try{return window.isFocused&&containsSearch(root)}finally{window.recycle()}}
+        finally{root.recycle()}
+    }
+    private fun imeSearch(search:SemanticsNodeInteraction,label:String) {
+        val start=android.os.SystemClock.elapsedRealtime()
         search.performImeAction()
+        fun focused()=runCatching{search.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused)}.getOrNull()
+        println("COLLECTION_IME $label initialFocused=${focused()}")
+        waitFor("Search did not clear dialog field focus") {focused()==false}
+        println("COLLECTION_IME $label settledFocused=${focused()} elapsedMs=${android.os.SystemClock.elapsedRealtime()-start}")
         search.assertIsNotFocused()
     }
     private fun hash(uri:String)=context.contentResolver.openInputStream(android.net.Uri.parse(uri))!!.use {
         java.security.MessageDigest.getInstance("SHA-256").digest(it.readBytes()).toList()
     }
     @Before fun prepare(){
+        val info=instrument.uiAutomation.serviceInfo;automationFlags=info.flags
+        info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+        instrument.uiAutomation.serviceInfo=info
         shell("input keyevent 224");shell("wm dismiss-keyguard");main{engine.close()}
         runBlocking {
             previousPrefs=container.preferences.preferences.first();container.preferences.setLibrarySort(LibrarySort.NAME);container.preferences.setBackgroundPlayback(false)
@@ -77,7 +106,7 @@ class SavedCollectionUiTest {
         cleanupIds+=ids
         assertEquals(18,context.packageManager.getPackageInfo(context.packageName,0).versionCode)
     }
-    @After fun cleanup(){main{engine.close()};runBlocking{cleanupIds.forEach{library.removeMetadata(it)};container.preferences.setLibrarySort(previousPrefs.librarySort);container.preferences.setBackgroundPlayback(previousPrefs.backgroundPlayback)}}
+    @After fun cleanup(){try{main{engine.close()};runBlocking{cleanupIds.forEach{library.removeMetadata(it)};container.preferences.setLibrarySort(previousPrefs.librarySort);container.preferences.setBackgroundPlayback(previousPrefs.backgroundPlayback)}}finally{val info=instrument.uiAutomation.serviceInfo;info.flags=automationFlags;instrument.uiAutomation.serviceInfo=info}}
     @Test fun libraryActionsAndBothCollectionsPlayThroughSameOrderedQueueWithoutAutoRemoval(){
         ActivityScenario.launch(MainActivity::class.java).use {scenario->
             startLibrary(scenario)
@@ -141,8 +170,7 @@ class SavedCollectionUiTest {
             description("Select ${browse[120].title} in Favorites for queue")
             val search=scrollTo(hasTestTag("collection-search-input"))
             search.performTextReplacement("Collection browse 120")
-            search.performImeAction()
-            search.assertIsNotFocused()
+            imeSearch(search,"Favorites browse")
             scrollTo(hasText(browse[120].title));scrollTo(hasText("Sort by type") and hasClickAction()).performClick()
             waitFor("search/sort lost selection"){
                 var ok=false;scenario.onActivity{val s=ViewModelProvider(it)[SavedCollectionViewModel::class.java].state.value;ok=s.selection==listOf(browse[0].id,browse[120].id)&&s.data is LoadState.Ready};ok

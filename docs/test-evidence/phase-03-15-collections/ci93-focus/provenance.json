@@ -1,0 +1,27 @@
+{
+  "id": 17090264034,
+  "name": "collections-focused-reports",
+  "digest": "sha256:c466ffa896050f7dcbbb692329585eea86c9541d84cee420460a5970e45946b8",
+  "run": 49999087966,
+  "head": "ebc5e28c1b1ae8afe91713da12b3905a33d7e7d1",
+  "counts": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "Real Android9/API28 instrumented SQLite/UI execution, not compilation",
+  "case_names": [
+    "staleInvalidAndProviderAddsFailWithoutLosingExistingRowsOrLegacyReferences",
+    "libraryDeletionCascadesBothMembershipsWithoutChangingOtherMediaOrHistory",
+    "duplicateAddsAndMembershipRemovalPreserveActualOriginalBytesLibraryAndGrant",
+    "relinkAndMetadataChangesRefreshCollectionsWithoutLosingStableMembership",
+    "onDiskV1MembershipsAndFirstAddedDatesSurviveReopen",
+    "corruptDatabaseIsAnExplicitFailureAndOriginalBytesAreNeverReset",
+    "everyMembershipIsPagedSearchableAndSortedBeyondFirstHundred",
+    "accessibleRemovalAtTwoHundredPercentBothOrientationsPreservesOtherCollectionAndFile",
+    "browseAndSearchPastHundredActuallyPlaysHiddenSelectionAndKeepsLibraryWindow",
+    "libraryActionsAndBothCollectionsPlayThroughSameOrderedQueueWithoutAutoRemoval",
+    "missingAccessAndFailedRelinkStayVisibleQueueSkipsAndLibraryCascadeRefreshes"
+  ]
+}
