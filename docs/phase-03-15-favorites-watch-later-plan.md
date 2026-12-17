@@ -51,3 +51,8 @@ Suggested Samsung check after a future implementation: update in place; add the 
 ## Owner implementation approval — 2026-12-17
 
 Owner explicitly approved Favorites/Watch Later implementation after merging19 at58011d7. Unchanged head and202documentation-only paths verified; merge commit4725cb6a77964a3021f0c8da6fc66f55d2267a63 preserves213991a+58011d7 parents and exact candidate tree. Main CI91 is running; feature code is held until its required gates pass. New branch codex/local-collections starts at that actual main. Existing key/package/data preserved, history separate, no Play publication. [Progress](progress.md).
+
+
+## Implementation checkpoint
+
+MainCI91 has completed successfully before feature coding. The collection workflow is now IMPLEMENTED on codex/local-collections;112JVM tests have executed successfully and all11new Android SQLite/UI cases compile. Native focus, full regressions, upgrade/restart and owner-signature/payload delivery verification remain pending. See [actual report](test-evidence/phase-03-15-collections/report.md); these are not yet runtime/device passes. The original coding-approval and RUNNING statements above are historical checkpoints, superseded within this scope.
