@@ -1,0 +1,35 @@
+[
+  {
+    "archive_path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+    "tracked_copy": "ci100/android-api-28-reports/TEST-device.xml",
+    "sha256": "2cf39d45f8d15f2a51d64eb22f5dd58564fb2d7e02062fc2efbb92a885bf592a",
+    "counts": {
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "archive_path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+    "tracked_copy": "ci100/android-api-36-reports/TEST-device.xml",
+    "sha256": "2cf39d45f8d15f2a51d64eb22f5dd58564fb2d7e02062fc2efbb92a885bf592a",
+    "counts": {
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "archive_path": "app/build/outputs/androidTest-results/connected/TEST-device.xml",
+    "tracked_copy": "ci100/android-api-37.0-reports/TEST-device.xml",
+    "sha256": "2cf39d45f8d15f2a51d64eb22f5dd58564fb2d7e02062fc2efbb92a885bf592a",
+    "counts": {
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+]

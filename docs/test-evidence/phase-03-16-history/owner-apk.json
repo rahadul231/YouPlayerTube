@@ -1,0 +1,24 @@
+{
+  "filename": "YouPlayerTube-0.0.20-phase03.16-v19-346ec7be.apk",
+  "source": "346ec7beb046caf70042583d5408e455d2b1066a",
+  "application_source": "6cf3356824f78b2144a4f88a60c174b595ad1c82",
+  "sha256": "1c84fff488ad97413e788f559149c5828ea204a604a2b0f11ce7d6f5b4710c05",
+  "package": "com.youplayertube.app",
+  "versionCode": 19,
+  "versionName": "0.0.20-phase03.16",
+  "previous_owner_versionCode": 18,
+  "owner_certificate_sha256": "1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2",
+  "matches_actual_delivered_v18_certificate": true,
+  "CI100_run": 50138818636,
+  "CI_artifact": {
+    "name": "app-debug.apk",
+    "id": 17157390630,
+    "digest": "sha256:75d51eff64de6a327243b45d010be9540aaaa1321dbd10e8d7f2d3badcd97775"
+  },
+  "application_payload_entries_equal": 392,
+  "payload_equal": true,
+  "only_signing_envelopes_excluded": true,
+  "runtime_gate": "CI100 all seven applicable jobs SUCCESS,attempt1",
+  "phone_v19": "UNVERIFIED",
+  "private_key_or_password_included": false
+}

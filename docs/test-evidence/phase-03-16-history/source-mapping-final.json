@@ -1,0 +1,39 @@
+{
+  "baseline_PR22": "c2062cdece2844c350e0ff9ad0d7cce7f3956b54",
+  "main_unchanged": "4725cb6a77964a3021f0c8da6fc66f55d2267a63",
+  "tested_branch_source": "346ec7beb046caf70042583d5408e455d2b1066a",
+  "application_source": "6cf3356824f78b2144a4f88a60c174b595ad1c82",
+  "actual_CI_checkout": "554710261d6464ff3610127a882c8aee29973f94",
+  "entire_trees_equal": true,
+  "final_report_commit": "Documentation/evidence-only descendant; no new execution claimed",
+  "CI100": {
+    "id": 50138818636,
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "protected_paths_unchanged_from_PR22": [
+    "docs/requirements.md",
+    "app/schemas",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/res",
+    "artwork",
+    "gradle",
+    "build.gradle.kts",
+    "settings.gradle.kts",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlayer.kt",
+    "app/src/main/java/com/youplayertube/app/ui/LocalPlaybackViewModel.kt",
+    "app/src/main/java/com/youplayertube/app/platform/playback/LocalVideoPipController.kt",
+    "app/src/main/java/com/youplayertube/app/platform/playback/FullscreenOrientationController.kt",
+    "app/src/main/java/com/youplayertube/app/platform/playback/LocalMediaService.kt",
+    "app/src/main/java/com/youplayertube/app/domain/LocalLibraryManager.kt",
+    "app/src/main/java/com/youplayertube/app/platform/AndroidDocumentAccess.kt"
+  ],
+  "data_schema_version": 1,
+  "new_preference": "history_recording,defaulttrue",
+  "original_preference_keys_retained": true,
+  "private_key_or_password_included": false,
+  "Samsung_v19": "UNVERIFIED"
+}

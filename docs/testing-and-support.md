@@ -113,3 +113,6 @@ Phase03.15 CI98 atfee0b1c passes114JVM,11focused and92fullAndroid cases perAPI28
 ## Phase03.16 playback-history checks
 
 New8JVM cases exercise actual-play edges, disabled/error settings, ordered pending writes versus clear/remove, pagination/search/task restore and recovery. New12Android cases (7real SQLite/preferences,4UI,1native background/PiP) gate fullAPI28/36/37 regressions. Native/UI paths include paused opening versus actual playback, Library/playlist/Favorites/Watch Later/queue completion, media notifications and PiP remote controls, metadata/file/grant preservation, >100 entries and actual replay, relink/cascade, schema1 disk reopen and200% fonts. No history-codec support expansion is claimed; existing media-format support still depends on container/codecs/device. Native execution is in Actions, not this Cloud without KVM. See [actual counts/failed/unrun evidence](test-evidence/phase-03-16-history/report.md).
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

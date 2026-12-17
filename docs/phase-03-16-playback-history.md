@@ -1,6 +1,6 @@
 # Phase 03.16 — local playback history
 
-AUTHORIZED / PLANNED from PR22 head `c2062cdece2844c350e0ff9ad0d7cce7f3956b54`, containing CI98-tested application `fee0b1c`. PR22 stays unmerged; main remains4725cb6. New branch `codex/playback-history`. Requirements YPT-018/033/050; all original58 and8maintainability definitions preserved. [Samsung v18 acceptance](test-evidence/phase-03-15-collections/samsung-v18-acceptance.md) is owner-reported and separate from automated tests.
+IMPLEMENTED / TESTED AUTOMATION; Samsung19 UNVERIFIED. Authorized baseline is PR22 head `c2062cdece2844c350e0ff9ad0d7cce7f3956b54`, containing CI98-tested application `fee0b1c`. PR22 stays unmerged; main remains4725cb6. New branch `codex/playback-history`. Requirements YPT-018/033/050; all original58 and8maintainability definitions preserved. [Samsung v18 acceptance](test-evidence/phase-03-15-collections/samsung-v18-acceptance.md) is owner-reported and separate from automated tests.
 
 ## Contract and behavior
 
@@ -16,3 +16,8 @@ AUTHORIZED / PLANNED from PR22 head `c2062cdece2844c350e0ff9ad0d7cce7f3956b54`, 
 JVM checks for actual-play gating, duplicate/transition semantics, disabled/error settings, serialized edits, paging/search/restoration and read errors. Real Android Room tests for legacy consolidation, newest ordering, >100 entries, file/grant/other-table preservation, relink/cascade, disk reopen and non-destructive corruption. Native/UI tests must verify real Library/playlist/collection/queue starts, natural advance, background/notification and PiP using the same player. Compile is not execution. Preserve raw failed/passed/unrun evidence.
 
 Use current wrapper/toolchain in Cloud and Actions, focus on new native tests before fullAPI28/36/37 regressions. Upgrade fixture uses old-v18 DAO APIs for baseline seeding; verify existing history/Library/playlists/collections/preferences/grants before and after signed replacement and actual restart. No fake SQL migration claim. VersionCode19/name0.0.20-phase03.16 and existing owner key; compare owner APK certificate and CI application payload. Samsung v19 remains unverified until owner reports. No merge or Play publication.
+
+
+## Final verification and review delivery
+
+Phase 03.16 playback history is IMPLEMENTED / TESTED in automation on unmerged PR23, based on all of unmerged PR22/c2062cd. CI100 attempt1 at **346ec7beb046caf70042583d5408e455d2b1066a** passes **122 JVM tests;12 focused Android cases EACH API28/36/37;104 full Android cases EACH API28/36/37**, with 0 failures/errors/skips. Five separate v18→v19/replacement/post-real-restart retention checkpoints and two actual restart outcomes pass per platform. Lint:0errors/26warnings; artwork check passes. Owner-signed code19/name0.0.20-phase03.16 matches actual delivered v18 certificate and all392 CI application payloads. [Exact filename/source/checksum, raw evidence and retained failures](test-evidence/phase-03-16-history/report.md). Default recording ON when the new key is absent; OFF retains prior history and skips future actual starts/resumes. Roomv1, old preferences, package/key/backup, Library/playlists/collections/files/grants and existing playback are preserved. Samsung v18 is owner-accepted; **v19 remains physically UNVERIFIED**. No merge, branch deletion, signing rotation or Play publication.

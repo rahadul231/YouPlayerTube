@@ -88,3 +88,6 @@ Current priorities are in the [release plan](release-readiness-plan.md): preserv
 ## Phase03.16 handover
 
 PR23/codex/playback-history depends on all of still-unmerged PR22/c2062cd; do not reapply patches or merge either without approval. Version19/name0.0.20-phase03.16. Reuse existing Roomv1/history table and the shared engine. Recording is application scoped, actual-playing/selected-track gated, serialized with metadata edits, and privacy-controlled by DataStore history_recording (defaultON, OFF retains rows). New UI code must not introduce a second recorder/player. Explicit Retry bypasses typing debounce; search must remain mounted/focused at200% fonts. [Architecture](architecture.md), [current evidence](test-evidence/phase-03-16-history/report.md), [scope](phase-03-16-playback-history.md).
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

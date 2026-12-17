@@ -2,9 +2,13 @@
 
 Updated: 2026-12-17 (UTC). This file is the authoritative progress record.
 
-Current integration: PR19 at unchanged58011d7 merged exactly as approved, producing4725cb6a77964a3021f0c8da6fc66f55d2267a63. MainCI91 PASS attempt1:103JVM,81Android perAPI28/36/37,0failures/errors/skips;5separate retained-data checkpoints+2actual restart outcomes perplatform, lint0errors/26warnings. [Receipts/raw evidence](test-evidence/phase-03-15-collections/report.md). Current feature review branch is code18/Phase03.15, unmerged; CI98 verification passed. Samsung v18 acceptance remains unverified.
+Current integration: PR #19 at the approved `58011d7` is merged, producing main **4725cb6a77964a3021f0c8da6fc66f55d2267a63**, version code 17. Main CI #91 passed on attempt 1: 103 JVM tests and 81 Android tests per API 28/36/37, with zero failures, errors or skips; five separate retention checkpoints and two actual restart outcomes per platform; lint 0 errors / 26 warnings. [Retained main evidence](test-evidence/phase-03-15-collections/report.md).
 
-Current handover: [developer guide](developer-handover.md). Original58 plus8maintainability definitions remain unchanged. Functional main is code17/name0.0.18-phase03.14; scoped Samsung v17 and encrypted test-key backup/restore confirmations remain owner-reported. This PR19 refresh is documentation only and needs separate approval; no new APK, key, phone-data, branch-deletion or Play action.
+Current review: **PR #23, `codex/playback-history`, version code 19 / `0.0.20-phase03.16`**, contains all of unmerged PR #22 at `c2062cd`. CI #100 passes 122 JVM tests, 12 focused history cases and 104 full Android cases on each API 28/36/37, plus upgrade/replacement/restart gates. [Final report, exact source and owner APK identity](test-evidence/phase-03-16-history/report.md). PRs #22 and #23 remain unmerged. Main has not changed during this milestone.
+
+Owner reports: Samsung v18 Favorites/Watch Later acceptance and the previously confirmed encrypted signing-key backup/restoration are recorded separately from automation. **Samsung v19 is unverified.** Calls, headphone disconnection and unreported physical checks remain unverified.
+
+Current handover: [developer guide](developer-handover.md). All original 58 requirements and eight maintainability definitions are unchanged. Package, existing signing key, Room v1 schema, prior preferences, backup policy, Library/playlists/collections and original files are preserved. No branch deletion, key rotation, phone-data operation or Play publication. Earlier entries below are historical checkpoints; later final reports supersede their pending states without erasing failures.
 
 ## Historical approved PR17/18 integration — completed verification
 
@@ -511,3 +515,8 @@ Phase03.16 implementation checkpoint: shared-engine actual-play recording, lates
 
 
 Phase03.16 nativeCI99 FAILED at6cf3356:12executed/7SQLite-preferencespass/5UI-nativefail perAPI28/36/37,0errors/skips. Full122JVM/104Android-perplatform/update/restart jobsSKIPPED/UNRUN. Supported test corrections address optional native editor label ownership, actual icon/list selectors and notification-based return after real Home/lock; original data/playback/query/focus/assertions andbudgets retained. Appcode unchanged. Raw failure evidence preserved. FinalsourceCloudassembly/lint0errors19warningspass; corrected focused runtime pending.
+
+
+## Phase03.16 — final v19 review delivery
+
+Phase 03.16 playback history is IMPLEMENTED / TESTED in automation on unmerged PR23, based on all of unmerged PR22/c2062cd. CI100 attempt1 at **346ec7beb046caf70042583d5408e455d2b1066a** passes **122 JVM tests;12 focused Android cases EACH API28/36/37;104 full Android cases EACH API28/36/37**, with 0 failures/errors/skips. Five separate v18→v19/replacement/post-real-restart retention checkpoints and two actual restart outcomes pass per platform. Lint:0errors/26warnings; artwork check passes. Owner-signed code19/name0.0.20-phase03.16 matches actual delivered v18 certificate and all392 CI application payloads. [Exact filename/source/checksum, raw evidence and retained failures](test-evidence/phase-03-16-history/report.md). Default recording ON when the new key is absent; OFF retains prior history and skips future actual starts/resumes. Roomv1, old preferences, package/key/backup, Library/playlists/collections/files/grants and existing playback are preserved. Samsung v18 is owner-accepted; **v19 remains physically UNVERIFIED**. No merge, branch deletion, signing rotation or Play publication.

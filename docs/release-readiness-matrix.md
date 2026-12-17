@@ -21,7 +21,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-015 | PLANNED | Downloads is a planned-state card, no queue/progress |
 | YPT-016 | PLANNED | No server-supported download pause/resume |
 | YPT-017 | PLANNED | No download retry/cancel/partial-file handling |
-| YPT-018 | PARTIAL | Local video/music and saved-playlist editor/counts implemented; Phase03.15 Favorites/Watch Later passed CI98 and owner Samsung18 acceptance. Phase03.16 adds history UI/actual native recording; verification in progress. [Playlist scope](phase-03-14-saved-playlists.md) |
+| YPT-018 | PARTIAL | Local video/music and saved-playlist editor/counts implemented; Phase03.15 Favorites/Watch Later passed CI98 and owner Samsung18 acceptance. Phase03.16 history UI/actual native recording passes CI100; Samsung19 unverified. [Playlist scope](phase-03-14-saved-playlists.md) |
 | YPT-019 | IMPLEMENTED / AUTOMATED TESTS / SCOPED SAMSUNG PASS | Phase03.12 adds filename/title search, bounded50-row paging over all rows, stable name/date/type sorts, saved-task query/page and cross-window selection. CI80:94JVM and69Android cases per28/36/37, including1005-row Room and125-row real-playback/UI checks. Owner reports Samsung v15 search, browsing, playback, queue selection, retained data and restart PASS; no independent installed APK/cert receipt. TalkBack/200%font, recovery and arbitrary-size performance remain unverified. [Phone scope](test-evidence/phase-03-12-library-search/samsung-acceptance.md). [Evidence/limits](test-evidence/phase-03-12-library-search/report.md) |
 | YPT-020 | TESTED AUTOMATED SCOPE / PARTIAL DEVICE | SAF single/multiple import, per-file grants, duplicates/partial failures and Room persistence tested; Samsung selection/import/reopening/duplicate confirmed separately. Phase03.10.1 report records the PiP correction; later exact-build phone regressions remain unverified beyond individually reported checks |
 | YPT-021 | PARTIAL | PiP and background controls exist separately; More menu/other actions absent |
@@ -36,7 +36,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-030 | PARTIAL | Notification/session play/pause/seek/Stop/title and available Previous/Next use the same native queue; artwork absent; OEM appearance varies |
 | YPT-031 | PARTIAL | Sort/background preferences persist; seven section cards are mostly placeholders |
 | YPT-032 | TESTED SAVED LOCAL PLAYLISTS / SESSION RESTORATION PLANNED | Saved local playlist create/rename/delete, ordered membership/reorder/remove, durable v1 definitions and Play through canonical queue. Explicit100-item cap; definitions/playing queue independent. CI88 passes10focus,103JVM and81Android cases/update/restart perAPI28/36/37. The owner reports the listed v17 playlist, persistence, playback and file-preservation checks passed; [exact acceptance](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md). Active session/position restoration after process death remains separate. [Exact evidence](test-evidence/phase-03-14-playlists/report.md) |
-| YPT-033 | IMPLEMENTED / VERIFICATION IN PROGRESS | Local actual-play history, one latest entry per item, replay/remove/confirmed clear, durable recording switch; [actual tests and limits](test-evidence/phase-03-16-history/report.md). Native/upgrade gates pending; no provider history/sync |
+| YPT-033 | IMPLEMENTED / TESTED AUTOMATION | Local actual-play history, one latest entry per item, replay/remove/confirmed clear, durable recording switch; [actual tests and limits](test-evidence/phase-03-16-history/report.md). CI100 native/upgrade/restart gates pass; Samsung19 unverified; no provider history/sync |
 | YPT-034 | PARTIAL | File-access checks/Locate recovery and honest playback errors implemented in Phase03.8; Phase03.9 adds bounded failed-source queue skips and per-entry guidance |
 | YPT-035 | VERIFIED INVENTORY SCOPE | No ad/tracking SDK identified in 90 resolved runtime artifacts; no Internet permission; future SDKs require fresh review |
 | YPT-036 | VERIFIED CURRENT PERMISSIONS | SAF per-file access and normal media-service/wake-lock permissions; no network-state/broad storage/overlay/Internet permission in current manifest |
@@ -53,7 +53,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-047 | TESTED LOCAL SCOPE | Room counts and true empty states; no fabricated media/download records |
 | YPT-048 | PLANNED | Downloads filters/search absent |
 | YPT-049 | PLANNED / SAFE OMISSION | Bell omitted; real Home search absent |
-| YPT-050 | PARTIAL | History recording and clear/privacy controls implemented in Phase03.16, verification pending. Other settings/privacy-policy links remain incomplete |
+| YPT-050 | PARTIAL | History recording and clear/privacy controls implemented and automatically tested in Phase03.16; Samsung19 unverified. Other settings/privacy-policy links remain incomplete |
 | YPT-051 | PLANNED | No working native quality setting; no override of YouTube quality |
 | YPT-052 | TESTED CONDITIONAL | Native PiP ±10s/pause actions when OS action capacity permits; no guaranteed OEM layout |
 | YPT-053 | PLANNED | Data API search results not implemented |

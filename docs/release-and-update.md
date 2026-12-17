@@ -42,3 +42,6 @@ Phase03.15 review artifact: `YouPlayerTube-0.0.19-phase03.15-v18-fee0b1cc.apk`, 
 
 
 Phase03.16 targets an in-place owner v18→v19 test update, keeping the existing owner certificate, package, Roomv1, Library/collections/playlists/grants and backup policy. History is local-only and recording defaultsON when its new preference key is absent; OFF retains existing history, and subsequent actual play/resume after enabling can record. No production signing transition is authorized. APK identity/payload and actual update evidence must pass before delivery; [current report](test-evidence/phase-03-16-history/report.md).
+
+
+Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).

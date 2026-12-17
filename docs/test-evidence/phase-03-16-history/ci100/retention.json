@@ -1,0 +1,32 @@
+[
+  {
+    "artifact": "android-api-28-reports",
+    "five_passed_checkpoints": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ]
+  },
+  {
+    "artifact": "android-api-36-reports",
+    "five_passed_checkpoints": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ]
+  },
+  {
+    "artifact": "android-api-37.0-reports",
+    "five_passed_checkpoints": [
+      "baseline-prepare.txt",
+      "baseline-verify.txt",
+      "prepare.txt",
+      "verify.txt",
+      "restart-verify.txt"
+    ]
+  }
+]
