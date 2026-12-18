@@ -167,8 +167,9 @@ class BrowserActivity:ComponentActivity(){
                         Text("Origin: ${pageOrigin.get()?.origin.orEmpty()}",Modifier.semantics{contentDescription="Website origin ${pageOrigin.get()?.origin.orEmpty()}"})
                         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                             Action("Back page",canBack){web.goBack()};Action("Forward page",canForward){web.goForward()};Action(if(loading)"Stop loading" else "Reload page"){if(loading)web.stopLoading()else web.reload()}
-                            Action("Sign in / Open externally"){runCatching{BrowserUrl.parse(address)}.getOrNull()?.let{external=it}}
+                            Action("Sign in / Open externally",pageOrigin.get()?.let{!BrowserPolicy.controlled(it)}==true){runCatching{BrowserUrl.parse(address)}.getOrNull()?.let{external=it}}
                         }
+                        if(pageOrigin.get()?.let(BrowserPolicy::controlled)==true)Text("Controlled pages exist only inside this app. Their account link can test external handoff.")
                         val host=pageOrigin.get()?.host
                         if(host!=null)Row{Text("Filter this site (reloads page)",Modifier.weight(1f));Switch(checked=host !in state.settings.disabledHosts,enabled=state.ready&&!state.busy,onCheckedChange={model.filtering(host,it)},modifier=Modifier.semantics{contentDescription="Filter this site"})}
                         Text("Pilot blocked requests: $count. Some ads, same-site content, cached/worker/blob media and redirects may not be filtered. Turn filtering off for a broken page.")
