@@ -1,0 +1,139 @@
+package com.youplayertube.app
+
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.os.SystemClock
+import android.view.MotionEvent
+import android.webkit.WebView
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.test.core.app.ActivityScenario
+import androidx.test.platform.app.InstrumentationRegistry
+import com.youplayertube.app.domain.browser.*
+import com.youplayertube.app.platform.browser.BrowserActivity
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
+import org.junit.*
+import org.junit.Assert.*
+import org.json.*
+import java.util.concurrent.*
+import java.util.concurrent.atomic.AtomicReference
+
+class BrowserAndroidTest {
+    @get:Rule val compose=createEmptyComposeRule()
+    private val instrument get()=InstrumentationRegistry.getInstrumentation()
+    private val context get()=instrument.targetContext
+    private val container get()=(context.applicationContext as YouPlayerTubeApplication).container
+    private fun <T> main(block:()->T):T{val ref=AtomicReference<T>();instrument.runOnMainSync{ref.set(block())};return ref.get()}
+    private fun waitFor(label:String,block:()->Boolean){val end=SystemClock.elapsedRealtime()+25000;while(SystemClock.elapsedRealtime()<end){if(block())return;Thread.sleep(50)};fail(label)}
+    private fun js(a:BrowserActivity,code:String):String{val latch=CountDownLatch(1);var value="";main{a.web.evaluateJavascript(code){value=it;latch.countDown()}};assertTrue("Javascript result",latch.await(10,TimeUnit.SECONDS));return value}
+    private fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).use{it.readBytes()}
+    private fun withBrowser(block:(ActivityScenario<BrowserActivity>,BrowserActivity)->Unit){ActivityScenario.launch(BrowserActivity::class.java).use{s->lateinit var a:BrowserActivity;s.onActivity{a=it};waitFor("browser preferences ready"){a.model.state.value.ready};block(s,a)}}
+    private fun page(a:BrowserActivity,value:String=BrowserUrl.PILOT){main{a.navigate(value)};waitFor("controlled page ready"){js(a,"document.title").contains("Pilot")}}
+    @Before fun prepare()=runBlocking{container.browser.setFiltering("appassets.androidplatform.net",true)}
+    @After fun cleanup()=runBlocking{container.browser.setFiltering("appassets.androidplatform.net",true);container.browser.settings.first().shortcuts.filter{it.id.startsWith("browser-ui-")}.forEach{container.browser.remove(it.id)}}
+    @Test fun filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(){withBrowser{_,a->
+        page(a)
+        waitFor("synthetic ad blocked"){js(a,"document.getElementById('ad-result').textContent").contains("blocked")}
+        assertEquals("true",js(a,"document.getElementById('ordinary').complete && document.getElementById('ordinary').naturalWidth>0"))
+        compose.onNodeWithContentDescription("Filter this site").performScrollTo().performClick()
+        waitFor("filter preference off"){"appassets.androidplatform.net" in a.model.state.value.settings.disabledHosts}
+        waitFor("synthetic ad restored"){js(a,"(document.getElementById('ad-result')||{}).textContent").contains("loaded")}
+        compose.onNodeWithContentDescription("Filter this site").performScrollTo().performClick()
+        waitFor("synthetic ad blocked again"){js(a,"(document.getElementById('ad-result')||{}).textContent").contains("blocked")}
+        assertEquals("true",js(a,"document.getElementById('ordinary').naturalWidth>0"))
+    }}
+    @Test fun actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(){withBrowser{_,a->
+        page(a);js(a,"document.getElementById('article').click();true")
+        waitFor("article page"){js(a,"document.title").contains("Pilot article")}
+        compose.onNodeWithText("Back page").performScrollTo().assertIsEnabled().performClick()
+        waitFor("back to index"){js(a,"document.title").contains("Pilot index")}
+        compose.onNodeWithText("Forward page").performScrollTo().assertIsEnabled().performClick()
+        waitFor("forward to article"){js(a,"document.title").contains("Pilot article")}
+        shell("input keyevent 4");waitFor("Android Back navigated to index"){js(a,"document.title").contains("Pilot index")}
+        main{a.navigate("https://accounts.google.com/o/oauth2/v2/auth?synthetic-test=true")}
+        compose.onNodeWithText("Open outside our filter?").assertIsDisplayed()
+        assertFalse(js(a,"location.href").contains("accounts.google.com"))
+        compose.onNodeWithText("Stay here").performClick()
+        main{a.navigate("javascript:alert(1)")};compose.onNodeWithText("Only HTTPS websites without embedded usernames or passwords are allowed.").performScrollTo().assertIsDisplayed()
+        assertFalse(js(a,"location.href").contains("javascript:"))
+    }}
+    @Test fun inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(){withBrowser{_,a->
+        page(a,"https://appassets.androidplatform.net/assets/pilot/video.html")
+        waitFor("video metadata"){js(a,"document.getElementById('video').readyState>=1")=="true"}
+        waitFor("video view measured"){main{a.web.width>100&&a.web.height>50}}
+        val rect=JSONArray(js(a,"JSON.stringify((function(){var r=document.getElementById('start-video').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})())").let{JSONTokener(it).nextValue().toString()})
+        val scale=main{a.resources.displayMetrics.density};val location=IntArray(2);main{a.web.getLocationOnScreen(location)}
+        val x=location[0]+rect.getDouble(0).toFloat()*scale;val y=location[1]+rect.getDouble(1).toFloat()*scale
+        val now=SystemClock.uptimeMillis();instrument.sendPointerSync(MotionEvent.obtain(now,now,MotionEvent.ACTION_DOWN,x,y,0));instrument.sendPointerSync(MotionEvent.obtain(now,now+80,MotionEvent.ACTION_UP,x,y,0))
+        waitFor("real inline video did not advance"){js(a,"document.getElementById('video').currentTime>0.3 && !document.getElementById('video').paused")=="true"}
+        assertTrue(js(a,"document.getElementById('video').videoWidth").toInt()>0)
+        val p=js(a,"document.getElementById('video').currentTime").toDouble()
+        waitFor("video stalled under filtering"){js(a,"document.getElementById('video').currentTime").toDouble()>p+0.2}
+        instrument.uiAutomation.executeShellCommand("input keyevent 3").close()
+        waitFor("website media did not pause after Home"){js(a,"document.getElementById('video').paused")=="true"}
+    }}
+    @Test fun shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(){
+        val old=context.resources.configuration.fontScale
+        shell("settings put system font_scale 2.0")
+        try{withBrowser{s,a->
+            waitFor("large font applied"){main{a.resources.configuration.fontScale>=1.9f}}
+            runBlocking{container.browser.save(WebsiteShortcut("browser-ui-kept","Pilot saved",BrowserUrl.PILOT))}
+            compose.onNodeWithText("Edit Pilot saved").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Website name").performTextReplacement("Pilot renamed")
+            compose.onNodeWithText("Save website").performScrollTo().performClick()
+            waitFor("renamed persisted"){a.model.state.value.settings.shortcuts.any{it.title=="Pilot renamed"}}
+            compose.onNodeWithText("Open Pilot renamed").performScrollTo().performClick()
+            waitFor("page after shortcut"){js(a,"document.title").contains("Pilot")}
+            for(axis in listOf(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)){
+                main{a.requestedOrientation=axis}
+                waitFor("orientation applied"){main{a.resources.configuration.orientation==if(axis==ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)2 else 1}}
+                compose.onNodeWithContentDescription("Filter this site").performScrollTo().assertIsDisplayed().assertIsEnabled()
+                compose.onNodeWithText("Website shortcuts").performScrollTo().assertIsDisplayed()
+            }
+            s.recreate();lateinit var recreated:BrowserActivity;s.onActivity{recreated=it};waitFor("recreated settings ready"){recreated.model.state.value.ready}
+            assertTrue(recreated.model.state.value.settings.shortcuts.any{it.title=="Pilot renamed"})
+        }}finally{shell("settings put system font_scale $old")}
+    }
+    @Test fun publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate(){withBrowser{_,a->
+        main{a.navigate("https://example.com/")}
+        if(android.os.Build.VERSION.SDK_INT<29){compose.onNodeWithText("Open outside our filter?").assertIsDisplayed();assertNull(main{a.web.url})}
+        else{waitFor("public HTTPS example page"){js(a,"document.title").contains("Example Domain")};assertTrue(js(a,"location.href").contains("https://example.com/"))}
+        val info=WebView.getCurrentWebViewPackage()
+        java.io.File(context.filesDir,"browser-engine.txt").writeText("API=${android.os.Build.VERSION.SDK_INT}; provider=${info?.packageName}; version=${info?.versionName}; remoteLoaded=${android.os.Build.VERSION.SDK_INT>=29}\n")
+    }}
+    @Test fun clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(){
+        val m=com.youplayertube.app.domain.MediaRecord("browser-ui-clear-media",com.youplayertube.app.domain.LocalUri("content://com.youplayertube.app.test.fixtures/clip-wide.mp4?browser=clear"),"Browser clear retention",com.youplayertube.app.domain.MediaKind.VIDEO,1)
+        runBlocking{container.library.save(m);container.browser.save(WebsiteShortcut("browser-ui-clear","Kept shortcut",BrowserUrl.PILOT));container.browser.setFiltering("example.org",false)}
+        try{withBrowser{_,a->
+            page(a);js(a,"localStorage.setItem('pilot-clear','synthetic');true")
+            main{android.webkit.CookieManager.getInstance().setCookie("https://appassets.androidplatform.net/","pilot_session=synthetic; Secure")}
+            waitFor("synthetic cookie set"){main{android.webkit.CookieManager.getInstance().getCookie("https://appassets.androidplatform.net/")?.contains("pilot_session=synthetic")==true}}
+            compose.onNodeWithText("Website shortcuts").performScrollTo().performClick()
+            compose.onNodeWithText("Clear website cookies/cache").performScrollTo().performClick()
+            compose.onNodeWithText("Confirm clear website cookies/cache").performScrollTo().performClick()
+            waitFor("cookie removed"){main{android.webkit.CookieManager.getInstance().getCookie("https://appassets.androidplatform.net/")==null}}
+            assertNotNull(runBlocking{container.library.find(m.id)})
+            assertTrue(runBlocking{container.browser.settings.first()}.shortcuts.any{it.id=="browser-ui-clear"})
+            assertTrue("example.org" in runBlocking{container.browser.settings.first()}.disabledHosts)
+            page(a);waitFor("WebStorage item removed"){js(a,"localStorage.getItem('pilot-clear')")=="null"}
+        }}finally{runBlocking{container.library.removeMetadata(m.id);container.browser.setFiltering("example.org",true)}}
+    }
+    @Test fun browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(){
+        val engine=container.playback;val m=com.youplayertube.app.domain.MediaRecord("browser-ui-native",com.youplayertube.app.domain.LocalUri("content://com.youplayertube.app.test.fixtures/tone-long.wav?browser=a"),"Browser retention audio",com.youplayertube.app.domain.MediaKind.AUDIO,1)
+        runBlocking{container.library.save(m)}
+        try{ActivityScenario.launch(MainActivity::class.java).use{mainScenario->
+            var task=0;mainScenario.onActivity{task=it.taskId;engine.startLibraryQueue(listOf(m.id))}
+            waitFor("native audio started"){main{engine.player.isPlaying}}
+            main{engine.seekTo(5000)};val original=main{engine.player}
+            mainScenario.onActivity{it.startActivity(Intent(it,BrowserActivity::class.java))}
+            var browser:BrowserActivity?=null
+            waitFor("actual browser Activity resumed"){main{browser=androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).filterIsInstance<BrowserActivity>().firstOrNull();browser!=null}}
+            val a=requireNotNull(browser);waitFor("browser settings ready"){a.model.state.value.ready}
+            assertEquals(task,main{a.taskId});assertSame(original,main{engine.player});assertEquals(m.id,main{engine.currentId});assertFalse(main{original.playWhenReady});assertTrue(main{original.currentPosition}>=4500)
+            page(a);assertEquals(listOf(m.id),main{engine.queue.value.items.map{it.id}});assertNotNull(runBlocking{container.library.find(m.id)})
+            main{a.finish()};waitFor("return to same native owner"){main{engine.foreground}}
+            mainScenario.onActivity{assertEquals(task,it.taskId)};assertSame(original,main{engine.player});assertEquals(m.id,main{engine.currentId})
+        }}finally{main{engine.close()};runBlocking{container.library.removeMetadata(m.id)}}
+    }
+}

@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
 import android.webkit.*
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -17,7 +18,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -70,6 +70,7 @@ class BrowserActivity:ComponentActivity(){
     private fun createWebView():WebView {
         val assets=WebViewAssetLoader.Builder().addPathHandler("/assets/",WebViewAssetLoader.AssetsPathHandler(this)).build()
         return WebView(this).apply{
+            layoutParams=ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT)
             contentDescription="Website content";setBackgroundColor(android.graphics.Color.BLACK)
             settings.apply{javaScriptEnabled=true;domStorageEnabled=true;allowFileAccess=false;allowContentAccess=false;mixedContentMode=WebSettings.MIXED_CONTENT_NEVER_ALLOW;javaScriptCanOpenWindowsAutomatically=false;setSupportMultipleWindows(false);mediaPlaybackRequiresUserGesture=true;setGeolocationEnabled(false);safeBrowsingEnabled=true;textZoom=(resources.configuration.fontScale*100).toInt().coerceIn(50,300)}
             CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
@@ -84,8 +85,8 @@ class BrowserActivity:ComponentActivity(){
                 }
                 override fun shouldInterceptRequest(view:WebView,request:WebResourceRequest):WebResourceResponse?{
                     val target=runCatching{BrowserUrl.parse(request.url.toString())}.getOrNull()?:return null
-                    // Main-frame redirects also pass here: stop protected providers
-                    // before rendering, even when a navigation callback is omitted.
+                    // Intercept requests exposed by WebView, including provider subrequests.
+                    // This callback does not expose every redirect, worker or blob request.
                     if(BrowserPolicy.externalOnly(target)){if(request.isForMainFrame)view.post{external=target};return response("Provider and account pages open externally in this pilot.")}
                     if(!BrowserPolicy.mayEmbed(target,Build.VERSION.SDK_INT) && !(pageOrigin.get()?.let(BrowserPolicy::controlled)==true && target.host=="ads.pilot.invalid"))return response("Unsupported secure browser engine. Open externally.")
                     if(filter.blocks(pageOrigin.get(),target,disabled.get())){val value=counter.incrementAndGet();view.post{count=value};return response("Blocked by pilot request filter.")}
@@ -105,6 +106,9 @@ class BrowserActivity:ComponentActivity(){
                     loading=false;canBack=view.canGoBack();canForward=view.canGoForward()
                     url?.let{runCatching{BrowserUrl.parse(it)}.getOrNull()?.let{u->address=u.value;pageOrigin.set(u);model.visited(u.value)}}
                 }
+                override fun doUpdateVisitedHistory(view:WebView,url:String?,isReload:Boolean){
+                    canBack=view.canGoBack();canForward=view.canGoForward()
+                }
                 override fun onReceivedError(view:WebView,request:WebResourceRequest,error:WebResourceError){if(request.isForMainFrame){loading=false;status="Page could not load. Check the address/connection, Retry or open externally. Library data is kept."}}
                 override fun onReceivedSslError(view:WebView,handler:SslErrorHandler,error:SslError){handler.cancel();status="The website certificate could not be verified. Connection stopped; no security bypass."}
                 override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean{status="The web renderer stopped. Close and reopen Browser; Library and website shortcuts are kept.";(view.parent as? android.view.ViewGroup)?.removeView(view);view.destroy();rendererDestroyed=true;android.widget.Toast.makeText(this@BrowserActivity,"Web renderer stopped; reopen Browser. Your data is kept.",android.widget.Toast.LENGTH_LONG).show();finish();return true}
@@ -122,7 +126,7 @@ class BrowserActivity:ComponentActivity(){
         if(!model.state.value.ready){status="Website settings must load before browsing. Retry settings.";return}
         val u=try{BrowserUrl.parse(value)}catch(e:IllegalArgumentException){status=e.message;return}
         if(!BrowserPolicy.mayEmbed(u,Build.VERSION.SDK_INT)){external=u;status=if(Build.VERSION.SDK_INT<29&&!BrowserPolicy.externalOnly(u))"Android 9 and older no longer receive current Google WebView updates. Custom pages open externally; the controlled pilot remains available." else null;return}
-        pageOrigin.set(u);address=u.value;model.visited(u.value);page=true;counter.set(0);count=0;status=null;web.loadUrl(u.value)
+        pageOrigin.set(u);address=u.value;model.visited(u.value);page=true;counter.set(0);count=0;status=null;web.onResume();web.loadUrl(u.value)
     }
     private fun pausePage(){if(::web.isInitialized&&!rendererDestroyed){web.evaluateJavascript("document.querySelectorAll('video,audio').forEach(function(m){m.pause()})",null);web.onPause()}}
     private fun home(){pausePage();web.stopLoading();web.loadUrl("about:blank");page=false;pageOrigin.set(null);address="";model.home();status=null}
@@ -143,12 +147,20 @@ class BrowserActivity:ComponentActivity(){
         var editorError by rememberSaveable{mutableStateOf<String?>(null)}
         LaunchedEffect(address){input=address}
         LaunchedEffect(state.ready){if(state.ready&&page&&web.url==null&&model.url.isNotEmpty())navigate(model.url)}
-        LaunchedEffect(state.settings.disabledHosts){disabled.set(state.settings.disabledHosts);if(page&&!rendererDestroyed&&web.url!=null){counter.set(0);count=0;web.reload()}}
+        LaunchedEffect(state.settings.disabledHosts){disabled.set(state.settings.disabledHosts);if(page&&!rendererDestroyed&&web.url!=null){
+            // A previously denied image can remain in WebView's memory cache. Apply
+            // the saved exception before retrying, without clearing cookies or media data.
+            counter.set(0);count=0;web.clearCache(true);web.reload()
+        }}
         BackHandler{if(page&&web.canGoBack())web.goBack()else if(page)home()else finish()}
         Surface(Modifier.fillMaxSize().safeDrawingPadding(),color=MaterialTheme.colorScheme.background){
-            Column(Modifier.fillMaxSize()){
-                val max=LocalConfiguration.current.screenHeightDp.dp*(if(page)0.48f else 1f)
-                Column(Modifier.fillMaxWidth().heightIn(max=max).verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            BoxWithConstraints(Modifier.fillMaxSize()){
+              val toolbarHeight=if(page)maxHeight*0.48f else maxHeight
+              val pageHeight=maxHeight-toolbarHeight
+              Column(Modifier.fillMaxSize()){
+                // Use the actual inset-adjusted window, including split screen/IME,
+                // and give the existing native WebView an explicit nonzero viewport.
+                Column(Modifier.fillMaxWidth().height(toolbarHeight).verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
                     Text("Browser pilot",style=MaterialTheme.typography.titleLarge)
                     Text("Filtering applies only inside this WebView. Provider/account pages open externally, unfiltered. Back/Close in that browser returns here; its sign-in does not sign this WebView in.")
                     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -189,7 +201,8 @@ class BrowserActivity:ComponentActivity(){
                         Action("Clear website cookies/cache"){clearWebsiteData=true}
                     }
                 }
-                if(page)AndroidView(factory={web},modifier=Modifier.fillMaxWidth().weight(1f))
+                if(page)AndroidView(factory={web},modifier=Modifier.fillMaxWidth().height(pageHeight))
+              }
             }
         }
         if(editor)AlertDialog(onDismissRequest={editor=false},title={Text("Website shortcut")},text={Column(Modifier.verticalScroll(rememberScrollState())){

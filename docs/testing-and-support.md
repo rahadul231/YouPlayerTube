@@ -116,3 +116,17 @@ New8JVM cases exercise actual-play edges, disabled/error settings, ordered pendi
 
 
 Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).
+
+
+## Phase03.17 browser pilot checks
+
+BrowserPolicyTest adds9 JVM cases (expected total131). BrowserRepositoryAndroidTest adds3 real DataStore cases; BrowserAndroidTest adds7 actual WebView/Compose/native-retention cases (expected focus10, full114). Counts remain expectations until raw XML verifies them. Focused Actions runs each API28/36/37 before full regressions; full runs test actual v19→20 update/defaults, browser metadata retention after package replacement and true restarts. No Room migration is required (schema1 unchanged).
+
+```sh
+adb shell am instrument -r -w -e class com.youplayertube.app.BrowserRepositoryAndroidTest,com.youplayertube.app.BrowserAndroidTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner > browser-tests.txt
+python scripts/instrumentation-report.py browser-tests.txt browser-tests.xml
+```
+
+Run only on isolated test devices/emulators after installing matching built APKs. Synthetic pages exercise positive intercepted-request counts, filter-on/off content images, article navigation, real user-gesture H.264/AAC inline playback advancement and pause-on-Home, HTTPS external/auth boundary, saved shortcut CRUD and200%font portrait/landscape, scoped cookie/cache clearing and retained native player/queue/Library. Modern example.com smoke tests actual public HTTPS; Android9 tests the intentional external gate, not remote WebView success. Native assertions remain enabled; dialog footer buttons require visibility/enabled state rather than an invalid scroll action. Old-source controls retain failures separately and do not satisfy current gates. [Actual failures/pass/unrun ledger](test-evidence/phase-03-17-browser/report.md).
+
+Synthetic image filtering is not live Facebook/Instagram/YouTube/TikTok evidence. Provider login, download, website background/fullscreen/PiP, all-ad coverage, screen-reader speech and Samsung20 acceptance remain unverified/unavailable as scoped. Engine versions and Android9 support limits must accompany claims. Native format coverage above is separate from a single browser MP4 fixture.

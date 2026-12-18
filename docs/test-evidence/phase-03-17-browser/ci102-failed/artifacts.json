@@ -1,0 +1,127 @@
+[
+  {
+    "id": 17231537210,
+    "name": "browser-focused-37.0-reports",
+    "digest": "sha256:c661abf837ad614ba3c10c3db32bad26f65d2cd3d7e0759ad71bdda7ad614f49",
+    "path": "/workspace/attachments/50f74872-c54a-49dd-a8f1-8c813099842a/browser102-37-failed.zip",
+    "counts": {
+      "tests": 10,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failures": [
+      {
+        "test": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+        "message": "java.lang.AssertionError: video view measured"
+      },
+      {
+        "test": "shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+        "message": "java.lang.AssertionError: synthetic ad restored"
+      },
+      {
+        "test": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+        "message": "java.lang.AssertionError: Failed to assert the following: (is enabled)"
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-focused-logcat.txt",
+      "browser-engine.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ],
+    "sha256_validated": true
+  },
+  {
+    "id": 17231314109,
+    "name": "browser-focused-36-reports",
+    "digest": "sha256:5ce802fd8032ad848e3af9c9ad301393ddf07ae47b93af9f80a7bffe588f2581",
+    "path": "/workspace/attachments/523b728a-d662-448b-a713-a1db946b5b10/browser102-browser-focused-36-reports.zip",
+    "counts": {
+      "tests": 10,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failures": [
+      {
+        "test": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+        "message": "java.lang.AssertionError: video view measured"
+      },
+      {
+        "test": "shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+        "message": "java.lang.AssertionError: synthetic ad restored"
+      },
+      {
+        "test": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+        "message": "java.lang.AssertionError: Failed to assert the following: (is enabled)"
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ],
+    "sha256_validated": true
+  },
+  {
+    "id": 17230218788,
+    "name": "browser-focused-28-reports",
+    "digest": "sha256:8000ee582d60f867338025470eb0d0a55f7c6f799863035f62bed6a763231687",
+    "path": "/workspace/attachments/6ba643f9-b4ac-481e-a379-e659b920c99c/browser102-browser-focused-28-reports.zip",
+    "counts": {
+      "tests": 10,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failures": [
+      {
+        "test": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+        "message": "java.lang.AssertionError: video view measured"
+      },
+      {
+        "test": "shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia",
+        "message": "java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction"
+      },
+      {
+        "test": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+        "message": "java.lang.AssertionError: synthetic ad restored"
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ],
+    "sha256_validated": true
+  }
+]

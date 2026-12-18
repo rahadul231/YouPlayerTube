@@ -275,6 +275,10 @@ jobs:
           # Preserve the causal decoder error, not only the final100 general events.
           adb logcat -d -s ExoPlayerImplInternal:E NotificationService:W | tail -350 || true
           adb shell pm list packages com.google.android.marvin.talkback > talkback-availability.txt || true
+          mkdir -p browser-diagnostics
+          adb shell run-as com.youplayertube.app ls files | tr -d '\r' | grep -E '^browser-.*\.(png|json)$' | while read -r name; do
+            adb exec-out run-as com.youplayertube.app cat "files/$name" > "browser-diagnostics/$name"
+          done
           mkdir -p player-screenshots
           for name in portrait-enter portrait-exit wide-enter wide-exit; do
             adb exec-out run-as com.youplayertube.app cat "files/layout-$name.png" > "player-screenshots/$name.png" || true
@@ -305,6 +309,7 @@ jobs:
             emulator.log
             logcat.txt
             player-screenshots/
+            browser-diagnostics/
             launcher-renders/
             device-tests.txt
             talkback-availability.txt
@@ -514,6 +519,8 @@ jobs:
         api: [28, 36, '37.0']
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -523,15 +530,38 @@ jobs:
           gradle-version: wrapper
       - name: Build matching APK pair
         run: sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Build unchanged CI102 application with corrected diagnostic tests
+        if: matrix.api == '37.0'
+        run: |
+          git worktree add ../browser-ci102 5ae5804db25c52732742cd9ee731628329ecee7f
+          # Only tests change. Old application behavior stays pinned for a same-emulator control.
+          cp app/src/androidTest/java/com/youplayertube/app/BrowserAndroidTest.kt ../browser-ci102/app/src/androidTest/java/com/youplayertube/app/
+          (cd ../browser-ci102 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)
       - name: Start focused Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Reproduce old application with corrected tests (diagnostic, never a pass)
+        if: matrix.api == '37.0'
+        run: |
+          adb install -r ../browser-ci102/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../browser-ci102/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c
+          timeout 240 adb shell am instrument -r -w -e browserEvidenceTag ci102-control -e timeout_msec 90000 -e class 'com.youplayertube.app.BrowserAndroidTest#inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled,com.youplayertube.app.BrowserAndroidTest#filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent,com.youplayertube.app.BrowserAndroidTest#actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest,com.youplayertube.app.BrowserAndroidTest#shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations' com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-ci102-control.txt
+          python scripts/instrumentation-report.py browser-ci102-control.txt TEST-browser-ci102-control.xml || true
+          python - <<'PYCONTROL'
+          import pathlib,xml.etree.ElementTree as E
+          r=E.parse('TEST-browser-ci102-control.xml').getroot()
+          assert int(r.get('tests',0))==4 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
+          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path('browser-ci102-control.txt').read_text(), 'Control aborted/unrun'
+          print(f'CI102 APPLICATION CONTROL ONLY: 4 executed, failures={r.get("failures")}; not a current-version pass')
+          PYCONTROL
+          adb logcat -d > browser-ci102-control-logcat.txt
       - name: Execute persistent browser settings, UI and actual WebView video cases
         run: |
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb logcat -c
           set -o pipefail
-          timeout 360 adb shell am instrument -r -w -e timeout_msec 90000 -e class com.youplayertube.app.BrowserRepositoryAndroidTest,com.youplayertube.app.BrowserAndroidTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-focused.txt
+          timeout 360 adb shell am instrument -r -w -e browserEvidenceTag current -e timeout_msec 90000 -e class com.youplayertube.app.BrowserRepositoryAndroidTest,com.youplayertube.app.BrowserAndroidTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-focused.txt
           python scripts/instrumentation-report.py browser-focused.txt TEST-browser-focused.xml
       - name: Preserve evidence
         if: always()
@@ -539,12 +569,19 @@ jobs:
           timeout 15 adb logcat -d > browser-focused-logcat.txt || true
           git rev-parse HEAD > browser-focused-source.txt
           adb exec-out run-as com.youplayertube.app cat files/browser-engine.txt > browser-engine.txt || true
+          mkdir -p browser-diagnostics
+          adb shell run-as com.youplayertube.app ls files | tr -d '\r' | grep -E '^browser-.*\.(png|json)$' | while read -r name; do
+            adb exec-out run-as com.youplayertube.app cat "files/$name" > "browser-diagnostics/$name"
+          done
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-focused-${{ matrix.api }}-reports
           path: |
             browser-focused*.txt
+            browser-ci102-control*.txt
+            TEST-browser-ci102-control.xml
+            browser-diagnostics/
             TEST-browser-focused.xml
             emulator.log
             browser-engine.txt

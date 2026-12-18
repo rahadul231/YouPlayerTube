@@ -1,0 +1,9 @@
+{
+  "run": 102,
+  "run_id": 50307119614,
+  "source": "5ae5804db25c52732742cd9ee731628329ecee7f",
+  "result": "FAILED focused native gates on all three platforms",
+  "full_build_JVM_regression_upgrade_restart_jobs": "SKIPPED/UNRUN; never passes",
+  "owner_assembly": "Cloud succeeded 2m27s with existing-key guard but APK WITHHELD due native failures",
+  "new_CI_candidate": "Pending diagnosed source/test corrections; no unchanged rerun"
+}

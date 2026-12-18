@@ -1,0 +1,326 @@
+{
+  "run_id": 50306881864,
+  "source": "9844d8d5c4f7a0b75b9596daff332f3d6773e774",
+  "status": "CANCELLED/SUPERSEDED",
+  "reason": "The external-handoff guard for app-local test URLs changed source before native execution completed. Branch concurrency superseded this run with CI102; no passing native verification is claimed.",
+  "jobs": [
+    {
+      "id": 155174820783,
+      "name": "browser-focused (37.0)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build matching APK pair",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 5
+        },
+        {
+          "name": "Start focused Android emulator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Execute persistent browser settings, UI and actual WebView video cases",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Preserve evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 155174821319,
+      "name": "browser-focused (28)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build matching APK pair",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 5
+        },
+        {
+          "name": "Start focused Android emulator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Execute persistent browser settings, UI and actual WebView video cases",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Preserve evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 155174821347,
+      "name": "browser-focused (36)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build matching APK pair",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 5
+        },
+        {
+          "name": "Start focused Android emulator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Execute persistent browser settings, UI and actual WebView video cases",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Preserve evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 155174823322,
+      "name": "history-focused",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 155174823566,
+      "name": "pip-focused",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 155174823609,
+      "name": "playlist-focused",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 155174824076,
+      "name": "collections-focused",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 155175844496,
+      "name": "android-device-tests",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 155175845157,
+      "name": "build-debug",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 50306881864,
+      "logs_url": null,
+      "steps": null
+    }
+  ]
+}
