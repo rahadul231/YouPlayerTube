@@ -1,0 +1,19 @@
+{
+  "composeClockMs": 864,
+  "api": 28,
+  "width": 320,
+  "height": 320,
+  "measuredWidth": 320,
+  "measuredHeight": 320,
+  "attached": true,
+  "shown": true,
+  "parentHeight": 320,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 2,
+  "pilotFilteringDisabled": false,
+  "canGoBack": false,
+  "canGoForward": true,
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"viewport\\\":[320,320],\\\"ad\\\":{\\\"complete\\\":true,\\\"width\\\":0,\\\"result\\\":\\\"Synthetic sponsor blocked or unavailable\\\"},\\\"video\\\":null}\""
+}

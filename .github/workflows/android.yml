@@ -194,6 +194,10 @@ jobs:
         run: python scripts/diagnose-compose-resolution.py | tee compose-repository-probe.json
       - name: Start Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Stream regression device logs
+        run: |
+          adb logcat -v threadtime > browser-stream-logcat.txt 2>&1 &
+          echo $! > browser-logcat.pid
       - name: Record v19 same-emulator lifecycle controls (diagnostic only)
         if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
         run: |
@@ -310,6 +314,8 @@ jobs:
             logcat.txt
             player-screenshots/
             browser-diagnostics/
+            browser-stream-logcat.txt
+            emulator-process.pid
             launcher-renders/
             device-tests.txt
             talkback-availability.txt
@@ -539,20 +545,25 @@ jobs:
           (cd ../browser-ci102 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)
       - name: Start focused Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Stream device logs before any media case
+        run: |
+          adb logcat -v threadtime > browser-stream-logcat.txt 2>&1 &
+          echo $! > browser-logcat.pid
+          free -m > browser-host-memory-before.txt
       - name: Reproduce old application with corrected tests (diagnostic, never a pass)
         if: matrix.api == '37.0'
         run: |
           adb install -r ../browser-ci102/app/build/outputs/apk/debug/app-debug.apk
           adb install -r -t ../browser-ci102/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb logcat -c
-          timeout 240 adb shell am instrument -r -w -e browserEvidenceTag ci102-control -e timeout_msec 90000 -e class 'com.youplayertube.app.BrowserAndroidTest#inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled,com.youplayertube.app.BrowserAndroidTest#filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent,com.youplayertube.app.BrowserAndroidTest#actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest,com.youplayertube.app.BrowserAndroidTest#shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations' com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-ci102-control.txt
+          timeout 240 adb shell am instrument -r -w -e browserEvidenceTag ci102-control -e timeout_msec 90000 -e class 'com.youplayertube.app.BrowserAndroidTest#inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled,com.youplayertube.app.BrowserAndroidTest#filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent,com.youplayertube.app.BrowserAndroidTest#actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest,com.youplayertube.app.BrowserAndroidTest#shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations,com.youplayertube.app.BrowserAndroidTest#browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata' com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-ci102-control.txt
           python scripts/instrumentation-report.py browser-ci102-control.txt TEST-browser-ci102-control.xml || true
           python - <<'PYCONTROL'
           import pathlib,xml.etree.ElementTree as E
           r=E.parse('TEST-browser-ci102-control.xml').getroot()
-          assert int(r.get('tests',0))==4 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
+          assert int(r.get('tests',0))==5 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
           assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path('browser-ci102-control.txt').read_text(), 'Control aborted/unrun'
-          print(f'CI102 APPLICATION CONTROL ONLY: 4 executed, failures={r.get("failures")}; not a current-version pass')
+          print(f'CI102 APPLICATION CONTROL ONLY: 5 executed, failures={r.get("failures")}; not a current-version pass')
           PYCONTROL
           adb logcat -d > browser-ci102-control-logcat.txt
       - name: Execute persistent browser settings, UI and actual WebView video cases
@@ -561,11 +572,22 @@ jobs:
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb logcat -c
           set -o pipefail
+          set +e
           timeout 360 adb shell am instrument -r -w -e browserEvidenceTag current -e timeout_msec 90000 -e class com.youplayertube.app.BrowserRepositoryAndroidTest,com.youplayertube.app.BrowserAndroidTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-focused.txt
+          instrument_status=${PIPESTATUS[0]}
+          set -e
+          echo "instrumentationExitCode=$instrument_status" > browser-run-status.txt
+          # Parser writes partial XML but rejects missing completion, failures or skips.
           python scripts/instrumentation-report.py browser-focused.txt TEST-browser-focused.xml
+          test "$instrument_status" -eq 0
       - name: Preserve evidence
         if: always()
         run: |
+          free -m > browser-host-memory-after.txt
+          ps -C qemu-system-x86_64 -o pid,ppid,stat,etimes,rss,comm > browser-emulator-process.txt || true
+          cat /sys/fs/cgroup/memory.events > browser-host-memory-events.txt 2>&1 || true
+          sudo dmesg -T | grep -Ei 'out of memory|oom-kill|killed process|qemu|segfault' | tail -80 > browser-host-kernel-events.txt || true
+          timeout 5 adb devices -l > browser-adb-state.txt 2>&1 || true
           timeout 15 adb logcat -d > browser-focused-logcat.txt || true
           git rev-parse HEAD > browser-focused-source.txt
           adb exec-out run-as com.youplayertube.app cat files/browser-engine.txt > browser-engine.txt || true
@@ -579,6 +601,12 @@ jobs:
           name: browser-focused-${{ matrix.api }}-reports
           path: |
             browser-focused*.txt
+            browser-stream-logcat.txt
+            browser-host-*.txt
+            browser-adb-state.txt
+            browser-emulator-process.txt
+            browser-run-status.txt
+            emulator-process.pid
             browser-ci102-control*.txt
             TEST-browser-ci102-control.xml
             browser-diagnostics/

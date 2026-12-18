@@ -34,6 +34,18 @@ class BrowserAndroidTest {
     }
     private fun js(a:BrowserActivity,code:String):String{val latch=CountDownLatch(1);var value="";main{a.web.evaluateJavascript(code){value=it;latch.countDown()}};assertTrue("Javascript result",latch.await(10,TimeUnit.SECONDS));return value}
     private fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).use{it.readBytes()}
+    private fun tapElement(a:BrowserActivity,id:String){
+        require(id.matches(Regex("[a-z-]+")))
+        js(a,"document.getElementById('$id').scrollIntoView({block:'center'});true")
+        waitFor("real user target visible"){js(a,"(function(){var r=document.getElementById('$id').getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight && r.width>0})()")=="true"}
+        val rect=JSONArray(JSONTokener(js(a,"JSON.stringify((function(){var r=document.getElementById('$id').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})())")).nextValue().toString())
+        val scale=main{a.resources.displayMetrics.density};val location=IntArray(2);main{a.web.getLocationOnScreen(location)}
+        val x=location[0]+rect.getDouble(0).toFloat()*scale;val y=location[1]+rect.getDouble(1).toFloat()*scale
+        val now=SystemClock.uptimeMillis()
+        for((action,time) in listOf(MotionEvent.ACTION_DOWN to now,MotionEvent.ACTION_UP to now+80)){
+            val event=MotionEvent.obtain(now,time,action,x,y,0);try{instrument.sendPointerSync(event)}finally{event.recycle()}
+        }
+    }
     private fun blocked(a:BrowserActivity):Int {
         val field=BrowserActivity::class.java.getDeclaredField("counter");field.isAccessible=true
         return (field.get(a) as java.util.concurrent.atomic.AtomicInteger).get()
@@ -53,8 +65,10 @@ class BrowserAndroidTest {
                 put("orientation",a.resources.configuration.orientation);put("blockedRequests",blocked(a))
                 put("pilotFilteringDisabled","appassets.androidplatform.net" in a.model.state.value.settings.disabledHosts)
                 put("canGoBack",a.web.canGoBack());put("canGoForward",a.web.canGoForward())
+                val list=a.web.copyBackForwardList();put("historySize",list.size);put("historyIndex",list.currentIndex)
+                put("controlledHistoryPaths",JSONArray((0 until list.size).map{android.net.Uri.parse(list.getItemAtIndex(it).url).path}))
             }}
-            data.put("controlledDom",js(a,"JSON.stringify({ready:document.readyState,viewport:[innerWidth,innerHeight],ad:(function(){var i=document.getElementById('ad');return i?{complete:i.complete,width:i.naturalWidth,result:document.getElementById('ad-result').textContent}:null})(),video:(function(){var v=document.getElementById('video');return v?{width:v.videoWidth,height:v.videoHeight,time:v.currentTime,paused:v.paused}:null})()})"))
+            data.put("controlledDom",js(a,"JSON.stringify({ready:document.readyState,hasUserActivation:navigator.userActivation?navigator.userActivation.hasBeenActive:null,viewport:[innerWidth,innerHeight],ad:(function(){var i=document.getElementById('ad');return i?{complete:i.complete,width:i.naturalWidth,result:document.getElementById('ad-result').textContent}:null})(),video:(function(){var v=document.getElementById('video');return v?{width:v.videoWidth,height:v.videoHeight,time:v.currentTime,paused:v.paused}:null})()})"))
             java.io.File(context.filesDir,"$prefix.json").writeText(data.toString(2))
             instrument.uiAutomation.takeScreenshot()?.let{bitmap->java.io.File(context.filesDir,"$prefix.png").outputStream().use{bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)};bitmap.recycle()}
         }
@@ -77,7 +91,14 @@ class BrowserAndroidTest {
         assertEquals("true",js(a,"document.getElementById('ordinary').naturalWidth>0"))
     }}
     @Test fun actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(){withBrowser{_,a->
-        page(a);js(a,"document.getElementById('article').click();true")
+        compose.onNodeWithContentDescription("Website URL").performScrollTo().performTextReplacement(BrowserUrl.PILOT)
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithText("Open website").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+        waitFor("typed URL page visible"){main{a.web.isAttachedToWindow&&a.web.isShown}&&js(a,"document.readyState")=="\"complete\""&&js(a,"document.title").contains("Pilot index")}
+        evidence(a,"before-real-link")
+        // A script .click() is not a trusted gesture. Modern Chromium can skip
+        // history entries without user activation; exercise the user's real link.
+        tapElement(a,"article")
         waitFor("article page"){js(a,"document.title").contains("Pilot article")}
         waitFor("back history committed"){main{a.web.canGoBack()}}
         compose.waitUntil(5000){compose.onAllNodes(hasText("Back page") and isEnabled()).fetchSemanticsNodes().size==1}
@@ -99,10 +120,7 @@ class BrowserAndroidTest {
         page(a,"https://appassets.androidplatform.net/assets/pilot/video.html")
         waitFor("video metadata"){js(a,"document.getElementById('video').readyState>=1")=="true"}
         try{waitFor("video view measured"){main{a.web.width>100&&a.web.height>50}}}finally{evidence(a,"video-viewport")}
-        val rect=JSONArray(js(a,"JSON.stringify((function(){var r=document.getElementById('start-video').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})())").let{JSONTokener(it).nextValue().toString()})
-        val scale=main{a.resources.displayMetrics.density};val location=IntArray(2);main{a.web.getLocationOnScreen(location)}
-        val x=location[0]+rect.getDouble(0).toFloat()*scale;val y=location[1]+rect.getDouble(1).toFloat()*scale
-        val now=SystemClock.uptimeMillis();instrument.sendPointerSync(MotionEvent.obtain(now,now,MotionEvent.ACTION_DOWN,x,y,0));instrument.sendPointerSync(MotionEvent.obtain(now,now+80,MotionEvent.ACTION_UP,x,y,0))
+        tapElement(a,"start-video")
         waitFor("real inline video did not advance"){js(a,"document.getElementById('video').currentTime>0.3 && !document.getElementById('video').paused")=="true"}
         assertTrue(js(a,"document.getElementById('video').videoWidth").toInt()>0)
         val p=js(a,"document.getElementById('video').currentTime").toDouble()
@@ -135,7 +153,7 @@ class BrowserAndroidTest {
     @Test fun publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate(){withBrowser{_,a->
         main{a.navigate("https://example.com/")}
         if(android.os.Build.VERSION.SDK_INT<29){compose.onNodeWithText("Open outside our filter?").assertIsDisplayed();assertNull(main{a.web.url})}
-        else{waitFor("public HTTPS example page"){js(a,"document.title").contains("Example Domain")};assertTrue(js(a,"location.href").contains("https://example.com/"))}
+        else{waitFor("public HTTPS example page visible"){main{a.web.isAttachedToWindow&&a.web.isShown&&a.web.width>100&&a.web.height>50}&&js(a,"document.title").contains("Example Domain")};assertTrue(js(a,"location.href").contains("https://example.com/"))}
         val info=WebView.getCurrentWebViewPackage()
         java.io.File(context.filesDir,"browser-engine.txt").writeText("API=${android.os.Build.VERSION.SDK_INT}; provider=${info?.packageName}; version=${info?.versionName}; remoteLoaded=${android.os.Build.VERSION.SDK_INT>=29}\n")
     }}
@@ -158,12 +176,16 @@ class BrowserAndroidTest {
     }
     @Test fun browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(){
         val engine=container.playback;val m=com.youplayertube.app.domain.MediaRecord("browser-ui-native",com.youplayertube.app.domain.LocalUri("content://com.youplayertube.app.test.fixtures/tone-long.wav?browser=a"),"Browser retention audio",com.youplayertube.app.domain.MediaKind.AUDIO,1)
-        runBlocking{container.library.save(m)}
+        val oldBackground=runBlocking{container.preferences.preferences.first().backgroundPlayback}
+        runBlocking{container.library.save(m);container.preferences.setBackgroundPlayback(true)}
+        waitFor("background preference applied"){main{engine.backgroundEnabled}}
         try{ActivityScenario.launch(MainActivity::class.java).use{mainScenario->
             var task=0;mainScenario.onActivity{task=it.taskId;engine.startLibraryQueue(listOf(m.id))}
             waitFor("native audio started"){main{engine.player.isPlaying}}
             main{engine.seekTo(5000)};val original=main{engine.player}
-            mainScenario.onActivity{it.startActivity(Intent(it,BrowserActivity::class.java))}
+            compose.waitForIdle()
+            compose.onNode(hasText("Home") and hasClickAction()).performClick()
+            compose.onNodeWithText("Browser & websites").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             var browser:BrowserActivity?=null
             waitFor("actual browser Activity resumed"){main{browser=androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).filterIsInstance<BrowserActivity>().firstOrNull();browser!=null}}
             val a=requireNotNull(browser);waitFor("browser settings ready"){a.model.state.value.ready}
@@ -171,6 +193,18 @@ class BrowserAndroidTest {
             page(a);assertEquals(listOf(m.id),main{engine.queue.value.items.map{it.id}});assertNotNull(runBlocking{container.library.find(m.id)})
             main{a.finish()};waitFor("return to same native owner"){main{engine.foreground}}
             mainScenario.onActivity{assertEquals(task,it.taskId)};assertSame(original,main{engine.player});assertEquals(m.id,main{engine.currentId})
-        }}finally{main{engine.close()};runBlocking{container.library.removeMetadata(m.id)}}
+            // Deterministic pending-play intent: no audible frame is required to
+            // prove that Browser entry must pause an idle/preparing native owner.
+            mainScenario.onActivity{
+                original.stop();original.playWhenReady=true
+                assertFalse(original.isPlaying);assertTrue(original.playWhenReady);assertTrue(engine.backgroundEnabled)
+                it.startActivity(Intent(it,BrowserActivity::class.java))
+            }
+            browser=null
+            waitFor("browser resumed for pending native intent"){main{browser=androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).filterIsInstance<BrowserActivity>().firstOrNull();browser!=null}}
+            assertFalse("Browser must pause pending native play intent with background enabled",main{original.playWhenReady})
+            assertSame(original,main{engine.player});assertEquals(listOf(m.id),main{engine.queue.value.items.map{it.id}});assertNotNull(runBlocking{container.library.find(m.id)})
+            main{requireNotNull(browser).finish()};waitFor("return after pending intent"){main{engine.foreground}}
+        }}finally{main{engine.close()};runBlocking{container.library.removeMetadata(m.id);container.preferences.setBackgroundPlayback(oldBackground)}}
     }
 }

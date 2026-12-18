@@ -1,0 +1,9 @@
+{
+  "production_change": "Browser onCreate pauses playWhenReady intent, including idle/buffering, instead of only currently isPlaying. Existing native engine/source code unchanged. Added deterministic background-enabled old/current regression to prove guard.",
+  "test_change": "Actual typed URL/Open button, Home-tab Browser entry, real trusted article/video taps, attached public HTTPS assertion and history/user-activation metadata. Original navigation/viewport/filter/playback assertions retained, same time budgets.",
+  "official_basis": "Chromium history manipulation intervention skips navigation entries without user activation; official source/issues retained in chromium-history-research.json. No JavaScript history bypass/security flags.",
+  "compile": "App/test assembly and lint0errors20warnings PASS5m17 before new gesture tests; stronger AndroidTest compilation PASS1m25",
+  "test_source_sha256": "448acf85d0da3e2d0bc5ff41ecec9524e2751e525fac672069cba43566d13854",
+  "CI_infrastructure": "Continuous device logcat and host/kernel/memory state; partial instrumentation XML retained but incomplete runs still FAIL. API36 hardware decoder setting not changed.",
+  "new_native_execution": "PENDING; no APK delivery"
+}

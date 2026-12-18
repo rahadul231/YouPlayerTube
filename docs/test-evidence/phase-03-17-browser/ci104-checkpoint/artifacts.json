@@ -1,0 +1,179 @@
+[
+  {
+    "id": 17234765815,
+    "name": "browser-focused-28-reports",
+    "size_in_bytes": 643467,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234765815",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234765815/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:19:53Z",
+    "expires_at": "2027-03-18T14:14:38Z",
+    "updated_at": "2026-12-18T14:19:53Z",
+    "digest": "sha256:1f358efac80c5f6997fde7499b6d3cb166595d5c9d7e18bcc3e473d91aeb484e",
+    "workflow_run": {
+      "id": 50313089825,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "09611a6d5b72ef02385f72a22ebc0e5a8833ff40"
+    },
+    "download_sha256": "1f358efac80c5f6997fde7499b6d3cb166595d5c9d7e18bcc3e473d91aeb484e",
+    "xml": [
+      {
+        "archive_path": "TEST-browser-focused.xml",
+        "counts": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": []
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.json",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.png",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  },
+  {
+    "id": 17234582363,
+    "name": "browser-focused-36-reports",
+    "size_in_bytes": 4910,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234582363",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234582363/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:19:51Z",
+    "expires_at": "2027-03-18T14:14:38Z",
+    "updated_at": "2026-12-18T14:19:51Z",
+    "digest": "sha256:e108ce7651cd456a9c1d6047893cb5ee7ac717509b1acf09bb59a3ba46469d19",
+    "workflow_run": {
+      "id": 50313089825,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "09611a6d5b72ef02385f72a22ebc0e5a8833ff40"
+    },
+    "download_sha256": "e108ce7651cd456a9c1d6047893cb5ee7ac717509b1acf09bb59a3ba46469d19",
+    "xml": [],
+    "archive_members": [
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-engine.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  },
+  {
+    "id": 17234141923,
+    "name": "browser-focused-37.0-reports",
+    "size_in_bytes": 1647149,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234141923",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234141923/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:21:36Z",
+    "expires_at": "2027-03-18T14:14:38Z",
+    "updated_at": "2026-12-18T14:21:36Z",
+    "digest": "sha256:f76de5208439d5356f208c9e7de88a95bf895f5dd944ea201d293227025483fc",
+    "workflow_run": {
+      "id": 50313089825,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "09611a6d5b72ef02385f72a22ebc0e5a8833ff40"
+    },
+    "download_sha256": "f76de5208439d5356f208c9e7de88a95bf895f5dd944ea201d293227025483fc",
+    "xml": [
+      {
+        "archive_path": "TEST-browser-ci102-control.xml",
+        "counts": {
+          "tests": 4,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: back history committed"
+          }
+        ]
+      },
+      {
+        "archive_path": "TEST-browser-focused.xml",
+        "counts": {
+          "tests": 10,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: back history committed"
+          }
+        ]
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-ci102-control.xml",
+      "browser-ci102-control-logcat.txt",
+      "TEST-browser-focused.xml",
+      "browser-ci102-control.txt",
+      "browser-diagnostics/browser-ci102-control-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-ci102-control-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.json",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.png",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  }
+]

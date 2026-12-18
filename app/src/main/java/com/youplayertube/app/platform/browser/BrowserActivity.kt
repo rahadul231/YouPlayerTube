@@ -57,7 +57,9 @@ class BrowserActivity:ComponentActivity(){
         val app=(application as YouPlayerTubeApplication).container
         // Browser media is a separate owner. Pause, never close/reset, the native
         // queue before opening the pilot; returning does not create duplicate audio.
-        if(app.playback.player.isPlaying)app.playback.pause()
+        // A buffering/preparing player can intend to play while isPlaying is false.
+        // Pause that intent as well so it cannot become audible after browser entry.
+        if(app.playback.player.playWhenReady)app.playback.pause()
         model=ViewModelProvider(this,viewModelFactory{initializer{BrowserViewModel(createSavedStateHandle(),app.browser)}})[BrowserViewModel::class.java]
         web=createWebView()
         page=model.url.isNotEmpty();address=model.url

@@ -28,6 +28,7 @@ if [ "$api" = "37.0" ] || [ "$api" = "37" ]; then
 fi
 "$ANDROID_HOME/emulator/emulator" "${codec_options[@]}" -avd ypt-test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -cores 2 -memory 2048 > emulator.log 2>&1 &
 emulator_pid=$!
+printf '%s\n' "$emulator_pid" > emulator-process.pid
 connected=false
 for attempt in $(seq 1 180); do
   if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -100 emulator.log >&2; exit 1; fi
