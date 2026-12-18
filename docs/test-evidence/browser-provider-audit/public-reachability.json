@@ -1,0 +1,45 @@
+{
+  "purpose": "One public unauthenticated check per provider; HTTP reachability cannot prove browsing/login/filtering/media support. No retries.",
+  "results": [
+    {
+      "url": "https://www.facebook.com/",
+      "checked_at": "2026-12-18T09:31:18.522599+00:00",
+      "client": "curl; inherited proxy/TLS trust; no cookie jar or authentication",
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "result": "BLOCKED_BEFORE_ORIGIN",
+      "feature_test_pass": false
+    },
+    {
+      "url": "https://www.instagram.com/",
+      "checked_at": "2026-12-18T09:31:18.520054+00:00",
+      "client": "curl; inherited proxy/TLS trust; no cookie jar or authentication",
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "result": "BLOCKED_BEFORE_ORIGIN",
+      "feature_test_pass": false
+    },
+    {
+      "url": "https://www.youtube.com/",
+      "checked_at": "2026-12-18T09:31:18.520389+00:00",
+      "client": "curl; inherited proxy/TLS trust; no cookie jar or authentication",
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "result": "BLOCKED_BEFORE_ORIGIN",
+      "feature_test_pass": false
+    },
+    {
+      "url": "https://www.tiktok.com/",
+      "checked_at": "2026-12-18T09:31:18.523094+00:00",
+      "client": "curl; inherited proxy/TLS trust; no cookie jar or authentication",
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "result": "BLOCKED_BEFORE_ORIGIN",
+      "feature_test_pass": false
+    }
+  ]
+}

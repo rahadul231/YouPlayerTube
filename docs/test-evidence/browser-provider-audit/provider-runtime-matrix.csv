@@ -1,0 +1,36 @@
+provider,capability,runtime_status,reason
+Facebook,Browsing,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,Website login,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,API authorization if needed,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,Ad filtering,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,Downloads,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,Background audio,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Facebook,PiP,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,Browsing,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,Website login,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,API authorization if needed,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,Ad filtering,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,Downloads,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,Background audio,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Instagram,PiP,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+YouTube,Browsing,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+YouTube,Website login,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+YouTube,API authorization if needed,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+YouTube,Ad filtering,UNRUN,UNRUN; prohibited for current API/embedded integration or requires prior YouTube approval; do not implement a workaround
+YouTube,Downloads,UNRUN,UNRUN; prohibited for current API/embedded integration or requires prior YouTube approval; do not implement a workaround
+YouTube,Background audio,UNRUN,UNRUN; prohibited for current API/embedded integration or requires prior YouTube approval; do not implement a workaround
+YouTube,PiP,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,Browsing,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,Website login,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,API authorization if needed,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,Ad filtering,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,Downloads,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,Background audio,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+TikTok,PiP,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,Browsing,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,Website login,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,API authorization if needed,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,Ad filtering,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,Downloads,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,Background audio,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution
+Manual permitted HTTPS website,PiP,UNRUN,No browser implementation; provider/device/rights prerequisites unresolved; not a passed or failed execution

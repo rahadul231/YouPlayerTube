@@ -1,6 +1,14 @@
 # YouPlayerTube — Development State
 
-Updated: 2026-12-17 (UTC). This file is the authoritative progress record.
+Updated: 2026-12-18 (UTC). This file is the authoritative progress record.
+
+## Current target — provider/browser requirements audit
+
+**DOCUMENTED / RESEARCHED, application implementation PLANNED.** The owner adds Facebook, Instagram, YouTube, TikTok and manual website shortcuts, excludes Twitter/X, prioritizes Google Play publication and own-browser ad filtering. YPT-067–YPT-084 make 84 IDs; all 66 historical rows are retained verbatim, with explicit supersession of changed Home/URL/account/scope decisions. [Findings and conflicts](browser-provider-feasibility.md), [proposed browser/filter pilot](browser-milestone-plan.md), [source/test evidence](test-evidence/browser-provider-audit/README.md).
+
+Current official research is available through the connected research service, with acquisition caveats. **BLOCKED:** four direct Cloud provider probes were denied by the network proxy before origin. **UNRUN:** all 35 provider/manual-site capability test cases; no in-app browser integration exists. No new Android feature or regression execution is claimed. CI #100 remains valid for the unchanged local-media source, separately from website tests. Source inspection and documentation/preservation checks are the only newly completed repository checks.
+
+Recommended first milestone: persistent HTTPS shortcuts, secure origin-visible browsing and a controlled/permitted own-WebView filter pilot, with truthful unfiltered official-browser fallbacks. Provider-specific login/filter/media, secure legacy-engine support, website-owner permission/terms, privacy/branding and production signing remain gates. No application/test/workflow/schema/permission/artwork/version/signing/data changes or merges; this documentation branch builds on PR #23 without merging PR #22 or #23. Review the plan before browser implementation.
 
 Current integration: PR #19 at the approved `58011d7` is merged, producing main **4725cb6a77964a3021f0c8da6fc66f55d2267a63**, version code 17. Main CI #91 passed on attempt 1: 103 JVM tests and 81 Android tests per API 28/36/37, with zero failures, errors or skips; five separate retention checkpoints and two actual restart outcomes per platform; lint 0 errors / 26 warnings. [Retained main evidence](test-evidence/phase-03-15-collections/report.md).
 

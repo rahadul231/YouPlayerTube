@@ -1,5 +1,7 @@
 # Feasibility and Online-Integration Recommendation (Phase 01)
 
+**Scope update 2026-12-18:** the approved Phase 01 recommendation below remains historical. The owner now requests a multi-provider Home/browser and manual HTTPS shortcuts. [Current audit](browser-provider-feasibility.md) and [requirements amendment](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18) explicitly supersede the old YouTube-only Home/no-URL-editor/deferred-other-provider assumptions. This does not approve restricted YouTube features or establish that provider login/filtering/media works. [First browser milestone](browser-milestone-plan.md) awaits review.
+
 Date: 2026-11-07 (revision 3, **APPROVED 2026-11-07**). Dependency versions, Data API per-method details, Media Integrity/OAuth steps and all device behaviour remain UNVERIFIED/UNTESTED. Evidence: see `provider-boundaries.md`. No code or device has been tested in this phase.
 
 ## 1. Feature classification

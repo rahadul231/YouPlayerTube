@@ -1,0 +1,34 @@
+{
+  "kind": "Official-source extraction; allow_live_fetch=true; acquired_at may be earlier/cached; not provider runtime testing",
+  "response": {
+    "extract_id": "extract_a6f4d27715b9cbcfef386753420d73d8",
+    "results": [
+      {
+        "url": "https://support.google.com/chrome/thread/352616098/sunsetting-chrome-support-for-android-8-0-oreo-and-android-9-0-pie",
+        "title": "Sunsetting Chrome support for Android 8.0 (Oreo) and Android 9.0 (Pie) - Google Chrome Community",
+        "publish_date": "2025-06-23",
+        "excerpts": [
+          "# Sunsetting Chrome support for Android 8.0 (Oreo) and Android 9.0 (Pie)\nChrome 138 is the last version of Chrome that will support Android 8.0 (Oreo) and Android 9.0 (Pie). Chrome 139 (tentatively scheduled for release on August 5th, 2025) is the first version of Chrome that requires Android 10.0 or later. You\u2019ll need to ensure your device is running Android 10.0 or later to continue receiving future Chrome releases.\nOlder versions of Chrome will continue to work, but there will be no further updates released for users on these operating systems. If you are currently on Android 8.0 or Android 9.0, we encourage you to [move to a supported Android 10.0 version (or newer)](https://support.google.com/android/answer/7680439) to ensure you continue to receive the latest security updates and Chrome features.\n\n...\n\n## No replies yet\nRelated content\n[When will Android 8.0 (Oreo) Support end?](https://support.google.com/chrome/thread/243579586?hl=en)\n[Change Chrome settings](https://support.google.com/chrome/answer/17561599?hl=en)"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-10-08T00:00:00Z"
+      },
+      {
+        "url": "https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/channels.md",
+        "title": "WebView docs (go/webview-docs) - Understanding WebView Channels",
+        "publish_date": null,
+        "excerpts": [
+          "# Understanding WebView Channels\nCurrently we only support Android Q and above for new WebView updates. If you would like to learn about what we did for old OS versions, see [legacy OS behavior](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/legacy-os-behavior.md) .\n\n## Standalone WebView (Android Q+)\nFor Android Q+, WebView and Chrome are separately installed APKs. Google builds a separate package of WebView for each of the four Chrome channels: Stable, Beta, Dev, and Canary. Users can find each of these four channels of WebView on the Play Store and install them simultaneously on a single device. Users can use the \u201cWebView implementation\u201d menu to choose which installed WebView the system should use.\n\n...\n\n## See Also\n* [Try out WebView beta](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/prerelease.md)\n* [Chrome Release Channels](https://www.chromium.org/getting-involved/dev-channel)"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-12-10T00:00:00Z"
+      }
+    ],
+    "errors": [],
+    "warnings": null,
+    "metadata": null,
+    "session_id": "session_167570de289595d872653dfee49126cf"
+  },
+  "recorded_on": "2026-12-18",
+  "agent_retrieval_note": "Returned during this audit session; exact per-call wall-clock time was not recorded. Preserve provider acquisition timestamps separately."
+}
