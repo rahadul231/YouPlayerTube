@@ -1,0 +1,24 @@
+{
+  "composeClockMs": 752,
+  "api": 37,
+  "width": 320,
+  "height": 309,
+  "measuredWidth": 320,
+  "measuredHeight": 309,
+  "attached": true,
+  "shown": true,
+  "parentHeight": 309,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 0,
+  "pilotFilteringDisabled": true,
+  "canGoBack": false,
+  "canGoForward": false,
+  "historySize": 1,
+  "historyIndex": 0,
+  "controlledHistoryPaths": [
+    "\/assets\/pilot\/index.html"
+  ],
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"hasUserActivation\\\":false,\\\"viewport\\\":[320,309],\\\"ad\\\":{\\\"complete\\\":true,\\\"width\\\":300,\\\"result\\\":\\\"Synthetic sponsor loaded (filter off)\\\"},\\\"video\\\":null}\""
+}

@@ -1,0 +1,38 @@
+{
+  "source": "a3812d970d5a0a926600e1b614a641755234e2f9",
+  "API28": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "API37": {
+    "current": {
+      "executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "old_CI102_control": {
+      "executed": 5,
+      "passed": 4,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "only_failure": "Browser must pause pending native play intent with background enabled"
+    }
+  },
+  "API36": {
+    "completed_passes": 3,
+    "video_case": "STARTED/ABORTED without final result",
+    "six_later_cases": "UNRUN",
+    "status": "INCOMPLETE: adb255, no emulator process/devices afterward, no OK/final instrumentation code; partial XML3/0fail is NOT gate success",
+    "host_evidence": "10GB available before,14.5GB after, no kernel OOM/segfault lines; exact emulator/host cause unknown; stream retained; do not call this app crash or passing retry"
+  },
+  "causal_findings": "Unchanged old application passes trusted-gesture navigation/filter/video/large-font with corrected tests. Its pending-native-intent assertion alone fails; currentapp passes all10. Distinct test synchronization/history issues and native handoff app defect separated.",
+  "next": "Use already supported emulator -feature -HardwareDecoder for API36 CI only; real Android software codecs and all original assertions remain. App/phone codec code unchanged. Must verify actual codec property and tests; no claim hardware decoder path fixed.",
+  "broad_gates": "SKIPPED/UNRUN",
+  "owner_APK": "WITHHELD; guarded final-source assembly SUCCESS42s up-to-date; no new tests inferred"
+}

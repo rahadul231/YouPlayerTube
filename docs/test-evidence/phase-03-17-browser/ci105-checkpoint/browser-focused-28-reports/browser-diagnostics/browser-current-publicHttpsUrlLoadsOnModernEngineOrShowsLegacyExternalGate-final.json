@@ -1,0 +1,21 @@
+{
+  "composeClockMs": 48,
+  "api": 28,
+  "width": 0,
+  "height": 0,
+  "measuredWidth": 0,
+  "measuredHeight": 0,
+  "attached": false,
+  "shown": false,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 0,
+  "pilotFilteringDisabled": false,
+  "canGoBack": false,
+  "canGoForward": false,
+  "historySize": 0,
+  "historyIndex": -1,
+  "controlledHistoryPaths": [],
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"hasUserActivation\\\":null,\\\"viewport\\\":[0,0],\\\"ad\\\":null,\\\"video\\\":null}\""
+}
