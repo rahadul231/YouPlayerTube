@@ -128,6 +128,10 @@ These eight additional non-functional requirements make the total **66**. Origin
 | YPT-065 | Document secure signing, backup and updates | Describe owner/CI/production signing boundaries, private encrypted key backups, certificate/version/checksum verification, data-backup limitations and release/rollback procedure; never include private keys/passwords or treat a debug key as production identity |
 | YPT-066 | Keep handover and limitations accurate | Update progress, requirement statuses and relevant guides with each affected milestone; mark PLANNED, IMPLEMENTED, TESTED and BLOCKED truthfully, link source/evidence and preserve unresolved work; another developer can identify what to continue and which approvals remain |
 
+## Browser pilot implementation authorization — 2026-12-18
+
+The owner approves the limited first browser milestone with **URL entry and navigation**, custom website shortcuts, own-WebView ad filtering and per-site exceptions. This explicitly extends the earlier YPT-004 amendment to allow a browser URL field, not only a shortcut editor. Keep restricted provider functionality out; provider shortcuts are external/unfiltered and do not imply login/download/background/PiP integration. All 84 historical/new rows remain recorded below; [approved implementation scope](phase-03-17-browser-pilot.md) governs this pilot. No merge, key change, destructive data operation or Play publication is authorized.
+
 ## 7. Multi-provider browser amendment — owner-requested 2026-12-18
 
 This records a changed product target, not approval to replace the existing application, bypass a provider restriction, publish, change signing or start major browser implementation. The attached revised mockup is a visual reference. Its Twitter card, universal download/quality claims and implied provider background/PiP support do not override the owner's text or verified restrictions. The original approved launcher artwork is unchanged.

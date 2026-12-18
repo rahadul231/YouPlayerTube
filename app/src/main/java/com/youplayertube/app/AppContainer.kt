@@ -8,8 +8,10 @@ import com.youplayertube.app.data.preferences.DataStorePreferencesRepository
 import com.youplayertube.app.domain.*
 
 private val Context.preferences by preferencesDataStore(name = "app_preferences")
+private val Context.browserPreferences by preferencesDataStore(name = "browser_preferences")
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
+    val browser: com.youplayertube.app.domain.browser.BrowserRepository by lazy {com.youplayertube.app.data.browser.DataStoreBrowserRepository(appContext.browserPreferences)}
     private val database by lazy { YouPlayerTubeDatabase.open(appContext) }
     private val roomRepository = RoomLibraryRepository { database }
     val library: LibraryRepository = roomRepository

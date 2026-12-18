@@ -82,8 +82,8 @@ class UpgradePersistenceTest {
         assertTrue(context.contentResolver.persistedUriPermissions.any{it.uri==uri&&it.isReadPermission})
         context.contentResolver.openInputStream(uri)!!.use{assertTrue(it.read()>=0)}
         val marker=java.io.File(context.filesDir,"upgrade-marker").readText().trim()
-        assertTrue(marker in listOf("retained-v18","retained-v19"))
-        preferences(expectedRecording=if(marker=="retained-v19")false else null){}
+        assertTrue(marker in listOf("retained-v18","retained-v19","retained-v20"))
+        preferences(expectedRecording=if(marker!="retained-v18")false else null){}
     }
     private suspend fun preferences(recording:Boolean?=null,expectedRecording:Boolean?=null,block: suspend (DataStorePreferencesRepository)->Unit) {
         val job=SupervisorJob()

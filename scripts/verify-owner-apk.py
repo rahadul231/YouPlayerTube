@@ -10,7 +10,7 @@ digests = re.findall(r'^Signer #\d+ certificate SHA-256 digest: (\w+)$', certifi
 assert digests == ['1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2'], 'Signer differs from owner Phase 03.2 APK; DO NOT deliver as an update'
 badging = subprocess.check_output([str(tools/'aapt'), 'dump', 'badging', str(apk)], text=True)
 assert "name='com.youplayertube.app'" in badging.splitlines()[0], 'Wrong package'
-assert "versionCode='19'" in badging.splitlines()[0], 'Expected versionCode 19, upgrading delivered versionCode 18'
-print('VERIFIED: same owner test certificate; package unchanged; versionCode 19 > 18')
+assert "versionCode='20'" in badging.splitlines()[0], 'Expected versionCode 20, upgrading delivered versionCode 19'
+print('VERIFIED: same owner test certificate; package unchanged; versionCode 20 > 19')
 print('Public certificate SHA-256:',digests[0])
 print('APK file SHA-256:',hashlib.sha256(apk.read_bytes()).hexdigest())

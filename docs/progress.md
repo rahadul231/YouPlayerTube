@@ -2,7 +2,15 @@
 
 Updated: 2026-12-18 (UTC). This file is the authoritative progress record.
 
-## Current target — provider/browser requirements audit
+## Phase 03.17 — approved limited browser implementation
+
+**IMPLEMENTED / VERIFICATION IN PROGRESS.** Owner approval covers URL entry/navigation, persistent custom website shortcuts, a prioritized own-WebView filtering pilot with per-site exceptions and honest external provider shortcuts. It does not authorize universal provider support, merges, production signing or Play publication. [Implemented scope/data decisions](phase-03-17-browser-pilot.md), [actual verification](test-evidence/phase-03-17-browser/report.md).
+
+Baseline is PR24/0ef6705, containing unmerged PR22 and23. New implementation branch is `codex/browser-foundation`, code20/name0.0.21-phase03.17. Dependency-only compatibility assembly passed. Two feature compiles failed (import ambiguity, then WebView receiver shadowing); both logs remain, with no unit/native pass claimed. Corrected assembly/JVM/lint/test-compile verification is running; Android native browser/retention/regressions and Samsung20 checks are UNRUN. Roomv1, app_preferences, package, original icon, test key and native player/service/fullscreen/PiP code are preserved. No uninstall/clear app data, key generation/rotation/upload or Play action.
+
+The owner now explicitly approves browser URL entry, beyond the earlier narrow manual-editor exception. Website settings use a separate versioned DataStore instead of an unnecessary Room migration. Android9 custom remote pages use an external-browser security fallback; controlled pages/filter tests remain in-app. Website background/PiP/downloads remain outside this milestone. Existing local-media behavior is separate.
+
+## Historical provider/browser requirements audit — superseded by approved Phase03.17 scope
 
 **DOCUMENTED / RESEARCHED, application implementation PLANNED.** The owner adds Facebook, Instagram, YouTube, TikTok and manual website shortcuts, excludes Twitter/X, prioritizes Google Play publication and own-browser ad filtering. YPT-067–YPT-084 make 84 IDs; all 66 historical rows are retained verbatim, with explicit supersession of changed Home/URL/account/scope decisions. [Findings and conflicts](browser-provider-feasibility.md), [proposed browser/filter pilot](browser-milestone-plan.md), [source/test evidence](test-evidence/browser-provider-audit/README.md).
 

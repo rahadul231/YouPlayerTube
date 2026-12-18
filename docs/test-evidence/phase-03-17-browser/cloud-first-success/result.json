@@ -1,0 +1,17 @@
+{
+  "result": "SUCCESS",
+  "elapsed": "9m22s",
+  "JVM": {
+    "tests": 131,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 21
+  },
+  "Android_test_sources": "COMPILED ONLY; 9 new cases then present, zero native execution",
+  "before_later_hardening": "private URL construction, redirect/blank lifecycle, scoped web-data clearing and strengthened native tests"
+}

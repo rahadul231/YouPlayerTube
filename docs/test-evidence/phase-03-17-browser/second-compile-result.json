@@ -1,0 +1,7 @@
+{
+  "result": "FAILED compilation",
+  "cause": "WebView.apply receiver top:Int shadows outer AtomicReference named top. Rename the page-origin snapshot; first import correction remains valid.",
+  "JVM_tests": "UNRUN",
+  "Android_runtime": "UNRUN",
+  "lint": "UNRUN"
+}

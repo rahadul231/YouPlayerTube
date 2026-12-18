@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot index</title><style>body{background:#101014;color:#fff;font:18px sans-serif;margin:16px}a,button{color:#ffb2bc;display:block;padding:14px}img{max-width:100%}button{background:#222;border:1px solid #aaa;font:inherit}#ad{height:60px}</style></head><body>
+<h1>Controlled filter test</h1><p>These are our synthetic test pages. They are not Facebook, Instagram, YouTube or TikTok, and do not prove real-site ad coverage.</p>
+<p>Ordinary content image (must remain):</p><img id="ordinary" alt="Ordinary green content illustration" width="160" height="60" src="ordinary.svg">
+<p id="ad-result" role="status">Waiting for synthetic sponsored request</p><img id="ad" alt="Synthetic sponsored test image" src="https://ads.pilot.invalid/ad.svg" onload="document.getElementById('ad-result').textContent='Synthetic sponsor loaded (filter off)'" onerror="document.getElementById('ad-result').textContent='Synthetic sponsor blocked or unavailable'">
+<a id="article" href="article.html">Open article / test navigation</a><a href="video.html">Open ordinary video test</a><a href="https://accounts.google.com/">Account link — opens externally</a>
+<p>Turn Filter this site off and reload: the synthetic sponsor should appear. Turn it on: sponsor request is blocked while this page, links and video remain usable. First-party ads, cached/service-worker resources, blob video and redirects are not all covered.</p>
+</body></html>

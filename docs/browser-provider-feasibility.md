@@ -1,5 +1,7 @@
 # Multi-provider browser feasibility and conflicts
 
+**Later owner approval:** limited implementation is now authorized; URL entry is explicitly included. This document remains the proposal/audit checkpoint. [Actual Phase03.17 scope and results](phase-03-17-browser-pilot.md) supersede its pending-approval statements without claiming universal provider support.
+
 Audit: **2026-12-18 UTC**. **Documentation/research only; no browser implementation, app update, merge or publication.** Operational baseline is PR #23 at `c2c057b5b5af29438972c25deee4fedbaadb7838`, including unmerged PR #22. Main remains `4725cb6a77964a3021f0c8da6fc66f55d2267a63`. The existing v19 app has no Internet permission, WebView browser, OAuth clients or website filter. Local-media capabilities must remain intact.
 
 The user's new priority is Google Play publication, with in-app website ad filtering the highest feature priority. Supported providers are Facebook, Instagram, YouTube and TikTok plus manually added websites. Twitter/X is excluded from provider integration. The updated picture remains a visual reference, not evidence of functioning downloads, login, qualities or unrestricted provider playback.

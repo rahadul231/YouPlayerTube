@@ -1,5 +1,11 @@
 # Privacy policy drafting notes — NOT PUBLISHED OR APPROVED
 
+## Browser pilot amendment — draft, not a published policy
+
+Version20 adds Internet access for user-requested browsing and external provider links. App-owned WebView websites can contact their servers/third-party resources and store cookies/site data in the WebView profile; browser shortcuts and filter exceptions stay in a separate on-device store. The app adds no advertising/tracking SDK, credential-reading bridge or browser-cookie transfer. This is not a promise that third-party websites collect no data. Known provider/account pages use an external browser/app, whose session/data/filtering is outside our control.
+
+A confirmed Clear all website data clears app WebView cache/cookies/site storage, not external sessions, local media or app Library/history/preferences. Local native playback history is separate from website navigation. Do not log sensitive URL queries, credentials or cookies. Provider restrictions, open-web versus controlled-WebView Data safety treatment, site behavior, SDK disclosures, contact/retention/deletion details and ads/reviewer-access declarations still require review before publication. No automatic “no data collected” declaration or Play submission is authorized.
+
 This is a preparation artifact, not a finished policy or declaration. Replace every bracketed field, implement the stated release controls, verify the final bundle/SDK behavior and current official policy, then obtain owner approval before hosting/submitting.
 
 - App/public brand: [owner-approved distinct app name]. Current development name: YouPlayerTube.
