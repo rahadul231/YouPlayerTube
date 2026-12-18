@@ -14,3 +14,12 @@ Version20/name0.0.21-phase03.17; baseline PR24/0ef6705 includes unmerged PR22/23
 - Android9 remote URLs are external-gated because current Google WebView updates ended for that OS; controlled content remains available. Modern public HTTPS example.com is a separate required smoke case. No provider login/account or modified-feed support is asserted.
 
 [Scope/data/restoration/security limitations](../../phase-03-17-browser-pilot.md). Existing media Roomv1/schema/app_preferences/backup/package/key are retained. Browser state has its own DataStore; no SQL migration/destructive recovery. No new code is approved for provider-specific extraction/ad/player modifications, web background/fullscreen/PiP or production signing.
+
+
+## CI103 failed diagnostic checkpoint — not a delivery
+
+Source16798fb: corrected Cloud assembly/test-compile/lint PASS (6m23s,0errors20warnings), with unchanged JVM inputs reusing131 prior passes. API28 focused10executed/8pass/2fail; API36/37 each10/7pass/3fail,0errors/skips. Broad build/JVM/full regression/upgrade/restart remain SKIPPED/UNRUN. Same-emulator API37 CI102 application with corrected footer/navigation assertions executed4/1pass/3fail; these diagnostic failures are not current gates. [Raw results/screenshots](ci103-failed/artifacts.json).
+
+The screenshot and dimensions prove the video failure observed a WebView with0×0size, attached=false/shown=false and DOM/video metadata ready, while Compose still showed Browser home. Filter-off evidence shows saved preference disabled=true but prior interception count/image result still present. The sleep-only real-time polling helper did not drive Compose's test clock/LaunchedEffect; this explains why native Compose actions later attached the same WebView. Earlier layout/cache/history hardening alone did not fix the cases and is not established as their cause.
+
+Test correction: use the existing Compose waitUntil pattern at the original25s budget; explicitly await an idle, shown/attached page before DOM actions. Preserve positive request-counter, restored-image/ordinary-content, displayed/enabled navigation, measured viewport, real gesture/video progression and pause-on-Home assertions. Compile passes (1m11s); runtime confirmation against the old/current applications is PENDING. No blind retry, timeout extension, disabled test or APK delivery.

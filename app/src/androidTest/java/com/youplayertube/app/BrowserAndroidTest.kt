@@ -26,7 +26,12 @@ class BrowserAndroidTest {
     private val context get()=instrument.targetContext
     private val container get()=(context.applicationContext as YouPlayerTubeApplication).container
     private fun <T> main(block:()->T):T{val ref=AtomicReference<T>();instrument.runOnMainSync{ref.set(block())};return ref.get()}
-    private fun waitFor(label:String,block:()->Boolean){val end=SystemClock.elapsedRealtime()+25000;while(SystemClock.elapsedRealtime()<end){if(block())return;Thread.sleep(50)};fail(label)}
+    private fun waitFor(label:String,block:()->Boolean){
+        // DOM/IO progress uses real time, but Activity chrome/effects need Compose's
+        // test clock. A Thread.sleep loop can observe loaded, unattached WebViews
+        // and saved preferences whose reload effect has never received a frame.
+        try{compose.waitUntil(25000,block)}catch(cause:Throwable){throw AssertionError(label,cause)}
+    }
     private fun js(a:BrowserActivity,code:String):String{val latch=CountDownLatch(1);var value="";main{a.web.evaluateJavascript(code){value=it;latch.countDown()}};assertTrue("Javascript result",latch.await(10,TimeUnit.SECONDS));return value}
     private fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(instrument.uiAutomation.executeShellCommand(command)).use{it.readBytes()}
     private fun blocked(a:BrowserActivity):Int {
@@ -40,7 +45,7 @@ class BrowserAndroidTest {
             val tag=InstrumentationRegistry.getArguments().getString("browserEvidenceTag")?:"current"
             val prefix="browser-$tag-${name.methodName}-$stage"
             val data=main{JSONObject().apply{
-                put("api",android.os.Build.VERSION.SDK_INT);put("width",a.web.width);put("height",a.web.height)
+                put("composeClockMs",compose.mainClock.currentTime);put("api",android.os.Build.VERSION.SDK_INT);put("width",a.web.width);put("height",a.web.height)
                 put("measuredWidth",a.web.measuredWidth);put("measuredHeight",a.web.measuredHeight)
                 put("attached",a.web.isAttachedToWindow);put("shown",a.web.isShown)
                 put("parentHeight",(a.web.parent as? android.view.View)?.height)
@@ -55,7 +60,7 @@ class BrowserAndroidTest {
         }
     }
     private fun withBrowser(block:(ActivityScenario<BrowserActivity>,BrowserActivity)->Unit){ActivityScenario.launch(BrowserActivity::class.java).use{s->lateinit var a:BrowserActivity;s.onActivity{a=it};waitFor("browser preferences ready"){a.model.state.value.ready};try{block(s,a)}finally{evidence(a,"final")}}}
-    private fun page(a:BrowserActivity,value:String=BrowserUrl.PILOT){main{a.navigate(value)};waitFor("controlled page ready"){js(a,"document.title").contains("Pilot")&&js(a,"document.readyState")=="\"complete\""}}
+    private fun page(a:BrowserActivity,value:String=BrowserUrl.PILOT){main{a.navigate(value)};compose.waitForIdle();waitFor("controlled page ready and attached"){main{a.web.isAttachedToWindow&&a.web.isShown}&&js(a,"document.title").contains("Pilot")&&js(a,"document.readyState")=="\"complete\""}}
     @Before fun prepare()=runBlocking{container.browser.setFiltering("appassets.androidplatform.net",true)}
     @After fun cleanup()=runBlocking{container.browser.setFiltering("appassets.androidplatform.net",true);container.browser.settings.first().shortcuts.filter{it.id.startsWith("browser-ui-")}.forEach{container.browser.remove(it.id)}}
     @Test fun filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(){withBrowser{_,a->

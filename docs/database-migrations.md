@@ -52,3 +52,10 @@ Upgrade fixtures seed duplicate legacy events through APIs available in actualv1
 
 
 Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).
+
+
+## Phase03.17 — separate website preferences, no Room migration
+
+The native Roomv1/schema and app_preferences file/keys are unchanged. Browser metadata uses its own application-scoped Preferences DataStore, files/datastore/browser_preferences.preferences_pb: shortcuts_v1 is a bounded version1 binary/Base64 list of ID/title/normalized HTTPS URL; filter_disabled_hosts is an exact-host set. Unknown versions, malformed values, duplicate identities/URLs and read/write failures surface errors rather than clearing/recreating the file. Never rename this store/key or invent a default recovery for corrupt bytes. Future codec changes need a compatible explicit reader/migration and reopen/upgrade tests; this is not SQL schema2.
+
+No user website forms/passwords/tokens or website navigation history are put in Room. Explicitly saved shortcut URLs can contain queries; users must not save credentials/authorization/reset links. Restored browser route strips query/fragment. WebView cookie/cache clearing is separate from browser metadata and native Library data; other engine-managed profile data may remain. The actual v19→20/replacement/restart tests and their pass/fail/unrun state are recorded in the [browser report](test-evidence/phase-03-17-browser/report.md).

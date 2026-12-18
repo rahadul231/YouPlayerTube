@@ -1,0 +1,17 @@
+{
+  "api": 36,
+  "width": 320,
+  "height": 308,
+  "measuredWidth": 320,
+  "measuredHeight": 308,
+  "attached": false,
+  "shown": false,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 1,
+  "pilotFilteringDisabled": false,
+  "canGoBack": true,
+  "canGoForward": false,
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"viewport\\\":[320,308],\\\"ad\\\":{\\\"complete\\\":true,\\\"width\\\":0,\\\"result\\\":\\\"Synthetic sponsor blocked or unavailable\\\"},\\\"video\\\":null}\""
+}

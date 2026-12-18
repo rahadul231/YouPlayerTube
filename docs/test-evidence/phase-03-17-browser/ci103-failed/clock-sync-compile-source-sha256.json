@@ -1,0 +1,4 @@
+{
+  "app/src/androidTest/java/com/youplayertube/app/BrowserAndroidTest.kt": "598524dea0b9ecba0cc748a1c57b809c5712b2055bbed7957649dccf6d223685",
+  "status": "Matching current test sources compile; zero native runtime execution in Cloud; same25s conditions with Compose-aware wait, explicit visible/attached page readiness"
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "id": 17234090544,
+    "name": "browser-focused-36-reports",
+    "size_in_bytes": 1519039,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234090544",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17234090544/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:09:00Z",
+    "expires_at": "2027-03-18T14:02:48Z",
+    "updated_at": "2026-12-18T14:09:00Z",
+    "digest": "sha256:b8a72d7ff52e0efe498aaa36774da546d92d6e25cd6821d24cb2b6aab11a1740",
+    "workflow_run": {
+      "id": 50310952170,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "16798fb40151c1ea40e17f491414b6b8d6556577"
+    },
+    "download_sha256": "b8a72d7ff52e0efe498aaa36774da546d92d6e25cd6821d24cb2b6aab11a1740",
+    "xml": [
+      {
+        "archive_path": "TEST-browser-focused.xml",
+        "counts": {
+          "tests": 10,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: video view measured"
+          },
+          {
+            "name": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: synthetic ad restored"
+          },
+          {
+            "name": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: back history committed"
+          }
+        ]
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.json",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.png",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  },
+  {
+    "id": 17232354594,
+    "name": "browser-focused-28-reports",
+    "size_in_bytes": 594310,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17232354594",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17232354594/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:08:13Z",
+    "expires_at": "2027-03-18T14:02:48Z",
+    "updated_at": "2026-12-18T14:08:13Z",
+    "digest": "sha256:a907ebc61cc935daf05dce0995a957d9bda572f505dc68c9f155c92abc4369b6",
+    "workflow_run": {
+      "id": 50310952170,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "16798fb40151c1ea40e17f491414b6b8d6556577"
+    },
+    "download_sha256": "a907ebc61cc935daf05dce0995a957d9bda572f505dc68c9f155c92abc4369b6",
+    "xml": [
+      {
+        "archive_path": "TEST-browser-focused.xml",
+        "counts": {
+          "tests": 10,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: video view measured"
+          },
+          {
+            "name": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: synthetic ad restored"
+          }
+        ]
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-focused.xml",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-engine.txt",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.png",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  },
+  {
+    "id": 17233316892,
+    "name": "browser-focused-37.0-reports",
+    "size_in_bytes": 1838928,
+    "url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17233316892",
+    "archive_download_url": "https://api.github.com/repos/rahadul231/YouPlayerTube/actions/artifacts/17233316892/zip",
+    "expired": false,
+    "created_at": "2026-12-18T14:12:40Z",
+    "expires_at": "2027-03-18T14:02:48Z",
+    "updated_at": "2026-12-18T14:12:40Z",
+    "digest": "sha256:ae37f4237da9e4d02de29663cb7f2b82c82291d83fcc5e2ee9c284e1cb6878e4",
+    "workflow_run": {
+      "id": 50310952170,
+      "repository_id": 1449357821,
+      "head_repository_id": 1449357821,
+      "head_branch": "codex/browser-foundation",
+      "head_sha": "16798fb40151c1ea40e17f491414b6b8d6556577"
+    },
+    "download_sha256": "ae37f4237da9e4d02de29663cb7f2b82c82291d83fcc5e2ee9c284e1cb6878e4",
+    "xml": [
+      {
+        "archive_path": "TEST-browser-ci102-control.xml",
+        "counts": {
+          "tests": 4,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: video view measured"
+          },
+          {
+            "name": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: synthetic ad restored"
+          },
+          {
+            "name": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: back history committed"
+          }
+        ]
+      },
+      {
+        "archive_path": "TEST-browser-focused.xml",
+        "counts": {
+          "tests": 10,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": [
+          {
+            "name": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: video view measured"
+          },
+          {
+            "name": "filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: synthetic ad restored"
+          },
+          {
+            "name": "actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest",
+            "class": "com.youplayertube.app.BrowserAndroidTest",
+            "message": "java.lang.AssertionError: back history committed"
+          }
+        ]
+      }
+    ],
+    "archive_members": [
+      "TEST-browser-ci102-control.xml",
+      "browser-ci102-control-logcat.txt",
+      "TEST-browser-focused.xml",
+      "browser-ci102-control.txt",
+      "browser-diagnostics/browser-ci102-control-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-ci102-control-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-ci102-control-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-ci102-control-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.json",
+      "browser-diagnostics/browser-current-actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest-final.png",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.json",
+      "browser-diagnostics/browser-current-clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia-final.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-off.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-filter-on.png",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.json",
+      "browser-diagnostics/browser-current-filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-final.png",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.json",
+      "browser-diagnostics/browser-current-inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled-video-viewport.png",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.json",
+      "browser-diagnostics/browser-current-publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate-final.png",
+      "browser-engine.txt",
+      "browser-focused-logcat.txt",
+      "browser-focused-source.txt",
+      "browser-focused.txt",
+      "emulator.log"
+    ]
+  }
+]
