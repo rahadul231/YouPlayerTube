@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.*
 import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -129,6 +130,12 @@ fun YouPlayerTubeApp(model: AppViewModel, session: LocalPlaybackViewModel, pictu
                         MainTab.HOME -> {
                             InfoCard("Your media, in one place", "Import an audio or video file you own or are allowed to play. Open Library to play it. YouTube search and embedded playback are planned.")
                             Button(onClick = { model.select(MainTab.LIBRARY) }) { Text("Open Library") }
+                            val browserContext=LocalContext.current
+                            Button(onClick={browserContext.startActivity(android.content.Intent(browserContext,com.youplayertube.app.platform.browser.BrowserActivity::class.java))}){Text("Browser & websites")}
+                            Text("Browser pilot: URL entry, manual shortcuts and limited filtering. External tabs are unfiltered; provider features are not promised.")
+                            com.youplayertube.app.domain.browser.BrowserPolicy.providers.forEach{(name,url)->
+                                OutlinedButton(onClick={browserContext.startActivity(android.content.Intent(browserContext,com.youplayertube.app.platform.browser.BrowserActivity::class.java).putExtra("provider_url",url))},modifier=Modifier.heightIn(min=48.dp),colors=ButtonDefaults.outlinedButtonColors(contentColor=AccessiblePalette.actionText)){Text("$name — external, unfiltered")}
+                            }
                             InfoCard("Provider boundaries", "YouTube downloads and forced background playback are unavailable. YouTube ads and player controls will remain provider-controlled.")
                         }
                         MainTab.DOWNLOADS -> InfoCard("No downloads yet", "Authorized downloads are planned. No download queue or files have been created.")

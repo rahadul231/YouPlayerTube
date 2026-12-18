@@ -1,0 +1,24 @@
+{
+  "composeClockMs": 320,
+  "api": 37,
+  "width": 320,
+  "height": 309,
+  "measuredWidth": 320,
+  "measuredHeight": 309,
+  "attached": true,
+  "shown": true,
+  "parentHeight": 309,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 0,
+  "pilotFilteringDisabled": false,
+  "canGoBack": false,
+  "canGoForward": false,
+  "historySize": 1,
+  "historyIndex": 0,
+  "controlledHistoryPaths": [
+    "\/assets\/pilot\/video.html"
+  ],
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"hasUserActivation\\\":true,\\\"viewport\\\":[320,309],\\\"ad\\\":null,\\\"video\\\":{\\\"width\\\":256,\\\"height\\\":144,\\\"time\\\":0.885692,\\\"paused\\\":true}}\""
+}

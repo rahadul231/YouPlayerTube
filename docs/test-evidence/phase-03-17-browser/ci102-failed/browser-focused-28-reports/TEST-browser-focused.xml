@@ -1,0 +1,1010 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="AndroidJUnitRunner" tests="10" failures="4" errors="0" skipped="0"><testcase classname="com.youplayertube.app.BrowserRepositoryAndroidTest" name="duplicateImportFailsAndKeepsOriginalEntry" /><testcase classname="com.youplayertube.app.BrowserRepositoryAndroidTest" name="shortcutsEditsAndExceptionsSurviveActualCloseReopen" /><testcase classname="com.youplayertube.app.BrowserRepositoryAndroidTest" name="unknownOrDamagedSettingsCannotBeSilentlyReplaced" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled"><failure message="java.lang.AssertionError: video view measured">INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserRepositoryAndroidTest:
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: stream=
+Error in filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 73.025
+There were 4 failures:
+1) inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+2) shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+3) clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+4) filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+FAILURES!!!
+Tests run: 10,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations"><failure message="java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction">INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserRepositoryAndroidTest:
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: stream=
+Error in filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 73.025
+There were 4 failures:
+1) inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+2) shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+3) clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+4) filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+FAILURES!!!
+Tests run: 10,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia"><failure message="java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction">INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserRepositoryAndroidTest:
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: stream=
+Error in filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 73.025
+There were 4 failures:
+1) inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+2) shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+3) clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+4) filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+FAILURES!!!
+Tests run: 10,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent"><failure message="java.lang.AssertionError: synthetic ad restored">INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserRepositoryAndroidTest:
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateImportFailsAndKeepsOriginalEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutsEditsAndExceptionsSurviveActualCloseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserRepositoryAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownOrDamagedSettingsCannotBeSilentlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: stream=
+Error in filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 73.025
+There were 4 failures:
+1) inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:64)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:61)
+2) shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations$lambda$0(BrowserAndroidTest.kt:84)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda32.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(BrowserAndroidTest.kt:79)
+3) clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:98)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:83)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia$lambda$0(BrowserAndroidTest.kt:114)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda68.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(BrowserAndroidTest.kt:108)
+4) filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:28)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:41)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda70.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:31)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:35)
+
+FAILURES!!!
+Tests run: 10,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate" /></testsuite>

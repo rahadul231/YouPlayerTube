@@ -4,7 +4,7 @@ This app is a test/review build, not Play-ready. Read [signing and backups](sign
 
 ## Identify the build
 
-Current package: `com.youplayertube.app`, schema1. Integrated main4725cb6 is owner-accepted code17; Phase03.15 review branch/PR22 is **code18/name0.0.19-phase03.15** with Favorites/Watch Later. [Exact source/build/test/signature/delivery status](test-evidence/phase-03-15-collections/report.md) is authoritative. Earlier milestone source/version tuples remain historical. A future update requires a code higher than the then-installed build, not an obsolete About-screen string.
+Current package: `com.youplayertube.app`, schema1. Integrated main4725cb6 is owner-accepted code17; unmerged review branches add18collections,19history and now20browser (0.0.21-phase03.17). The newest browser candidate is withheld until its applicable checks pass; use the current browser report, not historical artifact links. [Exact source/build/test/signature/delivery status](test-evidence/phase-03-15-collections/report.md) is authoritative. Earlier milestone source/version tuples remain historical. A future update requires a code higher than the then-installed build, not an obsolete About-screen string.
 
 1. Inspect Git status/full SHA and dependencies; do not package unrecorded functional changes or claim `main` when building a review branch. Record exact toolchain and commands.
 2. Bump `versionCode`/`versionName` for a new functional update and review the owner verifier's expected version. Never change the expected public signer to make a mismatch pass. Keep namespace/applicationId and existing key. A docs/comment-only PR needs no update APK/version bump.
@@ -17,7 +17,7 @@ sh ./gradlew --no-daemon -I /workspace/work/apk-review/require-existing-key.init
 python scripts/verify-owner-apk.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The script verifies public certificate/package and the **currently pinned code18**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
+The script verifies public certificate/package and the **currently pinned code20**. Future version increments require an explicit expected-version update with review. Its match establishes the current test update identity, not production signing. Stop delivery on mismatch; never suggest uninstall to bypass it.
 
 6. Record APK SHA-256 separately from certificate SHA-256, plus filename, source SHA, version metadata, test report and known limitations. Use `apksigner verify --print-certs` and SDK `aapt dump badging` when independently inspecting artifacts. Inspect real Library/settings/player as needed to catch stale downloads; About copy alone is insufficient. Compare the final downloaded bytes to the published APK checksum.
 7. Deliver a clearly labelled test artifact with an exact filename and link. When uploading is authorized, attach APK/checksum/report only; never a keystore, signing properties, passwords, real app data or private media. If an upload endpoint is blocked, report that honestly and provide an allowed direct artifact rather than inventing a GitHub release URL. Expiring Actions links require sign-in/retention awareness and a signer check.
@@ -45,3 +45,6 @@ Phase03.16 targets an in-place owner v18→v19 test update, keeping the existing
 
 
 Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).
+
+
+Phase03.17 update boundary: code20 exceeds delivered19, with the same owner test certificate and package. Verify guarded final-source assembly, signature, payload equivalence to tested CI, exact checksum and actual upgrade/restart results before delivery. The independently signed ephemeral Actions APK is not an owner-compatible update. Internet/WebView networking adds privacy/terms review; provider shortcuts do not establish authenticated integration or filtering in external tabs. Current official-policy research in the browser audit supersedes the earlier access-blocked snapshot only for its documented sources/scope, not Play clearance. Production signing and publication remain unauthorized.

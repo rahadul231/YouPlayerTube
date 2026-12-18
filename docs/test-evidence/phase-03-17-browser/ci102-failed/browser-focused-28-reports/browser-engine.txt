@@ -1,0 +1,1 @@
+API=28; provider=com.android.chrome; version=69.0.3497.100; remoteLoaded=false

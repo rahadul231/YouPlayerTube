@@ -1,0 +1,15 @@
+{
+  "result": "ASSEMBLE SUCCESS; no tests executed",
+  "webkit": "1.18.0",
+  "browser": "1.10.0",
+  "JDK": 17,
+  "Gradle": "9.6.0",
+  "AGP": "9.5.0",
+  "Kotlin": "2.4.10",
+  "minSdk": 26,
+  "versionCode": 20,
+  "existing_key_guard_used": true,
+  "elapsed": "10m12s",
+  "gate_source": "Audit0ef6705 plus dependency/catalog/version changes, before browser production/test sources",
+  "gate_log_sha256": "68f79094016d75334d32faa87f1e9e560f86851eab9aed6e81fa854aeef06ebc"
+}

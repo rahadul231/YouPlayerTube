@@ -1,0 +1,7 @@
+{
+  "result": "FAILED compilation",
+  "cause": "AtomicReference wildcard import ambiguity with Compose runtime; cascading inferred-type errors",
+  "JVM_tests": "UNRUN",
+  "Android_runtime": "UNRUN",
+  "lint": "UNRUN"
+}

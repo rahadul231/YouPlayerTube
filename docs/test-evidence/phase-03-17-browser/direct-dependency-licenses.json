@@ -1,0 +1,24 @@
+[
+  {
+    "coordinate": "androidx.webkit:webkit:1.18.0",
+    "pom_sha256": "cfe9a0f8ab5d0c1b2cd8dfc052b83da4025f8065179f91535bf806960e76fdd7",
+    "declared_licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "scope": "New direct dependency POM declaration only, not complete transitive/Play legal sign-off"
+  },
+  {
+    "coordinate": "androidx.browser:browser:1.10.0",
+    "pom_sha256": "254a898df892f733d06524225039cb5e2324f07e5a0fe90a63ddaf42bff8d8c4",
+    "declared_licenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "scope": "New direct dependency POM declaration only, not complete transitive/Play legal sign-off"
+  }
+]

@@ -4,7 +4,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Imported-local-media foreground playback only; no Internet or broad-storage permission. -->
+    <!-- Network is for the isolated browser pilot; no broad-storage/overlay/VPN permission. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:name=".YouPlayerTubeApplication"
         android:allowBackup="false"
@@ -14,6 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.YouPlayerTube">
 
+        <activity android:name=".platform.browser.BrowserActivity" android:exported="false" android:launchMode="singleTop" android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
         <receiver android:name=".platform.playback.PipTransportReceiver" android:exported="false" />
         <service android:name=".platform.playback.LocalMediaService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <activity

@@ -1,0 +1,104 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: back history committed
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:33)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:82)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda72.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:62)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:79)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 14 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: back history committed
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:33)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:82)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda72.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:62)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:79)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 14 more
+
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 57.814
+There was 1 failure:
+1) actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: back history committed
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:33)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:82)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda72.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:62)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:79)
+	... 8 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	... 14 more
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

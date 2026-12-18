@@ -1,0 +1,19 @@
+{
+  "baseline": "c2c057b5b5af29438972c25deee4fedbaadb7838",
+  "unchanged_native_paths": [
+    "app/schemas",
+    "app/src/main/java/com/youplayertube/app/platform/playback",
+    "app/src/main/java/com/youplayertube/app/MainActivity.kt",
+    "gradle/wrapper",
+    "artwork",
+    "app/src/main/res/mipmap-anydpi-v26",
+    "app/src/main/res/mipmap-anydpi-v33"
+  ],
+  "diff": [],
+  "historical_requirement_rows": 84,
+  "all_original_rows_preserved": true,
+  "Room_schema_version": 1,
+  "backup_policy": "allowBackup=false unchanged",
+  "new_browser_store": "browser_preferences separate from app_preferences",
+  "scope": "Static source preservation, not physical-device data verification"
+}

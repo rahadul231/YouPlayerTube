@@ -1,6 +1,6 @@
 # Current application architecture
 
-Current review architecture: Phase03.16 / version19 on codex/playback-history, based on all of unmerged PR22/c2062cd. Main remains4725cb6. [Actual status/evidence](test-evidence/phase-03-16-history/report.md); earlier sections retain their historical milestones.
+Current review architecture: Phase03.17 / version20 on codex/browser-foundation, containing unmerged PR22/23/24. Main remains4725cb6. [Actual status/evidence](test-evidence/phase-03-16-history/report.md); earlier sections retain their historical milestones.
 
 ## Modules and boundaries
 
@@ -88,3 +88,14 @@ PlaybackHistoryRepository supplies bounded newest-first pages, stable current-it
 
 
 Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).
+
+
+## Phase03.17 — bounded browser and filter pilot
+
+BrowserUrl/BrowserPolicy/PilotRequestFilter are pure domain navigation/filter rules, not native media sources. AppContainer lazily wires a separate browser_preferences DataStore through BrowserRepository and BrowserViewModel. This avoids changing Roomv1/app_preferences or their migration/backup policy. Versioned bounded shortcut encoding rejects corrupt/unknown formats without overwriting them; exceptions persist by exact host. Shortcut count is explicitly limited to256, not silently truncated.
+
+BrowserActivity owns one WebView for its window, retained during configured orientation changes and destroyed on actual Activity destruction/renderer loss. It pauses the existing native engine on entry without replacing the player/item/queue/position. Website media pauses on leaving; there is no website service, download pipeline or PiP owner. The WebView uses public HTTPS inputs, no native JavaScript bridge, no file/content access, no third-party cookies, denied device permissions and certificate-error cancellation. Only asset-host paths serve packaged controlled test resources.
+
+Known provider/account pages are routed externally with confirmation. This is a limited host/path rule, not a universal authentication detector or OAuth client. Users should use Sign in / Open externally for other account flows; Back/Close returns without transferring website sessions. Filtering cannot affect that external browser. The request callback does not expose every redirect, worker, cache or blob resource; no universal provider isolation or complete advertisement removal is claimed. Android9 remote custom pages use the documented external security gate.
+
+Actual inset-adjusted window constraints reserve a nonzero WebView viewport while browser chrome scrolls independently, including large fonts/landscape. Filter-exception changes apply on the WebView's request thread before cache invalidation/reload; cookies and native data are retained. Website route restoration removes query/fragment; form/password/full web history and web-video process-death restoration are not promised. [Scope/evidence](phase-03-17-browser-pilot.md).

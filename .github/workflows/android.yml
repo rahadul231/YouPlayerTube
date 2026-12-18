@@ -10,7 +10,7 @@ on:
         description: 'Emulator target (use one API for an affected-platform verification)'
         type: choice
         default: all
-        options: [all, '28', '36', '37.0', modern, '28-and-36', build-only, pip-focused, playlist-focused, collections-focused, history-focused]
+        options: [all, '28', '36', '37.0', modern, '28-and-36', build-only, pip-focused, playlist-focused, collections-focused, history-focused, browser-focused]
 
 permissions:
   contents: read
@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   build-debug:
-    needs: [pip-focused, playlist-focused, collections-focused, history-focused]
-    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused') }}
+    needs: [pip-focused, playlist-focused, collections-focused, history-focused, browser-focused]
+    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (needs['browser-focused'].result == 'success' || needs['browser-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused' && inputs.api != 'browser-focused') }}
     # Pinned: ubuntu-latest is migrating from 24.04 to 26.04 (Oct 19 - Nov 19, 2026).
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -158,8 +158,8 @@ jobs:
           if-no-files-found: warn
 
   android-device-tests:
-    needs: [pip-focused, playlist-focused, collections-focused, history-focused]
-    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || (inputs.api != 'build-only' && inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused')) }}
+    needs: [pip-focused, playlist-focused, collections-focused, history-focused, browser-focused]
+    if: ${{ always() && (needs['pip-focused'].result == 'success' || needs['pip-focused'].result == 'skipped') && (needs['playlist-focused'].result == 'success' || needs['playlist-focused'].result == 'skipped') && (needs['collections-focused'].result == 'success' || needs['collections-focused'].result == 'skipped') && (needs['history-focused'].result == 'success' || needs['history-focused'].result == 'skipped') && (needs['browser-focused'].result == 'success' || needs['browser-focused'].result == 'skipped') && (github.event_name != 'workflow_dispatch' || (inputs.api != 'build-only' && inputs.api != 'pip-focused' && inputs.api != 'playlist-focused' && inputs.api != 'collections-focused' && inputs.api != 'history-focused' && inputs.api != 'browser-focused')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -177,65 +177,77 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
-      - name: Build app, device tests and delivered v18 upgrade baseline
+      - name: Build app, device tests and delivered v19 upgrade baseline
         run: |
-          git worktree add ../phase0316-v18 c2062cdece2844c350e0ff9ad0d7cce7f3956b54
-          # Only tests/diagnostics change; baseline production sources stay at owner v18.
-          cp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0316-v18/app/src/androidTest/java/com/youplayertube/app/
-          cp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0316-v18/app/src/androidTest/java/com/youplayertube/app/
-          cp app/src/androidTest/AndroidManifest.xml ../phase0316-v18/app/src/androidTest/AndroidManifest.xml
+          git worktree add ../phase0317-v19 c2c057b5b5af29438972c25deee4fedbaadb7838
+          # Only the compatible retention test changes; baseline production stays at delivered v19.
+          cp app/src/androidTest/java/com/youplayertube/app/UpgradePersistenceTest.kt ../phase0317-v19/app/src/androidTest/java/com/youplayertube/app/
+          cp app/src/androidTest/java/com/youplayertube/app/Recovery*Provider.java ../phase0317-v19/app/src/androidTest/java/com/youplayertube/app/
+          cp app/src/androidTest/AndroidManifest.xml ../phase0317-v19/app/src/androidTest/AndroidManifest.xml
           # Keep resolver failures and their transport cause, not only UnknownPluginException.
           # pipefail preserves the required baseline build gate when tee saves diagnostics.
           set -euo pipefail
-          (cd ../phase0316-v18 && sh ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest) 2>&1 | tee baseline-dependency-resolution.txt
+          (cd ../phase0317-v19 && sh ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest) 2>&1 | tee baseline-dependency-resolution.txt
           sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Probe public Compose metadata after a failure
         if: failure()
         run: python scripts/diagnose-compose-resolution.py | tee compose-repository-probe.json
       - name: Start Android emulator
         run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
-      - name: Record v18 same-emulator lifecycle controls (diagnostic only)
+      - name: Stream regression device logs
+        run: |
+          adb logcat -v threadtime > browser-stream-logcat.txt 2>&1 &
+          echo $! > browser-logcat.pid
+      - name: Record v19 same-emulator lifecycle controls (diagnostic only)
         if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
         run: |
-          adb install -r ../phase0316-v18/app/build/outputs/apk/debug/app-debug.apk
-          adb install -r -t ../phase0316-v18/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb install -r ../phase0317-v19/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../phase0317-v19/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           for attempt in 1 2 3; do
             adb logcat -c
-            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "control-v17-$attempt.txt"
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "control-v19-$attempt.txt"
             # Diagnostic baseline failures stay failed and are never current-version passes.
-            python scripts/instrumentation-report.py "control-v17-$attempt.txt" "control-v17-$attempt.xml" || true
+            python scripts/instrumentation-report.py "control-v19-$attempt.txt" "control-v19-$attempt.xml" || true
             python - "$attempt" <<'PYCONTROL'
           import pathlib,sys,xml.etree.ElementTree as E
-          n=sys.argv[1];r=E.parse(f'control-v17-{n}.xml').getroot()
+          n=sys.argv[1];r=E.parse(f'control-v19-{n}.xml').getroot()
           assert int(r.get('tests',0))==1 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
-          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path(f'control-v17-{n}.txt').read_text(), 'Control aborted/unrun'
-          print(f'V18 CONTROL ONLY: executed1, failures={r.get("failures")}; not a current-version gate')
+          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path(f'control-v19-{n}.txt').read_text(), 'Control aborted/unrun'
+          print(f'V19 CONTROL ONLY: executed1, failures={r.get("failures")}; not a current-version gate')
           PYCONTROL
-            adb logcat -d > "control-v17-$attempt-logcat.txt"
+            adb logcat -d > "control-v19-$attempt-logcat.txt"
           done
       - name: Verify signed upgrade from baseline without uninstall
         run: |
-          adb install -r ../phase0316-v18/app/build/outputs/apk/debug/app-debug.apk
-          adb install -r -t ../phase0316-v18/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb install -r ../phase0317-v19/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../phase0317-v19/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#prepare com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee baseline-prepare.txt
           grep -q 'OK (1 test)' baseline-prepare.txt
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee baseline-verify.txt
           grep -q 'OK (1 test)' baseline-verify.txt
+      - name: Verify additive browser defaults after actual v19 upgrade
+        run: |
+          adb shell am instrument -w -e class com.youplayertube.app.BrowserUpgradeTest#newBrowserDefaultsAfterV19Upgrade com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-defaults.txt
+          grep -q 'OK (1 test)' browser-defaults.txt
       - name: Run real Android database and UI tests
         run: |
           adb logcat -c
           bash scripts/run-device-tests.sh
-      - name: Repeat affected v19 lifecycle case with original assertions
+      - name: Repeat affected v20 lifecycle case with original assertions
         if: github.event_name == 'workflow_dispatch' && inputs.api == '28-and-36' && matrix.api == 36
         run: |
           for attempt in 1 2 3; do
             adb logcat -c
-            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "current-v19-$attempt.txt"
-            python scripts/instrumentation-report.py "current-v19-$attempt.txt" "current-v19-$attempt.xml"
-            adb logcat -d > "current-v19-$attempt-logcat.txt"
+            adb shell am instrument -r -w -e class com.youplayertube.app.PlaybackWindowLifecycleTest#finishingPipKeepsBackgroundAudioQueueAndReopensActualVideo com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee "current-v20-$attempt.txt"
+            python scripts/instrumentation-report.py "current-v20-$attempt.txt" "current-v20-$attempt.xml"
+            adb logcat -d > "current-v20-$attempt-logcat.txt"
           done
+      - name: Prepare browser retention checkpoint
+        run: |
+          adb shell am instrument -w -e class com.youplayertube.app.BrowserUpgradeTest#prepare com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-prepare.txt
+          grep -q 'OK (1 test)' browser-prepare.txt
       - name: Verify database and preferences through package replacement
         run: |
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
@@ -244,6 +256,10 @@ jobs:
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee verify.txt
           grep -q 'OK (1 test)' verify.txt
+      - name: Verify browser shortcuts and filter exceptions after replacement
+        run: |
+          adb shell am instrument -w -e class com.youplayertube.app.BrowserUpgradeTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-verify.txt
+          grep -q 'OK (1 test)' browser-verify.txt
       - name: Verify actual process-death and fresh-launch navigation
         run: |
           python scripts/restoration-test.py
@@ -251,13 +267,22 @@ jobs:
           # process death and force-stop, not merely reopening a Room connection.
           adb shell am instrument -w -e class com.youplayertube.app.UpgradePersistenceTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee restart-verify.txt
           grep -q 'OK (1 test)' restart-verify.txt
+      - name: Verify browser retention after actual restarts
+        run: |
+          adb shell am instrument -w -e class com.youplayertube.app.BrowserUpgradeTest#verify com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-restart-verify.txt
+          grep -q 'OK (1 test)' browser-restart-verify.txt
       - name: Collect device evidence
         if: always()
         run: |
+          adb exec-out run-as com.youplayertube.app cat files/browser-engine.txt > browser-engine.txt || true
           timeout 15 adb logcat -d > logcat.txt || true
           # Preserve the causal decoder error, not only the final100 general events.
           adb logcat -d -s ExoPlayerImplInternal:E NotificationService:W | tail -350 || true
           adb shell pm list packages com.google.android.marvin.talkback > talkback-availability.txt || true
+          mkdir -p browser-diagnostics
+          adb shell run-as com.youplayertube.app ls files | tr -d '\r' | grep -E '^browser-.*\.(png|json)$' | while read -r name; do
+            adb exec-out run-as com.youplayertube.app cat "files/$name" > "browser-diagnostics/$name"
+          done
           mkdir -p player-screenshots
           for name in portrait-enter portrait-exit wide-enter wide-exit; do
             adb exec-out run-as com.youplayertube.app cat "files/layout-$name.png" > "player-screenshots/$name.png" || true
@@ -288,11 +313,14 @@ jobs:
             emulator.log
             logcat.txt
             player-screenshots/
+            browser-diagnostics/
+            browser-stream-logcat.txt
+            emulator-process.pid
             launcher-renders/
             device-tests.txt
             talkback-availability.txt
-            control-v17-*
-            current-v19-*
+            control-v19-*
+            current-v20-*
             baseline-dependency-resolution.txt
             compose-repository-probe.json
             baseline-prepare.txt
@@ -301,6 +329,7 @@ jobs:
             verify.txt
             restoration-window.xml
             restart-verify.txt
+            browser-*.txt
           if-no-files-found: warn
 
 
@@ -483,4 +512,105 @@ jobs:
             TEST-history-focused.xml
             emulator.log
             history-screenshots/
+          if-no-files-found: warn
+
+  # New browser checks must pass before the complete existing regressions.
+  browser-focused:
+    if: (github.event_name == 'workflow_dispatch' && inputs.api == 'browser-focused') || (github.event_name == 'pull_request' && github.head_ref == 'codex/browser-foundation')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36, '37.0']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: wrapper
+      - name: Build matching APK pair
+        run: sh ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Build unchanged CI102 application with corrected diagnostic tests
+        if: matrix.api == '37.0'
+        run: |
+          git worktree add ../browser-ci102 5ae5804db25c52732742cd9ee731628329ecee7f
+          # Only tests change. Old application behavior stays pinned for a same-emulator control.
+          cp app/src/androidTest/java/com/youplayertube/app/BrowserAndroidTest.kt ../browser-ci102/app/src/androidTest/java/com/youplayertube/app/
+          (cd ../browser-ci102 && sh ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest)
+      - name: Start focused Android emulator
+        run: bash scripts/start-ci-emulator.sh ${{ matrix.api }}
+      - name: Stream device logs before any media case
+        run: |
+          adb logcat -v threadtime > browser-stream-logcat.txt 2>&1 &
+          echo $! > browser-logcat.pid
+          free -m > browser-host-memory-before.txt
+      - name: Reproduce old application with corrected tests (diagnostic, never a pass)
+        if: matrix.api == '37.0'
+        run: |
+          adb install -r ../browser-ci102/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t ../browser-ci102/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c
+          timeout 240 adb shell am instrument -r -w -e browserEvidenceTag ci102-control -e timeout_msec 90000 -e class 'com.youplayertube.app.BrowserAndroidTest#inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled,com.youplayertube.app.BrowserAndroidTest#filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent,com.youplayertube.app.BrowserAndroidTest#actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest,com.youplayertube.app.BrowserAndroidTest#shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations,com.youplayertube.app.BrowserAndroidTest#browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata' com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-ci102-control.txt
+          python scripts/instrumentation-report.py browser-ci102-control.txt TEST-browser-ci102-control.xml || true
+          python - <<'PYCONTROL'
+          import pathlib,xml.etree.ElementTree as E
+          r=E.parse('TEST-browser-ci102-control.xml').getroot()
+          assert int(r.get('tests',0))==5 and int(r.get('errors',0))==0 and int(r.get('skipped',0))==0
+          assert 'INSTRUMENTATION_CODE: -1' in pathlib.Path('browser-ci102-control.txt').read_text(), 'Control aborted/unrun'
+          print(f'CI102 APPLICATION CONTROL ONLY: 5 executed, failures={r.get("failures")}; not a current-version pass')
+          PYCONTROL
+          adb logcat -d > browser-ci102-control-logcat.txt
+      - name: Execute persistent browser settings, UI and actual WebView video cases
+        run: |
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c
+          set -o pipefail
+          set +e
+          timeout 360 adb shell am instrument -r -w -e browserEvidenceTag current -e timeout_msec 90000 -e class com.youplayertube.app.BrowserRepositoryAndroidTest,com.youplayertube.app.BrowserAndroidTest com.youplayertube.app.test/androidx.test.runner.AndroidJUnitRunner | tee browser-focused.txt
+          instrument_status=${PIPESTATUS[0]}
+          set -e
+          echo "instrumentationExitCode=$instrument_status" > browser-run-status.txt
+          # Parser writes partial XML but rejects missing completion, failures or skips.
+          python scripts/instrumentation-report.py browser-focused.txt TEST-browser-focused.xml
+          test "$instrument_status" -eq 0
+      - name: Preserve evidence
+        if: always()
+        run: |
+          free -m > browser-host-memory-after.txt
+          ps -C qemu-system-x86_64 -o pid,ppid,stat,etimes,rss,comm > browser-emulator-process.txt || true
+          cat /sys/fs/cgroup/memory.events > browser-host-memory-events.txt 2>&1 || true
+          sudo dmesg -T | grep -Ei 'out of memory|oom-kill|killed process|qemu|segfault' | tail -80 > browser-host-kernel-events.txt || true
+          timeout 5 adb devices -l > browser-adb-state.txt 2>&1 || true
+          timeout 15 adb logcat -d > browser-focused-logcat.txt || true
+          git rev-parse HEAD > browser-focused-source.txt
+          adb exec-out run-as com.youplayertube.app cat files/browser-engine.txt > browser-engine.txt || true
+          mkdir -p browser-diagnostics
+          adb shell run-as com.youplayertube.app ls files | tr -d '\r' | grep -E '^browser-.*\.(png|json)$' | while read -r name; do
+            adb exec-out run-as com.youplayertube.app cat "files/$name" > "browser-diagnostics/$name"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-focused-${{ matrix.api }}-reports
+          path: |
+            browser-focused*.txt
+            browser-stream-logcat.txt
+            browser-host-*.txt
+            browser-adb-state.txt
+            browser-emulator-process.txt
+            browser-run-status.txt
+            emulator-process.pid
+            browser-ci102-control*.txt
+            TEST-browser-ci102-control.xml
+            browser-diagnostics/
+            TEST-browser-focused.xml
+            emulator.log
+            browser-engine.txt
           if-no-files-found: warn

@@ -1,5 +1,7 @@
 # Proposed first browser milestone
 
+**Later owner approval:** limited implementation is now authorized; URL entry is explicitly included. This document remains the proposal/audit checkpoint. [Actual Phase03.17 scope and results](phase-03-17-browser-pilot.md) supersede its pending-approval statements without claiming universal provider support.
+
 **PLANNED — review before application changes.** This proposal follows the [provider audit](browser-provider-feasibility.md) and [requirements amendment](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18). It is not authorization to publish, change the package/signing key, merge PRs, purchase accounts or use restricted provider features.
 
 ## Goal and visible result

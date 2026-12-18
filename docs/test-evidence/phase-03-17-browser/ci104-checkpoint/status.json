@@ -1,0 +1,38 @@
+{
+  "source": "09611a6d5b72ef02385f72a22ebc0e5a8833ff40",
+  "API28": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "API36": {
+    "completed_passes": 3,
+    "started_aborted_case": "inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled",
+    "remaining_cases_unrun": 6,
+    "runner": "adb exit255; subsequent adb no devices/emulators; no final instrumentation completion/XML, NOT a passing run",
+    "root_cause": "Unknown emulator/host/transport loss; emulator log has no fatal tail, logcat unavailable after device loss; continuous logs/host-memory diagnostics added, no hardware codec flag or assertion disabled"
+  },
+  "API37": {
+    "current": {
+      "executed": 10,
+      "passed": 9,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "old_CI102_control": {
+      "executed": 4,
+      "passed": 3,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "remaining_failure": "back history committed after script link.click without trusted activation. Official Chromium history intervention reference retained; real user gesture correction pending runtime."
+  },
+  "diagnosis": "Compose-aware waits resolve video/filter cases on current28 and old/current37; retained failures/viewport/screenshots establish test synchronization defect. Navigation script gesture is distinct. Current source adds separate pending-native-play-intent guard with deterministic old/current regression pending.",
+  "broad_gates": "SKIPPED/UNRUN",
+  "Cloud_new_guard": "Assembly/test compile before stronger gesture cases and lint SUCCESS5m17;0errors20warnings. Gesture test compile pending.",
+  "owner_APK": "WITHHELD; no new phone results"
+}

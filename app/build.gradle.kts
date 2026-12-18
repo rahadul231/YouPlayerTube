@@ -14,8 +14,8 @@ android {
         minSdk = 26
         targetSdk = 37 // provisional; Android 17 behaviour changes not yet reviewed
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 19
-        versionName = "0.0.20-phase03.16"
+        versionCode = 20
+        versionName = "0.0.21-phase03.17"
     }
 
     buildTypes {
@@ -37,6 +37,8 @@ android {
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
+    implementation(libs.androidx.webkit)
+    implementation(libs.androidx.browser)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
     implementation(libs.room.runtime)

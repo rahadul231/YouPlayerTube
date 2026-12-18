@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="AndroidJUnitRunner" tests="5" failures="1" errors="0" skipped="0"><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata"><failure message="java.lang.AssertionError: Browser must pause pending native play intent with background enabled">INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Browser must pause pending native play intent with background enabled
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.youplayertube.app.BrowserAndroidTest.browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(BrowserAndroidTest.kt:205)
+
+INSTRUMENTATION_STATUS: stream=
+Error in browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: Browser must pause pending native play intent with background enabled
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.youplayertube.app.BrowserAndroidTest.browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(BrowserAndroidTest.kt:205)
+
+INSTRUMENTATION_STATUS: test=browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 41.432
+There was 1 failure:
+1) browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: Browser must pause pending native play intent with background enabled
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.youplayertube.app.BrowserAndroidTest.browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(BrowserAndroidTest.kt:205)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+</failure></testcase><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent" /><testcase classname="com.youplayertube.app.BrowserAndroidTest" name="actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest" /></testsuite>

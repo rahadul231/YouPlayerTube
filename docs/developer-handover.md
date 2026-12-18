@@ -1,6 +1,6 @@
 # Developer handover
 
-**New planning boundary (2026-12-18):** read the [provider/browser audit](browser-provider-feasibility.md), [explicit requirement amendments](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18) and [first browser proposal](browser-milestone-plan.md) before online work. Browser implementation is not yet approved. Do not infer provider streams, cookie transfer, universal ad filtering or secure Android 9 account browsing from completed local-player features. The docs branch is based on PR #23; main and unmerged feature branches remain separate. No dependency, manifest, schema, version or signing change is needed for this audit.
+**Historical planning boundary, superseded by the approved Phase03.17 pilot below (2026-12-18):** read the [provider/browser audit](browser-provider-feasibility.md), [explicit requirement amendments](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18) and [first browser proposal](browser-milestone-plan.md) before online work. At that historical audit checkpoint browser implementation was not yet approved. The later owner approval now authorizes only the scoped pilot; no universal provider support. Do not infer provider streams, cookie transfer, universal ad filtering or secure Android 9 account browsing from completed local-player features. The docs branch is based on PR #23; main and unmerged feature branches remain separate. The audit itself changed no dependency/manifest/schema/version/signing inputs. The approved implementation adds Internet/WebKit/Browser and version20 while preserving schema/signing.
 
 Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR19/20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
@@ -93,3 +93,10 @@ PR23/codex/playback-history depends on all of still-unmerged PR22/c2062cd; do no
 
 
 Phase 03.16 final status: CI #100 at `346ec7b` passes 122 JVM tests, 12 focused history tests and 104 full Android tests on each API 28/36/37, plus upgrade/restart gates; lint has 0 errors and 26 warnings. Samsung v19 is unverified. PRs #22 and #23 remain unmerged. [Exact-source and signed-update evidence](test-evidence/phase-03-16-history/report.md).
+
+
+## Phase03.17 browser handover
+
+Use codex/browser-foundation (PR25) for this unmerged pilot; its parent is the provider-audit branch and contains unmerged collections/history. Stable added pins: AndroidX WebKit1.18.0 and Browser1.10.0; no engine/decoder replacement. Start with [architecture/scope](phase-03-17-browser-pilot.md), [actual verification](test-evidence/phase-03-17-browser/report.md) and [official provider/Play findings](browser-provider-feasibility.md). Native media/database/signing constraints still apply. Changes to website networking require revisiting the privacy draft; older no-Internet inventory is historical.
+
+For a focused emulator run, build/install the matching app/test pair and run BrowserRepositoryAndroidTest plus BrowserAndroidTest using instrumentation-report.py. Never run synthetic fixture mutations on the owner's phone. browser-focused Actions gates APIs28/36/37 before broad regressions, using controlled pages and an actual public-HTTPS smoke on modern engines. Same-emulator old-source controls are diagnostic only. Retain screenshots/viewport metadata, raw instrumentation/XML and engine version; compilation is not execution. Update support claims from actual evidence, not shortcut presence. [Test commands/limits](testing-and-support.md).

@@ -1,0 +1,3 @@
+VERIFIED: same owner test certificate; package unchanged; versionCode 20 > 19
+Public certificate SHA-256: 1d752f8188831d8c46717f6ea0af00e4018d00b5ea7521f14cca31e59fb357c2
+APK file SHA-256: 733b51523ff9036b4497db84a0e3f6ff6d46ecde15cac122178755fc1e4e04de

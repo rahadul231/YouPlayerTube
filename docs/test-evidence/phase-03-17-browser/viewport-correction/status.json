@@ -1,0 +1,11 @@
+{
+  "source": "16798fb40151c1ea40e17f491414b6b8d6556577",
+  "first_correction_compile": "FAILED nested Compose scope, explicitly captured pageHeight; raw log retained",
+  "corrected_cloud_build": "SUCCESS; BUILD SUCCESSFUL in 6m 23s",
+  "lint": {
+    "Warning": 20
+  },
+  "JVM": "UNCHANGED inputs reuse prior131 pass; not re-executed in this assembly/lint command",
+  "native": "10 focused cases compile only; CI103 RUNNING, no runtime pass yet",
+  "owner_APK": "WITHHELD until native/regression/retention verification"
+}

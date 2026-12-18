@@ -1,0 +1,25 @@
+{
+  "composeClockMs": 1168,
+  "api": 37,
+  "width": 320,
+  "height": 309,
+  "measuredWidth": 320,
+  "measuredHeight": 309,
+  "attached": true,
+  "shown": true,
+  "parentHeight": 309,
+  "windowHeight": 640,
+  "fontScale": 1,
+  "orientation": 1,
+  "blockedRequests": 2,
+  "pilotFilteringDisabled": false,
+  "canGoBack": false,
+  "canGoForward": true,
+  "historySize": 2,
+  "historyIndex": 0,
+  "controlledHistoryPaths": [
+    "\/assets\/pilot\/index.html",
+    "\/assets\/pilot\/article.html"
+  ],
+  "controlledDom": "\"{\\\"ready\\\":\\\"complete\\\",\\\"hasUserActivation\\\":false,\\\"viewport\\\":[320,309],\\\"ad\\\":{\\\"complete\\\":true,\\\"width\\\":0,\\\"result\\\":\\\"Synthetic sponsor blocked or unavailable\\\"},\\\"video\\\":null}\""
+}

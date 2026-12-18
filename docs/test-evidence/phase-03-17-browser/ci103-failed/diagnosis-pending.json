@@ -1,0 +1,38 @@
+{
+  "source": "16798fb40151c1ea40e17f491414b6b8d6556577",
+  "API28": {
+    "executed": 10,
+    "passed": 8,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "API36": {
+    "executed": 10,
+    "passed": 7,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "API37": {
+    "current": {
+      "executed": 10,
+      "passed": 7,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "old_application_control": {
+      "executed": 4,
+      "passed": 1,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "measured_video": "APIs28/36 width0,height0,attached=false,shown=false,DOM ready with video256x144, screenshot still Browser home",
+  "measured_filter_off": "saved preference OFF, attached viewport320x320/308 after Compose action, count still1/old image width0; reload effect not advanced by sleep-only polling",
+  "diagnosis": "Test clock/synchronization defect supported by captured stale Compose UI. Correct helper to compose.waitUntil at same25s budget. Validate against unchanged CI102 application and current app on same emulator before claiming fixed.",
+  "production_remedy_limit": "Earlier explicit layout/cache/history hardening was not sufficient and must not be represented as proven causal fixes.",
+  "broad_gates": "SKIPPED/UNRUN; all focused jobs completed failed. No owner APK delivered."
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.youplayertube.app.BrowserPolicyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-18T13:28:12.391Z" hostname="d8c7769a65ad" time="0.114">
+  <properties/>
+  <testcase name="shortcutRoundTripPreservesIdentityUnicodeNameOrderAndUrls" classname="com.youplayertube.app.BrowserPolicyTest" time="0.04"/>
+  <testcase name="unsafeSchemesCredentialsPrivateAddressesAndMalformedHostsAreRejected" classname="com.youplayertube.app.BrowserPolicyTest" time="0.008"/>
+  <testcase name="duplicateInvalidAndOversizeSettingsAreRejectedInsteadOfTruncated" classname="com.youplayertube.app.BrowserPolicyTest" time="0.035"/>
+  <testcase name="filterHasRealHostBoundariesAndExactPerSiteExceptions" classname="com.youplayertube.app.BrowserPolicyTest" time="0.007"/>
+  <testcase name="unsupportedCorruptAndTrailingSettingsFailWithoutInventedEmptySuccess" classname="com.youplayertube.app.BrowserPolicyTest" time="0.002"/>
+  <testcase name="normalizesHttpsWithoutChangingPathQueryFragment" classname="com.youplayertube.app.BrowserPolicyTest" time="0.011"/>
+  <testcase name="unknownAndProviderContextsNeverBecomeFilteredNativeSources" classname="com.youplayertube.app.BrowserPolicyTest" time="0.002"/>
+  <testcase name="oldAndroidCanUseControlledPagesButNotUnpatchedRemoteWebView" classname="com.youplayertube.app.BrowserPolicyTest" time="0.002"/>
+  <testcase name="providerBoundaryUsesHostLabelsAndRoutesOAuthExternally" classname="com.youplayertube.app.BrowserPolicyTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

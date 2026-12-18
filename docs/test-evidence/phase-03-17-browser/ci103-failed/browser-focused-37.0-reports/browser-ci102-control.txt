@@ -1,0 +1,142 @@
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.youplayertube.app.BrowserAndroidTest:
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:96)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda74.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:96)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda74.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:68)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:68)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.youplayertube.app.BrowserAndroidTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: back history committed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:77)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:74)
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest):
+java.lang.AssertionError: back history committed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:77)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:74)
+
+INSTRUMENTATION_STATUS: test=actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 102.66
+There were 3 failures:
+1) inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: video view measured
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled$lambda$0(BrowserAndroidTest.kt:96)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda74.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(BrowserAndroidTest.kt:93)
+2) filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: synthetic ad restored
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent$lambda$0(BrowserAndroidTest.kt:68)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(BrowserAndroidTest.kt:61)
+3) actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest)
+java.lang.AssertionError: back history committed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.youplayertube.app.BrowserAndroidTest.waitFor(BrowserAndroidTest.kt:29)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest$lambda$0(BrowserAndroidTest.kt:77)
+	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda71.invoke(D8$$SyntheticClass:0)
+	at com.youplayertube.app.BrowserAndroidTest.withBrowser(BrowserAndroidTest.kt:57)
+	at com.youplayertube.app.BrowserAndroidTest.actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(BrowserAndroidTest.kt:74)
+
+FAILURES!!!
+Tests run: 4,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1

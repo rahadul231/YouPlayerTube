@@ -1,0 +1,18 @@
+{
+  "result": "SUCCESS",
+  "source": "9844d8d5c4f7a0b75b9596daff332f3d6773e774",
+  "elapsed": "5m51s",
+  "JVM": {
+    "tests": 131,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 21
+  },
+  "Android_test_sources": "10 new focused cases COMPILED ONLY; zero native execution",
+  "later_source_note": "Remote5ae5804 changes only the UI external-open guard for app-local test pages. Rebuild owner APK after fast-forward; CI102 verifies new source."
+}

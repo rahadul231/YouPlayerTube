@@ -1,0 +1,519 @@
+Full stream is preserved in original digest-verified Actions archive; this is a component-filtered excerpt, not the full log.
+26: 12-18 14:29:47.232  1600  1600 E GoldfishGatekeeper: called goldfish_gatekeeper_open with gate keeper 0x7e6476c2b050 device 0x7e6476a28108
+37: 12-18 14:29:47.254  1604  1604 I ServiceManagement: Removing namespace from process name android.hardware.health@2.0-service.goldfish to health@2.0-service.goldfish.
+39: 12-18 14:29:47.254  1609  1609 I qemu-props: connected to 'boot-properties' qemud service.
+40: 12-18 14:29:47.254  1609  1609 I qemu-props: receiving..
+41: 12-18 14:29:47.254  1609  1609 I qemu-props: received: qemu.cmdline=androidboot.logcat=*:V androidboot.consolepipe=qemu_pipe,pipe:logcat
+44: 12-18 14:29:47.260  1609  1609 I qemu-props: successfully set property 'qemu.cmdline' to 'androidboot.logcat=*:V androidboot.consolepipe=qemu_pipe,pipe:logcat'
+45: 12-18 14:29:47.260  1609  1609 I qemu-props: receiving..
+46: 12-18 14:29:47.260  1609  1609 I qemu-props: received: qemu.logcat=start
+47: 12-18 14:29:47.275  1611  1611 I lowmemorykiller: Using in-kernel low memory killer interface
+52: 12-18 14:29:47.301  1609  1609 I qemu-props: successfully set property 'vendor.qemu.logcat' to 'start'
+53: 12-18 14:29:47.301  1609  1609 I qemu-props: receiving..
+54: 12-18 14:29:47.301  1609  1609 I qemu-props: received: ro.opengles.version=196608
+55: 12-18 14:29:47.301  1609  1609 I qemu-props: receiving..
+56: 12-18 14:29:47.301  1609  1609 I qemu-props: received: qemu.sf.fake_camera=back
+60: 12-18 14:29:47.307  1609  1609 I qemu-props: successfully set property 'vendor.qemu.sf.fake_camera' to 'back'
+61: 12-18 14:29:47.307  1609  1609 I qemu-props: receiving..
+62: 12-18 14:29:47.307  1609  1609 I qemu-props: received: dalvik.vm.heapsize=576m
+63: 12-18 14:29:47.307  1609  1609 I qemu-props: receiving..
+64: 12-18 14:29:47.307  1609  1609 I qemu-props: received: qemu.hw.mainkeys=1
+65: 12-18 14:29:47.307  1609  1609 I qemu-props: successfully set property 'qemu.hw.mainkeys' to '1'
+66: 12-18 14:29:47.307  1609  1609 I qemu-props: receiving..
+67: 12-18 14:29:47.307  1609  1609 I qemu-props: received: qemu.sf.lcd_density=160
+68: 12-18 14:29:47.308  1609  1609 I qemu-props: successfully set property 'vendor.qemu.sf.lcd_density' to '160'
+69: 12-18 14:29:47.308  1609  1609 I qemu-props: receiving..
+70: 12-18 14:29:47.308  1609  1609 I qemu-props: received: qemu.timezone=Etc/UTC
+71: 12-18 14:29:47.308  1609  1609 I qemu-props: successfully set property 'vendor.qemu.timezone' to 'Etc/UTC'
+72: 12-18 14:29:47.308  1609  1609 I qemu-props: receiving..
+110: 12-18 14:29:47.508  1594  1594 D EmulatedCamera_QemuClient: Emulated camera list: 
+148: 12-18 14:29:47.515  1612  1612 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+176: 12-18 14:29:47.576  1602  1602 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+180: 12-18 14:29:47.580  1612  1612 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+2957: 12-18 14:29:53.378  1723  1723 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+2987: 12-18 14:29:53.405  1723  1723 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+3072: 12-18 14:29:53.720  1747  1747 I media.codec: mediacodecservice starting
+3073: 12-18 14:29:53.721  1747  1747 W media.codec: Could not read additional policy file '/vendor/etc/seccomp_policy/mediacodec.policy'
+3080: 12-18 14:29:53.723  1747  1747 W MediaCodecsXmlParser: unable to open media codecs configuration xml file: /data/misc/media/media_codecs_profiling_results.xml
+3081: 12-18 14:29:53.723  1747  1747 W MediaCodecsXmlParser: parseTopLevelXMLFile(/data/misc/media/media_codecs_profiling_results.xml) failed
+3135: 12-18 14:29:53.752  1747  1747 W MediaCodecsXmlParser: unable to open media codecs configuration xml file: /data/misc/media/media_codecs_profiling_results.xml
+3136: 12-18 14:29:53.752  1747  1747 W MediaCodecsXmlParser: parseTopLevelXMLFile(/data/misc/media/media_codecs_profiling_results.xml) failed
+3193: 12-18 14:29:53.832  1830  1830 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+3194: 12-18 14:29:53.832  1830  1830 E netmgr  : WifiForwarder unable to open QEMU pipe: Invalid argument
+3236: 12-18 14:29:54.534  1729  1729 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+3398: 12-18 14:29:54.801  1723  1724 F libc    : Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1724 (Binder:1723_1), pid 1723 (surfaceflinger)
+3545: 12-18 14:29:58.397  1946  1946 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+3575: 12-18 14:29:58.435  1946  1946 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+3754: 12-18 14:29:58.739  1947  1947 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+3928: 12-18 14:29:59.443  1611  1611 I lowmemorykiller: lmkd data connection established
+4100: 12-18 14:29:59.859  1948  1948 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+4705: 12-18 14:30:05.037  1991  2041 D SystemServerInitThreadPool: Started executing WebViewFactoryPreparation
+4706: 12-18 14:30:05.037  1991  2041 I SystemServer: WebViewFactoryPreparation
+4727: 12-18 14:30:05.059  1991  2041 D WebViewLibraryLoader: Setting new address space to 141300560
+4735: 12-18 14:30:05.083  1991  2041 D SystemServerTimingAsync: WebViewFactoryPreparation took to complete: 46ms
+4736: 12-18 14:30:05.083  1991  2041 D SystemServerInitThreadPool: Finished executing WebViewFactoryPreparation
+4748: 12-18 14:30:05.110  1959  1978 D StagefrightPluginLoader: Failed to load library: libstagefright_ccodec.so (dlopen failed: library "libstagefright_ccodec.so" not found)
+4894: 12-18 14:30:05.171  1991  2009 I ActivityManager: Start proc 2207:WebViewLoader-x86/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+4924: 12-18 14:30:05.183  2207  2207 W WebViewLoader-: Unexpected CPU variant for X86 using defaults: x86_64
+4936: 12-18 14:30:05.193  2235  2235 W WebViewLoader-: Unexpected CPU variant for X86 using defaults: x86_64
+4942: 12-18 14:30:05.197  2207  2207 V WebViewLibraryLoader: RelroFileCreator (64bit = false), lib: /system/app/Chrome/Chrome.apk!/lib/x86/libmonochrome.so
+4943: 12-18 14:30:05.199  2229  2229 I WebViewZygoteInit: Starting WebViewZygoteInit
+4944: 12-18 14:30:05.199  2229  2229 I WebViewZygoteInit: --zygote-socket=com.android.internal.os.WebViewZygoteInit/d4cbd398-9f57-44d7-9cfc-3c58d52add21
+4948: 12-18 14:30:05.201  1991  2009 I ActivityManager: Start proc 2235:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+4983: 12-18 14:30:05.221  2235  2235 V WebViewLibraryLoader: RelroFileCreator (64bit = true), lib: /system/app/Chrome/Chrome.apk!/lib/x86_64/libmonochrome.so
+4994: 12-18 14:30:05.234  2207  2207 I WebViewLoader-: System.exit called, status: 0
+4998: 12-18 14:30:05.236  1991  2003 I ActivityManager: Process WebViewLoader-x86 (pid 2207) has died: psvc PER 
+5003: 12-18 14:30:05.237  2235  2235 I WebViewLoader-: System.exit called, status: 0
+5010: 12-18 14:30:05.246  1991  2003 I ActivityManager: Process WebViewLoader-x86_64 (pid 2235) has died: psvc PER 
+5052: 12-18 14:30:05.311  1991  1991 V SettingsProvider: Notifying for 0: content://settings/global/webview_provider
+5287: 12-18 14:30:05.487  1959  1978 D MediaCodecList: ignored a null builder
+5328: 12-18 14:30:05.520  2388  2420 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+5370: 12-18 14:30:05.591  1768  2063 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+5589: 12-18 14:30:05.834  2163  2362 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+5723: 12-18 14:30:06.176  1991  2174 I Zygote  : Process: zygote socket ABSTRACT/com.android.internal.os.WebViewZygoteInit/d4cbd398-9f57-44d7-9cfc-3c58d52add21 opened, supported ABIS: x86_64,x86
+5724: 12-18 14:30:06.176  1991  2174 D WebViewZygote: Preloading package /system/app/Chrome/Chrome.apk /system/app/Chrome/lib/x86:/system/app/Chrome/Chrome.apk!/lib/x86
+5751: 12-18 14:30:06.197  1991  2174 I Zygote  : Process: zygote socket ABSTRACT/com.android.internal.os.WebViewZygoteInit/d4cbd398-9f57-44d7-9cfc-3c58d52add21 opened, supported ABIS: x86_64,x86
+5757: 12-18 14:30:06.207  2229  2229 I WebViewZygoteInit: Beginning package preload
+5758: 12-18 14:30:06.208  2229  2229 I webview_zygote: The ClassLoaderContext is a special shared library.
+5846: 12-18 14:30:06.273  2229  2229 I WebViewZygoteInit: Package preload done
+6033: 12-18 14:30:06.593  1991  2008 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+6641: 12-18 14:30:07.267  1609  1609 I qemu-props: tell the host boot completed
+6726: 12-18 14:30:07.392  2777  2912 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+6933: 12-18 14:30:08.426  2731  2966 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+7411: 12-18 14:30:09.890  2731  2899 W ErrorProcessor: onFatalError, processing error from engine(4)
+7445: 12-18 14:30:09.920  2154  3150 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.webview flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+7941: 12-18 14:30:10.863  2259  2259 D ImsResolver: maybeAddedImsService, packageName: com.youplayertube.app
+7954: 12-18 14:30:10.888  2154  3070 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+7955: 12-18 14:30:10.889  2154  3072 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+8016: 12-18 14:30:10.971  2795  3096 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+8035: 12-18 14:30:10.992  2795  3089 I FontLog : Package com.youplayertube.app has no metadata [CONTEXT service_id=132 ]
+8037: 12-18 14:30:10.997  2795  3096 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://RYHGdI-zwOayQIidNEHmkK00_dFuhfKpxRE2NlH4OCIEwCEhcDz7sKiVDlNzCnbo3yNZnCIYZ6wbojForggkzQ==@com.youplayertube.app/ was not found. Marking affiliation data as stale...
+8245: 12-18 14:30:11.296  1991  2021 V BackupManagerService: restoreAtInstall pkg=com.youplayertube.app.test token=2 restoreSet=0
+8256: 12-18 14:30:11.329  2259  2259 D ImsResolver: maybeAddedImsService, packageName: com.youplayertube.app.test
+8296: 12-18 14:30:11.455  2154  3437 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+8299: 12-18 14:30:11.457  2795  3083 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+8300: 12-18 14:30:11.457  2795  3096 I FontLog : Package com.youplayertube.app.test has no metadata [CONTEXT service_id=132 ]
+8302: 12-18 14:30:11.465  2795  3083 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://RYHGdI-zwOayQIidNEHmkK00_dFuhfKpxRE2NlH4OCIEwCEhcDz7sKiVDlNzCnbo3yNZnCIYZ6wbojForggkzQ==@com.youplayertube.app.test/ was not found. Marking affiliation data as stale...
+8306: 12-18 14:30:11.490  2154  3150 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+8391: 12-18 14:30:11.748  1991  3504 I ActivityManager: Force stopping com.youplayertube.app appid=10086 user=0: start instr
+8393: 12-18 14:30:11.758  1991  2009 I ActivityManager: Start proc 3655:com.youplayertube.app/u0a86 for added application com.youplayertube.app
+8425: 12-18 14:30:11.887  3655  3655 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[com.youplayertube.app]: x86_64, null instrumentation[com.youplayertube.app.test]: null, null
+9265: 12-18 14:30:14.158  1991  2597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+9266: 12-18 14:30:14.158  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+9267: 12-18 14:30:14.158  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+9268: 12-18 14:30:14.158  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+9269: 12-18 14:30:14.158  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+9270: 12-18 14:30:14.158  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+9283: 12-18 14:30:14.179  1991  2597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+9284: 12-18 14:30:14.179  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+9285: 12-18 14:30:14.179  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+9286: 12-18 14:30:14.179  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+9287: 12-18 14:30:14.179  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+9288: 12-18 14:30:14.179  1991  2007 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.youplayertube.app.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+9702: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Trying to find HW decoder for mime video/avc
+9703: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Found candidate decoder OMX.google.h264.decoder
+9704: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: No HW decoder found for mime video/avc
+9705: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Trying to find HW decoder for mime video/avc
+9706: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Found candidate decoder OMX.google.h264.decoder
+9707: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: No HW decoder found for mime video/avc
+9708: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: MediaCodecVideoDecoderFactory ctor
+9709: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Trying to find HW decoder for mime video/x-vnd.on2.vp8
+9710: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Found candidate decoder OMX.google.vp8.decoder
+9711: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: No HW decoder found for mime video/x-vnd.on2.vp8
+9712: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Trying to find HW decoder for mime video/x-vnd.on2.vp9
+9713: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Found candidate decoder OMX.google.vp9.decoder
+9714: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: No HW decoder found for mime video/x-vnd.on2.vp9
+9715: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Trying to find HW decoder for mime video/avc
+9716: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: Found candidate decoder OMX.google.h264.decoder
+9717: 12-18 14:30:14.796  3895  3973 I MediaCodecVideoDecoder: [000:008] [3973] MediaCodecVideoDecoder: No HW decoder found for mime video/avc
+9831: 12-18 14:30:14.884  3895  4009 I libjingle: [000:095] [4009] (jvm_android.cc:196): JNIEnvironment::RegisterNatives: org/webrtc/voiceengine/WebRtcAudioTrack
+9834: 12-18 14:30:14.884  3895  4009 I WebRtcAudioTrack: [000:095] [4009] WebRtcAudioTrack: ctor@[name=Thread-3, id=61]
+9931: 12-18 14:30:14.885  3895  3973 I WebRtcAudioTrack: [000:096] [3973] WebRtcAudioTrack: Set extended error callback
+10182: 12-18 14:30:15.309  2731  2877 W ErrorProcessor: onFatalError, processing error from engine(4)
+10493: 12-18 14:30:15.781  2154  3029 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+10815: 12-18 14:30:16.527  3655  3655 I AndroidJUnitRunner: newApplication com.youplayertube.app.YouPlayerTubeApplication
+10859: 12-18 14:30:16.620  3655  4213 I TestRunner: run started: 10 tests
+10860: 12-18 14:30:16.620  3655  4213 I TestRunner: started: duplicateImportFailsAndKeepsOriginalEntry(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10918: 12-18 14:30:16.799  3655  4213 I TestRunner: finished: duplicateImportFailsAndKeepsOriginalEntry(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10919: 12-18 14:30:16.801  3655  4213 I TestRunner: started: shortcutsEditsAndExceptionsSurviveActualCloseReopen(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10940: 12-18 14:30:16.880  3655  4213 I TestRunner: finished: shortcutsEditsAndExceptionsSurviveActualCloseReopen(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10941: 12-18 14:30:16.881  3655  4213 I TestRunner: started: unknownOrDamagedSettingsCannotBeSilentlyReplaced(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10943: 12-18 14:30:16.895  3655  4213 I TestRunner: finished: unknownOrDamagedSettingsCannotBeSilentlyReplaced(com.youplayertube.app.BrowserRepositoryAndroidTest)
+10944: 12-18 14:30:16.896  3655  4213 I TestRunner: started: inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+10996: 12-18 14:30:16.963  1991  4200 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+11000: 12-18 14:30:16.999  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: PRE_ON_CREATE
+11006: 12-18 14:30:17.029  3655  3655 I ExoPlayerImpl: Init b3d3d3c [AndroidXMedia3/1.8.0] [generic_x86_64, Android SDK built for x86_64, Google, 28]
+11011: 12-18 14:30:17.048  3655  3655 W uplayertube.ap: Accessing hidden method Landroid/media/AudioTrack$Builder;->setOffloadedPlayback(Z)Landroid/media/AudioTrack$Builder; (dark greylist, linking)
+11012: 12-18 14:30:17.051  3655  3655 W uplayertube.ap: Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (light greylist, reflection)
+11016: 12-18 14:30:17.107  3655  3655 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+11036: 12-18 14:30:17.204  3655  3655 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11038: 12-18 14:30:17.204  3655  4294 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.youplayertube.app/app_webview/variations_seed_new": /data/user/0/com.youplayertube.app/app_webview/variations_seed_new (No such file or directory)
+11039: 12-18 14:30:17.204  3655  4294 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.youplayertube.app/app_webview/variations_seed": /data/user/0/com.youplayertube.app/app_webview/variations_seed (No such file or directory)
+11042: 12-18 14:30:17.224  3655  3655 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+11043: 12-18 14:30:17.228  1991  2009 I ActivityManager: Start proc 4299:com.android.chrome:webview_service/u0a76 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+11047: 12-18 14:30:17.239  1991  2009 I ActivityManager: Start proc 4307:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService0
+11066: 12-18 14:30:17.248  4299  4299 W webview_servic: Unexpected CPU variant for X86 using defaults: x86_64
+11075: 12-18 14:30:17.289  4299  4299 I webview_servic: The ClassLoaderContext is a special shared library.
+11123: 12-18 14:30:17.393  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: CREATED
+11124: 12-18 14:30:17.393  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@b32e32f
+11142: 12-18 14:30:17.394  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: STARTED
+11143: 12-18 14:30:17.394  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@b32e32f
+11145: 12-18 14:30:17.397  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: RESUMED
+11146: 12-18 14:30:17.397  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@b32e32f
+11152: 12-18 14:30:17.415  4299  4372 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.android.chrome/app_webview/variations_seed": /data/user/0/com.android.chrome/app_webview/variations_seed (No such file or directory)
+11327: 12-18 14:30:17.691  1991  2009 I ActivityManager: Start proc 4433:com.android.chrome/u0a76 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+11541: 12-18 14:30:18.034  1991  1991 V SettingsProvider: Notifying for 0: content://settings/secure/dropbox:data_app_anr
+11618: 12-18 14:30:18.174  3655  3655 I chatty  : uid=10086(com.youplayertube.app) identical 1 line
+11621: 12-18 14:30:18.174  3655  3655 I chatty  : uid=10086(com.youplayertube.app) identical 1 line
+11649: 12-18 14:30:18.194  3655  4394 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+11754: 12-18 14:30:18.529  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +1s547ms
+11758: 12-18 14:30:18.542  1946  2854 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app#0
+11759: 12-18 14:30:18.542  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app#0
+11760: 12-18 14:30:18.544  3655  4290 W cr_CrashFileManager: /data/user/0/com.youplayertube.app/cache/WebView/Crash Reports does not exist or is not a directory
+11784: 12-18 14:30:18.567  4307  4366 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11798: 12-18 14:30:18.660  3655  4549 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+11988: 12-18 14:30:19.196  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+12017: 12-18 14:30:19.430  3517  3642 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12020: 12-18 14:30:19.437  3517  4573 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12036: 12-18 14:30:19.533  3517  4573 W libc    : Unable to set property "qemu.gles" to "1": error code: 0x18
+12491: 12-18 14:30:21.271  2795  3145 I Icing   : doRemovePackageData com.google.android.webview
+12508: 12-18 14:30:21.340  3655  3655 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12509: 12-18 14:30:21.341  1991  2277 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3655 clientId=android.media.AudioManager@5de9cfforg.chromium.content.browser.AudioFocusDelegate@fd8bacc callingPack=com.youplayertube.app req=1 flags=0x0 sdk=37
+12581: 12-18 14:30:21.494  3655  4648 I cr_MediaCodecBridge: create MediaCodec video decoder, mime video/avc
+12601: 12-18 14:30:21.545  3655  4651 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 3742721
+12680: 12-18 14:30:21.684  3655  4651 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+12762: 12-18 14:30:21.968  3655  4701 D ProfileInstaller: Installing profile for com.youplayertube.app
+13136: 12-18 14:30:22.938  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: PAUSED
+13137: 12-18 14:30:22.938  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@b32e32f
+13139: 12-18 14:30:22.943  3655  4325 D AudioTrack: stop() called with 65136 frames delivered
+13140: 12-18 14:30:22.943  3655  4648 W cr_MediaCodecBridge: Releasing: OMX.google.h264.decoder
+13163: 12-18 14:30:22.952  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: STOPPED
+13165: 12-18 14:30:22.953  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@b32e32f
+13178: 12-18 14:30:23.042  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#0
+13179: 12-18 14:30:23.042  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#0
+13180: 12-18 14:30:23.042  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#0
+13181: 12-18 14:30:23.042  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#0
+13227: 12-18 14:30:23.115  3655  4648 W cr_MediaCodecBridge: Codec released
+13314: 12-18 14:30:23.311  2731  3060 W ErrorProcessor: onFatalError, processing error from engine(4)
+13363: 12-18 14:30:23.379  1991  2277 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+15850: 12-18 14:30:27.955  1991  2009 I ActivityManager: Start proc 4909:com.youplayertube.app.test/u0a87 for activity com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity
+15932: 12-18 14:30:28.110  1946  2370 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+15933: 12-18 14:30:28.110  1946  2370 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+15940: 12-18 14:30:28.129  4909  4930 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+15963: 12-18 14:30:28.251  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@b32e32f in: DESTROYED
+15966: 12-18 14:30:28.276  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{efc4099 token=Token{1da95e0 ActivityRecord{e2967e3 u0 com.youplayertube.app/.platform.browser.BrowserActivity t6}}}#0
+15986: 12-18 14:30:28.354  1991  2003 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3655 clientId=android.media.AudioManager@5de9cfforg.chromium.content.browser.AudioFocusDelegate@fd8bacc
+15987: 12-18 14:30:28.356  1991  2417 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3655 clientId=android.media.AudioManager@5de9cfforg.chromium.content.browser.AudioFocusDelegate@fd8bacc
+15992: 12-18 14:30:28.364  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{cd5ad4 token=Token{b111827 ActivityRecord{190fae6 u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t7}}}#0
+15995: 12-18 14:30:28.365  1611  1611 E lowmemorykiller: Error opening /proc/4307/oom_score_adj; errno=2
+15999: 12-18 14:30:28.366  1991  2721 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+16014: 12-18 14:30:28.378  3655  4213 I TestRunner: finished: inlineMp4ActuallyAdvancesAndPausesOnLeavingWithFilterEnabled(com.youplayertube.app.BrowserAndroidTest)
+16015: 12-18 14:30:28.379  3655  4213 I TestRunner: started: shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+16020: 12-18 14:30:28.383  3655  4549 E chromium: [ERROR:gl_context_virtual.cc(39)] Trying to make virtual context current without decoder.
+16054: 12-18 14:30:28.426  2731  3060 W ErrorProcessor: onFatalError, processing error from engine(4)
+16086: 12-18 14:30:28.446  1991  4857 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+16234: 12-18 14:30:28.596  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: PRE_ON_CREATE
+16238: 12-18 14:30:28.611  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: CREATED
+16239: 12-18 14:30:28.611  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@d718df5
+16240: 12-18 14:30:28.612  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: STARTED
+16241: 12-18 14:30:28.612  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@d718df5
+16242: 12-18 14:30:28.612  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: RESUMED
+16243: 12-18 14:30:28.613  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@d718df5
+16337: 12-18 14:30:28.774  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +190ms (total +830ms)
+16398: 12-18 14:30:28.969  1991  2117 I AudioTrack: AUDIO_OUTPUT_FLAG_FAST successful; frameCount 0 -> 4512
+16413: 12-18 14:30:29.042  3655  3661 I uplayertube.ap: Compiler allocated 4MB to compile kotlin.Unit com.youplayertube.app.platform.browser.BrowserActivity.BrowserContent$lambda$23$0(com.youplayertube.app.platform.browser.BrowserActivity, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.BoxWithConstraintsScope, androidx.compose.runtime.Composer, int)
+16427: 12-18 14:30:29.081  1946  1946 D SurfaceFlinger: duplicate layer name: changing com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity to com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+16476: 12-18 14:30:29.206  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 2 lines
+16568: 12-18 14:30:29.491  2967  2967 I LatinIme: onActivate() : EditorInfo = Package = com.youplayertube.app : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : Incognito = Disable
+16717: 12-18 14:30:29.664  2967  2967 W Conv2QueryExtension: Conv2Query not enabled due to current app [com.youplayertube.app] not in whitelist
+16750: 12-18 14:30:29.723  1946  2370 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+16752: 12-18 14:30:29.723  1946  2370 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+16810: 12-18 14:30:29.811  2967  5143 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+16812: 12-18 14:30:29.866  1991  4953 I ActivityManager: Start proc 5150:com.android.chrome:sandboxed_process1/u0i1 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService1
+16818: 12-18 14:30:29.891  5150  5164 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+16941: 12-18 14:30:30.340  1991  2045 I WindowManager: Screen frozen for +323ms due to Window{39a4b48 u0 com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity}
+17219: 12-18 14:30:31.181  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: PAUSED
+17222: 12-18 14:30:31.181  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@d718df5
+17231: 12-18 14:30:31.186  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: STOPPED
+17232: 12-18 14:30:31.186  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@d718df5
+17271: 12-18 14:30:31.204  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d718df5 in: DESTROYED
+17295: 12-18 14:30:31.214  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: PRE_ON_CREATE
+17300: 12-18 14:30:31.222  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: CREATED
+17301: 12-18 14:30:31.222  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@7742880
+17303: 12-18 14:30:31.224  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: STARTED
+17304: 12-18 14:30:31.224  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@7742880
+17305: 12-18 14:30:31.224  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: RESUMED
+17306: 12-18 14:30:31.224  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@7742880
+17359: 12-18 14:30:31.457  3655  3655 W cr_AwContents: Application attempted to call on a destroyed WebView
+17361: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.f(PG:314)
+17362: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.a(PG:288)
+17363: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.canGoBack(PG:313)
+17364: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at android.webkit.WebView.canGoBack(WebView.java:1167)
+17365: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.evidence$lambda$0$0(BrowserAndroidTest.kt:67)
+17366: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.$r8$lambda$1r8nYsTnZi3o8mFoy-qdMy5BOYs(Unknown Source:0)
+17367: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda76.invoke(D8$$SyntheticClass:0)
+17368: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.main$lambda$0(BrowserAndroidTest.kt:28)
+17369: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.run(D8$$SyntheticClass:0)
+17380: 12-18 14:30:31.457  3655  3655 W cr_AwContents: Application attempted to call on a destroyed WebView
+17382: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.f(PG:314)
+17383: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.a(PG:288)
+17384: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.canGoForward(PG:330)
+17385: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at android.webkit.WebView.canGoForward(WebView.java:1185)
+17386: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.evidence$lambda$0$0(BrowserAndroidTest.kt:67)
+17387: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.$r8$lambda$1r8nYsTnZi3o8mFoy-qdMy5BOYs(Unknown Source:0)
+17388: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda76.invoke(D8$$SyntheticClass:0)
+17389: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.main$lambda$0(BrowserAndroidTest.kt:28)
+17390: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.run(D8$$SyntheticClass:0)
+17401: 12-18 14:30:31.457  3655  3655 W cr_AwContents: Application attempted to call on a destroyed WebView
+17403: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.f(PG:314)
+17404: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.a(PG:288)
+17405: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.copyBackForwardList(PG:591)
+17406: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at android.webkit.WebView.copyBackForwardList(WebView.java:1758)
+17407: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.evidence$lambda$0$0(BrowserAndroidTest.kt:68)
+17408: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.$r8$lambda$1r8nYsTnZi3o8mFoy-qdMy5BOYs(Unknown Source:0)
+17409: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda76.invoke(D8$$SyntheticClass:0)
+17410: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.main$lambda$0(BrowserAndroidTest.kt:28)
+17411: 12-18 14:30:31.457  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.run(D8$$SyntheticClass:0)
+17422: 12-18 14:30:31.459  3655  3655 W cr_AwContents: Application attempted to call on a destroyed WebView
+17424: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.f(PG:314)
+17425: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.a(PG:288)
+17426: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at org.chromium.android_webview.AwContents.a(PG:591)
+17427: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(PG:272)
+17428: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at android.webkit.WebView.evaluateJavascript(WebView.java:1113)
+17429: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.js$lambda$0(BrowserAndroidTest.kt:35)
+17430: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda67.invoke(D8$$SyntheticClass:0)
+17431: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest.main$lambda$0(BrowserAndroidTest.kt:28)
+17432: 12-18 14:30:31.459  3655  3655 W cr_AwContents: 	at com.youplayertube.app.BrowserAndroidTest$$ExternalSyntheticLambda77.run(D8$$SyntheticClass:0)
+20036: 12-18 14:30:41.461  1991  4857 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+20037: 12-18 14:30:41.470  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: PAUSED
+20038: 12-18 14:30:41.471  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@7742880
+20075: 12-18 14:30:41.513  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: STOPPED
+20076: 12-18 14:30:41.513  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@7742880
+20078: 12-18 14:30:41.518  4957  4970 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+20092: 12-18 14:30:41.559  1946  1950 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+20093: 12-18 14:30:41.559  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+20096: 12-18 14:30:41.562  1946  2854 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity#0
+20097: 12-18 14:30:41.562  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity#0
+20100: 12-18 14:30:41.577  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@7742880 in: DESTROYED
+20104: 12-18 14:30:41.588  1991  4857 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService1 in 1000ms
+20176: 12-18 14:30:41.675  3655  4213 I TestRunner: finished: shortcutCrudRetentionAndTwoHundredPercentControlsBothOrientations(com.youplayertube.app.BrowserAndroidTest)
+20178: 12-18 14:30:41.676  3655  4213 I TestRunner: started: browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(com.youplayertube.app.BrowserAndroidTest)
+20198: 12-18 14:30:41.755  1991  2721 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity} from uid 10086
+20237: 12-18 14:30:41.886  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: PRE_ON_CREATE
+20239: 12-18 14:30:41.901  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: CREATED
+20240: 12-18 14:30:41.901  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20241: 12-18 14:30:41.903  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STARTED
+20242: 12-18 14:30:41.903  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20243: 12-18 14:30:41.903  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: RESUMED
+20244: 12-18 14:30:41.903  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20378: 12-18 14:30:42.128  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.MainActivity: +244ms (total +647ms)
+20399: 12-18 14:30:42.140  1991  3075 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/3655 clientId=android.media.AudioManager@5de9cffandroidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@b7452c8 callingPack=com.youplayertube.app req=1 flags=0x0 sdk=37
+20400: 12-18 14:30:42.151  1991  3075 D MediaSessionService: Media button session is changed to com.youplayertube.app/YouPlayerTube local media (userId=0)
+20406: 12-18 14:30:42.215  3655  3661 I uplayertube.ap: JIT allocated 53KB for stack maps of kotlin.Unit com.youplayertube.app.ui.YouPlayerTubeAppKt.YouPlayerTubeApp$lambda$27$1$1(androidx.compose.foundation.layout.PaddingValues, com.youplayertube.app.ui.AppViewModel, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, com.youplayertube.app.ui.LocalPlaybackViewModel, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, com.youplayertube.app.ui.PlaylistViewModel, com.youplayertube.app.ui.SavedCollectionViewModel, com.youplayertube.app.ui.PlaybackHistoryViewModel, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, androidx.compose.runtime.Composer, int)
+20407: 12-18 14:30:42.217  3655  3661 I uplayertube.ap: Compiler allocated 4MB to compile kotlin.Unit com.youplayertube.app.ui.YouPlayerTubeAppKt.YouPlayerTubeApp$lambda$27$1$1(androidx.compose.foundation.layout.PaddingValues, com.youplayertube.app.ui.AppViewModel, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, com.youplayertube.app.ui.LocalPlaybackViewModel, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, com.youplayertube.app.ui.PlaylistViewModel, com.youplayertube.app.ui.SavedCollectionViewModel, com.youplayertube.app.ui.PlaybackHistoryViewModel, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, androidx.compose.runtime.Composer, int)
+20614: 12-18 14:30:42.616  1991  3133 I ActivityManager: START u0 {cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+20615: 12-18 14:30:42.635  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: PAUSED
+20616: 12-18 14:30:42.635  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20618: 12-18 14:30:42.652  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: PRE_ON_CREATE
+20619: 12-18 14:30:42.652  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20620: 12-18 14:30:42.669  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: CREATED
+20621: 12-18 14:30:42.669  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20622: 12-18 14:30:42.671  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: STARTED
+20623: 12-18 14:30:42.671  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20624: 12-18 14:30:42.671  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: RESUMED
+20625: 12-18 14:30:42.671  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20663: 12-18 14:30:42.802  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +165ms
+20664: 12-18 14:30:42.808  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STOPPED
+20665: 12-18 14:30:42.808  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20666: 12-18 14:30:42.815  1991  2009 I ActivityManager: Start proc 5658:com.android.chrome:sandboxed_process2/u0i2 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService2
+20670: 12-18 14:30:42.872  5658  5673 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+20788: 12-18 14:30:43.053  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+20917: 12-18 14:30:43.390  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: PAUSED
+20918: 12-18 14:30:43.390  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20922: 12-18 14:30:43.396  5610  5624 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+20924: 12-18 14:30:43.399  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: RESTARTED
+20925: 12-18 14:30:43.399  3655  3655 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20926: 12-18 14:30:43.401  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STARTED
+20927: 12-18 14:30:43.401  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20928: 12-18 14:30:43.407  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: RESUMED
+20929: 12-18 14:30:43.407  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20957: 12-18 14:30:43.459  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: STOPPED
+20958: 12-18 14:30:43.459  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20961: 12-18 14:30:43.478  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@36758b4 in: DESTROYED
+20962: 12-18 14:30:43.478  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@36758b4
+20963: 12-18 14:30:43.485  1611  1611 E lowmemorykiller: Error writing /proc/5658/oom_score_adj; errno=22
+20964: 12-18 14:30:43.489  1991  3135 I ActivityManager: START u0 {cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+20965: 12-18 14:30:43.490  1991  3133 I MediaFocusControl: abandonAudioFocus() from uid/pid 10086/3655 clientId=android.media.AudioManager@5de9cffandroidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@b7452c8
+20967: 12-18 14:30:43.495  1991  4953 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService2 in 1000ms
+20973: 12-18 14:30:43.501  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: PAUSED
+20974: 12-18 14:30:43.501  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+20980: 12-18 14:30:43.513  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: PRE_ON_CREATE
+20981: 12-18 14:30:43.514  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+20982: 12-18 14:30:43.528  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: CREATED
+20983: 12-18 14:30:43.528  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+20984: 12-18 14:30:43.530  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: STARTED
+20985: 12-18 14:30:43.530  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+20986: 12-18 14:30:43.530  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: RESUMED
+20987: 12-18 14:30:43.530  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+21017: 12-18 14:30:43.600  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +98ms
+21021: 12-18 14:30:43.618  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STOPPED
+21022: 12-18 14:30:43.618  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21027: 12-18 14:30:43.630  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: PAUSED
+21028: 12-18 14:30:43.631  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+21031: 12-18 14:30:43.636  1991  4726 I ActivityManager: Activity reported stop, but no longer stopping: ActivityRecord{51a89cc u0 com.youplayertube.app/.MainActivity t10}
+21032: 12-18 14:30:43.636  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: RESTARTED
+21033: 12-18 14:30:43.636  3655  3655 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21034: 12-18 14:30:43.640  1991  2009 I ActivityManager: Start proc 5698:com.android.chrome:sandboxed_process3/u0i3 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService3
+21035: 12-18 14:30:43.640  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STARTED
+21036: 12-18 14:30:43.640  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21037: 12-18 14:30:43.641  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: RESUMED
+21038: 12-18 14:30:43.641  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21046: 12-18 14:30:43.673  1991  4726 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+21048: 12-18 14:30:43.677  5698  5713 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+21050: 12-18 14:30:43.680  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: PAUSED
+21051: 12-18 14:30:43.680  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21056: 12-18 14:30:43.686  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: STOPPED
+21057: 12-18 14:30:43.686  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+21058: 12-18 14:30:43.701  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@d740ff9 in: DESTROYED
+21059: 12-18 14:30:43.701  3655  3655 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.MainActivity }, activity.getIntent()=Intent { cmp=com.youplayertube.app/.platform.browser.BrowserActivity }, activity=com.youplayertube.app.platform.browser.BrowserActivity@d740ff9
+21074: 12-18 14:30:43.738  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+21075: 12-18 14:30:43.738  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+21077: 12-18 14:30:43.740  1991  4726 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService3 in 1000ms
+21085: 12-18 14:30:43.753  1946  2854 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity#0
+21086: 12-18 14:30:43.753  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity#0
+21087: 12-18 14:30:43.754  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{2bbb93 token=Token{a239882 ActivityRecord{b7427cd u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t11}}}#0
+21320: 12-18 14:30:44.318  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: STOPPED
+21321: 12-18 14:30:44.318  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.MainActivity@d55dd45
+21345: 12-18 14:30:44.453  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.MainActivity@d55dd45 in: DESTROYED
+21383: 12-18 14:30:44.473  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{dbb532a token=Token{2110415 ActivityRecord{51a89cc u0 com.youplayertube.app/.MainActivity t10}}}#0
+21390: 12-18 14:30:44.498  3655  4213 I TestRunner: finished: browserEntryKeepsNativePlayerQueuePositionAndLibraryMetadata(com.youplayertube.app.BrowserAndroidTest)
+21392: 12-18 14:30:44.499  3655  4213 I TestRunner: started: clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+21401: 12-18 14:30:44.504  2731  3017 W ErrorProcessor: onFatalError, processing error from engine(4)
+21432: 12-18 14:30:44.530  1991  3133 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+21436: 12-18 14:30:44.541  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: PRE_ON_CREATE
+21448: 12-18 14:30:44.557  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: CREATED
+21449: 12-18 14:30:44.557  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a
+21450: 12-18 14:30:44.557  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: STARTED
+21451: 12-18 14:30:44.558  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a
+21452: 12-18 14:30:44.558  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: RESUMED
+21454: 12-18 14:30:44.559  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a
+21621: 12-18 14:30:44.725  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +184ms
+21624: 12-18 14:30:44.735  1946  1950 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app#0
+21625: 12-18 14:30:44.735  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app#0
+21627: 12-18 14:30:44.759  1991  2597 I ActivityManager: Start proc 5756:com.android.chrome:sandboxed_process4/u0i4 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService4
+21664: 12-18 14:30:44.829  5756  5771 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+21715: 12-18 14:30:45.016  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+22159: 12-18 14:30:45.717  1946  1946 D SurfaceFlinger: duplicate layer name: changing com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity to com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+22169: 12-18 14:30:45.744  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+22265: 12-18 14:30:45.903  1946  2854 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+22267: 12-18 14:30:45.904  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+22381: 12-18 14:30:46.079  1991  3142 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+22382: 12-18 14:30:46.083  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: PAUSED
+22383: 12-18 14:30:46.083  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a
+22406: 12-18 14:30:46.134  1991  2015 I ActivityManager: Displayed com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +43ms
+22407: 12-18 14:30:46.143  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+22408: 12-18 14:30:46.143  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+22412: 12-18 14:30:46.152  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: STOPPED
+22413: 12-18 14:30:46.152  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a
+22448: 12-18 14:30:46.212  1946  2019 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{8c778d4 token=Token{848ee27 ActivityRecord{a68e6 u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t13}}}#0
+22449: 12-18 14:30:46.219  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@a0c5c8a in: DESTROYED
+22451: 12-18 14:30:46.221  1946  2019 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{ccc1bd token=Token{aad9514 ActivityRecord{e40d367 u0 com.youplayertube.app/.platform.browser.BrowserActivity t12}}}#0
+22455: 12-18 14:30:46.234  1991  2327 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService4 in 1000ms
+22479: 12-18 14:30:46.295  3655  4213 I TestRunner: finished: clearingWebsiteCookiesCacheAndStorageKeepsShortcutsExceptionsAndMedia(com.youplayertube.app.BrowserAndroidTest)
+22480: 12-18 14:30:46.297  3655  4213 I TestRunner: started: filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+22484: 12-18 14:30:46.310  1991  2138 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+22486: 12-18 14:30:46.320  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: PRE_ON_CREATE
+22497: 12-18 14:30:46.334  2731  3018 W ErrorProcessor: onFatalError, processing error from engine(4)
+22522: 12-18 14:30:46.338  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: CREATED
+22523: 12-18 14:30:46.338  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@8b639ff
+22531: 12-18 14:30:46.348  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: STARTED
+22532: 12-18 14:30:46.348  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@8b639ff
+22533: 12-18 14:30:46.349  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: RESUMED
+22534: 12-18 14:30:46.349  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@8b639ff
+22544: 12-18 14:30:46.461  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +145ms
+22547: 12-18 14:30:46.514  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app#0
+22548: 12-18 14:30:46.515  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app#0
+22549: 12-18 14:30:46.530  1991  2009 I ActivityManager: Start proc 5866:com.android.chrome:sandboxed_process5/u0i5 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService5
+22555: 12-18 14:30:46.582  5866  5880 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+22559: 12-18 14:30:46.610  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+22588: 12-18 14:30:46.817  3655  4394 I chatty  : uid=10086(com.youplayertube.app) RenderThread identical 1 line
+22650: 12-18 14:30:47.586  1991  2002 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+22653: 12-18 14:30:47.589  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: PAUSED
+22654: 12-18 14:30:47.589  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@8b639ff
+22677: 12-18 14:30:47.656  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: STOPPED
+22678: 12-18 14:30:47.656  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@8b639ff
+22679: 12-18 14:30:47.662  1991  2015 I ActivityManager: Displayed com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +66ms
+22680: 12-18 14:30:47.669  1946  1950 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+22681: 12-18 14:30:47.669  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+22686: 12-18 14:30:47.689  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@8b639ff in: DESTROYED
+22689: 12-18 14:30:47.695  1946  2370 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{f0f880b token=Token{96d6bda ActivityRecord{32e5185 u0 com.youplayertube.app/.platform.browser.BrowserActivity t14}}}#0
+22698: 12-18 14:30:47.720  1611  1611 E lowmemorykiller: Error writing /proc/5866/oom_score_adj; errno=22
+22704: 12-18 14:30:47.730  1991  3142 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService5 in 1000ms
+22711: 12-18 14:30:47.747  3655  4213 I TestRunner: finished: filterActuallyBlocksSyntheticAdAndExceptionRestoresItWithoutBreakingContent(com.youplayertube.app.BrowserAndroidTest)
+22712: 12-18 14:30:47.748  3655  4213 I TestRunner: started: actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest)
+22725: 12-18 14:30:47.774  1946  2370 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{92696c1 token=Token{48d4ba8 ActivityRecord{911b7cb u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t15}}}#0
+22729: 12-18 14:30:47.830  1991  3134 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+22731: 12-18 14:30:47.849  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: PRE_ON_CREATE
+22737: 12-18 14:30:47.897  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: CREATED
+22738: 12-18 14:30:47.897  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@916333e
+22739: 12-18 14:30:47.897  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: STARTED
+22740: 12-18 14:30:47.897  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@916333e
+22741: 12-18 14:30:47.898  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: RESUMED
+22742: 12-18 14:30:47.898  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@916333e
+22766: 12-18 14:30:47.976  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +120ms
+22771: 12-18 14:30:47.990  1946  1954 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app#0
+22772: 12-18 14:30:47.990  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app#0
+22817: 12-18 14:30:48.232  2967  2967 I LatinIme: onActivate() : EditorInfo = Package = com.youplayertube.app : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : Incognito = Disable
+22878: 12-18 14:30:48.290  2967  2967 W Conv2QueryExtension: Conv2Query not enabled due to current app [com.youplayertube.app] not in whitelist
+22916: 12-18 14:30:48.755  1991  4857 I ActivityManager: Start proc 5903:com.android.chrome:sandboxed_process6/u0i6 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService6
+22919: 12-18 14:30:48.794  5903  5918 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+23019: 12-18 14:30:49.975  1946  1946 D SurfaceFlinger: duplicate layer name: changing com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity to com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+23039: 12-18 14:30:50.117  1946  2019 W SurfaceFlinger: Attempting to set client state on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+23041: 12-18 14:30:50.117  1946  2019 W SurfaceFlinger: Attempting to destroy on removed layer: com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+23056: 12-18 14:30:50.219  1991  3142 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+23057: 12-18 14:30:50.224  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: PAUSED
+23058: 12-18 14:30:50.224  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@916333e
+23080: 12-18 14:30:50.286  1946  1950 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+23081: 12-18 14:30:50.286  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+23096: 12-18 14:30:50.349  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: STOPPED
+23097: 12-18 14:30:50.349  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@916333e
+23113: 12-18 14:30:50.388  1946  1954 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{57b07d2 token=Token{8f1825d ActivityRecord{1a07434 u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t17}}}#0
+23115: 12-18 14:30:50.406  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@916333e in: DESTROYED
+23117: 12-18 14:30:50.411  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{6c05d49 token=Token{3bf7750 ActivityRecord{2582913 u0 com.youplayertube.app/.platform.browser.BrowserActivity t16}}}#0
+23118: 12-18 14:30:50.417  1991  3142 I ActivityManager: Killing 4299:com.android.chrome:webview_service/u0a76 (adj 906): empty #17
+23121: 12-18 14:30:50.451  3655  4213 I TestRunner: finished: actualPageNavigationBackForwardAndProviderAuthorizationHandoffAreHonest(com.youplayertube.app.BrowserAndroidTest)
+23123: 12-18 14:30:50.464  3655  4213 I TestRunner: started: publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate(com.youplayertube.app.BrowserAndroidTest)
+23127: 12-18 14:30:50.478  1991  3142 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService6 in 1000ms
+23139: 12-18 14:30:50.518  1991  3134 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.youplayertube.app/.platform.browser.BrowserActivity} from uid 10086
+23150: 12-18 14:30:50.541  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: PRE_ON_CREATE
+23163: 12-18 14:30:50.555  2731  3018 W ErrorProcessor: onFatalError, processing error from engine(4)
+23191: 12-18 14:30:50.556  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: CREATED
+23192: 12-18 14:30:50.556  3655  3655 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@c439bb
+23195: 12-18 14:30:50.558  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: STARTED
+23196: 12-18 14:30:50.558  3655  3655 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@c439bb
+23197: 12-18 14:30:50.559  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: RESUMED
+23198: 12-18 14:30:50.559  3655  3655 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@c439bb
+23206: 12-18 14:30:50.610  1991  2015 I ActivityManager: Displayed com.youplayertube.app/.platform.browser.BrowserActivity: +76ms (total +383ms)
+23209: 12-18 14:30:50.625  1946  2019 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app#0
+23210: 12-18 14:30:50.625  1946  2019 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app#0
+23211: 12-18 14:30:50.635  1946  1946 D SurfaceFlinger: duplicate layer name: changing com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity to com.youplayertube.app/com.youplayertube.app.platform.browser.BrowserActivity#1
+23235: 12-18 14:30:50.782  1991  2009 I ActivityManager: Start proc 5946:com.android.chrome:sandboxed_process7/u0i7 for webview_service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService7
+23240: 12-18 14:30:50.810  5946  5960 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+23248: 12-18 14:30:50.857  1991  2098 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10086
+23249: 12-18 14:30:50.863  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: PAUSED
+23250: 12-18 14:30:50.863  3655  3655 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@c439bb
+23269: 12-18 14:30:50.923  1946  1950 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.youplayertube.app.test#0
+23270: 12-18 14:30:50.923  1946  1950 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.youplayertube.app.test#0
+23271: 12-18 14:30:50.929  1946  2019 W SurfaceFlinger: Attempting to set client state on removed layer: Surface(name=b1d6552 Splash Screen com.youplayertube.app.test)/@0xa924381 - animation-leash#0
+23272: 12-18 14:30:50.929  1946  2019 W SurfaceFlinger: Attempting to destroy on removed layer: Surface(name=b1d6552 Splash Screen com.youplayertube.app.test)/@0xa924381 - animation-leash#0
+23289: 12-18 14:30:50.997  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: STOPPED
+23290: 12-18 14:30:50.997  3655  3655 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.youplayertube.app.platform.browser.BrowserActivity@c439bb
+23291: 12-18 14:30:51.004  3655  3655 D LifecycleMonitor: Lifecycle status change: com.youplayertube.app.platform.browser.BrowserActivity@c439bb in: DESTROYED
+23294: 12-18 14:30:51.022  3655  4213 I TestRunner: finished: publicHttpsUrlLoadsOnModernEngineOrShowsLegacyExternalGate(com.youplayertube.app.BrowserAndroidTest)
+23299: 12-18 14:30:51.030  3655  4213 I TestRunner: run finished: 10 tests, 0 failed, 0 ignored
+23301: 12-18 14:30:51.033  1611  1611 E lowmemorykiller: Error opening /proc/5946/oom_score_adj; errno=2
+23308: 12-18 14:30:51.037  1946  2854 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{a3df725 token=Token{8861f1c ActivityRecord{b2ca08f u0 com.youplayertube.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t19}}}#0
+23310: 12-18 14:30:51.038  1991  2327 W ActivityManager: Scheduling restart of crashed service com.youplayertube.app/org.chromium.content.app.SandboxedProcessService7 in 1000ms
+23316: 12-18 14:30:51.044  1991  4857 I ActivityManager: Force stopping com.youplayertube.app appid=10086 user=0: finished inst
+23317: 12-18 14:30:51.044  1991  4857 I ActivityManager: Killing 3655:com.youplayertube.app/u0a86 (adj 0): stop com.youplayertube.app
+23341: 12-18 14:30:51.090  2731  3017 W ErrorProcessor: onFatalError, processing error from engine(4)
