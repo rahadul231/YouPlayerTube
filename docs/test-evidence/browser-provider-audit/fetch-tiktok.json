@@ -1,0 +1,54 @@
+{
+  "kind": "Official-source extraction; allow_live_fetch=true; acquired_at may be earlier/cached; not provider runtime testing",
+  "response": {
+    "extract_id": "extract_f0326a6cb98bbd9637dded410cec6de8",
+    "results": [
+      {
+        "url": "https://developers.tiktok.com/doc/login-kit-android-quickstart-v2",
+        "title": "TikTok for Developers",
+        "publish_date": null,
+        "excerpts": [
+          "# Login Kit for Android\n## Android integration\n### Create an authorization request\n1. Create an instance of `AuthApi` .\n2. Create an `AuthRequest` instance and set the following required parameters:\n1. `clientKey = your_client_key` : Use the client key that you obtain on the TikTok for Developers website.\n2. `scope =` `user.info` `.basic` : If you are approved for additional scopes, include them using a comma-separated list.\n3. `redirectUri = your_redirectUri` : Redirect URI determines how TikTok sends back the response to your app.\nThe value must match one of the authorized redirect URIs that you provide for your Android Login Kit and follow an `https` scheme.\n4. `codeVerifier = your_codeverifier` : Generate a code verifier with `PKCEUtils` .\n3. Call the `authorize()` method on your instance of `AuthApi` .\n```\n// STEP 1: Create an instance of AuthApi val  authApi = AuthApi(\n     activity = [your_activity]\n )\n // STEP 2: Create an AuthRequest and set parameters val  request = AuthRequest(\n     clientKey = clientKey,\n     scope =  \"user.info.basic\" ,\n     redirectUri = redirectUri, \n     codeVerifier = codeVerifier\n )\n // STEP 3: Invoke the authorize method authApi.authorize(\n     request = request,\n     authMethod = AuthMethod.TikTokApp / AuthMethod.ChromeTab\n );\n```"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-08-19T00:00:00Z"
+      },
+      {
+        "url": "https://developers.tiktok.com/docs/en/login-kit-android-quickstart-v2",
+        "title": "Android | TikTok for Developers",
+        "publish_date": "2026-11-26",
+        "excerpts": [
+          "# Android\n## # Android integration\n### # Create an authorization request\n1. Create an instance of `AuthApi` .\n2. Create an `AuthRequest` instance and set the following required parameters:\n1. `clientKey = your_client_key` : Use the client key that you obtain on the TikTok for Developers website.\n2. `scope = user.info.basic` : If you are approved for additional scopes, include them using a comma-separated list.\n3. `redirectUri = your_redirectUri` : Redirect URI determines how TikTok sends back the response to your app.\nThe value must match one of the authorized redirect URIs that you provide for your Android Login Kit and follow an `https` scheme.\n4. `codeVerifier = your_codeverifier` : Generate a code verifier with `PKCEUtils` .\n3. Call the `authorize()` method on your instance of `AuthApi` .\n```\n// STEP 1: Create an instance of AuthApi\nval authApi = AuthApi(\n    activity = [your_activity]\n)\n\n// STEP 2: Create an AuthRequest and set parameters\nval request = AuthRequest(\n    clientKey = clientKey,\n    scope = \"user.info.basic\",\n    redirectUri = redirectUri, \n    codeVerifier = codeVerifier\n)\n\n// STEP 3: Invoke the authorize method\nauthApi.authorize(\n    request = request,\n    authMethod = AuthMethod.TikTokApp / AuthMethod.ChromeTab\n);\n```"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-12-14T00:00:00Z"
+      },
+      {
+        "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/download-content",
+        "title": "TikTok Support",
+        "publish_date": null,
+        "excerpts": [
+          "Posts\nAnalytics\nVideo Playing\nFull screen mode\nPosting Video\nSound\nUnable to play sound\nRemove original sounds\nDownload content\nOther\nVideo Missing\nEffect Creator Center\nOther\nDownload content\n**Jump to a section**\n\n# How to download a video \u2022 How to download a photo(s) \u2022 How to save posts to your device\nYou can save TikTok videos and photos to your device for offline viewing and sharing if the post creator allows others to download their content. You can also [manage whether others can download your posts](https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/video-downloads) .\n\n# **How to download a video**\nTo download a video:\n1. In the TikTok app, go to the video you'd like to download.\n2. Tap the **Share** button on the side of the video.\n3. Tap **Save video** . If you don't have the option to save a video, this means the creator doesn't allow it.\n\n# **How to download a photo(s)**\nTo download a photo(s):\n1. In the TikTok app, go to the photo post you'd like to download.\n2. Tap the **Share** button.\n3. Tap **Save photo** . If there are multiple photos, tap **Select all** to download all of the photos or select which ones you'd like to download. If you don't have the option to save a photo, this means the creator doesn't allow it.\n4. Tap **Save** .\n\n# **How to save posts to your device**\nWe recommend downloading your videos or photos before you post so that you have offline copies of your content.\nTo save a video or photo(s) before posting:\n1. On the **Post** screen, tap **More options** .\n2. Turn the **Save to device** setting on.\nYou can also tap **Save** on the side panel while editing to download a single photo or video post.\nWas this helpful?\nYes\nNo\nRelated articles\nHow to play a video in full screen mode"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-01-09T00:00:00Z"
+      },
+      {
+        "url": "https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en",
+        "title": "TikTok Developer Terms of Service | TikTok",
+        "publish_date": null,
+        "excerpts": [
+          "# **I. Definitions**\n**12. TikTok SDK** : means the software development kits (SDKs) expressly identified on the TikTok Developer Site as available for you to download and use in your Applications.\n\n...\n\n# **III. Developer Application; Reasonable Use; Restrictions**\np) use the TikTok Developer Services or TikTok Information to compete with or replicate any TikTok Services. (This restriction will not apply to Developer's use of the Data Portability API);"
+        ],
+        "full_content": null,
+        "acquired_at": "2026-12-09T00:00:00Z"
+      }
+    ],
+    "errors": [],
+    "warnings": null,
+    "metadata": null,
+    "session_id": "session_550d1b13add443de576bc248c3cbb583"
+  },
+  "recorded_on": "2026-12-18",
+  "agent_retrieval_note": "Returned during this audit session; exact per-call wall-clock time was not recorded. Preserve provider acquisition timestamps separately."
+}

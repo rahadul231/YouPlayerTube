@@ -1,5 +1,13 @@
 # YouPlayerTube — release-readiness audit and Google Play plan
 
+## Current browser-scope review — 2026-12-18
+
+Publication remains the release priority, not a publication authorization. The new [provider/browser audit](browser-provider-feasibility.md) now cites accessible official research for YouTube, Meta, TikTok, Android and Play. Its source access supersedes older blanket “official policy unavailable” observations below; direct Android/provider testing is still blocked/unrun. Acquisition dates and uncertainty are retained. [Evidence](test-evidence/browser-provider-audit/README.md).
+
+Main remains `4725cb6a77964a3021f0c8da6fc66f55d2267a63`; operational review baseline is v19/PR #23 containing PR #22. The existing test signer and app data are untouched; production signer/Play App Signing/AAB migration remain separate approvals. The owner has reported encrypted test-key backup/restoration and scoped local acceptance; these do not establish secure account browsing or Play readiness.
+
+New blockers: generic filtering cannot be promised in Custom Tabs; embedded provider website login is separate from OAuth; YouTube filtering/forced media conflict with provider rules; website-owner WebView permission/branding/rights need resolution; Android 9 lacks current Google Chrome/WebView updates. Keep Android 9 local playback and review browser engine support separately. Current API/FGS/conditional testing requirements are documented in the audit, with owner Console/account still uninspected. No purchase, merge, signing change, upload or submission.
+
 Audit date: **2026-12-10, Asia/Dhaka**. Verdict: **NOT READY for public production release**. This is a release plan, not permission to merge, change keys, buy/register an account, upload to a Play track or publish. Application source, installed data, package, version8, backup policy and existing debug signing setup are unchanged by this audit. Only documentation and Android verification tests change in PR #9.
 
 ## 1. Verified baseline and boundaries

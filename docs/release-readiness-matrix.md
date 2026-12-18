@@ -1,13 +1,15 @@
 # Approved requirements versus current release scope — updated 2026-12-13
 
+**2026-12-18 scope amendment:** [requirements section 7](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18) preserves the original rows but supersedes selected old target decisions. New YPT-067–YPT-084 are PLANNED/BLOCKED for browser implementation/verification. [Provider audit](browser-provider-feasibility.md) separates policy evidence from runtime results.
+
 All 58 original requirement IDs/definitions remain in requirements.md unchanged. TESTED below is limited to named existing local-media checks; it does not mean every acceptance detail or Google Play approval. FOUNDATIONS means contracts/storage exist but no complete user workflow. No release-scope reduction is approved by this audit.
 
 | ID | Current state | Evidence / remaining work |
 |---|---|---|
 | YPT-001 | PLANNED | Custom SplashScreen workflow remains planned; original-source launcher icon added in Phase03.11 does not establish custom splash acceptance |
 | YPT-002 | TESTED | Fresh Home launch; existing process/fresh-launch tests |
-| YPT-003 | PLANNED | No YouTube search/trending/embed; Home says planned |
-| YPT-004 | IMPLEMENTED | No editable URL/address bar in current app |
+| YPT-003 | SUPERSEDED TARGET / PLANNED | New multi-provider Home target is YPT-068; Data API search/trending/embed remain separate unfinished features |
+| YPT-004 | HISTORICAL BEHAVIOR / AMENDED TARGET | Current app has no URL editor; new manual-shortcut editor is an explicit exception under YPT-069, not yet implemented |
 | YPT-005 | PLANNED | No implemented YouTube external fallback workflow |
 | YPT-006 | PLANNED | No embed/provider error workflow |
 | YPT-007 | TESTED | Four tabs, saved selection/recreation/process tests |
@@ -47,7 +49,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-041 | TESTED AUTOMATED SCOPE / PARTIAL | Phase03.8 contrast,48dp targets/labels, native-keyboard order/seek and200% portrait/landscape tests pass on API28/36/37. The listed v17 playlist large-font/TalkBack checks are now owner-reported passed; [scope](test-evidence/phase-03-14-playlists/samsung-v17-acceptance.md). This does not establish app-wide spoken-output/focus certification or switch access; other unreported scope remains unverified. See Phase03.8 report |
 | YPT-042 | BLOCKED | Delivered APK is debug-signed; unsigned release AAB preflight is not a production signed APK/device acceptance |
 | YPT-043 | PRESERVED PROHIBITION | No YouTube extraction/download/ad removal/forced background/DRM bypass |
-| YPT-044 | DEFERRED | Other platforms/AI/iOS not implemented |
+| YPT-044 | SUPERSEDED PROVIDER SCOPE | Facebook/Instagram/TikTok/manual websites are PLANNED under the amendment; Twitter/X excluded; AI/iOS stay deferred |
 | YPT-045 | DEFERRED / PROVIDER-RESTRICTED | No fabricated YouTube social actions; no implemented public-share workflow |
 | YPT-046 | PARTIAL | Current copy does not promise YouTube downloads; splash/production branding claims need approval |
 | YPT-047 | TESTED LOCAL SCOPE | Room counts and true empty states; no fabricated media/download records |
@@ -61,7 +63,7 @@ All 58 original requirement IDs/definitions remain in requirements.md unchanged.
 | YPT-055 | PLANNED | No real query/category chips |
 | YPT-056 | PLANNED | No API-key consumption/provider disclosures/settings links; no production certificate restrictions configured |
 | YPT-057 | PLANNED | No IFrame/WebView embed workflow |
-| YPT-058 | DEFERRED | No YouTube sign-in/social operations; future fallback only per approved scope |
+| YPT-058 | ACCOUNT SCOPE AMENDED / UNIMPLEMENTED | Supported provider-route sign-in now planned under YPT-070/071; social writes remain deferred and need separate authorization |
 
 
 ## Additional maintainability/handover requirements
@@ -78,3 +80,29 @@ The original58 rows above retain functional scope. Eight new owner-requested req
 | YPT-064 | IMPLEMENTED PROCEDURE / FUTURE MIGRATION PLANNED | Schema1 and non-destructive protocol documented; no schema change/migration2 implemented or claimed tested |
 | YPT-065 | DOCUMENTED / BACKUP RESTORE OWNER-CONFIRMED / PRODUCTION PLANNED | Owner reports encrypted backup and verified restoration of existing test key; not independently audited, secrets/copy count/locations not supplied. Existing key untouched; production signer/Play configuration still separate and unapproved. [Record](test-evidence/phase-03-12-library-search/samsung-acceptance.md) |
 | YPT-066 | IMPLEMENTED / ONGOING | README, progress and statuses reconciled; continued accuracy remains a gate for future milestones |
+
+
+## Multi-provider browser requirements — 2026-12-18
+
+Google Play is the release priority; ad filtering is the highest feature priority. Official documentation does not establish universal provider support. [Actual evidence](test-evidence/browser-provider-audit/README.md): four Cloud reachability checks BLOCKED before origin, zero app browser tests executed, 35 capability cases UNRUN. No newly passed local regressions are claimed.
+
+| ID | Current state | Evidence / remaining work |
+|---|---|---|
+| YPT-067 | PLANNED | Publication-compatible decisions; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-068 | PLANNED | Four-provider hub, no Twitter/X; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-069 | PLANNED | Persistent manual HTTPS shortcuts; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-070 | PLANNED / RUNTIME UNRUN | Supported provider sign-in, website/API distinction; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-071 | PLANNED / RUNTIME UNRUN | Secure OAuth/SDK return; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-072 | PLANNED | Website-session privacy/clear controls; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-073 | PLANNED | Own-browser ad-filter pilot; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-074 | PLANNED | Measured filtering limits and exceptions; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-075 | PLANNED / RUNTIME UNRUN | Per-provider capabilities; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-076 | PLANNED / RUNTIME UNRUN | Authorized downloads; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-077 | PLANNED / RUNTIME UNRUN | Conditional website background audio; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-078 | PLANNED / RUNTIME UNRUN | Conditional website PiP; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-079 | PRESERVED IN DOCUMENTATION-ONLY AUDIT / FUTURE REGRESSIONS REQUIRED | Preserve local features/data/signer; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-080 | PLANNED | Browser security; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-081 | PLANNED | Browser accessibility/navigation; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-082 | RESEARCH RECORDED / RUNTIME BLOCKED OR UNRUN | Representative evidence; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-083 | PLANNED | Privacy/Play preparation; see provider audit and milestone acceptance gates. No browser delivery claim |
+| YPT-084 | PLANNED / RUNTIME UNRUN | Legacy secure-engine support; see provider audit and milestone acceptance gates. No browser delivery claim |

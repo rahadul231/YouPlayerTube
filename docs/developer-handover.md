@@ -1,5 +1,7 @@
 # Developer handover
 
+**New planning boundary (2026-12-18):** read the [provider/browser audit](browser-provider-feasibility.md), [explicit requirement amendments](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18) and [first browser proposal](browser-milestone-plan.md) before online work. Browser implementation is not yet approved. Do not infer provider streams, cookie transfer, universal ad filtering or secure Android 9 account browsing from completed local-player features. The docs branch is based on PR #23; main and unmerged feature branches remain separate. No dependency, manifest, schema, version or signing change is needed for this audit.
+
 Updated 2026-12-17 (UTC). This guide starts from integrated `main` after owner-approved PR19/20/21, including the earlier17/18 history. Follow [progress](progress.md) for evidence and [requirements status](release-readiness-matrix.md) for incomplete scope. Do not infer feature completeness from an interface, table or a successful compilation.
 
 [PR16](https://github.com/rahadul231/YouPlayerTube/pull/16) merged at4818aefeb049b38924abb76d9e69276048d6cee8, preserving all3–15 heads and retaining resolver diagnostics. [Approved merge/main CI record](test-evidence/pr16-main-merge/report.md), [earlier resolver evidence/limits](test-evidence/api28-dependency-resolution/report.md). The merge does not install an APK, change signing or touch owner data.

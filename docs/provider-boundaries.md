@@ -1,5 +1,11 @@
 # YouTube Provider Boundaries (Phase 01)
 
+## Current amendment — 2026-12-18
+
+The Phase 01 material below is historical YouTube evidence, not a ban on every kind of filtering for every website. The new target adds Facebook, Instagram, TikTok and manual websites, excludes Twitter/X, prioritizes Play publication and requests own-browser ad filtering. [Current provider-by-provider findings](browser-provider-feasibility.md), [official research and runtime limits](test-evidence/browser-provider-audit/README.md), [requirements precedence](requirements.md#7-multi-provider-browser-amendment--owner-requested-2026-12-18).
+
+YouTube restrictions remain: no ad interference, unauthorized extraction/downloads, hidden/forced background player or origin/credential workarounds. The earlier hard-prohibition list is scoped to YouTube integration; it is not generalized to prohibit a permitted generic in-app browser filter. Official supported OAuth tokens may be processed in a future approved API integration; cookie/credential capture and token-to-website-session conversion remain excluded. Browser-engine-managed sessions are separate from OAuth and from native media sources. No application code, key, data or permission changes in this audit.
+
 Status: part of Phase 01, **APPROVED 2026-11-07**. Items marked "No"/"not verified" remain UNVERIFIED. Access date: **2026-11-07**. Paraphrased from official pages; re-verify before Phase 06 and before any public release. This is engineering guidance, not legal advice.
 
 Re-fetched and confirmed in revision 2: required-minimum-functionality (page dated 2026-11-06), IFrame Player API reference, Policies Guide (page dated 2026-09-14). Carried over from the first pass and NOT re-fetched in revision 2: developer-policies main page, iframe revision history, Android PiP page, the secondary news source.
